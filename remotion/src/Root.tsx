@@ -23,10 +23,11 @@ import { Teste3D, DURATION_T3D } from './Teste3D';
 import { FundoCoxilha } from './FundoCoxilha';
 import { FundoDeserto } from './FundoDeserto';
 import { Video09, DURATION_09 } from './Video09';
-import { Causos01, CW, CH } from './Causos01';
+import { Causos01, Capa3D, CW, CH } from './Causos01';
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Still id="Causos01-capa3d" component={Capa3D} width={CW} height={CH} />
     {[1, 2, 3, 4, 5, 6, 7].map((n) => <Still key={n} id={`Causos01-${n}`} component={() => <Causos01 slide={n} />} width={CW} height={CH} />)}
     <Composition id="Video01" component={Video01} durationInFrames={Math.round(DURATION_S * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video02" component={Video02} durationInFrames={Math.round(DURATION_02 * FPS)} fps={FPS} width={1080} height={1920} />

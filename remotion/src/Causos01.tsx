@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import './fonts';
 import { Lauro, LauroDefs } from './chars/Lauro';
 import { Pia, PiaDefs } from './chars/Pia';
@@ -235,6 +235,28 @@ const S7: React.FC = () => (
       </div>
     </div>
   </>
+);
+
+/* Capa com o quadro renderizado em 3D (tools/hq_cena.py capa → public/img/hq/capa3d.png). */
+export const Capa3D: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: GELO }}>
+    <Paper />
+    <div style={{ position: 'absolute', left: 40, right: 40, top: 40, bottom: 40, border: `9px solid ${INK}`, borderRadius: 20, overflow: 'hidden', boxShadow: `12px 14px 0 ${INK}` }}>
+      <Img src={staticFile('img/hq/capa3d.png')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 0%' }} />
+    </div>
+    <div style={{ position: 'absolute', left: 70, top: 72 }}>
+      <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '8px 20px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 32, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+        <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #01
+      </div>
+    </div>
+    <Balloon x={540} y={200} w={440} tx={380} ty={390} size={44} shout>BAH, CUSCO!<br />LARGA ISSO!</Balloon>
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 975, textAlign: 'center' }}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 122, lineHeight: 0.95, color: GELO, WebkitTextStroke: `20px ${INK}`, paintOrder: 'stroke fill', textShadow: `10px 12px 0 ${INK}`, transform: 'rotate(-3deg)' }}>
+        A CUIA <span style={{ color: MUST }}>DO LAURO</span>
+      </div>
+    </div>
+    <Swipe />
+  </AbsoluteFill>
 );
 
 const SLIDES = [S1, S2, S3, S4, S5, S6, S7];
