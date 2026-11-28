@@ -28,7 +28,7 @@ CLIPES = [
     ('Child shrugs', '5 · DAR DE OMBROS', 20, 72, 0, 'medio', 'confuso', ('v09', 38.53, 40.13), 0.5),
     ('cheer', 'COMEMORAR · pronta do Tripo', 80, 84, 0, 'inteiro', 'surpresa', ('v09', 78.41, 80.98), 0.4),
     ('clap', 'BATER PALMA · pronta', 60, 60, 0, 'inteiro', 'alegre', None, 0),
-    ('greet_01', 'ACENAR · pronta', 0, 66, 0, 'medio', 'piscadela', None, 0),
+    ('greet_01', 'ACENAR · pronta', 0, 66, 1, 'medio', 'piscadela', None, 0),
     ('jump', 'PULAR · pronta', 0, 48, 0, 'inteiro', 'surpresa', None, 0),
     ('dance_01', 'DANÇAR · pronta', 150, 84, 0, 'inteiro', 'alegre', None, 0),
 ]
