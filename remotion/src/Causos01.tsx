@@ -270,3 +270,57 @@ export const Causos01: React.FC<{ slide: number }> = ({ slide }) => {
     </AbsoluteFill>
   );
 };
+
+/* ======================= Versão ilustrada (quadros do Gemini) =======================
+ * Imagens em public/img/hq/c01/q1..q7.jpg (928×1152, já com moldura de HQ). Escala de cobertura 1080/928 ≈ 1,17. */
+const Quadro: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean }> = ({ n, children, swipe = true }) => (
+  <AbsoluteFill style={{ backgroundColor: GELO }}>
+    <Img src={staticFile(`img/hq/c01/q${n}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    {children}
+    {swipe && <Swipe />}
+  </AbsoluteFill>
+);
+/** Texto dentro de uma caixa em branco que já veio desenhada na imagem. */
+const NaCaixa: React.FC<{ x: number; y: number; w: number; h: number; size: number; children: React.ReactNode; color?: string }> = ({ x, y, w, h, size, children, color = INK }) => (
+  <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: size, lineHeight: 1.12, color, padding: '0 18px', boxSizing: 'border-box' }}>
+    <div>{children}</div>
+  </div>
+);
+
+const G2: React.FC = () => (
+  <Quadro n={2}>
+    <Caption x={300} y={84} w={480}>No galpão do tio Lauro…</Caption>
+    <Sfx text="CRAAACK!" x={80} y={800} size={112} rot={-9} />
+  </Quadro>
+);
+const G3: React.FC = () => (
+  <Quadro n={3}>
+    <Balloon x={470} y={70} w={540} tx={420} ty={190} size={36}>Shhh! Se o tio perguntar… <b style={{ color: TERRA }}>FOI O GATO</b>, tá?</Balloon>
+    <Caption x={560} y={1060} w={440} size={26} bg={GELO}>O Cusco não gostou nada da ideia…</Caption>
+  </Quadro>
+);
+const G4: React.FC = () => (
+  <Quadro n={4} swipe={false}>
+    <Balloon x={70} y={66} w={560} tx={390} ty={300} size={38}><b style={{ color: TERRA }}>CAPAZ</b> que tu vai mentir pro tio, guri?!</Balloon>
+  </Quadro>
+);
+const G5: React.FC = () => (
+  <Quadro n={5} swipe={false}>
+    <Balloon x={64} y={56} w={400} tx={270} ty={250} size={33}>Que barulho foi esse, tchê?</Balloon>
+    <Balloon x={490} y={52} w={530} tx={560} ty={330} size={28}>Fui eu, tio. Deixei a cuia no banco e o Cusco derrubou. <b>Desculpa!</b></Balloon>
+  </Quadro>
+);
+const G6: React.FC = () => (
+  <Quadro n={6}>
+    <Balloon x={60} y={52} w={960} tx={250} ty={300} size={31}><b style={{ color: TERRA }}>Barbaridade!</b> Aquela cuia véia já tava pedindo aposentadoria. Mas contar a verdade, guri… <b>isso vale mais que qualquer cuia!</b></Balloon>
+    <Sfx text="HA HA HA!" x={520} y={340} size={74} rot={8} fill={GELO} />
+  </Quadro>
+);
+const G7: React.FC = () => (
+  <Quadro n={7} swipe={false}>
+    <NaCaixa x={80} y={82} w={916} h={118} size={40}>“VERDADE DITA DE <span style={{ color: '#B9860F' }}>VEREDA</span><br />NÃO VIRA ENCRENCA GRANDE.”</NaCaixa>
+    <NaCaixa x={382} y={246} w={618} h={118} size={30}><span style={{ fontFamily: EMOJI }}>🐕</span> CARIMBADO PELO CUSCO<br /><span style={{ fontWeight: 700, fontSize: 22 }}>(de vereda = na hora, ligeirinho)</span></NaCaixa>
+    <NaCaixa x={80} y={1176} w={640} h={88} size={27}>JÁ CONTOU A VERDADE COM MEDO?<br />COMENTA <span style={{ fontFamily: EMOJI }}>👇</span> E SEGUE PRA MAIS!</NaCaixa>
+  </Quadro>
+);
+export const SLIDES_G = [G2, G3, G4, G5, G6, G7];
