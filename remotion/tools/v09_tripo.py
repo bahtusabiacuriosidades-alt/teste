@@ -346,13 +346,26 @@ def suave(i, k5, sig=14):
     return tot / wsum
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.lens = 35; cam.data.clip_end = 500
+# zoom no Cusco na hora do selo: chega perto, baixo, com ele inteiro na parte de baixo da tela (o selo cai no meio)
+Z0, Z1 = a1 - 0.7, SELO + 1.5
+def zoom(t):
+    return sstep(Z0, Z0 + 0.55, t) * (1 - sstep(Z1, Z1 + 0.7, t))
 def poe_camera(i):
     x, d, sh = suave(i, 0), suave(i, 1), suave(i, 2)
     t = i / FPS
     alvo = Vector((x, 4.1, chao(0, 4.1) + 0.55))
     ang = math.radians(-6 + 12 * math.sin(t / DUR * math.pi))
-    cam.location = alvo + Vector((math.sin(ang) * d, -math.cos(ang) * d, 0.25))
-    cam.rotation_euler = (alvo + Vector((0, 0, 0.1)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    loc = alvo + Vector((math.sin(ang) * d, -math.cos(ang) * d, 0.25))
+    mira = alvo + Vector((0, 0, 0.1))
+    z = zoom(t)
+    if z > 0:
+        c = Vector((PB.x, PB.y, chao(PB.x, PB.y)))
+        mira_c = c + Vector((0, 0, 0.3))
+        ang_c = math.radians(12 - 6 * sstep(Z0, Z1, t))  # leve giro em volta dele
+        loc_c = mira_c + Vector((math.sin(ang_c) * 1.35, -math.cos(ang_c) * 1.35, 0.12))
+        loc = loc.lerp(loc_c, z); mira = mira.lerp(mira_c, z); sh = sh * (1 - z) + 0.16 * z
+    cam.location = loc
+    cam.rotation_euler = (mira - loc).to_track_quat('-Z', 'Y').to_euler()
     cam.data.shift_y = sh
 
 # ================================================= render
