@@ -273,9 +273,9 @@ export const Causos01: React.FC<{ slide: number }> = ({ slide }) => {
 
 /* ======================= Versão ilustrada (quadros do Gemini) =======================
  * Imagens em public/img/hq/c01/q1..q7.jpg (928×1152, já com moldura de HQ). Escala de cobertura 1080/928 ≈ 1,17. */
-const Quadro: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean }> = ({ n, children, swipe = true }) => (
+const Quadro: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean; ep?: string }> = ({ n, children, swipe = true, ep = 'c01' }) => (
   <AbsoluteFill style={{ backgroundColor: GELO }}>
-    <Img src={staticFile(`img/hq/c01/q${n}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    <Img src={staticFile(`img/hq/${ep}/q${n}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
     {children}
     {swipe && <Swipe />}
   </AbsoluteFill>
@@ -388,3 +388,42 @@ const G7: React.FC = () => (
 );
 export const SLIDES_G = [G2, G3, G4, G5, G6, G7];
 export const SLIDES_H = [G1, G2, G3, G4, G5, G6, G7];
+
+/* ======================= Causos do Lauro #02 · O Gre-Nal do Piá ======================= */
+const Selo02: React.FC = () => (
+  <div style={{ position: 'absolute', left: 0, right: 0, top: 62, textAlign: 'center' }}>
+    <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '6px 18px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 26, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+      <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #02
+    </div>
+    <div style={{ marginTop: 14, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 84, lineHeight: 1, color: GELO, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill', textShadow: `8px 10px 0 ${INK}`, transform: 'rotate(-2deg)' }}>
+      O <span style={{ color: MUST }}>GRE-NAL</span> DO PIÁ
+    </div>
+  </div>
+);
+const E1: React.FC = () => (
+  <Quadro ep="c02" n={1}>
+    <Selo02 />
+    <Balao id="e1a" cx={180} cy={470} rx={150} ry={92} tip={[385, 500]} size={28}>Domingo vocês vão levar de três!</Balao>
+    <Balao id="e1b" cx={920} cy={410} rx={130} ry={78} tip={[770, 490]} size={32}>Quer apostar?</Balao>
+  </Quadro>
+);
+const E2: React.FC = () => (
+  <Quadro ep="c02" n={2}>
+    <Balao id="e2a" cx={590} cy={150} rx={265} ry={92} tip={[470, 470]} size={29}>Quem perder varre o galpão uma semana inteira!</Balao>
+    <Balao id="e2b" cx={170} cy={300} rx={150} ry={90} tip={[230, 420]} size={25}>Olha a palavra empenhada, hein…</Balao>
+    <Balao id="e2c" cx={870} cy={330} rx={125} ry={68} tip={[830, 470]} size={34} grito>Fechado!</Balao>
+  </Quadro>
+);
+const E3: React.FC = () => (
+  <Quadro ep="c02" n={3}>
+    <Balao id="e3" cx={600} cy={215} rx={270} ry={105} tip={[610, 670]} size={46} grito>Gooooool<br />do Inter!</Balao>
+    <Caption x={64} y={1225} w={480} size={26}><span style={{ whiteSpace: 'nowrap' }}>Domingo, no Gre-Nal…</span></Caption>
+  </Quadro>
+);
+const E4: React.FC = () => (
+  <Quadro ep="c02" n={4}>
+    <Balao id="e4" cx={290} cy={300} rx={235} ry={105} tip={[238, 615]} size={34}>Não valeu! O juiz era colorado!</Balao>
+    <Caption x={600} y={1130} w={400} size={24} bg={GELO}>O Cusco não deixou ele fugir…</Caption>
+  </Quadro>
+);
+export const SLIDES_E2 = [E1, E2, E3, E4];
