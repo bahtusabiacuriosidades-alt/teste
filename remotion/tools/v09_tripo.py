@@ -198,8 +198,9 @@ MAPA = {
     'pia': {'andar': 'walk', 'bah': 'afraid', 'ouvir': 'idle', 'apontar': 'Child points', 'rir': 'laugh_01',
             'ombros': 'Child shrugs', 'cintura': 'fold_arms', 'parado': 'idle'},
 }
-FALAR = {'lauro': ['complain_02', 'complain_01', 'agree', 'complain_02', 'standing_relax'], 'pia': ['Child talks']}
+FALAR = {'lauro': ['standing_relax', 'agree', 'complain_02', 'standing_relax', 'agree'], 'pia': ['Child talks']}
 OUVIR = {'lauro': 'standing_relax', 'pia': 'idle'}
+LENTO, CALMA = 0.7, 0.5
 UMA_VEZ = {'afraid', 'greet_03', 'Child points', 'Child shrugs', 'laugh_01'}
 # linha do tempo de corpo por personagem: lista de (início, ação)
 seg = {}
@@ -237,6 +238,7 @@ def quadro_de(n, idx, t):
     t0, nome, _ = seg[n][idx]
     act = achar(P[n][2], nome); Lf = act.frame_range[1]
     f = (t - t0) * FPS
+    if n == 'lauro' and nome != 'walk': f *= LENTO  # Lauro mais calmo
     if nome == 'walk' or nome not in UMA_VEZ: f = f % Lf
     else: f = min(f, Lf - 1)
     return act, f, nome == 'walk'
@@ -250,6 +252,13 @@ def corpo(n, t):
         for k5 in A:
             la, ra, sa = B[k5].decompose(); lb, rb, sb = A[k5].decompose()
             A[k5] = Matrix.LocRotScale(la.lerp(lb, q), ra.slerp(rb, q), sa.lerp(sb, q))
+    # Lauro mais sério: gesto amortecido, puxado para o parado (menos o andar e o apontar do selo)
+    nome_at = seg[n][idx][1]
+    if n == 'lauro' and nome_at not in ('walk', 'greet_03'):
+        ia = achar(P[n][2], 'idle'); I = pose_de(arm, ia, (t * FPS * LENTO) % ia.frame_range[1])
+        for k5 in A:
+            la, ra, sa = A[k5].decompose(); lb, rb, sb = I[k5].decompose()
+            A[k5] = Matrix.LocRotScale(la.lerp(lb, CALMA), ra.slerp(rb, CALMA), sa.lerp(sb, CALMA))
     arm.animation_data.action = None
     for pb in arm.pose.bones: pb.matrix_basis = A[pb.name]
     # posição e giro
