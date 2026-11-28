@@ -8,12 +8,14 @@ const faces = [
 
 if (typeof document !== 'undefined') {
   const handle = delayRender('Loading Montserrat');
-  Promise.all(
-    faces.map((f) => {
+  const comic = new FontFace('ComicNeue', `url(${staticFile('fonts/comicneue-700.woff2')}) format('woff2')`, { weight: '700' });
+  Promise.all([
+    comic.load().then((l) => document.fonts.add(l)),
+    ...faces.map((f) => {
       const ff = new FontFace('Montserrat', `url(${staticFile(f.file)}) format('woff2')`, { weight: '100 900', unicodeRange: f.range });
       return ff.load().then((loaded) => document.fonts.add(loaded));
     }),
-  )
+  ])
     .then(() => continueRender(handle))
     .catch((e) => { console.error(e); continueRender(handle); });
 }

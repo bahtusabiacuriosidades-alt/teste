@@ -287,6 +287,68 @@ const NaCaixa: React.FC<{ x: number; y: number; w: number; h: number; size: numb
   </div>
 );
 
+/* Balão de HQ clássico (oval ou grito) com rabinho curvo terminando na boca de quem fala e sombra pontilhada.
+ * cx, cy, rx, ry: elipse do balão (px do slide); tip: ponta do rabinho (perto da boca). */
+const Balao: React.FC<{ cx: number; cy: number; rx: number; ry: number; tip: [number, number]; size?: number; grito?: boolean; children: React.ReactNode; id: string }> = ({ cx, cy, rx, ry, tip, size = 34, grito = false, children, id }) => {
+  const [tx, ty] = tip;
+  const a = Math.atan2((ty - cy) / ry, (tx - cx) / rx);
+  const P = (t: number, k = 1) => [cx + rx * k * Math.cos(t), cy + ry * k * Math.sin(t)];
+  const half = grito ? 0.16 : 0.2;
+  const [b1x, b1y] = P(a - half, 0.92), [b2x, b2y] = P(a + half, 0.92);
+  // curva: o rabinho entorta um pouco para o lado (como nas HQs)
+  const mx = (b1x + b2x) / 2, my = (b1y + b2y) / 2;
+  const L = Math.hypot(tx - mx, ty - my), nx = -(ty - my) / L, ny = (tx - mx) / L;
+  const bend = L * 0.22;
+  const c1x = (b1x + tx) / 2 + nx * bend, c1y = (b1y + ty) / 2 + ny * bend;
+  const c2x = (b2x + tx) / 2 + nx * bend * 0.6, c2y = (b2y + ty) / 2 + ny * bend * 0.6;
+  const tail = `M${b1x},${b1y} Q${c1x},${c1y} ${tx},${ty} Q${c2x},${c2y} ${b2x},${b2y} Z`;
+  let corpo: string;
+  if (grito) {
+    const n = 26; let d = '';
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2;
+      const k = i % 2 ? 0.94 : 1.2 + 0.07 * Math.sin(i * 2.3);
+      const [x, y] = P(t, k); d += `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)} `;
+    }
+    corpo = d + 'Z';
+  } else {
+    corpo = `M${cx - rx},${cy} a${rx},${ry} 0 1,0 ${2 * rx},0 a${rx},${ry} 0 1,0 ${-2 * rx},0 Z`;
+  }
+  const sh = 'translate(11,13)';
+  return (
+    <>
+      <svg width={CW} height={CH} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        <defs>
+          <pattern id={`ht${id}`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <circle cx="4.5" cy="4.5" r="2.6" fill={INK} />
+          </pattern>
+        </defs>
+        <g transform={sh} opacity={0.85}><path d={corpo} fill={`url(#ht${id})`} /><path d={tail} fill={`url(#ht${id})`} /></g>
+        <g stroke={INK} strokeWidth={7} strokeLinejoin="round" fill="#fff"><path d={corpo} /><path d={tail} /></g>
+        <g fill="#fff"><path d={corpo} /><path d={tail} /></g>
+      </svg>
+      <div style={{ position: 'absolute', left: cx - rx * 0.78, top: cy - ry * 0.75, width: rx * 1.56, height: ry * 1.5, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: 'ComicNeue', fontWeight: 700, fontSize: size, lineHeight: 1.08, color: INK, textTransform: 'uppercase', letterSpacing: 0.5, WebkitTextStroke: `${Math.max(1, size / 26)}px ${INK}` }}>
+        <div>{children}</div>
+      </div>
+    </>
+  );
+};
+
+const G1: React.FC = () => (
+  <Quadro n={1}>
+    <div style={{ position: 'absolute', left: 64, top: 60 }}>
+      <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '8px 20px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 30, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+        <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #01
+      </div>
+    </div>
+    <Balao id="1" cx={600} cy={300} rx={235} ry={120} tip={[352, 575]} size={48} grito>Bah, Cusco!<br />Larga isso!</Balao>
+    <div style={{ position: 'absolute', left: 64, width: 700, top: 1060, textAlign: 'left' }}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 100, lineHeight: 0.95, color: GELO, WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill', textShadow: `9px 11px 0 ${INK}`, transform: 'rotate(-3deg)' }}>
+        A CUIA<br /><span style={{ color: MUST, whiteSpace: 'nowrap' }}>DO LAURO</span>
+      </div>
+    </div>
+  </Quadro>
+);
 const G2: React.FC = () => (
   <Quadro n={2}>
     <Caption x={300} y={84} w={480}>No galpão do tio Lauro…</Caption>
@@ -295,25 +357,26 @@ const G2: React.FC = () => (
 );
 const G3: React.FC = () => (
   <Quadro n={3}>
-    <Balloon x={470} y={70} w={540} tx={420} ty={190} size={36}>Shhh! Se o tio perguntar… <b style={{ color: TERRA }}>FOI O GATO</b>, tá?</Balloon>
-    <Caption x={560} y={1060} w={440} size={26} bg={GELO}>O Cusco não gostou nada da ideia…</Caption>
+    <Balao id="3" cx={650} cy={215} rx={300} ry={118} tip={[468, 468]} size={38}>Shhh! Se o tio perguntar…<br /><span style={{ color: TERRA }}>foi o gato</span>, tá?</Balao>
+    <Caption x={700} y={390} w={320} size={24} bg={GELO}>O Cusco não gostou nada da ideia…</Caption>
   </Quadro>
 );
 const G4: React.FC = () => (
   <Quadro n={4} swipe={false}>
-    <Balloon x={70} y={66} w={560} tx={390} ty={300} size={38}><b style={{ color: TERRA }}>CAPAZ</b> que tu vai mentir pro tio, guri?!</Balloon>
+    <Balao id="4" cx={360} cy={290} rx={285} ry={120} tip={[392, 640]} size={40} grito><span style={{ color: TERRA }}>Capaz</span> que tu vai<br />mentir pro tio, guri?!</Balao>
   </Quadro>
 );
 const G5: React.FC = () => (
   <Quadro n={5} swipe={false}>
-    <Balloon x={64} y={56} w={400} tx={270} ty={250} size={33}>Que barulho foi esse, tchê?</Balloon>
-    <Balloon x={490} y={52} w={530} tx={560} ty={330} size={28}>Fui eu, tio. Deixei a cuia no banco e o Cusco derrubou. <b>Desculpa!</b></Balloon>
+    <Caption x={590} y={76} w={410} size={26}>De repente, chega o tio Lauro…</Caption>
+    <Balao id="5a" cx={265} cy={185} rx={205} ry={100} tip={[392, 430]} size={35}>Que barulho foi esse, tchê?</Balao>
+    <Balao id="5b" cx={780} cy={360} rx={255} ry={130} tip={[668, 640]} size={31}>Fui eu, tio. Deixei a cuia no banco e o Cusco derrubou. Desculpa!</Balao>
   </Quadro>
 );
 const G6: React.FC = () => (
   <Quadro n={6}>
-    <Balloon x={60} y={52} w={960} tx={250} ty={300} size={31}><b style={{ color: TERRA }}>Barbaridade!</b> Aquela cuia véia já tava pedindo aposentadoria. Mas contar a verdade, guri… <b>isso vale mais que qualquer cuia!</b></Balloon>
-    <Sfx text="HA HA HA!" x={520} y={340} size={74} rot={8} fill={GELO} />
+    <Sfx text="HA HA HA!" x={60} y={70} size={84} rot={-4} fill={GELO} />
+    <Balao id="6" cx={680} cy={300} rx={350} ry={165} tip={[365, 425]} size={32}><span style={{ color: TERRA }}>Barbaridade!</span> Aquela cuia véia já tava pedindo aposentadoria. Mas contar a verdade, guri… isso vale mais que qualquer cuia!</Balao>
   </Quadro>
 );
 const G7: React.FC = () => (
@@ -324,3 +387,4 @@ const G7: React.FC = () => (
   </Quadro>
 );
 export const SLIDES_G = [G2, G3, G4, G5, G6, G7];
+export const SLIDES_H = [G1, G2, G3, G4, G5, G6, G7];
