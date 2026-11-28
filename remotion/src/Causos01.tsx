@@ -411,19 +411,21 @@ const E2: React.FC = () => (
   <Quadro ep="c02" n={2}>
     <Balao id="e2a" cx={590} cy={150} rx={265} ry={92} tip={[470, 470]} size={29}>Quem perder varre o galpão uma semana inteira!</Balao>
     <Balao id="e2b" cx={170} cy={300} rx={150} ry={90} tip={[230, 420]} size={25}>Olha a palavra empenhada, hein…</Balao>
+    <Caption x={56} y={62} w={250} size={19}>Os primos apostaram a faxina do galpão.</Caption>
     <Balao id="e2c" cx={870} cy={330} rx={125} ry={68} tip={[830, 470]} size={34} grito>Fechado!</Balao>
   </Quadro>
 );
 const E3: React.FC = () => (
   <Quadro ep="c02" n={3}>
     <Balao id="e3" cx={600} cy={215} rx={270} ry={105} tip={[610, 670]} size={46} grito>Gooooool<br />do Inter!</Balao>
-    <Caption x={64} y={1225} w={480} size={26}><span style={{ whiteSpace: 'nowrap' }}>Domingo, no Gre-Nal…</span></Caption>
+    <Caption x={64} y={1120} w={560} size={22}>Domingo, no Gre-Nal… o Inter fez o gol e o Tavinho vibrou!</Caption>
   </Quadro>
 );
 const E4: React.FC = () => (
   <Quadro ep="c02" n={4}>
     <Balao id="e4" cx={290} cy={300} rx={235} ry={105} tip={[238, 615]} size={34}>Não valeu! O juiz era colorado!</Balao>
-    <Caption x={600} y={1130} w={400} size={24} bg={GELO}>O Cusco não deixou ele fugir…</Caption>
+    <Caption x={545} y={62} w={470} size={21}>Pra não pagar a aposta, o Piá tentou sair de fininho…</Caption>
+    <Caption x={600} y={1130} w={400} size={24} bg={GELO}>Mas o Cusco não deixou ele fugir!</Caption>
   </Quadro>
 );
 export const SLIDES_E2 = [E1, E2, E3, E4];
