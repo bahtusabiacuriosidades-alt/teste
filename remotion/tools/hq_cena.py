@@ -3,7 +3,8 @@ Quadros da HQ "Causos do Lauro" em 3D: personagens do Tripo (public/3d/tripo/*_a
 na frente do galpão, render Cycles em 1080x1350 (4:5).
 
 Uso (dentro de remotion/):
-    python3 tools/hq_cena.py <quadro> <saida.png> [escala_%]
+    python3 tools/hq_cena.py <quadro> <saida.png> [escala_%] [normal|albedo|ids]
+Para o cartoon: renderizar normal e albedo e juntar com tools/hq_cartoon.py.
 Quadros definidos em QUADROS (capa, ...).
 Convenções (tools/spec3d/personagens.json): Z para cima, personagem olha para -Y, esquerda dele = +X.
 Rotações em graus nos eixos do esqueleto: X+ inclina para a frente (braço X- levanta à frente),
@@ -193,6 +194,44 @@ for lk in ('AgX - Punchy', 'AgX - Medium High Contrast'):
         sc.view_settings.look = lk; break
     except Exception:
         pass
+MODO = sys.argv[4] if len(sys.argv) > 4 else 'normal'
+if MODO == 'albedo':
+    # cores chapadas: cada material vira emissão da sua cor base (sem luz e sem sombra) + contorno Freestyle
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+        if not b or not out: continue
+        em = nt.nodes.new('ShaderNodeEmission')
+        lk = b.inputs['Base Color'].links
+        if lk: nt.links.new(lk[0].from_socket, em.inputs['Color'])
+        else: em.inputs['Color'].default_value = b.inputs['Base Color'].default_value
+        nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    sc.cycles.samples = 16
+    sc.render.use_freestyle = True; sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = 4.5 * PCT / 100
+    vl = sc.view_layers[0]; vl.use_freestyle = True
+    fs = vl.freestyle_settings; fs.crease_angle = math.radians(120)
+    ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new('linhas')
+    ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False; ls.select_external_contour = True
+    if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new('tinta')
+    ls.linestyle.color = (0.04, 0.03, 0.03); ls.linestyle.thickness = 4.5 * PCT / 100
+if MODO == 'ids':
+    # cada objeto numa cor única, sem luz: as bordas entre cores viram o contorno do cartoon
+    import random
+    random.seed(7)
+    sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0
+    for o in sc.objects:
+        if o.type != 'MESH' or o.hide_render: continue
+        m = bpy.data.materials.new('id_' + o.name); m.use_nodes = True; nt = m.node_tree
+        for n in list(nt.nodes):
+            if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
+        em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (random.random(), random.random(), random.random(), 1)
+        nt.links.new(em.outputs['Emission'], nt.nodes['Material Output'].inputs['Surface'])
+        o.data.materials.clear(); o.data.materials.append(m)
+        if o.parent and o.parent.type == 'ARMATURE':
+            for p in o.data.polygons: p.material_index = 0
+    sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.render.filter_size = 0.01; sc.render.dither_intensity = 0
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
 sc.render.filepath = OUT
 bpy.ops.render.render(write_still=True)
 print('OK', OUT)
