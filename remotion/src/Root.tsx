@@ -28,6 +28,7 @@ import { Causos01, Capa3D, CW, CH } from './Causos01';
 export const RemotionRoot: React.FC = () => (
   <>
     <Still id="Causos01-capa3d" component={Capa3D} width={CW} height={CH} />
+    <Still id="Causos01-capa-ia" component={() => <Capa3D img="img/hq/capa_ia.jpg" balloon={[560, 170, 400, 370]} titleTop={1040} />} width={CW} height={CH} />
     <Still id="Causos01-capa-ilustra" component={() => <Capa3D img="img/hq/capa_ilustra.png" />} width={CW} height={CH} />
     {[1, 2, 3, 4, 5, 6, 7].map((n) => <Still key={n} id={`Causos01-${n}`} component={() => <Causos01 slide={n} />} width={CW} height={CH} />)}
     <Composition id="Video01" component={Video01} durationInFrames={Math.round(DURATION_S * FPS)} fps={FPS} width={1080} height={1920} />

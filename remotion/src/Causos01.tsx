@@ -130,7 +130,7 @@ const S1: React.FC = () => (
     </div>
     <div style={{ position: 'absolute', left: 60, right: 60, top: 170, textAlign: 'center' }}>
       <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 132, lineHeight: 0.95, color: GELO, WebkitTextStroke: `20px ${INK}`, paintOrder: 'stroke fill', textShadow: `10px 12px 0 ${INK}`, transform: 'rotate(-3deg)' }}>
-        A CUIA<br /><span style={{ color: MUST }}>DO LAURO</span>
+        A CUIA<br /><span style={{ color: MUST, whiteSpace: 'nowrap' }}>DO LAURO</span>
       </div>
     </div>
     <Balloon x={480} y={480} w={430} tx={360} ty={700} size={44} shout>BAH, CUSCO!<br />LARGA ISSO!</Balloon>
@@ -238,7 +238,7 @@ const S7: React.FC = () => (
 );
 
 /* Capa com o quadro renderizado em 3D (tools/hq_cena.py capa → public/img/hq/capa3d.png). */
-export const Capa3D: React.FC<{ img?: string }> = ({ img = 'img/hq/capa3d.png' }) => (
+export const Capa3D: React.FC<{ img?: string; balloon?: [number, number, number, number]; titleTop?: number }> = ({ img = 'img/hq/capa3d.png', balloon = [540, 200, 380, 390], titleTop = 975 }) => (
   <AbsoluteFill style={{ backgroundColor: GELO }}>
     <Paper />
     <div style={{ position: 'absolute', left: 40, right: 40, top: 40, bottom: 40, border: `9px solid ${INK}`, borderRadius: 20, overflow: 'hidden', boxShadow: `12px 14px 0 ${INK}` }}>
@@ -249,10 +249,10 @@ export const Capa3D: React.FC<{ img?: string }> = ({ img = 'img/hq/capa3d.png' }
         <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #01
       </div>
     </div>
-    <Balloon x={540} y={200} w={440} tx={380} ty={390} size={44} shout>BAH, CUSCO!<br />LARGA ISSO!</Balloon>
-    <div style={{ position: 'absolute', left: 60, right: 60, top: 975, textAlign: 'center' }}>
-      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 122, lineHeight: 0.95, color: GELO, WebkitTextStroke: `20px ${INK}`, paintOrder: 'stroke fill', textShadow: `10px 12px 0 ${INK}`, transform: 'rotate(-3deg)' }}>
-        A CUIA <span style={{ color: MUST }}>DO LAURO</span>
+    <Balloon x={balloon[0]} y={balloon[1]} w={440} tx={balloon[2]} ty={balloon[3]} size={44} shout>BAH, CUSCO!<br />LARGA ISSO!</Balloon>
+    <div style={{ position: 'absolute', left: 70, width: 660, top: titleTop, textAlign: 'left' }}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 100, lineHeight: 0.95, color: GELO, WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill', textShadow: `9px 11px 0 ${INK}`, transform: 'rotate(-3deg)' }}>
+        A CUIA<br /><span style={{ color: MUST, whiteSpace: 'nowrap' }}>DO LAURO</span>
       </div>
     </div>
     <Swipe />
