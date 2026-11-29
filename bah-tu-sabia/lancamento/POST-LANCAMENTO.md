@@ -11,16 +11,18 @@ Em vez de só avisar que mudou, a postagem **apresenta os personagens** como se 
 
 Gere no Grok do mesmo jeito dos episódios: Imagem 0 do #008 e cada clipe continuando do último quadro. Os pop-ups seguem o mesmo estilo que funcionou no #009.
 
-### T1 · Abertura (céu → coxilha)
+**Imagem para começar o T1:** `../referencias/imagem0-008-primeiro-quadro.png` (o Lauro, a Guria e o Cusco na coxilha ao pôr do sol). O Piá não está nela de propósito: ele entra correndo no T4.
+
+### T1 · Abertura
 ```
-Cinematic opening: the camera starts on a dramatic golden-hour sky over the rolling green coxilha of Rio Grande do Sul and slowly tilts down to reveal Lauro (left), Guria (right) and Cusco at Lauro's feet, standing still with their backs to the camera, looking at the horizon, wind moving the grass. Epic, warm, movie-trailer feeling.
+Starting from this image of Lauro, Guria and Cusco on the green coxilha at golden hour. Cinematic opening: the camera slowly pulls back and rises a little, revealing more of the glowing sky and the rolling hills, wind moving the grass, sun flare behind them. Lauro and Guria look toward the horizon, calm and smiling; Cusco's ears move with the wind. Epic, warm, movie-trailer feeling. No one speaks.
 ON-SCREEN POP-UP: in the empty sky at the top of the frame, bold cream text with a mustard yellow outline fades in, spelled exactly "BAH TU SABIA", with a small subtitle "AGORA EM ANIMAÇÃO". It stays readable for 2 seconds.
 Vertical 9:16, 3D animated feature film look, golden hour. The only on-screen text is the pop-up described, spelled exactly; no subtitles, no background music.
 ```
 
 ### T2 · Lauro se vira
 ```
-Continuing: Lauro turns around to the camera with a big warm smile, raises his chimarrão gourd like a toast and says, in Brazilian Portuguese with a strong gaúcho accent, warm deep cheerful male voice: "Bah, tchê! Agora a gente ganhou vida!" The camera pushes in to a medium-wide shot of Lauro, full body.
+Continuing: Lauro turns to the camera with a big warm smile, raises his chimarrão gourd like a toast and says, in Brazilian Portuguese with a strong gaúcho accent, warm deep cheerful male voice: "Bah, tchê! Agora a gente ganhou vida!" The camera pushes in to a medium-wide shot of Lauro, full body.
 ON-SCREEN POP-UP: a name card pops in with a bounce in the empty sky at the top of the frame: dark brown (#4A2E1F) rounded card, mustard yellow (#D9A021) border, bold cream text spelled exactly "LAURO" and a smaller line "O TIO QUE SABE TUDO". It stays readable for 2 seconds, then pops out.
 Vertical 9:16, 3D animated feature film look. The only on-screen text is the pop-up described, spelled exactly; no subtitles, no background music.
 ```
