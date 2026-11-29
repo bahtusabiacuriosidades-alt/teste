@@ -1,239 +1,182 @@
-# Bah tu sabia #008 — "Bah e capaz" · Pacote para Grok + CapCut
+# Bah tu sabia #008 — "Bah e capaz" · Pacote Grok v2 (sequencial)
 
-**Formato:** vertical 9:16 · **Duração:** ~1min40s · **Personagens:** Lauro, Guria, Cusco · **Cenário:** coxilha ao pôr do sol
+**Formato:** vertical 9:16 · **Clipes:** 19 (~6 s cada) · **Duração:** ~1min50s
+**Personagens:** Lauro, Guria, Cusco · **Cenário:** coxilha ao pôr do sol
 
-## Como usar este pacote
+## O que mudou nesta versão
 
-1. **Imagens base (só 3).** Você não precisa de uma imagem por cena: o Grok muda a expressão e o gesto no vídeo.
-   - `A` Lauro → **já pronta**: `imagens/A-lauro-base.png`
-   - `B` Guria → gerar no Grok (prompt na Parte 1)
-   - `C` Cusco → gerar no Grok (prompt na Parte 1)
-2. **Vídeos no Grok Imagine.** Para cada clipe da Parte 2: envie a imagem indicada → toque em **"Fazer vídeo"** → cole o prompt.
-   - Os prompts pedem que a boca mexa como se o personagem estivesse falando, mas **sem voz**. Se o Grok gerar som mesmo assim, é só tirar o som do clipe no CapCut.
-   - Baixe cada vídeo com o número do clipe no nome (`C01.mp4`, `C02.mp4`…).
-3. **Montagem no CapCut** (Parte 3). As vozes já estão prontas na pasta `audios/`, numeradas na ordem.
+- **O Grok fala.** Cada prompt já traz a fala exata entre aspas, com o tipo de voz.
+- **É sequencial.** Cada clipe continua do último quadro do anterior, como você já fez nos testes. O prompt diz como o clipe começa e como termina, para o próximo emendar.
+- **Tem transições de câmera.**
+  - **Lauro fica sempre à ESQUERDA**, a **Guria à DIREITA** e o **Cusco aos pés do Lauro**.
+  - **Câmera para a direita** = vai para a Guria. **Câmera para a esquerda** = volta para o Lauro.
+- **A câmera fica mais longe.** Os personagens aparecem de corpo inteiro, com **céu livre no quarto de cima** e **grama livre embaixo**. Em cima entram as molduras de explicação e embaixo as legendas.
 
-> Se o Grok não acertar uma expressão no vídeo, peça antes uma **imagem** com a expressão. Envie a imagem base e escreva: *"Same character, same outfit, same background. Change only the facial expression to: …"*. Depois anime essa imagem nova.
+## Como usar
+
+1. Gere a **Imagem 0** (abaixo), com os três personagens juntos.
+2. **Clipe 01:** envie a Imagem 0 → "Fazer vídeo" → cole o prompt.
+3. **Clipe 02 em diante:** continue a partir do **último quadro do clipe anterior**, do mesmo jeito que você fez nos testes, e cole o prompt do clipe.
+4. Baixe os vídeos com o número no nome (`01.mp4`, `02.mp4`…) e me mande. Eu monto **na sequência, sem cortes secos**, com legenda, molduras e a música.
+
+> **Dica:** se o Grok trocar a voz de um personagem no meio do episódio, gere de novo só aquele clipe. A descrição da voz é sempre a mesma em todos os prompts, justamente para manter a voz parecida.
 
 ---
 
-## Parte 1 — Imagens base
+## Imagem 0 · Abertura com os três personagens
 
-### `B` Guria (gerar)
-**Anexe:** `../referencias/guria-360.png` + `imagens/A-lauro-base.png` (só para o cenário e a luz)
-
-```
-Using the first attached image as the character reference sheet, draw ONLY ONE Guria (not four): a sweet, clever 10-year-old girl, 3D animated feature film style. Keep her face, big brown eyes, chestnut hair in two long braids with pink ribbons, small pink flower in her hair, and her long light-pink prenda dress with white lace ruffles and a satin sash exactly the same.
-Use the second attached image only for the setting and lighting: the same green coxilha grassland of Rio Grande do Sul at golden hour, warm rim light, soft blurred background.
-Medium close-up from the waist up. She looks slightly up and to the left of the frame, as if at her tall uncle standing next to her, with a curious smile, eyebrows raised. Hands relaxed, five fingers each.
-Vertical 9:16, polished 3D animation render, no text, no watermark.
-```
-
-### `C` Cusco (gerar)
-**Anexe:** `../referencias/cusco-360.png` + `imagens/A-lauro-base.png` (cenário)
+**Anexe:** `../referencias/lauro-360.png`, `../referencias/guria-360.png` e `../referencias/cusco-360.png`
 
 ```
-Using the first attached image as the character reference sheet, draw ONLY ONE Cusco (not four): a caramel mixed-breed dog, 3D animated feature film style. Keep exactly: caramel fur, darker muzzle tip, RIGHT ear standing up and LEFT ear folded forward, white crooked-heart patch on the chest, curled tail, small mustard-yellow neckerchief.
-Use the second attached image only for the setting and lighting: green coxilha grassland at golden hour, warm rim light.
-Low camera at dog eye level. Cusco sits on the grass looking up at the camera with his head tilted, tongue slightly out, very cute and curious.
-Vertical 9:16, polished 3D animation render, no text, no watermark.
+Using the three attached character sheets, create ONE scene with these three characters exactly as designed (same faces, outfits, colors and 3D animated feature film style), drawing each character ONLY ONCE:
+- LEFT: Lauro, the gaucho with black flat-brimmed hat, mustard neckerchief, brown leather vest, grey bombacha, holding his chimarrão gourd in his right hand.
+- RIGHT: Guria, the 10-year-old girl in the long light-pink prenda dress with two chestnut braids and a pink flower in her hair, looking up at Lauro.
+- Cusco, the caramel dog with one ear up and one folded, mustard neckerchief, sitting on the grass at Lauro's feet.
+Setting: green coxilha grassland of Rio Grande do Sul at golden hour, warm rim light.
+Wide vertical 9:16 shot, full bodies visible from hat to feet, characters standing in the middle of the frame, large clear sky in the top quarter and open grass in the bottom fifth. No text, no watermark.
 ```
 
 ---
 
-## Parte 2 — Clipes de vídeo (Grok "Fazer vídeo")
+## Clipes
 
-Todos os clipes usam o mesmo final de prompt. Ele já está incluído em cada prompt abaixo:
-`Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.`
+Todos os prompts terminam com o mesmo trecho de estilo. Ele já está incluído em cada um.
 
-| Clipe | Imagem | Áudio(s) que entram | Duração da voz |
-|---|---|---|---|
-| C01 | A | 01 | 5,3 s |
-| C02 | B | 02 | 2,9 s |
-| C03 | A | 03 | 6,7 s |
-| C04 | A | 04 + 05 | 6,6 s |
-| C05 | A | 06 + 07 | 6,7 s |
-| C06 | A | 08 + 09 | 5,6 s |
-| C07 | A | 10 + 11 | 6,8 s |
-| C08 | A | 12 + 13 | 7,3 s |
-| C09 | B | 14 | 2,1 s |
-| C10 | A | 15 | 5,1 s |
-| C11 | B | 16 | 5,0 s |
-| C12 | A | 17 | 8,2 s |
-| C13 | B | 18 | 3,6 s |
-| C14 | A | 19 | 1,3 s |
-| C15 | B | 20 | 2,5 s |
-| C16 | B | 21 | 4,1 s |
-| C17 | A | 22 | 1,5 s |
-| C18 | B | 23 | 1,3 s |
-| C19 | A | 24 | 9,5 s |
-| C20 | A | 25 | 2,5 s |
-| C21 | C | (latido do CapCut) | ~2 s |
-
-Quando a voz for mais curta que o clipe, corte o clipe. Quando for mais longa (C12 e C19), gere dois clipes ou use câmera lenta no final.
-
----
-
-### C01 · Abertura — Lauro
-**Imagem:** A · **Voz:** `01` *"Bah, tu sabia que o gaúcho diz um monte de coisa diferente usando sempre a mesma palavra?"*
+### 01 · Abertura — Lauro
 ```
-Lauro, the 3D animated gaucho, holds his chimarrão gourd firmly in his right hand. He raises his eyebrows in excitement, leans slightly toward the camera and talks animatedly, mouth moving as if speaking, his open left hand making a friendly "listen to this" gesture, then settles back with a big smile. Medium shot, slow push-in. Gentle wind on the grass. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Starting from the wide shot of Lauro (left), Guria (right) and Cusco at Lauro's feet. The camera slowly pushes in and drifts LEFT toward Lauro. Lauro raises his eyebrows, looks at the camera and says excitedly, in Brazilian Portuguese with a strong gaúcho accent, warm deep cheerful male voice: "Bah, tu sabia que o gaúcho diz um monte de coisa diferente usando sempre a mesma palavra?" He gestures with his open left hand. Ends on a medium-wide shot of Lauro, full body, Guria's shoulder visible at the right edge.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C02 · Guria curiosa
-**Imagem:** B · **Voz:** `02` *"Como assim, tio? A mesma palavra?"*
+### 02 · Guria pergunta → volta para o Lauro
 ```
-Guria, the 3D animated 10-year-old girl in a pink prenda dress, looks up toward her uncle off-frame to the left. She tilts her head, raises one eyebrow and asks a doubtful question, mouth moving as if speaking, one braid swinging slightly, then keeps a curious half-smile. Close-up, static camera at child eye level. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-
-### C03 · "Duas, na verdade…"
-**Imagem:** A · **Voz:** `03` *"Duas, na verdade: o bah e o capaz. O que muda é a entonação. Olha só."*
-```
-Lauro gives a mischievous sideways glance, lifts two fingers of his left hand to show "two", talks with a playful smile, mouth moving as if speaking, then winks at the camera. Medium close-up, static camera. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+The camera pans RIGHT from Lauro to Guria. Guria tilts her head, curious, and says in Brazilian Portuguese with a gaúcho accent, sweet lively 10-year-old girl voice: "Como assim, tio? A mesma palavra?" Then the camera pans back LEFT to Lauro, who smiles mischievously. Ends on a medium-wide shot of Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C04 · Bah impressionado
-**Imagem:** A · **Voz:** `04` "Baaaaaah!" + `05` *"Esse é o bah de quem ficou impressionado. Quer dizer: que incrível!"*
+### 03 · "Duas, na verdade"
 ```
-Lauro's eyes go wide and his jaw drops in amazement, he leans back as if he just saw something incredible, then turns to the camera and explains with an impressed smile, mouth moving as if speaking. Medium close-up, quick slight zoom-in on the amazed face, then steady. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**No CapCut:** coloque a legenda gigante **"BAH = QUE INCRÍVEL!"**.
-
-### C05 · Bah decepcionado
-**Imagem:** A · **Voz:** `06` "Bah…" + `07` *"Esse é o bah da decepção. Quer dizer: que pena."*
-```
-Lauro's shoulders drop and he lets out a long sigh, his eyebrows sad, he lowers his chimarrão gourd and looks down, then looks back at the camera explaining with a sad, gentle face, mouth moving as if speaking. Medium close-up, very slow push-in. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"BAH = QUE PENA"**
-
-### C06 · Bah da bronca
-**Imagem:** A · **Voz:** `08` "Bah!" + `09` *"Curtinho e seco, é o bah da bronca. Quer dizer: para com isso!"*
-```
-Lauro frowns sternly and gives a short firm nod, pointing his left index finger as if scolding someone off-frame, then turns to the camera and explains seriously, mouth moving as if speaking. Medium close-up, tiny camera shake on the first beat, then steady. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"BAH = PARA COM ISSO!"**
-
-### C07 · Bah do nojo
-**Imagem:** A · **Voz:** `10` "Bah." + `11` *"Esse vem com careta, é o bah do nojo. Quer dizer: eca!"*
-```
-Lauro makes a funny disgusted grimace, wrinkling his nose and pulling his head back, sticking his tongue out slightly, then explains to the camera still half-grimacing, mouth moving as if speaking. Medium close-up, static camera. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"BAH = ECA!"**
-
-### C08 · Bah rindo
-**Imagem:** A · **Voz:** `12` "Bah, bah, bah!" + `13` *"E esse é de quem tá rindo à toa. Quer dizer: que beleza!"*
-```
-Lauro bursts out laughing, shoulders shaking, head tilting back, careful not to spill his chimarrão, then wipes a tear and explains happily to the camera, mouth moving as if speaking. Medium shot, gentle handheld sway. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"BAH = QUE BELEZA!"**
-
-### C09 · Guria tenta
-**Imagem:** B · **Voz:** `14` *"Deixa eu tentar! Bah?"*
-```
-Guria bounces on her toes with excitement, raises her hand like in class, then says a short word with a doubtful, questioning face, shoulders raised, mouth moving as if speaking. Close-up, static camera. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Continuing on Lauro, medium-wide shot, full body. He raises two fingers of his left hand and says playfully, in Brazilian Portuguese with a strong gaúcho accent, warm deep cheerful male voice: "Duas, na verdade: o bah e o capaz. O que muda é a entonação. Olha só." He winks at the camera at the end. Static camera with a very slow push-in. Ends on Lauro, full body, smiling.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C10 · "Tu aprende rápido, guria!"
-**Imagem:** A · **Voz:** `15` *"Esse aí é o 'bah, sério?'. Tu aprende rápido, guria!"*
+### 04 · Bah impressionado
 ```
-Lauro laughs and points warmly with his left hand toward someone small off-frame to the right, proud of her, talking with a big smile, mouth moving as if speaking. Medium close-up, static camera. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"BAH? = SÉRIO?"**
-
-### C11 · "E o capaz, tio?"
-**Imagem:** B · **Voz:** `16` *"E o capaz, tio? Na escola, capaz é quem consegue fazer as coisas."*
-```
-Guria looks up at her uncle with a thoughtful face, taps her chin with one finger, then explains like a smart student, mouth moving as if speaking. Close-up, very slow push-in. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Continuing on Lauro, medium-wide shot, full body. His eyes go wide, jaw drops and he leans back amazed, exclaiming in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Baaaaah!" Then he turns to the camera and explains with an impressed smile: "Esse é o bah de quem ficou impressionado. Quer dizer: que incrível!" Small quick zoom on the exclamation, then the camera eases back to the wide framing. Ends on Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C12 · "Capaz que chova"
-**Imagem:** A · **Voz:** `17` *"No resto do Brasil, é. Aqui, depende do jeito de falar. Se eu digo 'capaz que chova', é porque pode chover mesmo."* (8,2 s; gere 2 clipes ou estique o final)
+### 05 · Bah da decepção
 ```
-Lauro explains calmly with a warm smile, mouth moving as if speaking, then looks up at the sky and points upward with his left hand as a few grey clouds roll in over the golden sunset. Medium shot, camera slowly tilts up toward the sky at the end. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"CAPAZ QUE CHOVA = PODE CHOVER"**
-
-### C13 · A pegadinha
-**Imagem:** B · **Voz:** `18` *"Tio… o Cusco comeu o teu chapéu."*
-```
-Guria hides a mischievous grin behind her hand, glances sideways, then leans toward her uncle off-frame and whispers with an innocent face, mouth moving as if speaking. Close-up, slow push-in. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Continuing on Lauro, medium-wide shot, full body. His shoulders drop, he lowers his chimarrão gourd and sighs, saying softly and sadly in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah..." Then he looks at the camera with a sad, gentle face: "Esse é o bah da decepção. Quer dizer: que pena." Very slow push-in, then steady. Ends on Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C14 · "Capaz?!"
-**Imagem:** A · **Voz:** `19` *"Capaz?!"*
+### 06 · Bah da bronca
 ```
-Lauro gasps in shock, eyes wide, and quickly grabs the top of his hat with his left hand to check it is still there. Fast snap zoom-in on his shocked face. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"CAPAZ?! = SÉRIO?!"**
-
-### C15 · "Mentira!"
-**Imagem:** B · **Voz:** `20` *"Mentira! Hihi!"*
-```
-Guria bursts into giggles, covering her mouth with both hands, braids bouncing, eyes squeezed shut with laughter. Close-up, gentle handheld sway. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Continuing on Lauro, medium-wide shot, full body. He frowns and raises his left index finger as if scolding someone, saying short and firm in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah!" Then he explains to the camera, serious but funny: "Curtinho e seco, é o bah da bronca. Quer dizer: para com isso!" Tiny camera shake on the first word, then steady. Ends on Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C16 · O pedido
-**Imagem:** B · **Voz:** `21` *"Então, tio… eu posso ficar acordada até meia-noite?"*
+### 07 · Bah do nojo
 ```
-Guria clasps her hands under her chin, makes big pleading puppy eyes and sways side to side sweetly, asking a favor, mouth moving as if speaking. Close-up, very slow push-in. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-
-### C17 · "Bem capaz!"
-**Imagem:** A · **Voz:** `22` *"Bem capaz!"*
-```
-Lauro immediately shakes his head firmly with a stern but funny face, raising his left hand in a clear "no way" gesture. Quick slight zoom-in. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**Legenda:** **"BEM CAPAZ! = NEM PENSAR!"**
-
-### C18 · Guria decepcionada
-**Imagem:** B · **Voz:** `23` *"Bah…"*
-```
-Guria's shoulders drop, she pouts and looks down, disappointed, letting out a small sigh. Close-up, static camera. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Continuing on Lauro, medium-wide shot, full body. He makes a funny disgusted grimace, wrinkling his nose and pulling his head back, saying in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah." Then, still grimacing, to the camera: "Esse vem com careta, é o bah do nojo. Quer dizer: eca!" Static camera. Ends on Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C19 · Chamada para comentar
-**Imagem:** A · **Voz:** `24` *"Viu? Aprendeu! Agora é contigo: comenta aí o nome da tua cidade e qual bah tu mais usa! A mais curtida vai ser o próximo vídeo."* (9,5 s; gere 2 clipes)
+### 08 · Bah rindo
 ```
-Lauro laughs, then turns to the camera, points directly at the viewer with his left hand and talks enthusiastically, inviting them to comment, mouth moving as if speaking, nodding with a big friendly smile. Medium close-up, slow push-in. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
-```
-**No CapCut:** coloque o texto **"COMENTA: TUA CIDADE + TEU BAH 👇"**.
-
-### C20 · "E aí, Cusco?"
-**Imagem:** A · **Voz:** `25` *"E aí, Cusco? Tu aprova?"*
-```
-Lauro looks down to his right toward a dog off-frame, with a playful mischievous smile, and asks something, mouth moving as if speaking, raising an eyebrow. Medium shot, static camera. Vertical 9:16, 3D animated film look, stable face and outfit, no extra fingers, no text, no music, no speech audio.
+Continuing on Lauro, medium-wide shot, full body. He bursts out laughing, shoulders shaking, careful not to spill his chimarrão, saying in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah, bah, bah!" Then, wiping a tear, happily to the camera: "E esse é de quem tá rindo à toa. Quer dizer: que beleza!" Gentle handheld sway. Ends on Lauro, full body, smiling.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
-### C21 · Cusco aprova (final)
-**Imagem:** C · **Voz:** latido da biblioteca de sons do CapCut
+### 09 · Guria tenta → volta para o Lauro
 ```
-Cusco the caramel dog wags his curled tail, barks happily twice and then tilts his head with his tongue out, as if approving. Low camera at dog eye level, static. Vertical 9:16, 3D animated film look, stable face and fur pattern, no text, no music.
+The camera pans RIGHT from Lauro to Guria. She bounces on her toes and raises her hand, saying excitedly in Brazilian Portuguese with a gaúcho accent, sweet lively 10-year-old girl voice: "Deixa eu tentar!" Then, with a doubtful questioning face and raised shoulders: "Bah?" The camera pans back LEFT to Lauro, who starts laughing. Ends on Lauro, full body, laughing.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 10 · "Tu aprende rápido, guria!"
+```
+Continuing on Lauro, medium-wide shot, full body, laughing. He points warmly to the right, toward Guria off-frame, and says proudly in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Esse aí é o bah, sério? Tu aprende rápido, guria!" At the end the camera starts drifting RIGHT. Ends between the two characters, Guria entering from the right.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 11 · "E o capaz, tio?"
+```
+The camera finishes moving RIGHT to Guria, medium-wide shot, full body. She taps her chin, thoughtful, and says like a smart student, in Brazilian Portuguese with a gaúcho accent, sweet lively 10-year-old girl voice: "E o capaz, tio? Na escola, capaz é quem consegue fazer as coisas." Then the camera pans LEFT back to Lauro. Ends on Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 12 · "Depende do jeito de falar"
+```
+Continuing on Lauro, medium-wide shot, full body. He explains calmly with a warm smile, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "No resto do Brasil, é. Aqui, depende do jeito de falar." He gestures with his open left hand. Static camera, very slow push-in. Ends on Lauro, full body.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 13 · "Capaz que chova"
+```
+Continuing on Lauro, medium-wide shot, full body. A few grey clouds roll into the golden sky. Lauro looks up and points to the clouds with his left hand, saying in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Se eu digo capaz que chova, é porque pode chover mesmo." The camera slowly tilts up slightly with his gesture, then back. Ends on Lauro, full body, looking at the camera.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 14 · A pegadinha
+```
+The camera pans RIGHT from Lauro to Guria, medium-wide shot, full body. She hides a mischievous grin behind her hand, then leans toward Lauro and says with an innocent face, in Brazilian Portuguese with a gaúcho accent, sweet lively 10-year-old girl voice: "Tio... o Cusco comeu o teu chapéu." Ends on Guria, full body, trying not to laugh.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 15 · "Capaz?!" → "Mentira!"
+```
+Fast whip pan LEFT to Lauro, medium-wide shot, full body. He gasps in shock, grabs the top of his hat with his left hand and shouts in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Capaz?!" Then fast whip pan RIGHT to Guria, who bursts into giggles covering her mouth, saying in a sweet lively 10-year-old girl voice: "Mentira! Hihi!" Ends on Guria, full body, laughing.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 16 · O pedido
+```
+Continuing on Guria, medium-wide shot, full body. She clasps her hands under her chin, makes big pleading eyes and sways sweetly, asking in Brazilian Portuguese with a gaúcho accent, sweet lively 10-year-old girl voice: "Então, tio... eu posso ficar acordada até meia-noite?" At the end the camera pans LEFT toward Lauro. Ends on Lauro, full body, already shaking his head.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 17 · "Bem capaz!" → Guria decepcionada
+```
+On Lauro, medium-wide shot, full body. He shakes his head firmly, raising his left hand in a clear "no way" gesture, saying stern but funny, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bem capaz!" Then the camera pans RIGHT to Guria: her shoulders drop, she pouts and sighs, sweet 10-year-old girl voice: "Bah..." Ends on Guria, full body, disappointed.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 18 · Chamada para comentar
+```
+The camera pulls back LEFT into the wide shot with Lauro (left), Guria (right) and Cusco at Lauro's feet, all full body. Lauro laughs, then points at the viewer and says enthusiastically, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Viu? Aprendeu! Agora é contigo: comenta aí o nome da tua cidade e qual bah tu mais usa!" Guria nods and smiles. Ends on the wide shot of all three.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
+```
+
+### 19 · Final com o Cusco
+```
+Wide shot of Lauro (left), Guria (right) and Cusco at Lauro's feet. Lauro says, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "A mais curtida vai ser o próximo vídeo." Then he looks down at the dog with a mischievous smile: "E aí, Cusco? Tu aprova?" The camera tilts down toward Cusco, who wags his curled tail, barks happily twice and tilts his head. Ends on Cusco with Lauro and Guria laughing above.
+Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
 ---
 
-## Parte 3 — Montagem no CapCut
+## O que eu coloco na edição (você não precisa fazer nada disso)
 
-1. Crie um **projeto em 9:16**.
-2. Importe os clipes **C01 → C21** na ordem e **tire o som de todos**.
-3. Importe as vozes da pasta `audios/`, de **01 a 25**, e alinhe cada uma ao seu clipe pela tabela.
-   - Atalho: o arquivo `00-episodio-completo-vozes.mp3` tem todas as falas em sequência, com 0,35 s de pausa entre elas. Dá para usar ele inteiro e só cortar os clipes no ritmo da voz.
-4. **Legendas:** use *Texto → Legendas automáticas* em português. Depois revise o "bah" e o "capaz", e deixe as legendas grandes de significado das cenas C04–C08, C10, C12, C14, C17 e C19 com destaque, por exemplo em amarelo mostarda.
-5. **Sons:** latido no C21, um "plim" em cada legenda de significado e uma trilha bem baixinha de violão/chamamé (biblioteca do CapCut).
-6. **Ritmo:** corte o silêncio do começo e do fim de cada fala. O episódio deve ficar com **~1min30s**.
+**Corte:** os clipes entram inteiros e na ordem. Só tiro o silêncio morto do começo e do fim de cada um, com uma transição suave de 0,15 s, sem corte seco no meio da cena.
 
----
+**Legenda das falas:** embaixo, na faixa de grama.
 
-## Arquivos
+**Molduras de explicação:** em cima, na faixa de céu.
 
-```
-bah-tu-sabia/
-├── referencias/                 vistas 360° (Lauro, Guria, Cusco)
-└── 008-bah-e-capaz/
-    ├── PACOTE-GROK.md           este arquivo
-    ├── 00-episodio-completo-vozes.mp3
-    ├── audios/01…25-*.mp3       as falas, numeradas na ordem
-    └── imagens/
-        ├── A-lauro-base.png      imagem base do Lauro (plano médio)
-        └── A2-lauro-corpo-inteiro.png   alternativa de corpo inteiro
-```
+| Clipe | Moldura |
+|---|---|
+| 04 | **BAH!** = QUE INCRÍVEL! |
+| 05 | **BAH…** = QUE PENA |
+| 06 | **BAH!** = PARA COM ISSO! |
+| 07 | **BAH.** = ECA! |
+| 08 | **BAH, BAH, BAH!** = QUE BELEZA! |
+| 10 | **BAH?** = SÉRIO? |
+| 13 | **CAPAZ QUE…** = PODE SER QUE… |
+| 15 | **CAPAZ?!** = SÉRIO?! |
+| 17 | **BEM CAPAZ!** = NEM PENSAR! |
+| 18 | **COMENTA 👇** TUA CIDADE + TEU BAH |
+
+**Música:** "Música Gaúcha instrumental (uso livre)", por baixo de tudo e abaixando quando alguém fala.
