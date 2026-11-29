@@ -6,6 +6,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import numpy as np
 
 SRC, OUTDIR = sys.argv[1], sys.argv[2]
+# deslocamento vertical da imagem em cada formato (ajuste conforme a imagem)
+TOP916 = int(sys.argv[3]) if len(sys.argv) > 3 else 200
+TOP45 = int(sys.argv[4]) if len(sys.argv) > 4 else -118
 F = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"
 MOST, MARROM, CREME, ESCURO = (217, 160, 33), (74, 46, 31), (244, 239, 230), (43, 26, 16)
 
@@ -53,9 +56,9 @@ def titulo(base, y, linhas, size, pill_size):
     return base.convert("RGB")
 
 # 9:16 — turma inteira (chapéu do Lauro ~600 px, pés antes do fim), topo vira céu desfocado
-c = compor(1080, 1920, 1.0, 200)
+c = compor(1080, 1920, 1.0, TOP916)
 titulo(c, 70, ["BAH TU", "SABIA"], 180, 56).save(f"{OUTDIR}/capa-reels-9x16.jpg", quality=95)
 # 4:5 — largura cheia (sem emenda nas laterais): do chapéu do Lauro até o Cusco
-c = compor(1080, 1350, 1.0, -118)
+c = compor(1080, 1350, 1.0, TOP45)
 titulo(c, 34, ["BAH TU SABIA"], 118, 46).save(f"{OUTDIR}/capa-feed-4x5.jpg", quality=95)
 print("ok", im.size)
