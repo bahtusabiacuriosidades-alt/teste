@@ -156,6 +156,41 @@ Wide shot of Lauro (left), Guria (right) and Cusco at Lauro's feet. Lauro says, 
 Wide vertical 9:16 framing: full bodies visible, large empty sky in the top quarter and grass in the bottom fifth kept clear for on-screen graphics. 3D animated feature film look, golden hour on the coxilha, stable faces and outfits, no on-screen text, no background music.
 ```
 
+### 20 · Latido e carimbo do Cusco
+**Continua do último quadro do clipe 19** (o Cusco de perto).
+```
+Continuing on Cusco, the caramel dog with one ear up and one folded and a mustard neckerchief, close-up at dog eye level, Lauro and Guria softly blurred behind him. Cusco puffs out his chest proudly and barks twice, loud and happy, real dog barks. Then he raises his right front paw and presses it firmly toward the camera, as if stamping a seal on the screen, with a satisfying "thump" stamp sound. He holds the paw still for a moment, then lowers it and tilts his head with his tongue out, very pleased. Static camera with a tiny push-in on the stamp.
+Vertical 9:16, 3D animated feature film look, golden hour on the coxilha, stable face and fur pattern, no on-screen text, no background music, no speech.
+```
+
+---
+
+## Selo "Aprovado pelo Cusco" (imagem)
+
+Gere no Grok como **imagem**, anexando `../referencias/cusco-360.png`. O fundo **verde puro** serve para eu recortar o selo e colocar por cima do vídeo.
+
+### Selo com texto (tente primeiro)
+```
+Using the attached character sheet only for Cusco's look, design a premium circular badge seal, like a gold award rosette stamp, in polished 3D animated feature film style.
+- Outer edge: scalloped rosette border in shiny mustard gold (#D9A021) with a thin dark brown (#4A2E1F) outline and small embossed dots.
+- Ring band in dark leather brown with bold cream lettering following the circle: "APROVADO PELO CUSCO" curved along the top and "BAH TU SABIA" curved along the bottom, separated by two small gold stars.
+- Center: a round cream medallion with Cusco's happy face (caramel fur, RIGHT ear up, LEFT ear folded, black nose, mustard neckerchief, tongue out, one eye winking), and a small caramel paw print stamped at the lower right of the medallion.
+- Two short mustard ribbon tails hanging below the badge.
+- Soft gold shine highlights, subtle drop shadow, crisp clean edges.
+Centered, the badge fills 80% of the image, isolated on a flat pure chroma-key green background (#00FF00), no green anywhere on the badge. Square 1:1, ultra sharp.
+```
+
+### Selo sem texto (use se as letras saírem erradas)
+```
+Using the attached character sheet only for Cusco's look, design a premium circular badge seal, like a gold award rosette stamp, in polished 3D animated feature film style: scalloped mustard gold (#D9A021) rosette border with a thin dark brown outline and small embossed dots; an EMPTY plain dark leather brown ring band (no letters, no text at all) with two small gold stars on the left and right; a round cream center medallion with Cusco's happy winking face (caramel fur, RIGHT ear up, LEFT ear folded, mustard neckerchief, tongue out) and a small caramel paw print at the lower right; two short mustard ribbon tails below. Soft gold shine, subtle drop shadow, crisp edges.
+Centered, the badge fills 80% of the image, isolated on a flat pure chroma-key green background (#00FF00), no green on the badge, no text anywhere. Square 1:1, ultra sharp.
+```
+Nesse caso eu escrevo **APROVADO PELO CUSCO** e **BAH TU SABIA** em curva no anel, com a fonte do canal.
+
+### Como o selo entra na edição
+- Na hora em que a pata do Cusco vem para a frente no clipe 20, **o selo "carimba" a tela**: entra grande e girado, bate no centro com um tremor leve e um brilho dourado passa por ele.
+- Ele fica uns 2 segundos e sai suave, fechando o episódio.
+
 ---
 
 ## O que eu coloco na edição (você não precisa fazer nada disso)
