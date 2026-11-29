@@ -4,9 +4,11 @@ import json, subprocess, os, sys
 SC=sys.argv[1]                      # pasta de trabalho
 U="/root/.claude/uploads/02ddc91f-4a61-5968-a3c3-366943ab36f5/"
 files=[l.strip() for l in open(SC+"/list.txt") if l.strip()]
-data=json.load(open(SC+"/words.json"))
+# VOZ=elevenlabs -> usa as vozes do ElevenLabs alinhadas à boca (alinhar_vozes.py) em vez do áudio do Grok
+VOZ=os.environ.get("VOZ","grok")
+data=json.load(open(SC+("/words_el.json" if VOZ=="elevenlabs" else "/words.json")))
 X=0.15                              # duração da transição
-W=SC+"/v3"; os.makedirs(W,exist_ok=True)
+W=SC+("/v3el" if VOZ=="elevenlabs" else "/v3"); os.makedirs(W,exist_ok=True)
 def dur(f): return float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f],capture_output=True,text=True).stdout)
 # correções do que o transcritor ouviu errado (por clipe); "" apaga a palavra
 FIX={}
@@ -34,8 +36,13 @@ VF="scale=720:-2:flags=lanczos,crop=720:1280,fps=24,setsar=1,format=yuv420p"
 AF="aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
 for s in segs:
     d=s["b"]-s["a"]; s["d"]=d; out=f"{W}/s{s['n']:02d}.mov"
-    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],"-vf",VF,"-af",AF,
-      "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
+    if VOZ=="elevenlabs":
+        subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],
+          "-ss",f"{s['a']}","-t",f"{d}","-i",f"{SC}/el/c{s['n']:02d}.wav","-map","0:v:0","-map","1:a","-vf",VF,"-af",AF,
+          "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
+    else:
+        subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],"-vf",VF,"-af",AF,
+          "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
     if s["n"] in SELO:              # selo em HD carimbando a tela sobre o último quadro
         subprocess.run(["ffmpeg","-v","error","-y","-sseof","-0.05","-i",out,"-frames:v","1","-update","1",W+"/last.png"],check=True)
         subprocess.run([sys.executable,SELO_PY,SELO_IMG,W+"/last.png",W+"/selo.mov",str(SELO[s["n"]])],check=True)
