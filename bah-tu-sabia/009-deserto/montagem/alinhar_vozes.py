@@ -40,7 +40,11 @@ PLAN = {1: [cut("L01")], 2: [cut("L02")], 3: [cut("L03", None, "o")], 4: [cut("L
 PLAN[10] = [("L10", 0, next(i for i, x in enumerate(el["L10"]) if x[2] == "seco.") + 1)]
 
 # clipe 09: o Piá estica o "Areni…" e só depois diz "o quê?" -> cada pedaço preso no seu momento
-MANUAL = {(9, "L09"): [(1.08, 2.20), (1.36, 3.30)]}
+MANUAL = {(9, "L09"): [(0.0, 2.20), (1.18, 3.30)]}
+# o transcritor errou o tempo destas falas: tempos certos medidos no som do arquivo
+el["L09"] = [[0.0, 0.78, "Areni…"], [1.18, 1.36, "o"], [1.36, 1.6, "quê?"]]
+# início do trecho antes da 1ª palavra (para não cortar risada/fala que o transcritor não marcou)
+PSTART = {"L05": 0.15, "L09": 0.0}
 
 def norm(w):
     w = w.lower()
@@ -79,7 +83,7 @@ for n, f in enumerate(files, 1):
     for (k, ia, ib) in PLAN[n]:
         idx = [j for j, t in enumerate(et) if t[0] == k and ia <= t[1] < ib]
         ews = [et[j] for j in idx]
-        p_a = max(ews[0][2] - 0.06, 0)
+        p_a = PSTART[k] if (k in PSTART and ia == 0) else max(ews[0][2] - 0.06, 0)
         nxt = el[k][ib][0] if ib < len(el[k]) else None
         p_b = min(ews[-1][3] + 0.15, nxt - 0.02) if nxt else ews[-1][3] + 0.15
         # âncoras: só em começo de frase com PAUSA no ElevenLabs (o corte cai no silêncio, sem picotar a voz)
