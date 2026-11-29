@@ -1,0 +1,105 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Fala,Inter Display Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,40,40,110,1
+Style: Moldura,Inter Display Black,10,&H30102030,&H30102030,&H0021A0D9&,&H00000000,0,0,0,0,100,100,0,0,1,7,0,7,0,0,0,1
+Style: Grande,Inter Display Black,88,&H0021A0D9&,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,0,0,0,1
+Style: Sentido,Inter Display Black,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.30,0:00:01.05,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:01.28,0:00:02.02,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TU SABIA QUE
+Dialogue: 1,0:00:02.02,0:00:02.64,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O RIO GRANDE
+Dialogue: 1,0:00:02.64,0:00:03.26,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DO SUL TEM
+Dialogue: 1,0:00:03.26,0:00:04.37,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UM DESERTO?
+Dialogue: 1,0:00:05.93,0:00:06.48,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DESERTO?
+Dialogue: 1,0:00:06.63,0:00:07.21,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COM AREIA,
+Dialogue: 1,0:00:07.21,0:00:07.88,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DUNA E TUDO?
+Dialogue: 1,0:00:08.38,0:00:09.44,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COM AREIA,
+Dialogue: 1,0:00:09.44,0:00:10.35,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DUNA E TUDO.
+Dialogue: 1,0:00:10.60,0:00:11.57,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}LÁ NO SUDOESTE,
+Dialogue: 1,0:00:11.68,0:00:12.51,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PERTO DE ALEGRETE,
+Dialogue: 1,0:00:12.52,0:00:13.20,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TEM MANCHAS DE
+Dialogue: 1,0:00:13.20,0:00:13.62,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AREIA NO MEIO
+Dialogue: 1,0:00:13.62,0:00:14.22,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DO CAMPO.
+Dialogue: 1,0:00:14.27,0:00:15.59,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O POVO CHAMA
+Dialogue: 1,0:00:15.59,0:00:16.37,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UM DESSES LUGARES
+Dialogue: 1,0:00:16.37,0:00:17.43,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DE DESERTO DE
+Dialogue: 1,0:00:17.43,0:00:18.03,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SÃO JOÃO.
+Dialogue: 1,0:00:20.84,0:00:22.23,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E TEM CAMELO?
+Dialogue: 1,0:00:22.36,0:00:23.07,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CAMELO NÃO,
+Dialogue: 1,0:00:23.12,0:00:23.40,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PIÁ,
+Dialogue: 1,0:00:23.40,0:00:23.78,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E TEM UMA
+Dialogue: 1,0:00:23.78,0:00:24.41,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PEGADINHA,
+Dialogue: 1,0:00:24.46,0:00:25.16,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NÃO É DESERTO
+Dialogue: 1,0:00:25.16,0:00:25.79,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DE VERDADE.
+Dialogue: 1,0:00:26.97,0:00:28.58,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COMO ASSIM?
+Dialogue: 1,0:00:29.17,0:00:30.13,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DESERTO DE VERDADE
+Dialogue: 1,0:00:30.13,0:00:30.91,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUASE NÃO TEM
+Dialogue: 1,0:00:30.91,0:00:31.52,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CHUVA.
+Dialogue: 1,0:00:31.94,0:00:33.10,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E LÁ CHOVE
+Dialogue: 1,0:00:33.10,0:00:34.36,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CERCA DE 1.400
+Dialogue: 1,0:00:34.36,0:00:35.69,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}MILÍMETROS POR ANO.
+Dialogue: 1,0:00:37.83,0:00:39.11,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A GEÓGRAFA DIRCE
+Dialogue: 1,0:00:39.11,0:00:39.94,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SUERTEGARAY,
+Dialogue: 1,0:00:39.97,0:00:41.08,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DA UFRGS,
+Dialogue: 1,0:00:41.21,0:00:41.59,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DEU O NOME
+Dialogue: 1,0:00:41.59,0:00:42.58,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CERTO PARA ISSO,
+Dialogue: 1,0:00:42.77,0:00:43.54,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ARENIZAÇÃO.
+Dialogue: 1,0:00:46.22,0:00:46.97,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ARENI…
+Dialogue: 1,0:00:47.12,0:00:47.72,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O QUÊ?
+Dialogue: 1,0:00:48.53,0:00:49.12,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ARENIZAÇÃO,
+Dialogue: 1,0:00:49.29,0:00:49.95,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A AREIA É
+Dialogue: 1,0:00:49.95,0:00:50.45,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ANTIGA,
+Dialogue: 1,0:00:50.45,0:00:50.97,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DE QUANDO O
+Dialogue: 1,0:00:50.97,0:00:51.49,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CLIMA ERA BEM
+Dialogue: 1,0:00:51.49,0:00:52.44,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}MAIS SECO.
+Dialogue: 1,0:00:53.74,0:00:55.10,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A CHUVA FORTE
+Dialogue: 1,0:00:55.10,0:00:56.09,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ABRE VALETAS,
+Dialogue: 1,0:00:56.30,0:00:57.42,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ARRASTA AREIA E
+Dialogue: 1,0:00:57.42,0:00:58.26,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O VENTO ESPALHA
+Dialogue: 1,0:00:58.26,0:00:58.97,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PELO CAMPO.
+Dialogue: 1,0:01:00.51,0:01:01.57,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E ESSE LUGAR
+Dialogue: 1,0:01:01.57,0:01:02.58,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É MUITO GRANDE?
+Dialogue: 1,0:01:03.08,0:01:04.40,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NUM LEVANTAMENTO DA
+Dialogue: 1,0:01:04.40,0:01:05.34,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UFRGS DE UNS
+Dialogue: 1,0:01:05.34,0:01:05.79,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}3.600
+Dialogue: 1,0:01:06.04,0:01:06.71,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}HECTARES,
+Dialogue: 1,0:01:06.74,0:01:07.75,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}EM 10 MUNICÍPIOS.
+Dialogue: 1,0:01:09.41,0:01:10.69,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}MAIS DE CINCO
+Dialogue: 1,0:01:10.69,0:01:11.47,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}MIL CAMPOS DE
+Dialogue: 1,0:01:11.47,0:01:12.20,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}FUTEBOL.
+Dialogue: 1,0:01:16.96,0:01:17.92,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E DÁ PRA
+Dialogue: 1,0:01:17.92,0:01:19.07,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SEGURAR ESSA AREIA?
+Dialogue: 1,0:01:19.57,0:01:20.70,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DÁ PRA AJUDAR,
+Dialogue: 1,0:01:20.91,0:01:21.57,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CUIDAR BEM DO
+Dialogue: 1,0:01:21.57,0:01:22.51,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CAMPO NATIVO E
+Dialogue: 1,0:01:22.51,0:01:23.29,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NÃO EXAGERAR NO
+Dialogue: 1,0:01:23.29,0:01:23.79,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}GADO E NA
+Dialogue: 1,0:01:23.79,0:01:24.43,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}LAVOURA EM CIMA
+Dialogue: 1,0:01:24.43,0:01:25.04,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DA AREIA.
+Dialogue: 1,0:01:25.46,0:01:26.68,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}MAS BOA PARTE
+Dialogue: 1,0:01:26.68,0:01:27.37,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É NATURAL,
+Dialogue: 1,0:01:27.50,0:01:28.30,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TEM RELATO DESSES
+Dialogue: 1,0:01:28.30,0:01:29.06,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AREAIS DESDE O
+Dialogue: 1,0:01:29.06,0:01:29.91,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SÉCULO XIX.
+Dialogue: 1,0:01:33.45,0:01:34.08,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:01:34.17,0:01:34.65,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UM DESERTO QUE
+Dialogue: 1,0:01:34.65,0:01:35.90,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NÃO É DESERTO.
+Dialogue: 1,0:01:36.88,0:01:38.13,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AGORA É CONTIGO,
+Dialogue: 1,0:01:38.20,0:01:38.68,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COMENTA AÍ O
+Dialogue: 1,0:01:38.68,0:01:39.16,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NOME DA TUA
+Dialogue: 1,0:01:39.16,0:01:39.75,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CIDADE.
+Dialogue: 1,0:01:39.86,0:01:40.52,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A MAIS CURTIDA
+Dialogue: 1,0:01:40.52,0:01:40.96,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}VAI SER O
+Dialogue: 1,0:01:40.96,0:01:41.75,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PRÓXIMO VÍDEO.
+Dialogue: 1,0:01:42.67,0:01:43.53,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E AÍ,
+Dialogue: 1,0:01:43.53,0:01:44.09,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CUSCO,
+Dialogue: 1,0:01:44.09,0:01:45.10,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TU APROVA?
