@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Fala,Inter Display Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,40,40,110,1
+Style: Moldura,Inter Display Black,10,&H30102030,&H30102030,&H0021A0D9&,&H00000000,0,0,0,0,100,100,0,0,1,7,0,7,0,0,0,1
+Style: Grande,Inter Display Black,88,&H0021A0D9&,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,0,0,0,1
+Style: Sentido,Inter Display Black,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:06.89,0:00:07.66,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}BAH, TCHÊ!
+Dialogue: 1,0:00:07.93,0:00:08.39,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AGORA A GENTE
+Dialogue: 1,0:00:08.39,0:00:09.16,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}GANHOU VIDA.
+Dialogue: 1,0:00:13.84,0:00:14.44,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E EU SOU
+Dialogue: 1,0:00:14.44,0:00:15.15,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A GURIA,
+Dialogue: 1,0:00:15.18,0:00:15.76,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A QUE PERGUNTA
+Dialogue: 1,0:00:15.76,0:00:16.36,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TUDO.
+Dialogue: 1,0:00:18.49,0:00:19.51,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E O PIÁ
+Dialogue: 1,0:00:19.51,0:00:19.83,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TAMBÉM,
+Dialogue: 1,0:00:19.83,0:00:20.43,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NÉ?
+Dialogue: 5,0:00:29.76,0:00:32.42,Sentido,,0,0,0,,{\an5\pos(360,1185)\fs50\c&H21A0D9&\bord5\fad(250,300)}EPISÓDIO NOVO TODA SEMANA
