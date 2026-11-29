@@ -12,22 +12,35 @@ FIX={"bar":"bah","bado":"bah do","bá,":"bah,","bá!":"bah!","bá?":"bah?","bato
      "aprendeu?":"aprendeu!","eca.":"eca!","capaz?":"capaz?!","está":"tá"}
 LAST_FIX={14:{"tio,":"tio…"},17:{"bah!":"bah…"}}
 START_OVERRIDE={14:2.0}
+END_OVERRIDE={20:3.5}          # clipe 20: corta antes da tela verde
+FREEZE={20:(2.6,360,565)}      # segura o último quadro (selo) com zoom lento: duração, centro x, y
 segs=[]
 for n,(f,d) in enumerate(zip(files,data),1):
     D=dur(U+f); ws=d["words"]
     # corrige início "esticado" do Whisper (palavra começando em 0 com duração longa)
     ws=[[max(s,e-0.6) if e-s>0.8 else s,e,w] for s,e,w in ws]
-    fw=ws[0][0]; lw=ws[-1][1]
+    lw=ws[-1][1] if ws else D
     a=START_OVERRIDE.get(n, 0.0)   # só corta o começo quando indicado: as viradas de câmera ficam
-    b=D if n==len(files) else (min(D,lw+0.8) if D-lw>1.0 else D)
+    b=END_OVERRIDE.get(n, D if n==len(files) or not ws else (min(D,lw+0.8) if D-lw>1.0 else D))
     segs.append(dict(n=n,f=f,a=round(a,2),b=round(b,2),words=ws))
 # --- corta e normaliza cada clipe
+VF="scale=720:-2:flags=lanczos,crop=720:1280,fps=24,setsar=1,format=yuv420p"
+AF="aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
 for s in segs:
-    d=s["b"]-s["a"]; s["d"]=d
-    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],
-      "-vf","scale=720:-2:flags=lanczos,crop=720:1280,fps=24,setsar=1,format=yuv420p",
-      "-af","aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000",
-      "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",f"{W}/s{s['n']:02d}.mov"],check=True,stdin=subprocess.DEVNULL)
+    d=s["b"]-s["a"]; s["d"]=d; out=f"{W}/s{s['n']:02d}.mov"
+    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],"-vf",VF,"-af",AF,
+      "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
+    if s["n"] in FREEZE:            # quadro final congelado com zoom lento + fade
+        fd,cx,cy=FREEZE[s["n"]]; nf=int(fd*24); s["freeze"]=(s["d"],fd,cx,cy)
+        subprocess.run(["ffmpeg","-v","error","-y","-sseof","-0.05","-i",out,"-frames:v","1","-update","1",W+"/last.png"],check=True)
+        z=f"1+0.05*on/{nf}"
+        subprocess.run(["ffmpeg","-v","error","-y","-i",W+"/last.png","-f","lavfi","-t",f"{fd}","-i","anullsrc=r=48000:cl=stereo",
+          "-filter_complex",f"[0:v]scale=2880:5120:flags=lanczos,zoompan=z='{z}':x='{cx*4}-{cx*4}/zoom':y='{cy*4}-{cy*4}/zoom':d={nf}:s=720x1280:fps=24,"
+          f"fade=t=out:st={fd-0.45}:d=0.45,setsar=1,format=yuv420p[v]","-map","[v]","-map","1:a",
+          "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le","-t",f"{fd}",W+"/freeze.mov"],check=True)
+        open(W+"/fz.txt","w").write(f"file '{out}'\nfile '{W}/freeze.mov'\n")
+        subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",W+"/fz.txt","-c","copy",out+".tmp.mov"],check=True)
+        os.replace(out+".tmp.mov",out); s["d"]+=fd
 # --- junta com xfade/acrossfade
 inp=[]; fc=[]; off=0.0; starts=[0.0]
 for s in segs: inp+=["-i",f"{W}/s{s['n']:02d}.mov"]
@@ -86,6 +99,15 @@ for n,w0,w1,big,small in FR:
     ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Moldura,,0,0,0,,{{\\an7\\pos(0,0){pop}\\p1}}{rrect(40,40,640,190,30)}{{\\p0}}")
     ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Grande,,0,0,0,,{{\\an5\\pos(360,110){pop}\\fs{fsb}\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{big}")
     ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Sentido,,0,0,0,,{{\\an5\\pos(360,188){pop}\\fs{fss}}}{small}")
+# brilho dourado passando pelo selo no quadro congelado
+for k,s in enumerate(segs):
+    if "freeze" in s:
+        d0,fd,cx,cy=s["freeze"]; t0=starts[k]+d0+0.25; R=358
+        circ=" ".join(["m",f"{cx} {cy-R}","b",f"{cx+0.55*R} {cy-R}",f"{cx+R} {cy-0.55*R}",f"{cx+R} {cy}","b",f"{cx+R} {cy+0.55*R}",f"{cx+0.55*R} {cy+R}",f"{cx} {cy+R}",
+                       "b",f"{cx-0.55*R} {cy+R}",f"{cx-R} {cy+0.55*R}",f"{cx-R} {cy}","b",f"{cx-R} {cy-0.55*R}",f"{cx-0.55*R} {cy-R}",f"{cx} {cy-R}"])
+        for dt,wid,al in ((0.0,70,"&H70&"),(0.12,26,"&H90&")):
+            bar=f"m 0 -500 l {wid} -500 l {wid+260} 500 l 260 500"
+            ev.append(f"Dialogue: 4,{ts(t0+dt)},{ts(t0+dt+0.9)},Moldura,,0,0,0,,{{\\an7\\clip({circ})\\move({cx-R-300},{cy},{cx+R+60},{cy})\\bord0\\1c&HFFFFFF&\\1a{al}\\blur6\\p1}}{bar}{{\\p0}}")
 M00=MUS.replace("&H","&H00")
 ass=f"""[Script Info]
 ScriptType: v4.00+
