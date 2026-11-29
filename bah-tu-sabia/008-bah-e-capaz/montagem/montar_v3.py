@@ -12,8 +12,10 @@ FIX={"bar":"bah","bado":"bah do","bá,":"bah,","bá!":"bah!","bá?":"bah?","bato
      "aprendeu?":"aprendeu!","eca.":"eca!","capaz?":"capaz?!","está":"tá"}
 LAST_FIX={14:{"tio,":"tio…"},17:{"bah!":"bah…"}}
 START_OVERRIDE={14:2.0}
-END_OVERRIDE={20:3.5}          # clipe 20: corta antes da tela verde
-FREEZE={20:(2.6,360,565)}      # segura o último quadro (selo) com zoom lento: duração, centro x, y
+END_OVERRIDE={20:68/24}        # clipe 20: corta antes de o selo do Grok aparecer (pata para a frente)
+FREEZE={}                      # (antigo) congelar último quadro com zoom
+SELO={20:3.4}                  # final com o selo HD carimbando a tela (selo_final.py): duração
+SELO_IMG=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','referencias','selo-aprovado-pelo-cusco.jpg')
 segs=[]
 for n,(f,d) in enumerate(zip(files,data),1):
     D=dur(U+f); ws=d["words"]
@@ -30,6 +32,12 @@ for s in segs:
     d=s["b"]-s["a"]; s["d"]=d; out=f"{W}/s{s['n']:02d}.mov"
     subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],"-vf",VF,"-af",AF,
       "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
+    if s["n"] in SELO:              # selo em HD carimbando a tela sobre o último quadro
+        subprocess.run(["ffmpeg","-v","error","-y","-sseof","-0.05","-i",out,"-frames:v","1","-update","1",W+"/last.png"],check=True)
+        subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"selo_final.py"),SELO_IMG,W+"/last.png",W+"/selo.mov",str(SELO[s["n"]])],check=True)
+        open(W+"/fz.txt","w").write(f"file '{out}'\nfile '{W}/selo.mov'\n")
+        subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",W+"/fz.txt","-c","copy",out+".tmp.mov"],check=True)
+        os.replace(out+".tmp.mov",out); s["d"]=dur(out)
     if s["n"] in FREEZE:            # quadro final congelado com zoom lento + fade
         fd,cx,cy=FREEZE[s["n"]]; nf=int(fd*24); s["freeze"]=(s["d"],fd,cx,cy)
         subprocess.run(["ffmpeg","-v","error","-y","-sseof","-0.05","-i",out,"-frames:v","1","-update","1",W+"/last.png"],check=True)
