@@ -1,0 +1,109 @@
+"""Monta o #008 sequencial: clipes inteiros na ordem, só tira silêncio morto das pontas,
+transição suave de 0,15 s, legenda palavra a palavra embaixo e molduras no céu em cima."""
+import json, subprocess, os, sys
+SC=sys.argv[1]                      # pasta de trabalho
+U="/root/.claude/uploads/02ddc91f-4a61-5968-a3c3-366943ab36f5/"
+files=[l.strip() for l in open(SC+"/v2list.txt") if l.strip()]
+data=json.load(open(SC+"/words2.json"))
+X=0.15                              # duração da transição
+W=SC+"/v3"; os.makedirs(W,exist_ok=True)
+def dur(f): return float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f],capture_output=True,text=True).stdout)
+FIX={"bar":"bah","bado":"bah do","bá,":"bah,","bá!":"bah!","bá?":"bah?","bato":"bah tu","tua":"tu","prova?":"aprova?",
+     "aprendeu?":"aprendeu!","eca.":"eca!","capaz?":"capaz?!","está":"tá"}
+LAST_FIX={14:{"tio,":"tio…"},17:{"bah!":"bah…"}}
+START_OVERRIDE={14:2.0}
+segs=[]
+for n,(f,d) in enumerate(zip(files,data),1):
+    D=dur(U+f); ws=d["words"]
+    # corrige início "esticado" do Whisper (palavra começando em 0 com duração longa)
+    ws=[[max(s,e-0.6) if e-s>0.8 else s,e,w] for s,e,w in ws]
+    fw=ws[0][0]; lw=ws[-1][1]
+    a=START_OVERRIDE.get(n, 0.0)   # só corta o começo quando indicado: as viradas de câmera ficam
+    b=D if n==len(files) else (min(D,lw+0.8) if D-lw>1.0 else D)
+    segs.append(dict(n=n,f=f,a=round(a,2),b=round(b,2),words=ws))
+# --- corta e normaliza cada clipe
+for s in segs:
+    d=s["b"]-s["a"]; s["d"]=d
+    subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],
+      "-vf","scale=720:-2:flags=lanczos,crop=720:1280,fps=24,setsar=1,format=yuv420p",
+      "-af","aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000",
+      "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",f"{W}/s{s['n']:02d}.mov"],check=True,stdin=subprocess.DEVNULL)
+# --- junta com xfade/acrossfade
+inp=[]; fc=[]; off=0.0; starts=[0.0]
+for s in segs: inp+=["-i",f"{W}/s{s['n']:02d}.mov"]
+vl,al="0:v","0:a"
+for k in range(1,len(segs)):
+    off+=segs[k-1]["d"]-X; starts.append(off)
+    fc.append(f"[{vl}][{k}:v]xfade=transition=fade:duration={X}:offset={off:.3f}[v{k}]")
+    fc.append(f"[{al}][{k}:a]acrossfade=d={X}:c1=tri:c2=tri[a{k}]")
+    vl,al=f"v{k}",f"a{k}"
+subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map",f"[{vl}]","-map",f"[{al}]",
+   "-c:v","libx264","-crf","16","-preset","fast","-c:a","pcm_s16le",W+"/cut.mov"],check=True)
+TOTAL=dur(W+"/cut.mov")
+# --- legendas
+def ts(x):
+    x=max(x,0); return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
+MUS="&H21A0D9&"
+def fix(n,w):
+    lw=w.lower(); r=LAST_FIX.get(n,{}).get(lw) or FIX.get(lw) or w
+    return r
+def fala(w):
+    u=w.upper(); core=u.strip(",.!?…")
+    return "{\\c"+MUS+"}"+u+"{\\c&HFFFFFF&}" if core in ("BAH","CAPAZ") else u
+ev=[]
+for k,s in enumerate(segs):
+    g=lambda t: starts[k]+t-s["a"]
+    mw=[(g(a),g(b),fix(s["n"],w)) for a,b,w in s["words"] if a>=s["a"]-0.05]
+    chunks=[];cur=[]
+    for a,b,w in mw:
+        if cur and (len(cur)>=3 or a-cur[-1][1]>0.35): chunks.append(cur);cur=[]
+        cur.append((a,b,w))
+        if w[-1] in ",.!?…": chunks.append(cur);cur=[]
+    if cur: chunks.append(cur)
+    for j,c in enumerate(chunks):
+        a=c[0][0]; b=c[-1][1]+0.15
+        if j+1<len(chunks): b=min(max(b,a+0.45),chunks[j+1][0][0])
+        else: b=min(max(b,a+0.6), starts[k]+s["d"]-X/2 if k+1<len(segs) else TOTAL)
+        ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Fala,,0,0,0,,{{\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)}}"+" ".join(fala(w) for _,_,w in c))
+# --- molduras (clipe, palavra-gatilho ou None, palavra-fim ou None, grande, sentido)
+FR=[(4,"esse",None,"BAH!","= QUE INCRÍVEL!"),(5,"esse",None,"BAH…","= QUE PENA"),
+    (6,"curtinho",None,"BAH!","= PARA COM ISSO!"),(7,"esse",None,"BAH.","= ECA!"),
+    (8,"e",None,"BAH, BAH, BAH!","= QUE BELEZA!"),(10,None,None,"BAH?","= SÉRIO?"),
+    (13,"capaz",None,"CAPAZ QUE…","= PODE SER QUE…"),(15,None,"mentira!","CAPAZ?!","= SÉRIO?!"),
+    (17,None,"bah!","BEM CAPAZ!","= NEM PENSAR!"),(18,"comenta",None,"COMENTA AÍ!","TUA CIDADE + TEU BAH")]
+def rrect(x,y,w,h,r):
+    k=0.55*r
+    return (f"m {x+r} {y} l {x+w-r} {y} b {x+w-r+k} {y} {x+w} {y+r-k} {x+w} {y+r} l {x+w} {y+h-r} "
+            f"b {x+w} {y+h-r+k} {x+w-r+k} {y+h} {x+w-r} {y+h} l {x+r} {y+h} b {x+r-k} {y+h} {x} {y+h-r+k} {x} {y+h-r} "
+            f"l {x} {y+r} b {x} {y+r-k} {x+r-k} {y} {x+r} {y}")
+for n,w0,w1,big,small in FR:
+    k=n-1; s=segs[k]; g=lambda t: starts[k]+t-s["a"]
+    ws=[(g(a),g(b),w.lower()) for a,b,w in s["words"]]
+    a=next(t for t,_,w in ws if w.strip(",.!?")==w0) if w0 else starts[k]+0.1
+    b=next(t for t,_,w in ws if w==w1) if w1 else starts[k]+s["d"]-X
+    fsb=min(88,int(620/(0.66*len(big)))); fss=min(48,int(600/(0.6*len(small))))
+    pop="\\fad(120,120)"
+    ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Moldura,,0,0,0,,{{\\an7\\pos(0,0){pop}\\p1}}{rrect(40,40,640,190,30)}{{\\p0}}")
+    ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Grande,,0,0,0,,{{\\an5\\pos(360,110){pop}\\fs{fsb}\\fscx70\\fscy70\\t(0,140,\\fscx100\\fscy100)}}{big}")
+    ev.append(f"Dialogue: 3,{ts(a)},{ts(b)},Sentido,,0,0,0,,{{\\an5\\pos(360,188){pop}\\fs{fss}}}{small}")
+M00=MUS.replace("&H","&H00")
+ass=f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Fala,Inter Display Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,40,40,110,1
+Style: Moldura,Inter Display Black,10,&H30102030,&H30102030,{M00},&H00000000,0,0,0,0,100,100,0,0,1,7,0,7,0,0,0,1
+Style: Grande,Inter Display Black,88,{M00},&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,0,0,0,1
+Style: Sentido,Inter Display Black,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""+"\n".join(ev)+"\n"
+open(W+"/legendas.ass","w").write(ass)
+for s,st in zip(segs,starts): print(f"{s['n']:02d} corte {s['a']:.2f}-{s['b']:.2f}  entra em {st:6.2f}s")
+print("TOTAL",round(TOTAL,2))

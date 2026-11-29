@@ -1,0 +1,142 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Fala,Inter Display Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,40,40,110,1
+Style: Moldura,Inter Display Black,10,&H30102030,&H30102030,&H0021A0D9&,&H00000000,0,0,0,0,100,100,0,0,1,7,0,7,0,0,0,1
+Style: Grande,Inter Display Black,88,&H0021A0D9&,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,0,0,0,1
+Style: Sentido,Inter Display Black,48,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.26,0:00:01.01,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:01.20,0:00:01.80,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TU SABIA QUE
+Dialogue: 1,0:00:01.80,0:00:02.56,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O GAÚCHO DIZ
+Dialogue: 1,0:00:02.56,0:00:03.28,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UM MONTE DE
+Dialogue: 1,0:00:03.28,0:00:04.54,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COISA DIFERENTE USANDO
+Dialogue: 1,0:00:04.54,0:00:05.30,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SEMPRE A MESMA
+Dialogue: 1,0:00:05.30,0:00:05.91,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PALAVRA?
+Dialogue: 1,0:00:06.45,0:00:07.50,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COMO ASSIM,
+Dialogue: 1,0:00:07.57,0:00:07.95,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TIO?
+Dialogue: 1,0:00:07.95,0:00:08.94,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A MESMA PALAVRA?
+Dialogue: 1,0:00:09.44,0:00:10.79,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DUAS NA VERDADE,
+Dialogue: 1,0:00:10.96,0:00:11.68,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O {\c&H21A0D9&}BAH{\c&HFFFFFF&} E
+Dialogue: 1,0:00:11.68,0:00:12.53,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O {\c&H21A0D9&}CAPAZ.{\c&HFFFFFF&}
+Dialogue: 1,0:00:12.64,0:00:13.32,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O QUE MUDA
+Dialogue: 1,0:00:13.32,0:00:14.47,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É A ENTONAÇÃO,
+Dialogue: 1,0:00:14.58,0:00:15.18,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}OLHA SÓ!
+Dialogue: 1,0:00:16.03,0:00:16.62,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH!{\c&HFFFFFF&}
+Dialogue: 1,0:00:17.39,0:00:17.83,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ESSE É O
+Dialogue: 1,0:00:17.83,0:00:18.27,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH{\c&HFFFFFF&} DE QUEM
+Dialogue: 1,0:00:18.27,0:00:19.38,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}FICOU IMPRESSIONADO,
+Dialogue: 1,0:00:19.45,0:00:20.06,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUER DIZER,
+Dialogue: 1,0:00:20.15,0:00:21.00,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUE INCRÍVEL!
+Dialogue: 1,0:00:21.90,0:00:22.65,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:23.44,0:00:23.94,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ESSE É O
+Dialogue: 1,0:00:23.94,0:00:25.37,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH{\c&HFFFFFF&} DA DECEPÇÃO.
+Dialogue: 1,0:00:25.70,0:00:26.25,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUER DIZER,
+Dialogue: 1,0:00:26.36,0:00:26.96,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUE PENA.
+Dialogue: 1,0:00:27.37,0:00:28.12,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:28.55,0:00:29.72,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CURTINHO E SECO,
+Dialogue: 1,0:00:29.73,0:00:30.09,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É O {\c&H21A0D9&}BAH{\c&HFFFFFF&}
+Dialogue: 1,0:00:30.09,0:00:31.00,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DA BRONCA,
+Dialogue: 1,0:00:31.05,0:00:31.70,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUER DIZER,
+Dialogue: 1,0:00:31.83,0:00:32.54,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PARA COM ISSO!
+Dialogue: 1,0:00:33.24,0:00:33.99,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:34.90,0:00:35.52,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ESSE VEM COM
+Dialogue: 1,0:00:35.52,0:00:36.04,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CARETA,
+Dialogue: 1,0:00:36.04,0:00:36.50,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É O BAH DO
+Dialogue: 1,0:00:36.50,0:00:37.23,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NOJO,
+Dialogue: 1,0:00:37.26,0:00:37.95,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUER DIZER,
+Dialogue: 1,0:00:38.12,0:00:38.72,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ECA!
+Dialogue: 1,0:00:39.53,0:00:39.93,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:39.93,0:00:40.27,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:40.27,0:00:40.96,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH!{\c&HFFFFFF&}
+Dialogue: 1,0:00:41.77,0:00:42.17,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E ESSE É
+Dialogue: 1,0:00:42.17,0:00:42.55,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DE QUEM TÁ
+Dialogue: 1,0:00:42.55,0:00:43.48,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}RINDO À TOA,
+Dialogue: 1,0:00:43.55,0:00:43.91,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUER DIZER,
+Dialogue: 1,0:00:43.91,0:00:44.52,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}QUE BELEZA!
+Dialogue: 1,0:00:45.78,0:00:46.53,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DEIXA
+Dialogue: 1,0:00:46.86,0:00:47.63,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}EU TENTAR,
+Dialogue: 1,0:00:48.04,0:00:48.71,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH?{\c&HFFFFFF&}
+Dialogue: 1,0:00:50.17,0:00:50.93,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ESSE AÍ É
+Dialogue: 1,0:00:50.93,0:00:51.38,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O {\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:51.43,0:00:52.12,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SÉRIO?
+Dialogue: 1,0:00:52.15,0:00:53.22,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TU APRENDE RÁPIDO,
+Dialogue: 1,0:00:53.23,0:00:53.83,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}GURIA!
+Dialogue: 1,0:00:55.06,0:00:56.09,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E O {\c&H21A0D9&}CAPAZ,{\c&HFFFFFF&}
+Dialogue: 1,0:00:56.16,0:00:56.48,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TIO?
+Dialogue: 1,0:00:56.48,0:00:57.13,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NA ESCOLA,
+Dialogue: 1,0:00:57.18,0:00:57.66,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}CAPAZ{\c&HFFFFFF&} É QUEM
+Dialogue: 1,0:00:57.66,0:00:58.44,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CONSEGUE FAZER AS
+Dialogue: 1,0:00:58.44,0:00:59.04,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COISAS.
+Dialogue: 1,0:00:59.85,0:01:00.99,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NO RESTO DO
+Dialogue: 1,0:01:00.99,0:01:01.80,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}BRASIL É,
+Dialogue: 1,0:01:02.03,0:01:02.58,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AQUI,
+Dialogue: 1,0:01:02.75,0:01:03.45,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DEPENDE DO JEITO
+Dialogue: 1,0:01:03.45,0:01:04.10,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DE FALAR.
+Dialogue: 1,0:01:05.02,0:01:06.00,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SE EU DIGO
+Dialogue: 1,0:01:06.00,0:01:07.21,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}CAPAZ{\c&HFFFFFF&} QUE CHOVA,
+Dialogue: 1,0:01:07.24,0:01:07.84,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É PORQUE PODE
+Dialogue: 1,0:01:07.84,0:01:08.71,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CHOVER MESMO.
+Dialogue: 1,0:01:10.53,0:01:11.06,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TIO…
+Dialogue: 1,0:01:11.07,0:01:11.71,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O CUSCO COMEU
+Dialogue: 1,0:01:11.71,0:01:12.92,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TEU CHAPÉU.
+Dialogue: 1,0:01:14.24,0:01:14.99,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}CAPAZ?!{\c&HFFFFFF&}
+Dialogue: 1,0:01:15.32,0:01:16.13,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}MENTIRA!
+Dialogue: 1,0:01:16.95,0:01:17.70,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ENTÃO,
+Dialogue: 1,0:01:17.87,0:01:18.29,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TIO,
+Dialogue: 1,0:01:18.29,0:01:18.85,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}EU POSSO FICAR
+Dialogue: 1,0:01:18.85,0:01:19.69,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}ACORDADA ATÉ MEIA
+Dialogue: 1,0:01:19.69,0:01:20.29,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}-NOITE?
+Dialogue: 1,0:01:20.78,0:01:22.19,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}BEM {\c&H21A0D9&}CAPAZ!{\c&HFFFFFF&}
+Dialogue: 1,0:01:22.94,0:01:23.54,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH…{\c&HFFFFFF&}
+Dialogue: 1,0:01:24.37,0:01:24.82,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}VIU?
+Dialogue: 1,0:01:24.97,0:01:25.42,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}APRENDEU!
+Dialogue: 1,0:01:25.47,0:01:26.12,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AGORA É CONTIGO,
+Dialogue: 1,0:01:26.13,0:01:26.41,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}COMENTA AÍ O
+Dialogue: 1,0:01:26.41,0:01:26.79,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}NOME DA TU
+Dialogue: 1,0:01:26.79,0:01:27.29,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CIDADE E QUAL
+Dialogue: 1,0:01:27.29,0:01:27.86,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}BAH TU MAIS USA.
+Dialogue: 1,0:01:27.78,0:01:28.88,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}A MAIS CURTIDA
+Dialogue: 1,0:01:28.88,0:01:29.38,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}VAI SER O
+Dialogue: 1,0:01:29.38,0:01:30.27,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PRÓXIMO VÍDEO.
+Dialogue: 1,0:01:30.42,0:01:30.78,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}E AÍ,
+Dialogue: 1,0:01:30.78,0:01:30.98,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}CUSCO,
+Dialogue: 1,0:01:30.98,0:01:31.58,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}TU APROVA?
+Dialogue: 2,0:00:17.39,0:00:21.22,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:00:17.39,0:00:21.22,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BAH!
+Dialogue: 3,0:00:17.39,0:00:21.22,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= QUE INCRÍVEL!
+Dialogue: 2,0:00:23.44,0:00:27.11,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:00:23.44,0:00:27.11,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BAH…
+Dialogue: 3,0:00:23.44,0:00:27.11,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= QUE PENA
+Dialogue: 2,0:00:28.55,0:00:33.00,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:00:28.55,0:00:33.00,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BAH!
+Dialogue: 3,0:00:28.55,0:00:33.00,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= PARA COM ISSO!
+Dialogue: 2,0:00:34.90,0:00:38.89,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:00:34.90,0:00:38.89,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BAH.
+Dialogue: 3,0:00:34.90,0:00:38.89,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= ECA!
+Dialogue: 2,0:00:41.77,0:00:44.78,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:00:41.77,0:00:44.78,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs67\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BAH, BAH, BAH!
+Dialogue: 3,0:00:41.77,0:00:44.78,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= QUE BELEZA!
+Dialogue: 2,0:00:49.31,0:00:54.14,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:00:49.31,0:00:54.14,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BAH?
+Dialogue: 3,0:00:49.31,0:00:54.14,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= SÉRIO?
+Dialogue: 2,0:01:06.00,0:01:09.21,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:01:06.00,0:01:09.21,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}CAPAZ QUE…
+Dialogue: 3,0:01:06.00,0:01:09.21,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= PODE SER QUE…
+Dialogue: 2,0:01:13.20,0:01:15.32,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:01:13.20,0:01:15.32,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}CAPAZ?!
+Dialogue: 3,0:01:13.20,0:01:15.32,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= SÉRIO?!
+Dialogue: 2,0:01:20.62,0:01:22.94,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:01:20.62,0:01:22.94,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs88\fscx70\fscy70\t(0,140,\fscx100\fscy100)}BEM CAPAZ!
+Dialogue: 3,0:01:20.62,0:01:22.94,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}= NEM PENSAR!
+Dialogue: 2,0:01:26.13,0:01:27.78,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,120)\p1}m 70 40 l 650 40 b 666.5 40 680 53.5 680 70 l 680 200 b 680 216.5 666.5 230 650 230 l 70 230 b 53.5 230 40 216.5 40 200 l 40 70 b 40 53.5 53.5 40 70 40{\p0}
+Dialogue: 3,0:01:26.13,0:01:27.78,Grande,,0,0,0,,{\an5\pos(360,110)\fad(120,120)\fs85\fscx70\fscy70\t(0,140,\fscx100\fscy100)}COMENTA AÍ!
+Dialogue: 3,0:01:26.13,0:01:27.78,Sentido,,0,0,0,,{\an5\pos(360,188)\fad(120,120)\fs48}TUA CIDADE + TEU BAH
