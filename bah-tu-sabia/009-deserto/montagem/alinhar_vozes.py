@@ -56,7 +56,7 @@ def load(path, a=None, b=None, video=False):
 def stretch(x, tempo):
     if abs(tempo - 1) < 0.02: return x
     p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                        "-af", f"atempo={tempo:.4f}", "-f", "f32le", "-"], input=x.tobytes(), capture_output=True, check=True)
+                        "-af", f"rubberband=tempo={tempo:.4f}:transients=smooth:formant=preserved:pitchq=quality:window=standard", "-f", "f32le", "-"], input=x.tobytes(), capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32)
 
 os.makedirs(SC + "/el", exist_ok=True)
@@ -75,55 +75,61 @@ for n, f in enumerate(files, 1):
     track = np.zeros(int(D * SR) + SR)
     words = []
     last_end = 0.0
+    last_speech = 0.0
     for (k, ia, ib) in PLAN[n]:
         idx = [j for j, t in enumerate(et) if t[0] == k and ia <= t[1] < ib]
         ews = [et[j] for j in idx]
         p_a = max(ews[0][2] - 0.06, 0)
         nxt = el[k][ib][0] if ib < len(el[k]) else None
         p_b = min(ews[-1][3] + 0.15, nxt - 0.02) if nxt else ews[-1][3] + 0.15
-        # âncoras: palavras casadas que começam frase (pausa antes) + primeira/última casada
+        # âncoras: só em começo de frase com PAUSA no ElevenLabs (o corte cai no silêncio, sem picotar a voz)
         anchors = []
         for jj, j in enumerate(idx):
             if j not in pairs: continue
             gap_e = ews[jj][2] - ews[jj - 1][3] if jj > 0 else 9
-            g = gw[pairs[j]]
-            gap_g = g[0] - gw[pairs[j] - 1][1] if pairs[j] > 0 else 9
-            if gap_e > 0.18 or gap_g > 0.18 or not anchors:
-                anchors.append((ews[jj][2], g[0]))
+            if gap_e >= 0.15 or not anchors:
+                anchors.append((ews[jj][2], gw[pairs[j]][0]))
         mj = [j for j in idx if j in pairs]
-        if not anchors:     # nada casou (ex.: "Areni… o quê?"): usa o trecho falado do Grok inteiro
-            g0, g1 = gw[0][0], gw[-1][1]
-            tempo = min(max((ews[-1][3] - ews[0][2]) / max(g1 - g0, 0.3), TMIN), TMAX)
-            anchors = [(ews[0][2], g0)]
-            end_map = (ews[-1][3], g1)
+        if not anchors:     # nada casou: usa o trecho falado do Grok inteiro
+            anchors = [(ews[0][2], gw[0][0])]
+            end_map = (ews[-1][3], gw[-1][1])
         else:
             end_map = (et[mj[-1]][3], gw[pairs[mj[-1]]][1])
         # o começo do trecho entra antes da 1ª âncora no mesmo passo
-        anchors[0] = (anchors[0][0], anchors[0][1] - (anchors[0][0] - ews[0][2]))
-        anchors[0] = (ews[0][2], anchors[0][1])
+        anchors[0] = (ews[0][2], anchors[0][1] - (anchors[0][0] - ews[0][2]))
         if (n, k) in MANUAL:              # âncoras escritas à mão (tempo no ElevenLabs, tempo na boca do Grok)
             anchors = MANUAL[(n, k)]; end_map = (ews[-1][3], gw[-1][1])
-        pts = anchors + [end_map]
+        full = load(ELD + f"/{k}.mp3")    # decodifica o arquivo uma vez só
+        # pontos de corte: no meio da pausa antes de cada âncora
+        cuts = [p_a]
+        for (e0, _) in anchors[1:]:
+            prev = max([t[3] for t in ews if t[3] <= e0 + 1e-6] or [e0])
+            cuts.append((prev + e0) / 2)
+        cuts.append(p_b)
         for i in range(len(anchors)):
-            e0, g0 = pts[i]
-            e1, g1 = pts[i + 1] if i + 1 < len(pts) else (p_b, None)
-            if i == len(anchors) - 1:     # último pedaço vai até o fim do trecho
+            e0, g0 = anchors[i]
+            if i == len(anchors) - 1:
                 ee, ge = end_map
                 tempo = min(max((ee - e0) / max(ge - g0, 0.2), TMIN), TMAX) if ge > g0 else 1.0
-                e1 = p_b
             else:
+                e1, g1 = anchors[i + 1]
                 tempo = min(max((e1 - e0) / max(g1 - g0, 0.2), TMIN), TMAX)
-            a0 = p_a if i == 0 else e0
-            seg = stretch(load(ELD + f"/{k}.mp3", a0, e1), tempo)
-            place = max(g0 - (e0 - a0) / tempo, last_end, 0)
+            a0, b0 = cuts[i], cuts[i + 1]
+            seg = stretch(full[int(a0 * SR):int(b0 * SR)].copy(), tempo)
+            lead = (e0 - a0) / tempo
+            place = max(g0 - lead, 0)
+            if place + lead < last_speech + 0.04:          # nunca sobrepor fala com fala
+                place = last_speech + 0.04 - lead
             s0 = int(place * SR)
-            fade = min(len(seg), int(0.01 * SR))
+            fade = min(len(seg) // 2, int(0.025 * SR))
             seg = seg.copy(); seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
             track[s0:s0 + len(seg)] += seg[:max(0, len(track) - s0)]
             for t in ews:
-                if a0 <= t[2] < e1:
+                if a0 <= t[2] < b0:
                     words.append([round(place + (t[2] - a0) / tempo, 3), round(place + (t[3] - a0) / tempo, 3), t[4]])
+                    last_speech = max(last_speech, place + (t[3] - a0) / tempo)
             last_end = place + len(seg) / SR
+            e1 = b0
             print(f"  clipe {n:02d} {k} pedaço {i}: EL {a0:5.2f}-{e1:5.2f}s -> entra em {place:5.2f}s  tempo x{tempo:.2f}")
     # depois da última fala, mantém os sons do Grok (risadas, latidos, vento) — sem a voz dele
     g = load(U + f, video=True)

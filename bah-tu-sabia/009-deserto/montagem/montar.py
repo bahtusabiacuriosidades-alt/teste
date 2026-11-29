@@ -38,7 +38,7 @@ for s in segs:
     d=s["b"]-s["a"]; s["d"]=d; out=f"{W}/s{s['n']:02d}.mov"
     if VOZ=="elevenlabs":
         subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],
-          "-ss",f"{s['a']}","-t",f"{d}","-i",f"{SC}/el/c{s['n']:02d}.wav","-map","0:v:0","-map","1:a","-vf",VF,"-af",AF,
+          "-ss",f"{s['a']}","-t",f"{d}","-i",f"{SC}/el/c{s['n']:02d}.wav","-map","0:v:0","-map","1:a","-vf",VF,"-af","aresample=48000,aformat=channel_layouts=stereo",
           "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
     else:
         subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],"-vf",VF,"-af",AF,
@@ -63,13 +63,18 @@ for s in segs:
 # --- junta com xfade/acrossfade
 inp=[]; fc=[]; off=0.0; starts=[0.0]
 for s in segs: inp+=["-i",f"{W}/s{s['n']:02d}.mov"]
-vl,al="0:v","0:a"
+vl="0:v"
 for k in range(1,len(segs)):
     off+=segs[k-1]["d"]-X; starts.append(off)
     fc.append(f"[{vl}][{k}:v]xfade=transition=fade:duration={X}:offset={off:.3f}[v{k}]")
-    fc.append(f"[{al}][{k}:a]acrossfade=d={X}:c1=tri:c2=tri[a{k}]")
-    vl,al=f"v{k}",f"a{k}"
-subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map",f"[{vl}]","-map",f"[{al}]",
+    vl=f"v{k}"
+# áudio: cada clipe entra na posição exata da linha do tempo, somando (sem acrossfade,
+# que abafava a primeira sílaba quando a fala começa colada no início do clipe)
+for k in range(len(segs)):
+    ms=int(round(starts[k]*1000)); fc.append(f"[{k}:a]adelay={ms}|{ms}[d{k}]")
+fc.append("".join(f"[d{k}]" for k in range(len(segs)))+f"amix=inputs={len(segs)}:normalize=0:duration=longest[am]")
+al="am"
+subprocess.run(["ffmpeg","-v","error","-y",*inp,"-filter_complex",";".join(fc),"-map",f"[{vl}]","-map",f"[{al}]","-shortest",
    "-c:v","libx264","-crf","16","-preset","fast","-c:a","pcm_s16le",W+"/cut.mov"],check=True)
 TOTAL=dur(W+"/cut.mov")
 # --- legendas
