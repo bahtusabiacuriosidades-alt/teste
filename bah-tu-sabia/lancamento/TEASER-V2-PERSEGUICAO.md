@@ -12,9 +12,9 @@
 
 ---
 
-## Referência da boneca (gere antes da Imagem 0)
+## Referência da boneca ✅ pronta: `../referencias/boneca-360.png`
 A boneca precisa parecer **brinquedo de pano**, e não uma Guria em miniatura. Por isso ela tem **olhos de botão, boca costurada, cabelo de lã amarelo e vestido de chita vermelho**, sem rosa e sem tranças castanhas.
-Gere como **imagem** no Grok (sem anexo) e salve como `referencias/boneca-360.png`.
+Já foi gerada no ElevenLabs, no mesmo flow e com a mesma referência de estilo dos outros personagens. O prompt usado está abaixo, para histórico.
 ```
 Professional 3D turnaround model sheet of a handmade Brazilian rag doll (boneca de pano), polished 3D animated feature film style, four views side by side at the same scale and height, evenly spaced, feet on the same ground line: 1) front view, 2) three-quarter view, 3) side profile view, 4) back view.
 The doll is clearly a soft TOY, about 30 cm tall, not a real child: cream cotton fabric body and face with visible stitched seams, simple round face, two shiny black button eyes, a small smile embroidered in red thread, rosy round cheeks painted on the fabric, no nose. Hair made of bright yellow wool yarn tied in two short bunches with small red ribbons. She wears a little dress of traditional Brazilian "chita" fabric: red background with big yellow and white flowers, a white lace collar, and a tiny mustard yellow neckerchief. Stubby cloth arms and legs with rounded ends, little red felt shoes. Slightly floppy, cute and handmade.

@@ -29,6 +29,7 @@ Este arquivo é o ponto de partida: **o que existe, onde está e como produzir c
 | **Capas** | ✅ Prontas | `lancamento/montagem/capa-reels-9x16.jpg` · `capa-feed-4x5.jpg` |
 
 **Pendências:**
+- [x] Referência da boneca (gerada no ElevenLabs, no mesmo flow dos personagens).
 - [ ] Gerar no Grok a Imagem 0 e os clipes V1 e V2 do teaser v2.
 - [ ] #009: conferir de ouvido o "pegadinha" (clipe 05, ~0:22).
 - [ ] #008 e #009: decidir se a música fica mais baixa, como no teaser (−36 LUFS).
@@ -45,10 +46,11 @@ Posição fixa em cena: **Lauro à esquerda · Guria ou Piá à direita · Cusco
 | **Lauro** | O tio que sabe tudo | chapéu preto de aba reta com barbicacho, lenço mostarda `#D9A021`, camisa off-white, colete de couro marrom, guaiaca com fivela prata, bombacha cinza com favos, botas pretas, **cuia de chimarrão na mão direita** | "Lauro" (`S1mGcMJVmL8CL3VZAVos`) |
 | **Guria** | A curiosa | vestido de prenda rosa-claro `#F4C2CE` com babados de renda, faixa de cetim, **duas tranças castanhas** com fitas rosa, florzinha no cabelo | `33B4UnXyTNbgLmdEDh5P` |
 | **Piá** | O arteiro | **boné azul virado para trás**, camiseta listrada azul-celeste, preta e branca (sem escudo), bermuda cáqui, tênis azul e branco | "Luan" (`9EeK37hO7iJiXi8aJfRG`) |
+| **Boneca** | Brinquedo da Guria (teaser v2) | boneca de pano creme com costuras, **olhos de botão**, boca bordada, **cabelo de lã amarelo** em dois chuquinhas com fitas vermelhas, **vestido de chita vermelho** com flores, golinha de renda, lencinho mostarda, sapatinhos vermelhos | — |
 | **Cusco** | O que aprova | vira-lata caramelo `#C68642`, **orelha direita em pé e esquerda dobrada**, mancha branca de coração no peito, rabo enrolado, lenço mostarda | latidos do próprio Grok |
 
 **Referências em `referencias/`** (anexe no Grok):
-`lauro-360.png` · `guria-360.png` · `pia-360.png` · `cusco-360.png` · `galpao-360.png` · `selo-aprovado-pelo-cusco.jpg` (selo HD do final) · `imagem0-008-primeiro-quadro.png`
+`lauro-360.png` · `guria-360.png` · `pia-360.png` · `cusco-360.png` · `boneca-360.png` · `galpao-360.png` · `selo-aprovado-pelo-cusco.jpg` (selo HD do final) · `imagem0-008-primeiro-quadro.png`
 
 **Cores do canal:** mostarda `#D9A021` · marrom couro `#4A2E1F` · creme `#F4EFE6` · marrom escuro `#2B1A10`.
 
