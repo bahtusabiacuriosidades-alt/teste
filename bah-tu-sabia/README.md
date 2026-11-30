@@ -25,7 +25,7 @@ Este arquivo é o ponto de partida: **o que existe, onde está e como produzir c
 | **#008 · Bah e capaz** | ✅ Pronto (vozes do Grok, 1min38s) | `008-bah-e-capaz/montagem/008-bah-e-capaz-COMPLETO.mp4` |
 | **#009 · O deserto gaúcho** | ✅ Pronto, em 2 versões (1min52s) | `009-deserto/montagem/009-deserto-COMPLETO-VOZES-ELEVENLABS.mp4` (vozes do ElevenLabs) · `009-deserto-COMPLETO.mp4` (vozes do Grok) |
 | **Teaser v1 · Conheça a turma** | ⚠️ Publicado, desempenho fraco (ver [Aprendizados](#8-aprendizados)) | `lancamento/montagem/teaser-conheca-a-turma-VOZES-ELEVENLABS.mp4` |
-| **Teaser v2 · A perseguição** | ✅ Pronto (35 s, vozes do Grok) | `lancamento/montagem/teaser-v2-perseguicao.mp4` |
+| **Teaser v2 · A perseguição** | ✅ Pronto (35 s) em 2 versões | `lancamento/montagem/teaser-v2-perseguicao-VOZES-ELEVENLABS.mp4` (vozes do ElevenLabs, recomendada) · `teaser-v2-perseguicao.mp4` (vozes do Grok) |
 | **Capas** | ✅ Prontas | `lancamento/montagem/capa-reels-9x16.jpg` · `capa-feed-4x5.jpg` |
 
 **Pendências:**
@@ -124,6 +124,7 @@ bah-tu-sabia/
 | `lancamento/montagem/quadro_na_parede.py` | Coloca uma imagem dentro de um quadro em branco do cenário, **rastreando a câmera** quadro a quadro (o que passa na frente fica por cima). |
 | `lancamento/montagem/poster_na_parede.py` | Faz um pôster **voar e grudar na parede** num instante escolhido (com fitas, sombra, quique e som de "plaft") e acompanhar a câmera. (Não usado na versão final do teaser v2.) |
 | `lancamento/montagem/animacao_seguir.py` | Animação "Seguir": cartão do canal (selo do Cusco como foto), dedo toca o botão **SEGUIR** → **SEGUINDO ✓**, com onda e confetes. Vídeo com transparência para sobrepor. |
+| `lancamento/montagem/vozes_teaser_v2.py` | Troca as falas do Grok pelas do ElevenLabs **frase por frase no tempo da boca**, mantendo os sons do Grok que não são fala (risadas, latidos, passos). |
 | `lancamento/montagem/montar_teaser_v2.py` | Monta o teaser v2: slow motion com quadros interpolados, som abafado no slow, "vush", pop-ups, legenda e selo. |
 | `lancamento/montagem/acelerar.py` | Acelera o vídeo inteiro (evitar com voz: deixa a voz processada duas vezes). |
 
