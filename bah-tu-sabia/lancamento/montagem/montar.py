@@ -13,12 +13,12 @@ def dur(f): return float(subprocess.run(["ffprobe","-v","error","-show_entries",
 # correções do que o transcritor ouviu errado (por clipe); "" apaga a palavra
 FIX={}
 LAST_FIX={2:{"bate,":"Bah, tchê!"},5:{"ah,":"","uuuf!":""}}
-START_OVERRIDE={}
+START_OVERRIDE={3:0.8}          # T3: entra já com a Guria girando
 END_OVERRIDE={5:5.3}           # T5: pata erguida -> entra o selo
 # clipes com pop-up do Grok ficam inteiros (dá tempo de ler o pop-up)
-for _n in (1,2,3,4): END_OVERRIDE[_n]=99   # todos têm pop-up: ficam inteiros
+END_OVERRIDE.update({1:4.8, 2:4.6, 3:5.2, 4:4.6})   # mais dinâmico: corta o tempo parado (cartões ainda ficam ~3 s)
 FREEZE={}                      # (antigo) congelar último quadro com zoom
-SELO={5:3.6}                  # final com o selo HD carimbando a tela (selo_final.py): duração
+SELO={5:3.2}                  # final com o selo HD carimbando a tela (selo_final.py): duração
 SELO_IMG=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','referencias','selo-aprovado-pelo-cusco.jpg')
 SELO_PY=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','008-bah-e-capaz','montagem','selo_final.py')
 segs=[]
@@ -132,7 +132,7 @@ for k,s in enumerate(segs):
 for k,s in enumerate(segs):
     if s["n"] in SELO:
         t0=starts[k]+END_OVERRIDE[s["n"]]+0.9
-        ev.append(f"Dialogue: 5,{ts(t0)},{ts(TOTAL)},Sentido,,0,0,0,,{{\\an5\\pos(360,1185)\\fs50\\c&H21A0D9&\\bord5\\fad(250,300)}}EPISÓDIO NOVO TODA SEMANA")
+        ev.append(f"Dialogue: 5,{ts(t0)},{ts(TOTAL)},Sentido,,0,0,0,,{{\\an5\\pos(360,1185)\\fs50\\c&H21A0D9&\\bord5\\fad(250,300)}}SEGUE PRA MAIS EPISÓDIOS!")
 M00=MUS.replace("&H","&H00")
 ass=f"""[Script Info]
 ScriptType: v4.00+
