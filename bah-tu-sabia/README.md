@@ -25,12 +25,12 @@ Este arquivo é o ponto de partida: **o que existe, onde está e como produzir c
 | **#008 · Bah e capaz** | ✅ Pronto (vozes do Grok, 1min38s) | `008-bah-e-capaz/montagem/008-bah-e-capaz-COMPLETO.mp4` |
 | **#009 · O deserto gaúcho** | ✅ Pronto, em 2 versões (1min52s) | `009-deserto/montagem/009-deserto-COMPLETO-VOZES-ELEVENLABS.mp4` (vozes do ElevenLabs) · `009-deserto-COMPLETO.mp4` (vozes do Grok) |
 | **Teaser v1 · Conheça a turma** | ⚠️ Publicado, desempenho fraco (ver [Aprendizados](#8-aprendizados)) | `lancamento/montagem/teaser-conheca-a-turma-VOZES-ELEVENLABS.mp4` |
-| **Teaser v2 · A perseguição** | ⏳ Prompts prontos, **aguardando os 2 clipes de 15 s do Grok** | `lancamento/TEASER-V2-PERSEGUICAO.md` |
+| **Teaser v2 · A perseguição** | ✅ Pronto (35 s, vozes do Grok) | `lancamento/montagem/teaser-v2-perseguicao.mp4` |
 | **Capas** | ✅ Prontas | `lancamento/montagem/capa-reels-9x16.jpg` · `capa-feed-4x5.jpg` |
 
 **Pendências:**
 - [x] Referência da boneca (gerada no ElevenLabs, no mesmo flow dos personagens).
-- [ ] Gerar no Grok a Imagem 0 e os clipes V1 e V2 do teaser v2.
+- [x] Teaser v2 gerado no Grok e montado.
 - [ ] #009: conferir de ouvido o "pegadinha" (clipe 05, ~0:22).
 - [ ] #008 e #009: decidir se a música fica mais baixa, como no teaser (−36 LUFS).
 - [ ] Opcional: baixar os clipes do Grok em HD (vêm em 416×752 e ficam um pouco borrados).
@@ -121,6 +121,8 @@ bah-tu-sabia/
 | `009-deserto/montagem/mixar_audio.py` | Mixagem final: volume em duas passadas, limitador, música por baixo e legenda queimada. O 5º parâmetro é o volume da música (−27 = presente, **−36 = bem baixinho**). |
 | `008-bah-e-capaz/montagem/selo_final.py` | Animação do selo "Aprovado pelo Cusco": recorta o verde, carimba com quique, tremor, flash, brilho e som de carimbo. |
 | `lancamento/montagem/capa.py` | Gera as capas 9:16 e 4:5 com o título acima da turma. |
+| `lancamento/montagem/quadro_na_parede.py` | Coloca uma imagem dentro de um quadro em branco do cenário, **rastreando a câmera** quadro a quadro (o que passa na frente fica por cima). |
+| `lancamento/montagem/montar_teaser_v2.py` | Monta o teaser v2: slow motion com quadros interpolados, som abafado no slow, "vush", pop-ups, legenda e selo. |
 | `lancamento/montagem/acelerar.py` | Acelera o vídeo inteiro (evitar com voz: deixa a voz processada duas vezes). |
 
 Transcrição: **faster-whisper** (modelo *medium*), roda aqui sem gastar créditos.
