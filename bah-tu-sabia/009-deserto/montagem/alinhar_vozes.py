@@ -57,10 +57,10 @@ def load(path, a=None, b=None, video=False):
     cmd += (["-map", "0:a"] if video else []) + ["-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32)
 
-def stretch(x, tempo):
+def stretch(x, tempo):   # atempo: mantém o timbre (rubberband deixava a voz aguda, "de aquário")
     if abs(tempo - 1) < 0.02: return x
     p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                        "-af", f"rubberband=tempo={tempo:.4f}:transients=smooth:formant=preserved:pitchq=quality:window=standard", "-f", "f32le", "-"], input=x.tobytes(), capture_output=True, check=True)
+                        "-af", f"atempo={tempo:.4f}", "-f", "f32le", "-"], input=x.tobytes(), capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32)
 
 os.makedirs(SC + "/el", exist_ok=True)

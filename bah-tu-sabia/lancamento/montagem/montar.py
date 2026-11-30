@@ -16,9 +16,10 @@ LAST_FIX={2:{"bate,":"Bah, tchê!"},5:{"ah,":"","uuuf!":""}}
 START_OVERRIDE={3:0.8}          # T3: entra já com a Guria girando
 END_OVERRIDE={5:5.3}           # T5: pata erguida -> entra o selo
 # clipes com pop-up do Grok ficam inteiros (dá tempo de ler o pop-up)
-END_OVERRIDE.update({1:4.8, 2:4.6, 3:5.2, 4:4.6})   # mais dinâmico: corta o tempo parado (cartões ainda ficam ~3 s)
+END_OVERRIDE.update({1:4.8, 2:4.3, 3:5.0, 4:4.4})   # mais dinâmico: corta o tempo parado (cartões ainda ficam ~3 s)
 FREEZE={}                      # (antigo) congelar último quadro com zoom
-SELO={5:3.2}                  # final com o selo HD carimbando a tela (selo_final.py): duração
+SELO={5:3.2}
+SPEED={1:1.3}                  # acelera só a abertura (sem fala): ritmo sem mexer na voz
 SELO_IMG=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','referencias','selo-aprovado-pelo-cusco.jpg')
 SELO_PY=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','008-bah-e-capaz','montagem','selo_final.py')
 segs=[]
@@ -42,6 +43,11 @@ for s in segs:
     else:
         subprocess.run(["ffmpeg","-v","error","-y","-ss",f"{s['a']}","-t",f"{d}","-i",U+s["f"],"-vf",VF,"-af",AF,
           "-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out],check=True,stdin=subprocess.DEVNULL)
+    if s["n"] in SPEED:
+        k=SPEED[s["n"]]
+        subprocess.run(["ffmpeg","-v","error","-y","-i",out,"-filter_complex",f"[0:v]setpts=PTS/{k},fps=24[v];[0:a]atempo={k}[a]",
+          "-map","[v]","-map","[a]","-c:v","libx264","-crf","14","-preset","fast","-c:a","pcm_s16le",out+".sp.mov"],check=True)
+        os.replace(out+".sp.mov",out); s["d"]=dur(out)
     if s["n"] in SELO:              # selo em HD carimbando a tela sobre o último quadro
         subprocess.run(["ffmpeg","-v","error","-y","-sseof","-0.05","-i",out,"-frames:v","1","-update","1",W+"/last.png"],check=True)
         subprocess.run([sys.executable,SELO_PY,SELO_IMG,W+"/last.png",W+"/selo.mov",str(SELO[s["n"]])],check=True)
