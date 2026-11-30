@@ -1,6 +1,6 @@
 # Teaser v2 · "A perseguição" (ideia sua)
 
-**Gancho:** o Piá foge com a **boneca de prenda da Guria**. Ela vai atrás com uma vassoura, o Cusco corre junto, e o Lauro assiste tudo tranquilo, escorado no galpão.
+**Gancho:** o Piá foge com a **boneca de pano da Guria**. Ela vai atrás com uma vassoura, o Cusco corre junto, e o Lauro assiste tudo tranquilo, escorado no galpão.
 **Ritmo:** câmera aberta e rápida, com **slow motion** na hora em que cada personagem encara a câmera e o pop-up aparece; depois **acelera de novo**.
 **Duração-alvo:** até 30 s (2 clipes de 15 s), vertical 9:16.
 
@@ -12,11 +12,22 @@
 
 ---
 
-## Imagem 0 · Início da perseguição
-**Anexe:** `../referencias/pia-360.png`, `../referencias/guria-360.png` e `../referencias/galpao-360.png`
+## Referência da boneca (gere antes da Imagem 0)
+A boneca precisa parecer **brinquedo de pano**, e não uma Guria em miniatura. Por isso ela tem **olhos de botão, boca costurada, cabelo de lã amarelo e vestido de chita vermelho**, sem rosa e sem tranças castanhas.
+Gere como **imagem** no Grok (sem anexo) e salve como `referencias/boneca-360.png`.
 ```
-Using the three attached references (two character sheets and a ranch shed sheet), create ONE wide dynamic scene in polished 3D animated feature film style, each character drawn ONCE, exactly as designed:
-- Foreground center: Piá, the cheeky 10-year-old boy with a backwards blue cap, sky-blue, black and white striped t-shirt (no logo), khaki bermuda shorts, sprinting toward the camera with a huge mischievous grin, holding up Guria's little rag doll dressed as a gaúcha prenda (tiny pink dress with lace and two braids, clearly a girl's doll).
+Professional 3D turnaround model sheet of a handmade Brazilian rag doll (boneca de pano), polished 3D animated feature film style, four views side by side at the same scale and height, evenly spaced, feet on the same ground line: 1) front view, 2) three-quarter view, 3) side profile view, 4) back view.
+The doll is clearly a soft TOY, about 30 cm tall, not a real child: cream cotton fabric body and face with visible stitched seams, simple round face, two shiny black button eyes, a small smile embroidered in red thread, rosy round cheeks painted on the fabric, no nose. Hair made of bright yellow wool yarn tied in two short bunches with small red ribbons. She wears a little dress of traditional Brazilian "chita" fabric: red background with big yellow and white flowers, a white lace collar, and a tiny mustard yellow neckerchief. Stubby cloth arms and legs with rounded ends, little red felt shoes. Slightly floppy, cute and handmade.
+Plain seamless light grey studio background, soft even studio lighting, subtle contact shadow, no text, no labels.
+```
+
+---
+
+## Imagem 0 · Início da perseguição
+**Anexe:** `../referencias/pia-360.png`, `../referencias/guria-360.png`, `../referencias/galpao-360.png` e `../referencias/boneca-360.png`
+```
+Using the four attached references (two character sheets, a ranch shed sheet and a rag doll sheet), create ONE wide dynamic scene in polished 3D animated feature film style, each character drawn ONCE, exactly as designed:
+- Foreground center: Piá, the cheeky 10-year-old boy with a backwards blue cap, sky-blue, black and white striped t-shirt (no logo), khaki bermuda shorts, sprinting toward the camera with a huge mischievous grin, holding up Guria's handmade rag doll from the reference (button eyes, stitched smile, yellow yarn hair in two short pigtails, red floral chita dress, cloth body with visible stitches — a toy, NOT a mini copy of Guria).
 - Far behind him: Guria, the 10-year-old girl in the long pink prenda dress with two chestnut braids, starting to run after him, angry, raising a straw broom.
 - Background left: the rustic gaucho ranch shed (galpão crioulo) from the reference, weathered wooden planks and orange clay-tile roof.
 Setting: rolling green coxilha of Rio Grande do Sul at golden hour, warm rim light, grass and dust flying, strong sense of speed. Wide vertical 9:16 shot, low camera, full bodies, sky in the top quarter. No text, no watermark.
@@ -33,7 +44,7 @@ Use a **duração máxima de 15 s** do Grok. São só **2 clipes**: a perseguiç
 ### V1 · A perseguição (15 s, plano contínuo) · começa da Imagem 0
 ```
 One continuous 15-second shot, wide and dynamic, low tracking camera, green coxilha of Rio Grande do Sul at golden hour, rustic gaucho ranch shed in the background. Timeline:
-0–3s: Piá (backwards blue cap, sky-blue/black/white striped t-shirt) sprints toward the camera laughing "Hehe!", holding up Guria's little prenda rag doll (tiny pink dress, two braids) like a trophy.
+0–3s: Piá (backwards blue cap, sky-blue/black/white striped t-shirt) sprints toward the camera laughing "Hehe!", holding up Guria's handmade rag doll from the reference (button eyes, stitched smile, yellow yarn hair in two short pigtails, red floral chita dress, cloth body with visible stitches — a toy, NOT a mini copy of Guria) like a trophy.
 3–5s: speed ramp into dramatic slow motion as he passes the camera: he looks into the lens, winks and wags his index finger "no, no". Then back to fast real time and he dashes past.
 5–8s: the camera whips around to follow. Guria (long pink prenda dress, two chestnut braids) runs after him raising a straw broom, furious, shouting in Brazilian Portuguese with a gaúcho accent, 10-year-old girl voice: "Piá! Devolve a minha boneca!"
 8–10s: slow motion as she passes the camera: she gives the lens a sweet innocent little smile, then instantly turns angry again; back to fast real time.
