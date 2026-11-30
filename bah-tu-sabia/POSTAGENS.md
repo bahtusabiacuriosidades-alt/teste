@@ -10,7 +10,7 @@
 ### Legenda (escolha uma)
 **Opção 1 · Curiosidade**
 ```
-O Piá pegou a cuia da Guria… e deu no que deu 😂🧉
+O Piá pegou a boneca da Guria… e deu no que deu 😂🧹
 Bem-vindo ao Bah tu sabia: curiosidades do Rio Grande do Sul contadas por essa turma.
 
 E o Lauro tem um segredo: o próximo vídeo já tá pronto 👀 Segue pra não perder!
@@ -26,7 +26,7 @@ Qual tu quer ver primeiro: o DESERTO ou os 5 BAHS? 👇
 
 **Opção 3 · Curta (TikTok e Shorts)**
 ```
-Mexeu na cuia da Guria, deu nisso 😂🧉 Segue o Bah tu sabia 👇
+Mexeu na boneca da Guria, deu nisso 😂🧹 Segue o Bah tu sabia 👇
 ```
 
 **Hashtags:** `#bahtusabia #riograndedosul #gaucho #rs #curiosidades`
@@ -39,7 +39,7 @@ Mexeu na cuia da Guria, deu nisso 😂🧉 Segue o Bah tu sabia 👇
 Tu prefere: 🏜️ o "deserto" do RS ou 😂 os 5 tipos de bah? Comenta 1 ou 2!
 ```
 ```
-Marca aquele amigo que pega a cuia dos outros 😂🧉
+Marca aquele irmão que vivia pegando as tuas coisas 😂🧹
 ```
 
 ### Respostas rápidas para os primeiros comentários
@@ -48,7 +48,7 @@ Marca aquele amigo que pega a cuia dos outros 😂🧉
 - "O Cusco aprovou teu comentário 🐾"
 
 ### YouTube Shorts
-**Título:** `O Piá pegou a cuia da Guria 😂🧉 #shorts`
+**Título:** `O Piá pegou a boneca da Guria 😂🧹 #shorts`
 **Descrição:**
 ```
 Bem-vindo ao Bah tu sabia! Curiosidades do Rio Grande do Sul em animação 3D, com o Lauro, a Guria, o Piá e o Cusco. Segue pra não perder o próximo: o "deserto" gaúcho 🏜️

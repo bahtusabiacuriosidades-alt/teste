@@ -1,6 +1,6 @@
 # Teaser v2 · "A perseguição" (ideia sua)
 
-**Gancho:** o Piá foge com a **cuia de chimarrão da Guria**. Ela vai atrás com uma vassoura, o Cusco corre junto, e o Lauro assiste tudo tranquilo, escorado no galpão.
+**Gancho:** o Piá foge com a **boneca de prenda da Guria**. Ela vai atrás com uma vassoura, o Cusco corre junto, e o Lauro assiste tudo tranquilo, escorado no galpão.
 **Ritmo:** câmera aberta e rápida, com **slow motion** na hora em que cada personagem encara a câmera e o pop-up aparece; depois **acelera de novo**.
 **Duração-alvo:** até 30 s (2 clipes de 15 s), vertical 9:16.
 
@@ -16,7 +16,7 @@
 **Anexe:** `../referencias/pia-360.png`, `../referencias/guria-360.png` e `../referencias/galpao-360.png`
 ```
 Using the three attached references (two character sheets and a ranch shed sheet), create ONE wide dynamic scene in polished 3D animated feature film style, each character drawn ONCE, exactly as designed:
-- Foreground center: Piá, the cheeky 10-year-old boy with a backwards blue cap, sky-blue, black and white striped t-shirt (no logo), khaki bermuda shorts, sprinting toward the camera with a huge mischievous grin, holding up a small chimarrão gourd decorated with a pink ribbon (clearly a girl's gourd).
+- Foreground center: Piá, the cheeky 10-year-old boy with a backwards blue cap, sky-blue, black and white striped t-shirt (no logo), khaki bermuda shorts, sprinting toward the camera with a huge mischievous grin, holding up Guria's little rag doll dressed as a gaúcha prenda (tiny pink dress with lace and two braids, clearly a girl's doll).
 - Far behind him: Guria, the 10-year-old girl in the long pink prenda dress with two chestnut braids, starting to run after him, angry, raising a straw broom.
 - Background left: the rustic gaucho ranch shed (galpão crioulo) from the reference, weathered wooden planks and orange clay-tile roof.
 Setting: rolling green coxilha of Rio Grande do Sul at golden hour, warm rim light, grass and dust flying, strong sense of speed. Wide vertical 9:16 shot, low camera, full bodies, sky in the top quarter. No text, no watermark.
@@ -33,9 +33,9 @@ Use a **duração máxima de 15 s** do Grok. São só **2 clipes**: a perseguiç
 ### V1 · A perseguição (15 s, plano contínuo) · começa da Imagem 0
 ```
 One continuous 15-second shot, wide and dynamic, low tracking camera, green coxilha of Rio Grande do Sul at golden hour, rustic gaucho ranch shed in the background. Timeline:
-0–3s: Piá (backwards blue cap, sky-blue/black/white striped t-shirt) sprints toward the camera laughing "Hehe!", holding up Guria's small pink-ribboned chimarrão gourd like a trophy.
+0–3s: Piá (backwards blue cap, sky-blue/black/white striped t-shirt) sprints toward the camera laughing "Hehe!", holding up Guria's little prenda rag doll (tiny pink dress, two braids) like a trophy.
 3–5s: speed ramp into dramatic slow motion as he passes the camera: he looks into the lens, winks and wags his index finger "no, no". Then back to fast real time and he dashes past.
-5–8s: the camera whips around to follow. Guria (long pink prenda dress, two chestnut braids) runs after him raising a straw broom, furious, shouting in Brazilian Portuguese with a gaúcho accent, 10-year-old girl voice: "Piá! Devolve a minha cuia!"
+5–8s: the camera whips around to follow. Guria (long pink prenda dress, two chestnut braids) runs after him raising a straw broom, furious, shouting in Brazilian Portuguese with a gaúcho accent, 10-year-old girl voice: "Piá! Devolve a minha boneca!"
 8–10s: slow motion as she passes the camera: she gives the lens a sweet innocent little smile, then instantly turns angry again; back to fast real time.
 10–13s: the camera follows from behind Guria. Cusco (caramel dog, one ear up one folded, mustard neckerchief) gallops alongside, barking happily, tongue flapping; slow motion as he turns to the camera with his tongue out, then back to fast.
 13–15s: the chase runs past the ranch shed; quick whip pan to Lauro (black flat-brimmed hat, mustard neckerchief, brown leather vest) leaning calmly against the shed wall with his chimarrão gourd, watching them go.
