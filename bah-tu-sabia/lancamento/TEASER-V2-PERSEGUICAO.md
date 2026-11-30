@@ -2,7 +2,7 @@
 
 **Gancho:** o Piá foge com a **cuia de chimarrão da Guria**. Ela vai atrás com uma vassoura, o Cusco corre junto, e o Lauro assiste tudo tranquilo, escorado no galpão.
 **Ritmo:** câmera aberta e rápida, com **slow motion** na hora em que cada personagem encara a câmera e o pop-up aparece; depois **acelera de novo**.
-**Duração-alvo:** 18 a 22 s, vertical 9:16.
+**Duração-alvo:** até 30 s (2 clipes de 15 s), vertical 9:16.
 
 **Divisão de tarefas:**
 - **Grok:** gera a ação e o slow motion (o "speed ramp"), **sem texto na tela**.
@@ -24,43 +24,34 @@ Setting: rolling green coxilha of Rio Grande do Sul at golden hour, warm rim lig
 
 ---
 
-## Clipes
+## Clipes · versão com 2 vídeos de 15 s (poucos cortes, plano contínuo)
 
-### P1 · Piá foge (slow motion + "dedinho")
-**Começa da Imagem 0.**
-```
-Wide dynamic shot. Piá sprints across the green coxilha toward the camera, laughing, holding the small pink-ribboned chimarrão gourd up like a trophy, grass flying under his sneakers. Speed ramp: as he passes close to the camera, the action slows down into dramatic slow motion; he turns his head to the camera, winks and wags his index finger "no, no" with a cheeky grin; then the action speeds back up to fast real time and he dashes out of frame to the right. Camera low and wide, quick tracking. He laughs: "Hehe!" in a lively 10-year-old boy voice, Brazilian Portuguese.
-Vertical 9:16, 3D animated feature film look, golden hour, stable faces and outfits, motion blur on fast parts, no on-screen text, no background music.
-```
+Use a **duração máxima de 15 s** do Grok. São só **2 clipes**: a perseguição inteira num plano contínuo e o Lauro no galpão em outro. Cada prompt traz uma **linha do tempo** (0–3 s, 3–6 s…) para o Grok saber o que acontece em cada momento.
 
-### P2 · Guria com a vassoura (slow motion + sorrisinho)
-**Continua do último quadro do P1.**
-```
-Same wide shot. Guria runs into frame chasing Piá, holding a straw broom high, furious, braids and pink prenda dress flying, shouting in Brazilian Portuguese with a gaúcho accent, sweet but angry 10-year-old girl voice: "Piá! Devolve a minha cuia!" Speed ramp: as she passes the camera, the action slows into dramatic slow motion; she glances at the camera and gives a sweet, innocent little smile; then instantly switches back to an angry face, the action speeds up to fast real time and she runs on after him.
-Vertical 9:16, 3D animated feature film look, golden hour, stable faces and outfits, motion blur on fast parts, no on-screen text, no background music.
-```
+> **Dica:** clipes longos tendem a "desandar" no fim (o rosto ou a roupa mudam). Se um clipe sair bom até uns 12 s e estragar depois, me manda assim mesmo: eu aproveito a parte boa.
 
-### P3 · Cusco entra na correria (slow motion + língua de fora)
-**Continua do último quadro do P2.**
+### V1 · A perseguição (15 s, plano contínuo) · começa da Imagem 0
 ```
-The camera swings around and follows from behind Guria as she chases Piá across the coxilha toward the rustic gaucho ranch shed in the distance. Cusco, the caramel dog with one ear up and one folded and a mustard neckerchief, gallops alongside her, barking happily, real dog barks, tongue flapping. Speed ramp: Cusco turns his head to the camera in dramatic slow motion with his tongue out and a happy face; then the action speeds back up to fast real time as he races ahead.
-Vertical 9:16, 3D animated feature film look, golden hour, stable face and fur pattern, motion blur on fast parts, no on-screen text, no background music.
+One continuous 15-second shot, wide and dynamic, low tracking camera, green coxilha of Rio Grande do Sul at golden hour, rustic gaucho ranch shed in the background. Timeline:
+0–3s: Piá (backwards blue cap, sky-blue/black/white striped t-shirt) sprints toward the camera laughing "Hehe!", holding up Guria's small pink-ribboned chimarrão gourd like a trophy.
+3–5s: speed ramp into dramatic slow motion as he passes the camera: he looks into the lens, winks and wags his index finger "no, no". Then back to fast real time and he dashes past.
+5–8s: the camera whips around to follow. Guria (long pink prenda dress, two chestnut braids) runs after him raising a straw broom, furious, shouting in Brazilian Portuguese with a gaúcho accent, 10-year-old girl voice: "Piá! Devolve a minha cuia!"
+8–10s: slow motion as she passes the camera: she gives the lens a sweet innocent little smile, then instantly turns angry again; back to fast real time.
+10–13s: the camera follows from behind Guria. Cusco (caramel dog, one ear up one folded, mustard neckerchief) gallops alongside, barking happily, tongue flapping; slow motion as he turns to the camera with his tongue out, then back to fast.
+13–15s: the chase runs past the ranch shed; quick whip pan to Lauro (black flat-brimmed hat, mustard neckerchief, brown leather vest) leaning calmly against the shed wall with his chimarrão gourd, watching them go.
+Vertical 9:16, 3D animated feature film look, stable faces and outfits throughout, motion blur on fast parts, real dog barks, no on-screen text, no background music.
 ```
 
-### P4 · Lauro no galpão: "agora a gente ganhou vida"
-**Continua do último quadro do P3.**
+### V2 · Lauro no galpão + o segredo (15 s, plano contínuo) · continua do último quadro do V1
 ```
-Quick whip pan to a close-up of Lauro, the gaucho with black flat-brimmed hat, mustard neckerchief and brown leather vest, calmly leaning with his shoulder against the weathered wooden wall of the ranch shed, holding his chimarrão gourd. Behind him, slightly blurred, Piá runs past, followed by Guria with the broom and Cusco barking. Lauro sips his mate, unbothered, then looks at the camera with a half smile and says slowly, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah... é. Agora a gente ganhou vida." Real-time speed, no slow motion. Medium close-up, steady camera.
-Vertical 9:16, 3D animated feature film look, golden hour, stable face and outfit, no on-screen text, no background music.
+One continuous 15-second shot at the rustic gaucho ranch shed, golden hour. Lauro (black flat-brimmed hat, mustard neckerchief, brown leather vest, grey bombacha) leans with his shoulder against the weathered wooden wall, holding his chimarrão gourd. Timeline:
+0–4s: medium close-up. Behind him, slightly blurred, Piá, Guria with the broom and Cusco run past in a circle, still chasing. Lauro sips his mate, unbothered, then looks at the camera with a half smile and says slowly, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah... é. Agora a gente ganhou vida."
+4–7s: the camera slowly pulls back to a medium shot and then STOPS and stays locked off. Now visible on the wall to his left (right side of the frame): an empty rustic wooden picture frame with a plain blank cream canvas inside.
+7–12s: Lauro leans toward the camera like he is telling a secret and lowers his voice: "Vou te contar um segredo: o próximo vídeo já tá pronto." He points with his thumb at the empty picture frame.
+12–15s: he looks back at the camera with a wink and says: "Segue a gente pra não perder!" In the background, Cusco runs in and sits at his feet, tongue out.
+Vertical 9:16, 3D animated feature film look, stable face and outfit, camera completely still from 7s to the end, the canvas inside the frame stays plain and blank, no on-screen text, no background music.
 ```
-
-### P5 · O segredo + o quadro do próximo episódio
-**Continua do último quadro do P4.**
-```
-Lauro, still leaning against the weathered wooden wall of the ranch shed, holding his chimarrão gourd. On the wall to his left (the right side of the frame) hangs an empty rustic wooden picture frame with a plain blank cream canvas inside, clearly visible. Lauro leans toward the camera like he is telling a secret, lowers his voice and says in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Vou te contar um segredo: o próximo vídeo já tá pronto." He points with his thumb at the empty picture frame next to him, then looks back at the camera with a wink: "Segue a gente pra não perder!" Static locked-off camera, medium shot showing Lauro and the whole picture frame, real-time speed.
-Vertical 9:16, 3D animated feature film look, golden hour, stable face and outfit, the canvas inside the frame stays plain and blank, no on-screen text, no background music.
-```
-> O **quadro tem que ficar em branco e a câmera parada**. Eu coloco dentro dele uma imagem do episódio do **deserto** com "PRÓXIMO EPISÓDIO".
+> No V2, **a câmera precisa ficar parada dos 7 s até o fim e o quadro, em branco**. É ali que eu coloco a imagem do episódio do deserto.
 
 ---
 
@@ -68,11 +59,11 @@ Vertical 9:16, 3D animated feature film look, golden hour, stable face and outfi
 
 | Momento | Pop-up / efeito |
 |---|---|
-| P1, no slow motion do Piá | **PIÁ · O ARTEIRO** + "vush" quando volta a acelerar |
-| P2, no sorrisinho da Guria | **GURIA · A CURIOSA** (ou "A BRABA" 😄) + "vush" |
-| P3, no slow motion do Cusco | **CUSCO · O QUE APROVA** + "vush" |
-| P4, Lauro | **LAURO · O TIO QUE SABE TUDO** (sem slow motion, como você pediu) |
-| P5, o quadro | imagem do #009 dentro do quadro + **"PRÓXIMO EPISÓDIO: O DESERTO GAÚCHO"** |
+| V1, ~3–5 s, slow motion do Piá | **PIÁ · O ARTEIRO** + "vush" quando volta a acelerar |
+| V1, ~8–10 s, sorrisinho da Guria | **GURIA · A CURIOSA** (ou "A BRABA" 😄) + "vush" |
+| V1, ~10–13 s, slow motion do Cusco | **CUSCO · O QUE APROVA** + "vush" |
+| V2, 0–4 s, Lauro | **LAURO · O TIO QUE SABE TUDO** (sem slow motion, como você pediu) |
+| V2, 7–15 s, o quadro | imagem do #009 dentro do quadro + **"PRÓXIMO EPISÓDIO: O DESERTO GAÚCHO"** |
 | Final | **SEGUE PRA MAIS EPISÓDIOS!** |
 
 Legenda nas falas, música bem baixinha e, se quiser, as falas trocadas pelas vozes do ElevenLabs (te passo o custo antes).
