@@ -86,8 +86,13 @@ for t in (4.5, t1(7.95), t1(12.5)):
     s0 = int((t - 0.25) * SR); track[s0:s0 + len(wh)] += wh
 pcm = (np.repeat(track[:, None], 2, axis=1).clip(-1, 1) * 32767).astype("<i2").tobytes()
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", W + "/vush.wav"], input=pcm, check=True)
-run("-i", W + "/cut0.mov", "-i", W + "/vush.wav", "-filter_complex", "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[a]",
-    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "pcm_s16le", W + "/cut.mov")
+# animação "Seguir" quando o Lauro diz "Segue a gente pra não perder!"
+SEG = os.path.join(HERE, "animacao_seguir.py"); seg_mov = W + "/seguir.mov"
+subprocess.run([sys.executable, SEG, SELO_IMG, seg_mov, "3.5"], check=True)
+T_SEG = t2(10.85)
+run("-i", W + "/cut0.mov", "-i", W + "/vush.wav", "-itsoffset", f"{T_SEG:.3f}", "-i", seg_mov, "-filter_complex",
+    "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[a];[0:v][2:v]overlay=0:0:eof_action=pass[v]",
+    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-c:a", "pcm_s16le", W + "/cut.mov")
 
 # ---------- legendas e pop-ups ----------
 def ts(x):
@@ -126,8 +131,6 @@ card(3.30, 4.55, "PIÁ", "O ARTEIRO")
 card(t1(6.90), t1(7.92), "GURIA", "A CURIOSA")
 card(t1(11.05), t1(12.48), "CUSCO", "O QUE APROVA")
 card(t2(0.4), t2(4.2), "LAURO", "O TIO QUE SABE TUDO")
-card(t2(7.2), t2(10.8), "PRÓXIMO EPISÓDIO", "O DESERTO GAÚCHO 🏜".replace(" 🏜", ""))
-card(t2(11.0), t2(V2_END), "SEGUE A GENTE!", "PRA MAIS EPISÓDIOS")
 ev.append(f"Dialogue: 5,{ts(t2(V2_END) + 0.9)},{ts(TOTAL)},Sentido,,0,0,0,,{{\\an5\\pos(360,1185)\\fs50\\c{MUS}\\bord5\\fad(250,300)}}SEGUE PRA MAIS EPISÓDIOS!")
 M00 = MUS.replace("&H", "&H00")
 ass = f"""[Script Info]

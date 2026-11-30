@@ -122,7 +122,8 @@ bah-tu-sabia/
 | `008-bah-e-capaz/montagem/selo_final.py` | Animação do selo "Aprovado pelo Cusco": recorta o verde, carimba com quique, tremor, flash, brilho e som de carimbo. |
 | `lancamento/montagem/capa.py` | Gera as capas 9:16 e 4:5 com o título acima da turma. |
 | `lancamento/montagem/quadro_na_parede.py` | Coloca uma imagem dentro de um quadro em branco do cenário, **rastreando a câmera** quadro a quadro (o que passa na frente fica por cima). |
-| `lancamento/montagem/poster_na_parede.py` | Faz um pôster **voar e grudar na parede** num instante escolhido (com fitas, sombra, quique e som de "plaft") e acompanhar a câmera. Usado no teaser v2. |
+| `lancamento/montagem/poster_na_parede.py` | Faz um pôster **voar e grudar na parede** num instante escolhido (com fitas, sombra, quique e som de "plaft") e acompanhar a câmera. (Não usado na versão final do teaser v2.) |
+| `lancamento/montagem/animacao_seguir.py` | Animação "Seguir": cartão do canal (selo do Cusco como foto), dedo toca o botão **SEGUIR** → **SEGUINDO ✓**, com onda e confetes. Vídeo com transparência para sobrepor. |
 | `lancamento/montagem/montar_teaser_v2.py` | Monta o teaser v2: slow motion com quadros interpolados, som abafado no slow, "vush", pop-ups, legenda e selo. |
 | `lancamento/montagem/acelerar.py` | Acelera o vídeo inteiro (evitar com voz: deixa a voz processada duas vezes). |
 
