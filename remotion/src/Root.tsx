@@ -23,6 +23,7 @@ import { Teste3D, DURATION_T3D } from './Teste3D';
 import { FundoCoxilha } from './FundoCoxilha';
 import { FundoDeserto } from './FundoDeserto';
 import { Video09, DURATION_09 } from './Video09';
+import { Video09_2D, DURATION_09_2D } from './Video09_2D';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -39,6 +40,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video07L" component={Video07L} durationInFrames={Math.round(DURATION_07L * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Video08" component={Video08} durationInFrames={Math.round(DURATION_08 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video09" component={Video09} durationInFrames={Math.round(DURATION_09 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video092D" component={Video09_2D} durationInFrames={Math.round(DURATION_09_2D * FPS)} fps={FPS} width={1080} height={1920} />
     <Still id="FundoDeserto" component={FundoDeserto} width={1080} height={1920} />
     <Still id="FundoCoxilha" component={FundoCoxilha} width={1080} height={1920} />
     <Composition id="Teste3D" component={Teste3D} durationInFrames={Math.round(DURATION_T3D * FPS)} fps={FPS} width={1080} height={1920} />
