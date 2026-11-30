@@ -6,7 +6,7 @@
 |---|---|
 | **Formato** | vertical 9:16 |
 | **Clipes** | 2 vídeos de **15 s** no Grok (plano contínuo, poucos cortes) |
-| **Duração final** | ~28–30 s |
+| **Duração final** | ~31–33 s (com o selo no final) |
 | **Ritmo** | câmera aberta e rápida, com **slow motion** quando cada personagem encara a câmera e depois **acelera** de novo |
 
 ---
@@ -71,8 +71,9 @@ One continuous 15-second shot at the rustic gaucho ranch shed, golden hour. Laur
 0–4s: medium close-up. Behind him, slightly blurred, Piá with the rag doll, Guria with the broom and Cusco run past in a circle, still chasing. Lauro sips his mate, unbothered, then looks at the camera with a half smile and says slowly, in Brazilian Portuguese with a strong gaúcho accent, warm deep male voice: "Bah... é. Agora a gente ganhou vida."
 4–7s: the camera slowly pulls back to a medium shot and then STOPS and stays locked off. Now visible on the wall to his left (right side of the frame): an empty rustic wooden picture frame with a plain blank cream canvas inside.
 7–12s: Lauro leans toward the camera like he is telling a secret and lowers his voice: "Vou te contar um segredo: o próximo vídeo já tá pronto." He points with his thumb at the empty picture frame.
-12–15s: he looks back at the camera with a wink and says: "Segue a gente pra não perder!" In the background, Cusco runs in and sits at his feet, tongue out.
-Vertical 9:16, 3D animated feature film look, stable face and outfit, camera completely still from 7s to the end, the canvas inside the frame stays plain and blank, no on-screen text, no background music.
+12–14s: he looks back at the camera with a wink and says: "Segue a gente pra não perder!" Cusco runs in and sits at his feet, tongue out.
+14–15s: Cusco raises his right front paw and presses it toward the camera as if stamping the screen, and HOLDS the paw still until the end.
+Vertical 9:16, 3D animated feature film look, stable face and outfit, camera completely still from 7s to the end, the canvas inside the frame stays plain and blank, no seal, no badge, no on-screen text, no background music.
 ```
 
 ---
@@ -95,7 +96,8 @@ Vertical 9:16, 3D animated feature film look, stable face and outfit, camera com
 | V1 · ~10–13 s · slow motion do Cusco | **CUSCO · O QUE APROVA** + "vush" |
 | V2 · 0–4 s · Lauro | **LAURO · O TIO QUE SABE TUDO** (sem slow motion) |
 | V2 · 7–15 s · o quadro | imagem do #009 dentro do quadro + **PRÓXIMO EPISÓDIO: O DESERTO GAÚCHO** |
-| Final | **SEGUE PRA MAIS EPISÓDIOS!** |
+| V2 · 12–14 s · "Segue a gente pra não perder!" | **SEGUE PRA MAIS EPISÓDIOS!** |
+| V2 · 14–15 s · pata do Cusco | **selo HD "Aprovado pelo Cusco" carimba a tela** (tremor, flash, brilho e "tum"), com "SEGUE PRA MAIS EPISÓDIOS!" embaixo, e escurece até o fim (+~3 s) |
 
 Também entram a legenda das falas, a música gaúcha **bem baixinha** (−36 LUFS) e, se quiser, as falas trocadas pelas vozes do ElevenLabs (te passo o custo antes).
 
