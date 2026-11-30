@@ -22,12 +22,14 @@ def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entrie
                                         capture_output=True, text=True).stdout)
 
 # V1 em trechos: (início, fim, velocidade)
-V1_PARTS = [(0.00, 6.85, 1.0),      # Piá (slow motion do próprio Grok) + "Piá! Devolve a minha boneca!"
-            (6.85, 7.95, 0.5),      # Guria braba de perto — slow motion
+V1_PARTS = [(0.00, 6.90, 1.0),      # Piá (slow motion do próprio Grok) + "Piá! Devolve a minha boneca!"
+            (6.90, 7.95, 0.5),      # Guria braba de perto — slow motion
             (7.95, 11.00, 1.0),
             (11.00, 12.50, 0.5),    # Cusco de língua de fora — slow motion
             (12.50, 15.04, 1.0)]    # chega no Lauro
 V2_END = 14.55                      # pata do Cusco erguida -> selo
+V2_GAP = (9.50, 10.85)              # pausa parada entre "já tá pronto" e "Segue a gente": sai do vídeo
+X2 = 0.15                           # passagem suave no corte da pausa
 X = 0.2                             # passagem V1 -> V2
 
 parts = []
@@ -47,12 +49,21 @@ open(W + "/v1.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
 run("-f", "concat", "-safe", "0", "-i", W + "/v1.txt", "-c", "copy", W + "/v1.mov")
 
 # V2 até a pata + selo
-run("-t", f"{V2_END}", "-i", V2, "-map", "0:v:0", "-map", "0:a", "-vf", VF, "-af", "aresample=48000,aformat=channel_layouts=stereo",
-    "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-c:a", "pcm_s16le", W + "/v2.mov")
+g0, g1 = V2_GAP
+run("-i", V2, "-filter_complex",
+    f"[0:v:0]trim=0:{g0},setpts=PTS-STARTPTS,{VF}[a];[0:v:0]trim={g1}:{V2_END},setpts=PTS-STARTPTS,{VF}[b];"
+    f"[a][b]xfade=transition=fade:duration={X2}:offset={g0 - X2:.3f}[v];"
+    f"[0:a]atrim=0:{g0},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[aa];"
+    f"[0:a]atrim={g1}:{V2_END},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[ab];"
+    f"[aa][ab]acrossfade=d={X2}[au]",
+    "-map", "[v]", "-map", "[au]", "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-c:a", "pcm_s16le", W + "/v2.mov")
+SHIFT = g1 - (g0 - X2)
 run("-sseof", "-0.05", "-i", W + "/v2.mov", "-frames:v", "1", "-update", "1", W + "/last.png")
 subprocess.run([sys.executable, SELO_PY, SELO_IMG, W + "/last.png", W + "/selo.mov", "3.4"], check=True)
-open(W + "/v2.txt", "w").write(f"file '{W}/v2.mov'\nfile '{W}/selo.mov'\n")
-run("-f", "concat", "-safe", "0", "-i", W + "/v2.txt", "-c", "copy", W + "/v2s.mov")
+run("-i", W + "/v2.mov", "-i", W + "/selo.mov", "-filter_complex",
+    f"[0:v]{VF}[v0];[1:v]{VF}[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
+    "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]",
+    "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-c:a", "pcm_s16le", W + "/v2s.mov")   # recodifica: junção sem erro de tempo
 
 d1, d2 = dur(W + "/v1.mov"), dur(W + "/v2s.mov")
 off = d1 - X
@@ -69,7 +80,7 @@ def t1(t):
         if t <= a: break
         out += (min(t, b) - a) / sp
     return out
-t2 = lambda t: off + t
+t2 = lambda t: off + (t if t <= V2_GAP[0] else t - SHIFT)
 
 # "vush" na volta à velocidade normal (fim de cada slow motion, inclusive o do Piá)
 def whoosh(n=0.45):
@@ -104,7 +115,7 @@ def fala(w):
     u = w.upper(); core = u.strip(",.!?…")
     return "{\\c" + MUS + "}" + u + "{\\c&HFFFFFF&}" if core in ("BAH", "PIÁ", "BONECA") else u
 for clip, mp in ((0, t1), (1, t2)):
-    ws = [(mp(a), mp(b), w) for a, b, w in words[clip]["words"] if not (clip == 1 and a > V2_END)]
+    ws = [(mp(a), mp(b), w) for a, b, w in words[clip]["words"] if not (clip == 1 and (a > V2_END or V2_GAP[0] < a < V2_GAP[1]))]
     chunks, cur = [], []
     for a, b, w in ws:
         if cur and (len(cur) >= 3 or a - cur[-1][1] > 0.35): chunks.append(cur); cur = []

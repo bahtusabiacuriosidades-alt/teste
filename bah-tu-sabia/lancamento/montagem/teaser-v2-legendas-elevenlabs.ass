@@ -19,27 +19,27 @@ Dialogue: 1,0:00:04.28,0:00:05.03,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\f
 Dialogue: 1,0:00:05.18,0:00:05.58,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}PIÁ!{\c&HFFFFFF&}
 Dialogue: 1,0:00:05.58,0:00:06.08,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DEVOLVE A MINHA
 Dialogue: 1,0:00:06.08,0:00:06.93,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BONECA!{\c&HFFFFFF&}
-Dialogue: 1,0:00:07.63,0:00:08.98,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DEVOLVE!
-Dialogue: 1,0:00:17.55,0:00:18.76,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
-Dialogue: 1,0:00:18.99,0:00:19.44,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É.
-Dialogue: 1,0:00:19.99,0:00:20.73,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AGORA A GENTE
-Dialogue: 1,0:00:20.73,0:00:21.70,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}GANHOU VIDA.
-Dialogue: 1,0:00:22.81,0:00:23.45,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}VOU TE CONTAR
-Dialogue: 1,0:00:23.45,0:00:24.60,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UM SEGREDO.
-Dialogue: 1,0:00:24.85,0:00:25.85,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O PRÓXIMO VÍDEO
-Dialogue: 1,0:00:25.85,0:00:26.96,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}JÁ TÁ PRONTO.
-Dialogue: 1,0:00:28.55,0:00:29.31,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SEGUE A GENTE
-Dialogue: 1,0:00:29.31,0:00:30.36,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PRA NÃO PERDER!
+Dialogue: 1,0:00:07.58,0:00:08.93,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}DEVOLVE!
+Dialogue: 1,0:00:17.51,0:00:18.72,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}{\c&H21A0D9&}BAH,{\c&HFFFFFF&}
+Dialogue: 1,0:00:18.95,0:00:19.40,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}É.
+Dialogue: 1,0:00:19.95,0:00:20.69,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}AGORA A GENTE
+Dialogue: 1,0:00:20.69,0:00:21.66,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}GANHOU VIDA.
+Dialogue: 1,0:00:22.77,0:00:23.41,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}VOU TE CONTAR
+Dialogue: 1,0:00:23.41,0:00:24.56,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}UM SEGREDO.
+Dialogue: 1,0:00:24.81,0:00:25.81,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}O PRÓXIMO VÍDEO
+Dialogue: 1,0:00:25.81,0:00:26.92,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}JÁ TÁ PRONTO.
+Dialogue: 1,0:00:27.01,0:00:27.77,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}SEGUE A GENTE
+Dialogue: 1,0:00:27.77,0:00:28.82,Fala,,0,0,0,,{\fscx85\fscy85\t(0,90,\fscx100\fscy100)}PRA NÃO PERDER!
 Dialogue: 2,0:00:03.30,0:00:04.55,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
 Dialogue: 3,0:00:03.30,0:00:04.55,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}PIÁ
 Dialogue: 3,0:00:03.30,0:00:04.55,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}O ARTEIRO
-Dialogue: 2,0:00:06.95,0:00:08.99,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
-Dialogue: 3,0:00:06.95,0:00:08.99,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}GURIA
-Dialogue: 3,0:00:06.95,0:00:08.99,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}A CURIOSA
-Dialogue: 2,0:00:12.20,0:00:15.06,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
-Dialogue: 3,0:00:12.20,0:00:15.06,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}CUSCO
-Dialogue: 3,0:00:12.20,0:00:15.06,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}O QUE APROVA
-Dialogue: 2,0:00:17.95,0:00:21.75,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
-Dialogue: 3,0:00:17.95,0:00:21.75,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}LAURO
-Dialogue: 3,0:00:17.95,0:00:21.75,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}O TIO QUE SABE TUDO
-Dialogue: 5,0:00:33.00,0:00:35.47,Sentido,,0,0,0,,{\an5\pos(360,1185)\fs50\c&H21A0D9&\bord5\fad(250,300)}SEGUE PRA MAIS EPISÓDIOS!
+Dialogue: 2,0:00:06.90,0:00:08.94,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
+Dialogue: 3,0:00:06.90,0:00:08.94,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}GURIA
+Dialogue: 3,0:00:06.90,0:00:08.94,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}A CURIOSA
+Dialogue: 2,0:00:12.15,0:00:15.01,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
+Dialogue: 3,0:00:12.15,0:00:15.01,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}CUSCO
+Dialogue: 3,0:00:12.15,0:00:15.01,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}O QUE APROVA
+Dialogue: 2,0:00:17.91,0:00:21.71,Moldura,,0,0,0,,{\an7\pos(0,0)\fad(120,150)\p1}m 78 40 l 642 40 b 657.4 40 670 52.599999999999994 670 68 l 670 182 b 670 197.4 657.4 210 642 210 l 78 210 b 62.599999999999994 210 50 197.4 50 182 l 50 68 b 50 52.599999999999994 62.599999999999994 40 78 40{\p0}
+Dialogue: 3,0:00:17.91,0:00:21.71,Grande,,0,0,0,,{\an5\pos(360,108)\fad(120,150)\fs84\fscx70\fscy70\t(0,140,\fscx100\fscy100)}LAURO
+Dialogue: 3,0:00:17.91,0:00:21.71,Sentido,,0,0,0,,{\an5\pos(360,176)\fad(120,150)\fs46}O TIO QUE SABE TUDO
+Dialogue: 5,0:00:31.46,0:00:33.93,Sentido,,0,0,0,,{\an5\pos(360,1185)\fs50\c&H21A0D9&\bord5\fad(250,300)}SEGUE PRA MAIS EPISÓDIOS!

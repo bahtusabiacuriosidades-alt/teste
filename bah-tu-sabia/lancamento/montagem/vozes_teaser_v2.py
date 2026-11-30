@@ -13,8 +13,7 @@ SR = 48000
 # (arquivo, início e fim no ElevenLabs em s — None = tudo, início e fim da frase na boca do Grok)
 FRASES = {
     "v1": [("L1", 0.0, 1.62, 3.45, 4.55),          # Piá: "Não, não!" (sem o 3º "Não!" extra)
-           ("L2", 0.0, 0.78, 5.18, 5.46),          # Guria: "Piá!"
-           ("L2", 0.78, None, 5.58, 6.78),         #        "Devolve a minha boneca!"
+           ("L2", 0.0, None, 5.18, 6.84, 1.35),    # Guria: "Piá! Devolve a minha boneca!" (inteira: dividir causava sobreposição)
            ("L3", 0.0, None, 7.24, 7.84)],         #        "Devolve!"
     "v2": [("L4", 0.0, 0.74, 0.45, 1.10),          # Lauro: "Bah..."
            ("L4", 0.76, 1.40, 1.40, 1.75),         #        "é."
@@ -49,13 +48,16 @@ for key, vid, out in (("v1", V1, O1), ("v2", V2, O2)):
     g = load(vid, video=True)
     gain = np.ones(len(g))
     voz = np.zeros(len(g) + SR)
-    for (k, ea, eb, ga, gb) in FRASES[key]:
+    fim_anterior = 0.0
+    for fr in FRASES[key]:
+        k, ea, eb, ga, gb = fr[:5]; tmax = fr[5] if len(fr) > 5 else 1.25
         full = load(f"{ELD}/{k}.mp3")
         seg = trim(full[int(ea * SR):int(eb * SR) if eb else len(full)])
-        tempo = min(max(len(seg) / SR / (gb - ga), 0.80), 1.25)
+        tempo = min(max(len(seg) / SR / (gb - ga), 0.80), tmax)
         st = stretch(seg, tempo)
         f = int(0.012 * SR); st = st.copy(); st[:f] *= fade(f); st[-f:] *= fade(f, False)
-        s0 = int((ga - 0.03) * SR)
+        inicio = max(ga - 0.03, fim_anterior + 0.04)            # nunca encosta na fala anterior
+        s0 = int(inicio * SR); fim_anterior = inicio + len(st) / SR
         voz[s0:s0 + len(st)] += st[:max(0, len(voz) - s0)]
         # silencia a fala do Grok nesse trecho (com rampas suaves)
         a, b = int((ga - 0.10) * SR), int((max(gb, ga + len(st) / SR) + 0.12) * SR)
