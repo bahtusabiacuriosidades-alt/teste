@@ -41,7 +41,6 @@ import ch12 from './data/chamadas/v12.json';
 /* chamada pra seguir depois do gancho: [id, componente, duração base, t0 (entre a 1ª e a 2ª fala), dados, música, cusco] */
 const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean][] = [
   ['Video07S', Video07, DURATION_07, 3.64, ch07 as ChamadaDados, 'audio/v07_musica.mp3', true],
-  ['Video08S', Video08, DURATION_08, 4.84, ch08 as ChamadaDados, 'audio/v08_musica.mp3', true],
   ['Video092DS', Video09_2D, DURATION_09_2D, 3.16, ch09 as ChamadaDados, 'audio/v09_musica.mp3', true],
   ['Video10S', Video10, DURATION_10, 6.53, ch10 as ChamadaDados, 'audio/v10_musica.mp3', true],
   ['Video11S', Video11, DURATION_11, 5.235, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
