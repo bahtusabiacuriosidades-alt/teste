@@ -12,19 +12,28 @@
 - **Som:** grilos, vento leve, fogo crepitando, "tum" grave nas viradas, música baixa e misteriosa (trilha a −35 LUFS).
 - **Legenda:** palavras de tensão (encantada, condenado, Salamanca, sete provas) em vermelho-escuro.
 
+## O Cusco com medo (pedido do usuário)
+O Cusco passa o causo inteiro com medo, como alívio cômico (sem exagero):
+- tremendo encolhido entre o Piá e a Guria, orelhas pra trás (`CuscoSit` com tremida, como no frio do #007);
+- tapa os olhos com a pata nas partes de suspense (`paw`);
+- dá um pulo de susto quando o fogo estala e no "a terra tremeu", e se esconde atrás da Guria;
+- no selo, sai **tremendo**, late meio sem coragem e volta correndo pro meio das crianças;
+- no "Rico pra sempre!" esquece o medo e abana o rabo; no final, quando o cerro brilha, some de vista (só aparece o rabo tremendo atrás do cepo).
+Sons: tremida (chocalho bem baixo), pulo (boing baixo), latido curto no selo.
+
 ## Falas
 
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
-| 1 | Lauro | 0:00 | Bah, tu sabia que tem um cerro no Rio Grande do Sul onde, dizem, mora uma princesa encantada? | "BAH, TU SABIA…?" · fogo estala · Cusco encolhe |
+| 1 | Lauro | 0:00 | Bah, tu sabia que tem um cerro no Rio Grande do Sul onde, dizem, mora uma princesa encantada? | "BAH, TU SABIA…?" · fogo estala · Cusco dá um pulo de susto e se encolhe tremendo |
 | 2 | Piá | 0:06 | Tio… para com isso. É verdade? | Piá abraça os joelhos; a Guria se inclina pra frente, curiosa |
 | 3 | Lauro | 0:09 | É lenda, piá. Das antigas. O Simões Lopes Neto contou ela num livro de 1913. Escuta… | card de livro antigo `LENDAS DO SUL · 1913` |
 | 4 | Lauro | 0:15 | Diz a lenda que uma princesa moura veio de muito longe e foi encantada numa lagartixa: a teiniaguá, com uma pedra vermelha brilhando na cabeça. | quadro sépia: princesa vira lagartixa, a pedra acende em vermelho (virada) |
 | 5 | Guria | 0:25 | Uma lagartixa… princesa? | close na Guria, olhos arregalados |
 | 6 | Lauro | 0:27 | Um sacristão achou ela numa lagoa, prendeu numa guampa e escondeu. Deu vinho pra ela… e a lagartixa virou moça. | quadro: lagoa ao luar, guampa, brilho saindo |
-| 7 | Lauro | 0:35 | Só que descobriram. E o sacristão foi condenado. | fogo baixa, sombra do sacristão na parede, "tum" |
+| 7 | Lauro | 0:35 | Só que descobriram. E o sacristão foi condenado. | fogo baixa, sombra do sacristão na parede, "tum" · Cusco tapa os olhos com a pata |
 | 8 | Piá | 0:39 | E aí? O que aconteceu com ele? | |
-| 9 | Lauro | 0:41 | Isso… só o Cusco sabe. E aí, Cusco? Tu aprova? | Cusco sai do meio das crianças, late, **selo** `#011 · SALAMANCA DO JARAU` |
+| 9 | Lauro | 0:41 | Isso… só o Cusco sabe. E aí, Cusco? Tu aprova? | Cusco sai do meio das crianças **tremendo**, late meio sem coragem e volta correndo, **selo** `#011 · SALAMANCA DO JARAU` |
 | 10 | Lauro | 0:47 | A terra tremeu. E os dois sumiram pra dentro do Cerro do Jarau, lá perto de Quaraí, presos numa caverna encantada: a Salamanca. | tela treme (punch) · quadro: cerro com a caverna brilhando por dentro |
 | 11 | Guria | 0:56 | E alguém já entrou lá? | Guria chega mais perto do fogo; o Piá segura o Cusco |
 | 12 | Lauro | 0:58 | Dizem que o Blau Nunes, um gaúcho pobre, entrou. Passou por sete provas, uma pior que a outra, e não arredou o pé. | **contador de provas** 1 → 7 com ícones (⚔️ 🐆 💀 🔥 🐍…) |
