@@ -8,6 +8,7 @@ import { OldBall, BLUE } from './scenes/Gremio';
 import { RED } from './scenes/Inter';
 import { Guria, GuriaDefs } from './chars/Guria';
 import { RSFlag, VERDE, VERMELHO, AMARELO } from './scenes/Farroupilha';
+import { GuaibaWorld } from './scenes/Inter';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -287,6 +288,47 @@ export const ThumbCaxias: React.FC = () => (
       <Emo e="🍇" x={1200} y={100} s={86} r={12} />
       <Emo e="❄️" x={690} y={600} s={70} r={10} />
       <Neon c={CAXIAS.neon} />
+    </svg>
+  </AbsoluteFill>
+);
+
+/* Capa de Reels do #008 (bah e capaz), simples, no cenário 2D do vídeo */
+export const Reel08: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <GuriaDefs />
+      <CuscoDefs />
+      <defs>
+        <filter id="r8Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+        <linearGradient id="r8T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#FFE45C" /><stop offset="0.9" stopColor="#FF8A00" /></linearGradient>
+      </defs>
+      <GuaibaWorld t={1} flags="rs" />
+      <rect width={RW} height={RH} fill="rgba(0,0,0,.18)" />
+      <g transform="translate(330,1700) scale(0.46)" filter="url(#r8Sh)">
+        <Lauro t={1.0} talk={0.8} expr="delight" arm="wave" shadow={false} />
+      </g>
+      <g transform="translate(790,1705) scale(-0.46,0.46)" filter="url(#r8Sh)">
+        <Guria t={1.2} talk={0.8} expr="shock" arms="shrug" shadow={false} gaze={1} />
+      </g>
+      <g transform="translate(560,1712) scale(0.5)"><CuscoSit t={1} chew={false} tiltHead={-16} /></g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,330)">
+          <rect x={-330} y={-62} width={660} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={48} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(540,640) rotate(-5)" filter="url(#r8Sh)">
+          <text x={0} y={0} fontSize={290} fill="#1A1208" stroke="#1A1208" strokeWidth={40} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-6}>BAH!</text>
+          <text x={0} y={0} fontSize={290} fill="url(#r8T)" stroke="#fff" strokeWidth={10} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-6}>BAH!</text>
+        </g>
+        <g transform="translate(540,800)" filter="url(#r8Sh)">
+          <rect x={-460} y={-62} width={920} height={100} rx={50} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+          <text x={0} y={8} fontSize={50} fill="#1E1B18">UM BAH, MIL SIGNIFICADOS</text>
+        </g>
+      </g>
+      {[['🤩', 110, 470, -12], ['😞', 975, 430, 10], ['😤', 170, 980, 8], ['😂', 910, 990, -10]].map(([e, x, y, r], i) => (
+        <text key={i} x={x as number} y={y as number} fontFamily='"Noto Color Emoji"' fontSize={100} textAnchor="middle" transform={`rotate(${r} ${x} ${y})`} filter="url(#r8Sh)">{e}</text>
+      ))}
     </svg>
   </AbsoluteFill>
 );
