@@ -24,7 +24,7 @@ const talkL = (t: number) => (quem(t) === 'L' ? rms(t) : 0);
 const talkG = (t: number) => (quem(t) === 'G' ? rms(t) : 0);
 const WORDS = words10 as Word[];
 const norm = (x: string) => x.toLowerCase().replace(/[?!.,…"]/g, '');
-const W = (word: string, after = 0) => WORDS.find((x) => x.s >= after && norm(x.w) === norm(word))!.s;
+const W = (word: string, after = 0) => WORDS.find((x) => x.s >= after - 0.3 && norm(x.w) === norm(word))!.s;
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 const jump = (t: number, at: number, dur: number, h: number) => (t > at && t < at + dur ? Math.sin((Math.PI * (t - at)) / dur) * h : 0);
 const pick = <T,>(t: number, list: [number, T][], def: T): T => {
@@ -89,15 +89,15 @@ const SHOTS: Shot[] = [
   LAU(M.licao - 0.1, 0.7, 1.22),
   GUR(F15.s, 0.6, 1.28),
   WIDE(F16.s, 0.6),
-  { at: 88.0, x: 540, y: 1420, z: 1.14, ease: 0.8 },
+  { at: F16.e - 0.3, x: 540, y: 1420, z: 1.14, ease: 0.8 },
 ];
-const PUNCHES = [2.4, SELO]; // trecho de 2024 sem punch
+const PUNCHES = [W('fica', 3), SELO]; // trecho de 2024 sem punch
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = [[0, 'delight'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'smile'], [F6.s, 'talk'], [F7.s, 'delight'], [SELO, 'laugh'], [F8.s, 'stern'], [F9.s, 'sad'], [F11.s, 'stern'], [F13.s, 'sad'], [F14.s, 'talk'], [F15.s, 'smile'], [F16.s, 'talk'], [88.6, 'smile']];
-const LARM: [number, ArmPose][] = [[0, 'wave'], [2.6, 'down'], [F3.s + 0.4, 'pointSide'], [F3.s + 3.0, 'down'], [M.muro, 'pointSide'], [F4.e, 'down'], [M.seis - 0.3, 'pointUp'], [F6.e, 'down'], [F7.s, 'pointDown'], [SELO + 0.6, 'down'], [M.corrente, 'hold'], [F11.e, 'down'], [M.licao, 'pointUp'], [F14.e, 'down'], [F16.s, 'pointSide'], [88.4, 'thumbsUp']];
+const LEXPR: [number, Expr][] = [[0, 'delight'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'smile'], [F6.s, 'talk'], [F7.s, 'delight'], [SELO, 'laugh'], [F8.s, 'stern'], [F9.s, 'sad'], [F11.s, 'stern'], [F13.s, 'sad'], [F14.s, 'talk'], [F15.s, 'smile'], [F16.s, 'talk'], [F16.e, 'smile']];
+const LARM: [number, ArmPose][] = [[0, 'wave'], [2.6, 'down'], [F3.s + 0.4, 'pointSide'], [F3.s + 3.0, 'down'], [M.muro, 'pointSide'], [F4.e, 'down'], [M.seis - 0.3, 'pointUp'], [F6.e, 'down'], [F7.s, 'pointDown'], [SELO + 0.6, 'down'], [M.corrente, 'hold'], [F11.e, 'down'], [M.licao, 'pointUp'], [F14.e, 'down'], [F16.s, 'pointSide'], [F16.e - 0.5, 'thumbsUp']];
 const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [F2.s, 'talk'], [F2.e, 'smile'], [F3.s, 'smile'], [M.guaiba, 'shock'], [F3.e, 'smile'], [F5.s, 'talk'], [F5.e, 'smile'], [SELO, 'laugh'], [F8.s, 'talk'], [F8.e, 'sad'], [F9.s, 'shock'], [F9.e, 'sad'], [F10.s, 'sad'], [F11.s, 'sad'], [F13.s, 'talk'], [F13.e, 'sad'], [F14.s + 2, 'smile'], [F15.s, 'talk'], [F15.e, 'smile']];
-const GARMS: [number, GuriaArms][] = [[0, 'down'], [F2.s, 'hips'], [F2.e, 'down'], [F5.s, 'shrug'], [F5.e, 'down'], [F8.s, 'shrug'], [F8.e, 'down'], [F10.s, 'cross'], [F10.e + 1, 'down'], [F13.s, 'present'], [F13.e, 'down'], [F15.s, 'skirt'], [F15.e, 'down'], [88.4, 'cheer']];
+const GARMS: [number, GuriaArms][] = [[0, 'down'], [F2.s, 'hips'], [F2.e, 'down'], [F5.s, 'shrug'], [F5.e, 'down'], [F8.s, 'shrug'], [F8.e, 'down'], [F10.s, 'cross'], [F10.e + 1, 'down'], [F13.s, 'present'], [F13.e, 'down'], [F15.s, 'skirt'], [F15.e, 'down'], [F16.e - 0.5, 'cheer']];
 
 const Chip: React.FC<{ t: number; a: number; b: number; text: string; kind?: 'bad' | 'good' | 'warn' | 'info'; y?: number }> = ({ t, a, b, text, kind = 'info', y = 300 }) => {
   if (t < a || t > b) return null;
@@ -120,7 +120,7 @@ const SFX: [string, number, number][] = [
   ['chuva', F11.s, 0.18], ['erro', M.rompeu, 0.2], ['agua', M.rompeu + 0.2, 0.2], ['erro', M.bombas, 0.15], ['erro', M.energia, 0.15],
   ['pop', M.manut, 0.18], ['pop', M.projeto, 0.18], ['chuva', M.chuva, 0.15],
   ['ding', M.concreto, 0.2], ['acerto', M.licao, 0.2],
-  ['plim', F16.s + 0.1, 0.25], ['latido_cusco2', 88.7, 0.4],
+  ['plim', F16.s + 0.1, 0.25], ['latido_cusco2', F16.e + 0.3, 0.4],
 ];
 
 export const Video10: React.FC = () => {
@@ -131,14 +131,14 @@ export const Video10: React.FC = () => {
   const chuva = kf(t, [[SOB_A - 0.6, 0], [SOB_A + 0.8, 1], [F14.s, 1], [SOB_B, 0.3], [SOB_B + 1.2, 0]]);
   const lx = lauroX(t), gx = guriaX(t);
   const lHop = jump(t, 0.05, 0.4, 60) + jump(t, SELO, 0.35, 50);
-  const gHop = jump(t, SELO, 0.35, 90) + jump(t, 88.4, 0.4, 90);
+  const gHop = jump(t, SELO, 0.35, 90) + jump(t, F16.e - 0.5, 0.4, 90);
   /* Cusco: sentado no começo, chega correndo no "Tu aprova?", late (selo) e sai; volta no fim. Nada de Cusco no trecho de 2024. */
   const C_IN = F7.s + 0.2, C_STOP = SELO - 0.35, C_OUT = SELO + 1.55;
   const cRun = (t > C_IN && t < C_STOP) || (t > C_OUT && t < C_OUT + 1.5);
   const cStop = t >= C_STOP && t <= C_OUT;
   const cX = t < C_STOP ? kf(t, [[C_IN, -250], [C_STOP, 560]]) : t > C_OUT ? kf(t, [[C_OUT, 560], [C_OUT + 1.5, 1350]]) : 560;
   const cSit = t < F3.s || t > F16.s;
-  const latindo = Math.abs(t - SELO) < 0.4 || Math.abs(t - 88.9) < 0.4;
+  const latindo = Math.abs(t - SELO) < 0.4 || Math.abs(t - F16.e - 0.5) < 0.4;
   const musica = (f: number) => kf(f / FPS, [[SOB_A - 1, 1], [SOB_A, 0.45], [SOB_B, 0.45], [SOB_B + 1.5, 1]]);
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -160,7 +160,7 @@ export const Video10: React.FC = () => {
           )}
           <g transform={`translate(${lx},${GROUND}) scale(${LS})`}>
             <Lauro t={t} talk={talkL(t)} expr={pick(t, LEXPR, 'talk')} arm={pick(t, LARM, 'down')} armWobble={sober(t) ? 0 : Math.sin(t * 3) * 3} walk={lauroWalk(t)} hop={lHop / LS}
-              cuiaRaise={t > 88.4 && t < 90 ? kf(t, [[88.4, 0], [88.8, 1]]) : 0} />
+              cuiaRaise={t > F16.e - 0.5 && t < 90 ? kf(t, [[F16.e - 0.5, 0], [F16.e - 0.1, 1]]) : 0} />
           </g>
           <g transform={`translate(${gx},${GROUND}) scale(${-GS},${GS})`}>
             <Guria t={t} talk={talkG(t)} expr={pick(t, GEXPR, 'smile')} arms={pick(t, GARMS, 'down')} walk={guriaWalk(t)} hop={gHop / GS} gaze={quem(t) === 'L' ? 1 : 0.4}
@@ -171,8 +171,8 @@ export const Video10: React.FC = () => {
       <ChuvaSobria t={t} forca={chuva} />
       <HUD num="#010" cat="🌊 HISTÓRIA · PORTO ALEGRE" />
       <BigText t={t} start={0} end={2.4} lines={['BAH, TU', 'SABIA…?']} y={330} size={120} />
-      <Chip t={t} a={2.5} b={F1.e + 0.2} text="🛡️ UMA CIDADE CONTRA ENCHENTES" />
-      <Chip t={t} a={F2.s + 0.3} b={F2.e + 0.3} text="🤔 E A ENCHENTE DE 2024?" kind="warn" />
+      <Chip t={t} a={W('fica', 3) - 0.1} b={F1.e + 0.3} text="👀 FICA ATÉ O FINAL" />
+      <Chip t={t} a={F2.s + 0.3} b={F2.e + 0.3} text="🤔 A DA ENCHENTE DE 2024?" kind="warn" />
       <Chip t={t} a={F7.s + 0.1} b={SELO - 0.1} text="🐕 TU APROVA, CUSCO?" kind="warn" />
       <Chip t={t} a={F8.s + 0.2} b={F8.e + 0.2} text="🌧️ MAIO DE 2024" kind="bad" />
       <Chip t={t} a={F10.s} b={F10.e + 0.3} text="❓ POR QUE A ÁGUA ENTROU?" />

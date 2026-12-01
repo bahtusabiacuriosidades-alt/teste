@@ -2,7 +2,7 @@
 
 ## Instagram (Reels)
 ```
-Bah, tu sabia que Porto Alegre tem um sistema inteiro feito pra segurar enchente? 🌊
+Bah, tu sabia que Porto Alegre tem uma história sobre as enchentes que pouca gente conhece? 🌊 Fica até o final!
 
 Depois da cheia de 1941 (4,76 m), a cidade ganhou o Muro da Mauá, diques, comportas e casas de bombas, tudo pensado pra aguentar o Guaíba até 6 metros. Em maio de 2024 ele chegou a 5,33 m, abaixo do projeto… e mesmo assim a água entrou. A Guria quis entender por quê, e o Lauro explicou: o sistema é como uma corrente, e se um elo falha, a água passa. 🔗
 

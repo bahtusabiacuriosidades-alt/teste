@@ -8,8 +8,8 @@
 
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
-| 1 | Lauro | 0:00 | Bah, tu sabia que Porto Alegre tem um sistema inteiro feito pra segurar enchente? | "BAH, TU SABIA…?" · Lauro entra caminhando na orla, Guaíba ao fundo |
-| 2 | Guria | 0:05 | Ué, tio… então por que a cidade alagou em 2024? | Guria chega com as mãos na cintura · chip `🤔 E 2024?` |
+| 1 | Lauro | 0:00 | Bah, tu sabia que Porto Alegre tem uma história sobre as enchentes que pouca gente conhece? Fica até o final do vídeo pra saber! (gancho pedido pelo usuário) | "BAH, TU SABIA…?" · Lauro entra caminhando na orla, Guaíba ao fundo |
+| 2 | Guria | 0:07 | Ué, tio… que história? A da enchente de 2024? | Guria chega com as mãos na cintura · chip `🤔 E 2024?` |
 | 3 | Lauro | 0:09 | Pergunta boa, guria. Tudo começou em 1941: o Guaíba subiu quatro metros e setenta e seis, e boa parte do Centro ficou debaixo d'água. | quadro: Centro antigo alagado (ilustração 2D, sem foto) · chip `🌊 ENCHENTE DE 1941` |
 | 4 | Lauro | 0:17 | Aí, nos anos setenta, construíram o Muro da Mauá, com mais de dois quilômetros e meio, e junto vieram diques, comportas e casas de bombas. | **métrica 1:** régua de km que cresce até `2,6 km` (fonte: Wikipédia/Muro da Mauá) · peças do sistema aparecendo uma a uma |
 | 5 | Guria | 0:27 | E aguentava quanto? | Guria olhando o muro de baixo pra cima |
@@ -31,7 +31,7 @@ Duração estimada: 1:25 a 1:30 (se passar, acelero até 1,15 como no #006).
 
 **CURTO · LAURO**
 ```
-[excited] Bah, tu sabia que Porto Alegre tem um sistema inteiro feito pra segurar enchente?
+[excited] Bah, tu sabia que Porto Alegre tem uma história sobre as enchentes que pouca gente conhece? [mysterious] Fica até o final do vídeo pra saber!
 
 [thoughtful] Pergunta boa, guria. Tudo começou em 1941: o Guaíba subiu quatro metros e setenta e seis, e boa parte do Centro ficou debaixo d'água.
 
@@ -54,7 +54,7 @@ Aí, nos anos setenta, construíram o Muro da Mauá, com mais de dois quilômetr
 
 **CURTO · GURIA**
 ```
-[curious] Ué, tio… então por que a cidade alagou em 2024?
+[curious] Ué, tio… que história? A da enchente de 2024?
 
 [curious] E aguentava quanto?
 
