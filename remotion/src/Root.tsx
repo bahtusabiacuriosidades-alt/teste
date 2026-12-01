@@ -31,6 +31,23 @@ import { Video11, DURATION_11 } from './Video11';
 import { Video12, DURATION_12 } from './Video12';
 import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, CW, CH } from './Causos01';
 
+import { ComChamada, duracaoChamada, ChamadaDados } from './Chamada';
+import ch07 from './data/chamadas/v07.json';
+import ch08 from './data/chamadas/v08.json';
+import ch09 from './data/chamadas/v09.json';
+import ch10 from './data/chamadas/v10.json';
+import ch11 from './data/chamadas/v11.json';
+import ch12 from './data/chamadas/v12.json';
+/* chamada pra seguir depois do gancho: [id, componente, duração base, t0 (entre a 1ª e a 2ª fala), dados, música, cusco] */
+const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean][] = [
+  ['Video07S', Video07, DURATION_07, 3.64, ch07 as ChamadaDados, 'audio/v07_musica.mp3', true],
+  ['Video08S', Video08, DURATION_08, 4.84, ch08 as ChamadaDados, 'audio/v08_musica.mp3', true],
+  ['Video092DS', Video09_2D, DURATION_09_2D, 3.16, ch09 as ChamadaDados, 'audio/v09_musica.mp3', true],
+  ['Video10S', Video10, DURATION_10, 6.53, ch10 as ChamadaDados, 'audio/v10_musica.mp3', true],
+  ['Video11S', Video11, DURATION_11, 5.235, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
+  ['Video12S', Video12, DURATION_12, 5.52, ch12 as ChamadaDados, 'audio/v12_musica.mp3', true],
+];
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Still id="Causos01-capa3d" component={Capa3D} width={CW} height={CH} />
@@ -58,6 +75,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video10" component={Video10} durationInFrames={Math.round(DURATION_10 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
+    {CHAMADAS.map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_${id.slice(5, 7) === '09' ? 'v09' : 'v' + id.slice(5, 7)}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
     <Still id="FundoDeserto" component={FundoDeserto} width={1080} height={1920} />
     <Still id="FundoCoxilha" component={FundoCoxilha} width={1080} height={1920} />
     <Composition id="Teste3D" component={Teste3D} durationInFrames={Math.round(DURATION_T3D * FPS)} fps={FPS} width={1080} height={1920} />
