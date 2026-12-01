@@ -30,6 +30,15 @@ Tem até artigo científico sobre o "capaz" gaúcho: Cavalcante e Simioni, Revis
 #Bah #Gauchês #Shorts
 ```
 
+## Facebook (Reels)
+```
+Bah, tu sabia? 🗣️ Pro gaúcho, a mesma palavra muda tudo dependendo do jeito de falar: Baaaah! é "que incrível", Bah… é "que pena" e Bah! é "para com isso". E o "bem capaz!" é o nosso "nem pensar" 😂
+
+Comenta o nome da tua cidade: a mais curtida vira o próximo vídeo! 👇
+
+#Bah #Capaz #Gauchês #RioGrandeDoSul #BahTuSabia
+```
+
 ## Primeiro comentário (fixar)
 ```
 🏆 VOTAÇÃO ABERTA: comenta o nome da tua cidade e curte as que tu quer ver! A cidade mais curtida vai ser um próximo vídeo do Bah, tu sabia? 👇
