@@ -63,7 +63,7 @@ export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: numb
 };
 
 /* moldura sépia de livro antigo, com cantos queimados */
-const Sepia: React.FC<{ children: React.ReactNode; escuro?: boolean }> = ({ children, escuro }) => (
+export const Sepia: React.FC<{ children: React.ReactNode; escuro?: boolean }> = ({ children, escuro }) => (
   <StageFrame fill={escuro ? '#2B1E14' : SEPIA}>
     {children}
     <rect x={-500} y={-500} width={1000} height={1000} fill="none" stroke="rgba(60,30,10,.45)" strokeWidth={70} />
