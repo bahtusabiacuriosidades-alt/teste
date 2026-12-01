@@ -1,11 +1,11 @@
-# Roteiro · #011 · A Salamanca do Jarau (Domingo de Causo, com o Piá)
+# Roteiro · #011 · A Salamanca do Jarau (Domingo de Causo, com a turma toda)
 
 **Formato:** curto, vertical 1080×1920, cerca de 1:25 · 2D (personagens SVG) · **série nova "Domingo de Causo"** (lendas gaúchas com suspense).
-**Personagens:** Lauro (narra) e o **Piá** (revezamento: #010 Guria → #011 Piá). Cusco com medo, escondido atrás do Piá.
+**Personagens:** **os 4 juntos** (pedido do usuário: no Domingo de Causo aparecem todos): Lauro narra, **Piá** (medroso, mas metido) e **Guria** (curiosa e esperta) ouvem, e o Cusco fica encolhido entre os dois. Não conta no revezamento.
 **Tom:** causo de galpão: mistério leve, nada assustador demais pras crianças. Sempre "dizem" / "conta a lenda", nunca como fato.
 
 ## Clima e cenário
-- **Cenário novo `NoiteGalpao`:** noite, céu estrelado, lua cheia, silhueta do Cerro do Jarau ao fundo, galpão com luz fraca, **fogo de chão** estalando (faíscas subindo). O Lauro sentado num cepo, cuia na mão direita; o Piá sentado no chão; o Cusco encolhido atrás do Piá.
+- **Cenário novo `NoiteGalpao`:** noite, céu estrelado, lua cheia, silhueta do Cerro do Jarau ao fundo, galpão com luz fraca, **fogo de chão** estalando (faíscas subindo). O Lauro sentado num cepo, cuia na mão direita; o Piá e a Guria sentados no chão do outro lado do fogo; o Cusco encolhido entre os dois.
 - **Quadros da lenda:** ilustrações em **sépia escuro**, como páginas de livro antigo, com borda queimada.
 - **Luz:** o fogo ilumina os rostos de baixo (laranja tremendo); nos sustos, o fogo dá um "puf" e cresce.
 - **Câmera:** aproximação lenta no Lauro nas partes de suspense, corte rápido no susto. Punch só no "a terra tremeu" e no selo.
@@ -17,19 +17,20 @@
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
 | 1 | Lauro | 0:00 | Bah, tu sabia que tem um cerro no Rio Grande do Sul onde, dizem, mora uma princesa encantada? | "BAH, TU SABIA…?" · fogo estala · Cusco encolhe |
-| 2 | Piá | 0:06 | Tio… para com isso. É verdade? | Piá abraça os joelhos |
+| 2 | Piá | 0:06 | Tio… para com isso. É verdade? | Piá abraça os joelhos; a Guria se inclina pra frente, curiosa |
 | 3 | Lauro | 0:09 | É lenda, piá. Das antigas. O Simões Lopes Neto contou ela num livro de 1913. Escuta… | card de livro antigo `LENDAS DO SUL · 1913` |
 | 4 | Lauro | 0:15 | Diz a lenda que uma princesa moura veio de muito longe e foi encantada numa lagartixa: a teiniaguá, com uma pedra vermelha brilhando na cabeça. | quadro sépia: princesa vira lagartixa, a pedra acende em vermelho (virada) |
-| 5 | Piá | 0:25 | Uma lagartixa… princesa? | close no Piá, olhos arregalados |
+| 5 | Guria | 0:25 | Uma lagartixa… princesa? | close na Guria, olhos arregalados |
 | 6 | Lauro | 0:27 | Um sacristão achou ela numa lagoa, prendeu numa guampa e escondeu. Deu vinho pra ela… e a lagartixa virou moça. | quadro: lagoa ao luar, guampa, brilho saindo |
 | 7 | Lauro | 0:35 | Só que descobriram. E o sacristão foi condenado. | fogo baixa, sombra do sacristão na parede, "tum" |
 | 8 | Piá | 0:39 | E aí? O que aconteceu com ele? | |
-| 9 | Lauro | 0:41 | Isso… só o Cusco sabe. E aí, Cusco? Tu aprova? | Cusco sai de trás do Piá, late, **selo** `#011 · SALAMANCA DO JARAU` |
+| 9 | Lauro | 0:41 | Isso… só o Cusco sabe. E aí, Cusco? Tu aprova? | Cusco sai do meio das crianças, late, **selo** `#011 · SALAMANCA DO JARAU` |
 | 10 | Lauro | 0:47 | A terra tremeu. E os dois sumiram pra dentro do Cerro do Jarau, lá perto de Quaraí, presos numa caverna encantada: a Salamanca. | tela treme (punch) · quadro: cerro com a caverna brilhando por dentro |
-| 11 | Piá | 0:56 | E alguém já entrou lá? | |
+| 11 | Guria | 0:56 | E alguém já entrou lá? | Guria chega mais perto do fogo; o Piá segura o Cusco |
 | 12 | Lauro | 0:58 | Dizem que o Blau Nunes, um gaúcho pobre, entrou. Passou por sete provas, uma pior que a outra, e não arredou o pé. | **contador de provas** 1 → 7 com ícones (⚔️ 🐆 💀 🔥 🐍…) |
 | 13 | Lauro | 1:06 | No fim, ofereceram riqueza e poder. Ele recusou. Levou só uma moeda de ouro que nunca acabava. | moeda girando, brilho dourado |
 | 14 | Piá | 1:12 | Bah! Rico pra sempre! | Piá pula, Cusco abana o rabo |
+| 14b | Guria | 1:13 | Ih, piá… em lenda nunca é tão fácil. | Guria cruza os braços, sorriso de quem sabe |
 | 15 | Lauro | 1:14 | Que nada. A moeda só trouxe azar. Ele devolveu… e o encanto se quebrou: o sacristão e a princesa ficaram livres. | moeda volta pro cerro, clarão, duas silhuetas saindo |
 | 16 | Lauro | 1:22 | E dizem que, em noite de lua, o Cerro do Jarau ainda brilha… Comenta a tua cidade: a mais curtida vai ser o próximo vídeo! | cerro brilha ao fundo, fogo diminui · card `COMENTA 👇 A TUA CIDADE` |
 
@@ -66,13 +67,18 @@ Duração estimada: 1:25 a 1:35 (se passar de 1:30, acelero até 1,15 como no #0
 ```
 [nervous] Tio… para com isso. É verdade?
 
-[whispers] Uma lagartixa… princesa?
-
 [nervous] E aí? O que aconteceu com ele?
+
+[excited] Bah! Rico pra sempre!
+```
+
+**CURTO · GURIA**
+```
+[whispers] Uma lagartixa… princesa?
 
 [curious] E alguém já entrou lá?
 
-[excited] Bah! Rico pra sempre!
+[smug] Ih, piá… em lenda nunca é tão fácil.
 ```
 
 ## Fontes
