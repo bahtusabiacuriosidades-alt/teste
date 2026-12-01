@@ -450,17 +450,17 @@ const QuadroB: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean
 const N1: React.FC = () => (
   <Quadro ep="c02" n={1}>
     <Selo02 />
-    <Balao id="n1a" cx={225} cy={345} rx={190} ry={96} tip={[440, 505]} size={30}>Domingo vocês vão levar de três!</Balao>
-    <Balao id="n1b" cx={880} cy={330} rx={150} ry={80} tip={[615, 500]} size={36}>Quer apostar?</Balao>
+    <Balao id="n1a" cx={185} cy={318} rx={170} ry={86} tip={[295, 430]} size={28}>Domingo vocês vão levar de três!</Balao>
+    <Balao id="n1b" cx={890} cy={300} rx={150} ry={80} tip={[700, 470]} size={36}>Quer apostar?</Balao>
   </Quadro>
 );
 const N2: React.FC = () => {
   const o = topo(2);
   return (
     <QuadroB n={2}>
-      <Balao id="n2a" cx={275} cy={140} rx={245} ry={96} tip={[330, o + 355]} size={29}>Quem perder varre o galpão uma semana inteira!</Balao>
-      <Balao id="n2b" cx={800} cy={125} rx={220} ry={82} tip={[715, o + 205]} size={26}>Olha a palavra empenhada, hein…</Balao>
-      <Balao id="n2c" cx={965} cy={o + 120} rx={98} ry={58} tip={[850, o + 375]} size={32} grito>Fechado!</Balao>
+      <Balao id="n2a" cx={275} cy={140} rx={245} ry={96} tip={[320, 450]} size={29}>Quem perder varre o galpão uma semana inteira!</Balao>
+      <Balao id="n2b" cx={800} cy={125} rx={220} ry={82} tip={[735, 322]} size={26}>Olha a palavra empenhada, hein…</Balao>
+      <Balao id="n2c" cx={965} cy={o + 105} rx={98} ry={58} tip={[885, 470]} size={32} grito>Fechado!</Balao>
       <Caption x={40} y={1205} w={430} size={21}>Os primos apostaram a faxina do galpão.</Caption>
     </QuadroB>
   );
@@ -469,8 +469,8 @@ const N3: React.FC = () => {
   const o = topo(3);
   return (
     <QuadroB n={3}>
-      <Balao id="n3" cx={560} cy={160} rx={330} ry={112} tip={[70, o + 470]} size={52} grito>Gooooool do Inter!</Balao>
-      <Caption x={40} y={1215} w={600} size={21}>Domingo, no Gre-Nal… o Inter fez o gol e o Tavinho vibrou!</Caption>
+      <Balao id="n3" cx={420} cy={160} rx={340} ry={112} tip={[70, o + 30]} size={52} grito>Gooooool do Inter!</Balao>
+      <Caption x={40} y={1215} w={600} size={21}>Domingo, no Gre-Nal… o rádio anunciou o gol do Inter e o Tavinho vibrou!</Caption>
     </QuadroB>
   );
 };
@@ -478,7 +478,7 @@ const N4: React.FC = () => {
   const o = topo(4);
   return (
     <QuadroB n={4}>
-      <Balao id="n4" cx={330} cy={175} rx={270} ry={100} tip={[240, o + 262]} size={34}>Não valeu! O juiz era colorado!</Balao>
+      <Balao id="n4" cx={330} cy={175} rx={270} ry={100} tip={[230, 470]} size={34}>Não valeu! O juiz era colorado!</Balao>
       <Caption x={640} y={60} w={400} size={21}>Pra não pagar a aposta, o Piá tentou sair de fininho…</Caption>
       <Caption x={40} y={1215} w={480} size={22} bg={GELO}>Mas o Cusco não deixou ele fugir!</Caption>
     </QuadroB>
@@ -489,7 +489,7 @@ const N5: React.FC = () => {
   return (
     <QuadroB n={5}>
       <Balao id="n5a" cx={235} cy={165} rx={200} ry={88} tip={[258, o + 105]} size={32}>Aposta é aposta, guri!</Balao>
-      <Balao id="n5b" cx={760} cy={175} rx={300} ry={135} tip={[905, o + 150]} size={25}>Gaúcho de palavra não <span style={{ color: TERRA }}>refuga</span>, piá. Ganhar é bom… mas saber perder é pra quem é grande.</Balao>
+      <Balao id="n5b" cx={760} cy={175} rx={300} ry={135} tip={[875, 350]} size={25}>Gaúcho de palavra não <span style={{ color: TERRA }}>refuga</span>, piá. Ganhar é bom… mas saber perder é pra quem é grande.</Balao>
     </QuadroB>
   );
 };
@@ -497,8 +497,8 @@ const N6: React.FC = () => {
   const o = topo(6);
   return (
     <QuadroB n={6}>
-      <Balao id="n6a" cx={820} cy={170} rx={240} ry={122} tip={[655, o + 335]} size={25}>Bora, que no próximo Gre-Nal quem ganha é tu!</Balao>
-      <Balao id="n6b" cx={385} cy={160} rx={175} ry={80} tip={[480, o + 335]} size={30}>Vou cobrar, hein!</Balao>
+      <Balao id="n6a" cx={820} cy={170} rx={240} ry={122} tip={[655, 600]} size={25}>Bora, que no próximo Gre-Nal quem ganha é tu!</Balao>
+      <Balao id="n6b" cx={385} cy={160} rx={175} ry={80} tip={[470, 608]} size={30}>Vou cobrar, hein!</Balao>
       <Sfx text="ATCHIM!" x={720} y={o + 790} size={82} rot={-8} fill={GELO} />
     </QuadroB>
   );
