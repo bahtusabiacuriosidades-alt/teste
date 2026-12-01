@@ -33,7 +33,7 @@ Sons: tremida (chocalho bem baixo), pulo (boing baixo), latido curto no selo.
 | 6 | Lauro | 0:27 | Um sacristão achou ela numa lagoa, prendeu numa guampa e escondeu. Deu vinho pra ela… e a lagartixa virou moça. | quadro: lagoa ao luar, guampa, brilho saindo |
 | 7 | Lauro | 0:35 | Só que descobriram. E o sacristão foi condenado. | fogo baixa, sombra do sacristão na parede, "tum" · Cusco tapa os olhos com a pata |
 | 8 | Piá | 0:39 | E aí? O que aconteceu com ele? | |
-| 9 | Lauro | 0:41 | Isso… só o Cusco sabe. E aí, Cusco? Tu aprova? | Cusco sai do meio das crianças **tremendo**, late meio sem coragem e volta correndo, **selo** `#011 · SALAMANCA DO JARAU` |
+| 9 | Lauro | 0:41 | Aí é que a história fica feia… (o selo foi pro final, pedido do usuário) | Cusco sai do meio das crianças **tremendo**, late meio sem coragem e volta correndo, **selo** `#011 · SALAMANCA DO JARAU` |
 | 10 | Lauro | 0:47 | A terra tremeu. E os dois sumiram pra dentro do Cerro do Jarau, lá perto de Quaraí, presos numa caverna encantada: a Salamanca. | tela treme (punch) · quadro: cerro com a caverna brilhando por dentro |
 | 11 | Guria | 0:56 | E alguém já entrou lá? | Guria chega mais perto do fogo; o Piá segura o Cusco |
 | 12 | Lauro | 0:58 | Dizem que o Blau Nunes, um gaúcho pobre, entrou. Passou por sete provas, uma pior que a outra, e não arredou o pé. | **contador de provas** 1 → 7 com ícones (⚔️ 🐆 💀 🔥 🐍…) |
@@ -41,7 +41,8 @@ Sons: tremida (chocalho bem baixo), pulo (boing baixo), latido curto no selo.
 | 14 | Piá | 1:12 | Bah! Rico pra sempre! | Piá pula, Cusco abana o rabo |
 | 14b | Guria | 1:13 | Ih, piá… em lenda nunca é tão fácil. | Guria cruza os braços, sorriso de quem sabe |
 | 15 | Lauro | 1:14 | Que nada. A moeda só trouxe azar. Ele devolveu… e o encanto se quebrou: o sacristão e a princesa ficaram livres. | moeda volta pro cerro, clarão, duas silhuetas saindo |
-| 16 | Lauro | 1:22 | E dizem que, em noite de lua, o Cerro do Jarau ainda brilha… Comenta a tua cidade: a mais curtida vai ser o próximo vídeo! | cerro brilha ao fundo, fogo diminui · card `COMENTA 👇 A TUA CIDADE` |
+| 17 | Lauro | 1:16 | E dizem que, em noite de lua, o Cerro do Jarau ainda brilha… E aí, Cusco? Tu aprova a história? | cerro brilha · o Cusco sai tremendo, late sem coragem e o **selo** carimba (câmera pertinho dele) |
+| 18 | Lauro | 1:25 | Comenta aí: qual lenda tu quer ouvir no próximo Domingo de Causo? | card `COMENTA 👇 QUAL LENDA TU QUER NO PRÓXIMO DOMINGO DE CAUSO?` |
 
 Duração estimada: 1:25 a 1:35 (se passar de 1:30, acelero até 1,15 como no #010).
 

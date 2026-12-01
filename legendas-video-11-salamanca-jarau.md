@@ -11,14 +11,14 @@ O Piá e a Guria não piscaram… e o Cusco passou o causo inteiro tremendo 😅
 
 É lenda! Contada por João Simões Lopes Neto no livro "Lendas do Sul" (1913). 📖
 
-🏆 Comenta o nome da TUA cidade: a mais curtida vai ser o próximo vídeo! 👇
+🔥 Comenta qual lenda tu quer ouvir no próximo Domingo de Causo! 👇
 
 #DomingoDeCauso #SalamancaDoJarau #Teiniaguá #LendasGaúchas #SimõesLopesNeto #Quaraí #RioGrandeDoSul #BahTuSabia
 ```
 
 ## TikTok
 ```
-🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco não aguentou 😅 Comenta a tua cidade: a mais curtida é o próximo vídeo! #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
+🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Comenta qual lenda tu quer no próximo Domingo de Causo! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
 ```
 
 ## YouTube Shorts
@@ -37,15 +37,16 @@ Domingo de Causo: o Lauro conta a lenda da Salamanca do Jarau, a teiniaguá, o s
 ```
 🔥 Domingo de Causo! Bah, tu sabia que, dizem, uma princesa encantada mora dentro do Cerro do Jarau, lá perto de Quaraí? O Lauro contou a lenda na beira do fogo, e o Cusco morreu de medo 😅
 
-É lenda, registrada por João Simões Lopes Neto em "Lendas do Sul" (1913). Comenta a tua cidade: a mais curtida vira o próximo vídeo! 👇
+É lenda, registrada por João Simões Lopes Neto em "Lendas do Sul" (1913). Comenta qual lenda tu quer ouvir no próximo domingo! 👇
 
 #LendasGaúchas #SalamancaDoJarau #RioGrandeDoSul #BahTuSabia
 ```
 
 ## Primeiro comentário (fixar)
 ```
-🏆 VOTAÇÃO ABERTA: comenta o nome da tua cidade e curte as que tu quer ver! A cidade mais curtida vai ser um próximo vídeo do Bah, tu sabia? 👇
-🔥 E qual lenda o Lauro conta no próximo Domingo de Causo? M'Boitatá? Negrinho do Pastoreio? Comenta aí!
+🔥 QUAL É O PRÓXIMO CAUSO? Comenta a lenda que tu quer ouvir no próximo Domingo de Causo e curte as que tu quer ver! 👇
+🐍 M'Boitatá · 🐎 Negrinho do Pastoreio · 🌕 Lobisomem · ou outra que tua vó contava!
+(O Cusco já tá tremendo só de pensar 🐕😅)
 ```
 
 ## Tags do YouTube

@@ -33,12 +33,13 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
   return v;
 };
 
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17] = Array.from({ length: 17 }).map((_, i) => Fa(i + 1));
-const SELO = F9.e + 0.35;
+const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18] = Array.from({ length: 18 }).map((_, i) => Fa(i + 1));
+/* selo só no final: o Cusco aprova a história, com medo (pedido do usuário) */
+const SELO = F17.e + 0.35;
 const M = {
   lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), lagartixa: W('lagartixa', F4.s), pedra: W('pedra', F4.s), guampa: W('guampa', F6.s), moca: W('moça', F6.s),
-  condenado: W('condenado', F7.s), cusco2: W('Cusco', W('aí', F9.s) + 0.1), tremeu: W('tremeu', F10.s), cerro: W('Cerro', F10.s), salamanca: W('Salamanca', F10.s),
-  sete: W('sete', F12.s), moeda: W('moeda', F13.s), devolveu: W('devolveu', F16.s), livres: W('livres', F16.s), brilha: W('brilha', F17.s), comenta: W('Comenta', F17.s),
+  condenado: W('condenado', F7.s), cusco2: W('Cusco', F17.s), tremeu: W('tremeu', F10.s), cerro: W('Cerro', F10.s), salamanca: W('Salamanca', F10.s),
+  sete: W('sete', F12.s), moeda: W('moeda', F13.s), devolveu: W('devolveu', F16.s), livres: W('livres', F16.s), brilha: W('brilha', F17.s), comenta: W('Comenta', F18.s),
 };
 const PUF = 0.6; // estalo do fogo no começo
 
@@ -75,8 +76,7 @@ const SHOTS: Shot[] = [
   CARD(F6.s, 0.5),
   CARD(F7.s, 1.4),
   KIDS(F8.s, 0.35, 1.36),
-  LAU(F9.s, 0.6, 1.4),
-  WIDE(M.cusco2 - 0.3, 0.5), // o Cusco sai com medo e carimba
+  LAU(F9.s, 0.6, 1.45),
   CARD(M.cerro - 0.7, 0.5),
   KIDS(F11.s, 0.35, 1.36),
   CARD(M.sete - 0.6, 0.5),
@@ -85,18 +85,18 @@ const SHOTS: Shot[] = [
   KIDS(F15.s, 0.5, 1.4),
   CARD(F16.s + 0.4, 0.5),
   WIDE(F17.s, 1.2),
-  LAU(M.brilha - 1.5, 1.5, 1.2),
-  WIDE(M.comenta, 0.6),
+  { at: M.cusco2 - 0.2, x: 560, y: 1480, z: 1.32, ease: 0.6 }, // pertinho do Cusco tremendo no selo
+  WIDE(F18.s, 0.6),
 ];
 const PUNCHES = [PUF, M.tremeu, SELO];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = [[0, 'squint'], [F1.e, 'smile'], [F3.s, 'talk'], [F4.s, 'squint'], [F5.s, 'smile'], [F6.s, 'talk'], [F7.s, 'stern'], [F8.s, 'squint'], [M.cusco2 - 0.6, 'delight'], [SELO, 'laugh'], [F10.s, 'stern'], [F11.s, 'smile'], [F12.s, 'talk'], [F14.s, 'smile'], [F16.s, 'laugh'], [F16.s + 1.4, 'talk'], [F17.s, 'squint'], [M.comenta, 'talk'], [F17.e, 'wink']];
-const LARM: [number, ArmPose][] = [[0, 'down'], [M.simoes - 0.2, 'pointUp'], [F3.e, 'down'], [F4.s + 0.3, 'pointSide'], [F4.e, 'down'], [F7.s, 'wag'], [F7.e, 'down'], [M.cusco2 - 0.2, 'pointDown'], [SELO + 0.6, 'down'], [M.cerro, 'pointUp'], [F10.e, 'down'], [F12.s, 'pointSide'], [F12.e, 'down'], [F16.s, 'wag'], [F16.s + 1.4, 'down'], [M.brilha - 0.6, 'pointUp'], [M.comenta, 'pointSide'], [F17.e, 'thumbsUp']];
-const PEXPR: [number, PiaExpr][] = [[0, 'shock'], [F2.s, 'talk'], [F2.e, 'pout'], [F4.s, 'shock'], [F6.s, 'smile'], [F7.s, 'shock'], [F8.s, 'talk'], [F8.e, 'shock'], [SELO, 'laugh'], [F10.s, 'shock'], [F12.s, 'shock'], [F13.s, 'smile'], [F14.s, 'laugh'], [F15.s, 'pout'], [F16.s, 'smile'], [F17.s, 'shock'], [F17.e, 'laugh']];
-const PARMS: [number, PiaArms][] = [[0, 'cross'], [F2.s, 'shrug'], [F2.e, 'cross'], [F13.e, 'down'], [F14.s, 'cheer'], [F14.e + 0.2, 'down'], [F15.s, 'cross'], [F16.e, 'down'], [F17.e, 'cheer']];
-const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [PUF, 'shock'], [F2.s, 'smile'], [F5.s, 'talk'], [F5.e, 'shock'], [F6.s, 'smile'], [F7.s, 'shock'], [F9.s, 'smile'], [SELO, 'laugh'], [F10.s, 'shock'], [F11.s, 'talk'], [F11.e, 'smile'], [F15.s, 'smug'], [F15.e, 'smile'], [F17.s, 'shock'], [F17.e, 'laugh']];
-const GARMS: [number, GuriaArms][] = [[0, 'down'], [F5.s, 'present'], [F5.e, 'down'], [F11.s, 'count'], [F11.e, 'down'], [F15.s, 'cross'], [F15.e, 'down'], [F17.e, 'cheer']];
+const LEXPR: [number, Expr][] = [[0, 'squint'], [F1.e, 'smile'], [F3.s, 'talk'], [F4.s, 'squint'], [F5.s, 'smile'], [F6.s, 'talk'], [F7.s, 'stern'], [F8.s, 'squint'], [F9.s, 'squint'], [F10.s, 'stern'], [F11.s, 'smile'], [F12.s, 'talk'], [F14.s, 'smile'], [F16.s, 'laugh'], [F16.s + 1.4, 'talk'], [F17.s, 'squint'], [M.cusco2 - 0.6, 'delight'], [SELO, 'laugh'], [F18.s, 'talk'], [F18.e, 'wink']];
+const LARM: [number, ArmPose][] = [[0, 'down'], [M.simoes - 0.2, 'pointUp'], [F3.e, 'down'], [F4.s + 0.3, 'pointSide'], [F4.e, 'down'], [F7.s, 'wag'], [F7.e, 'down'], [M.cerro, 'pointUp'], [F10.e, 'down'], [F12.s, 'pointSide'], [F12.e, 'down'], [F16.s, 'wag'], [F16.s + 1.4, 'down'], [M.brilha - 0.6, 'pointUp'], [M.cusco2 - 0.2, 'pointDown'], [SELO + 0.6, 'down'], [M.comenta, 'pointSide'], [F18.e, 'thumbsUp']];
+const PEXPR: [number, PiaExpr][] = [[0, 'shock'], [F2.s, 'talk'], [F2.e, 'pout'], [F4.s, 'shock'], [F6.s, 'smile'], [F7.s, 'shock'], [F8.s, 'talk'], [F8.e, 'shock'], [F10.s, 'shock'], [F12.s, 'shock'], [F13.s, 'smile'], [F14.s, 'laugh'], [F15.s, 'pout'], [F16.s, 'smile'], [F17.s, 'shock'], [SELO, 'laugh'], [F18.e, 'laugh']];
+const PARMS: [number, PiaArms][] = [[0, 'cross'], [F2.s, 'shrug'], [F2.e, 'cross'], [F13.e, 'down'], [F14.s, 'cheer'], [F14.e + 0.2, 'down'], [F15.s, 'cross'], [F16.e, 'down'], [F18.e, 'cheer']];
+const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [PUF, 'shock'], [F2.s, 'smile'], [F5.s, 'talk'], [F5.e, 'shock'], [F6.s, 'smile'], [F7.s, 'shock'], [F10.s, 'shock'], [F11.s, 'talk'], [F11.e, 'smile'], [F15.s, 'smug'], [F15.e, 'smile'], [F17.s, 'shock'], [SELO, 'laugh'], [F18.e, 'laugh']];
+const GARMS: [number, GuriaArms][] = [[0, 'down'], [F5.s, 'present'], [F5.e, 'down'], [F11.s, 'count'], [F11.e, 'down'], [F15.s, 'cross'], [F15.e, 'down'], [F18.e, 'cheer']];
 
 const Chip: React.FC<{ t: number; a: number; b: number; text: string; kind?: 'bad' | 'good' | 'warn' | 'info'; y?: number }> = ({ t, a, b, text, kind = 'info', y = 300 }) => {
   if (t < a || t > b) return null;
@@ -112,12 +112,13 @@ const SFX: [string, number, number][] = [
   ['fogo_puf', PUF, 0.45], ['ganido', PUF + 0.15, 0.25], ['boing', PUF + 0.05, 0.12],
   ['whoosh', M.simoes - 0.45, 0.15], ['plim', M.pedra, 0.25], ['agua', M.guampa - 0.3, 0.15], ['sino', M.moca, 0.18],
   ['boom', M.condenado, 0.35], ['ganido', M.condenado + 0.3, 0.2],
-  ['patinhas', M.cusco2, 0.3], ['latido_cusco2', SELO - 0.2, 0.55], ['carimbo', SELO, 0.5], ['patinhas', SELO + 1.3, 0.25],
   ['fogo_puf', M.tremeu, 0.5], ['boom', M.tremeu, 0.45], ['ganido', M.tremeu + 0.3, 0.25], ['boing', M.tremeu + 0.1, 0.12],
   ['riser', M.salamanca - 0.9, 0.15], ['boom', M.salamanca, 0.25],
   ...Array.from({ length: 7 }).map((_, i) => ['pop', M.sete - 0.1 + i * (2.6 / 7), 0.14] as [string, number, number]),
   ['sino', M.moeda + 0.2, 0.2], ['boing', F14.s, 0.18], ['whoosh', M.devolveu, 0.2], ['acerto', M.livres - 0.3, 0.25],
-  ['riser', M.brilha - 0.8, 0.12], ['ganido', M.brilha + 0.4, 0.22], ['patinhas', M.brilha + 0.3, 0.25], ['plim', M.comenta, 0.22],
+  ['riser', M.brilha - 0.8, 0.12],
+  // final: o Cusco aprova a história, morrendo de medo
+  ['patinhas', M.cusco2, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['ganido', SELO + 0.6, 0.25], ['patinhas', SELO + 1.3, 0.25], ['plim', M.comenta, 0.22],
 ];
 
 export const Video11: React.FC = () => {
@@ -128,19 +129,19 @@ export const Video11: React.FC = () => {
   const fogo = 1 + 0.9 * Math.max(clamp(1 - Math.abs(t - PUF - 0.15) / 0.5), clamp(1 - Math.abs(t - M.tremeu - 0.15) / 0.7)) - 0.35 * clamp((t - M.condenado) / 0.3) * clamp((F8.e - t) / 0.4);
   const cerroBrilho = Math.max(clamp((t - M.salamanca) / 0.8) * clamp((F10.e + 0.5 - t) / 0.5), clamp((t - M.brilha + 0.3) / 1.0)) * (0.7 + 0.3 * Math.sin(t * 4));
   const startle = (at: number, h: number) => jump(t, at, 0.35, h);
-  const pHop = startle(PUF, 50) + startle(M.tremeu, 50) + jump(t, F14.s, 0.4, 100) + jump(t, F17.e, 0.4, 90);
-  const gHop = startle(PUF + 0.05, 40) + startle(M.tremeu + 0.05, 40) + jump(t, F17.e + 0.1, 0.4, 90);
+  const pHop = startle(PUF, 50) + startle(M.tremeu, 50) + jump(t, F14.s, 0.4, 100) + jump(t, F18.e, 0.4, 90);
+  const gHop = startle(PUF + 0.05, 40) + startle(M.tremeu + 0.05, 40) + jump(t, F18.e + 0.1, 0.4, 90);
   /* Cusco com medo: treme o tempo todo, tapa os olhos no suspense, pula nos sustos, se esconde atrás da Guria, sai tremendo pro selo */
   const C_GO = M.cusco2 + 0.2, C_STOP = C_GO + 0.8, C_BACK = SELO + 1.2, C_HOME = C_BACK + 0.8;
-  const C_FUGA = M.brilha + 0.3;
+  const C_FUGA = 1e9;
   const hide = t > M.tremeu && t < F11.e + 0.4;
   const homeX = hide ? kf(t, [[M.tremeu, CX], [M.tremeu + 0.4, 985]]) : t > F11.e + 0.4 && t < F11.e + 1.0 ? kf(t, [[F11.e + 0.4, 985], [F11.e + 1.0, CX]]) : CX;
   const cRun = (t > C_GO && t < C_STOP) || (t > C_BACK && t < C_HOME) || (t > C_FUGA && t < C_FUGA + 1.6) || (t > F11.e + 0.4 && t < F11.e + 1.0) || (t > M.tremeu && t < M.tremeu + 0.4);
   const cX = t > C_FUGA ? kf(t, [[C_FUGA, CX], [C_FUGA + 1.6, 1400]]) : t >= C_GO && t <= C_HOME ? kf(t, [[C_GO, CX], [C_STOP, 560], [C_BACK, 560], [C_HOME, CX]]) : homeX;
   const cDir = (t > C_GO && t < C_STOP) || (t > F11.e + 0.4 && t < F11.e + 1.0) ? -1 : 1;
   const feliz = t > F14.s && t < F15.e;
-  const tremor = feliz || (t > C_STOP && t < SELO + 0.1) ? 0 : Math.sin(t * 55) * 3.5;
-  const olhos = (t > F7.s && t < F8.e) || (t > M.tremeu + 0.4 && t < M.tremeu + 2.5) || (t > M.brilha - 0.6 && t < C_FUGA);
+  const tremor = feliz ? 0 : Math.sin(t * 55) * (t > C_STOP && t < C_BACK ? 5 : 3.5); // no selo treme mais ainda
+  const olhos = (t > F7.s && t < F8.e) || (t > M.tremeu + 0.4 && t < M.tremeu + 2.5) || (t > M.brilha - 0.6 && t < C_GO) || (t > SELO + 0.5 && t < C_BACK);
   const cHop = startle(PUF, 70) + startle(M.tremeu, 80) + (Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : 0) + (feliz ? Math.abs(Math.sin(t * 9)) * 14 : 0);
   const cShow = t < C_FUGA + 1.6;
   const lightCx = FOGO_X;
@@ -188,20 +189,20 @@ export const Video11: React.FC = () => {
       <HUD num="#011" cat="🔥 DOMINGO DE CAUSO" />
       <BigText t={t} start={0} end={2.6} lines={['BAH, TU', 'SABIA…?']} y={330} size={120} />
       <Chip t={t} a={M.lenda - 0.1} b={M.simoes - 0.4} text="📖 É LENDA!" kind="warn" />
-      <Chip t={t} a={M.cusco2 - 0.1} b={SELO - 0.1} text="🐕 TU APROVA, CUSCO?" kind="warn" />
+      <Chip t={t} a={M.cusco2 - 0.1} b={SELO - 0.1} text="🐕 TU APROVA A HISTÓRIA, CUSCO?" kind="warn" />
       <Chip t={t} a={F14.s} b={F15.e} text="🪙 RICO PRA SEMPRE?" kind="warn" />
-      <Chip t={t} a={M.brilha - 0.4} b={M.comenta - 0.1} text="🌕 DIZEM QUE AINDA BRILHA…" />
+      <Chip t={t} a={M.brilha - 0.4} b={M.cusco2 - 0.2} text="🌕 DIZEM QUE AINDA BRILHA…" />
       {t >= M.comenta + 0.2 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', transform: `scale(${pop(t, M.comenta + 0.2, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 76 }}>COMENTA 👇</div>
-            <div style={{ fontSize: 64, color: MUST }}>A TUA CIDADE</div>
-            <div style={{ fontSize: 34, marginTop: 10, opacity: 0.9 }}>A MAIS CURTIDA É O PRÓXIMO VÍDEO</div>
+            <div style={{ fontSize: 58, color: MUST }}>QUAL LENDA TU QUER</div>
+            <div style={{ fontSize: 40, marginTop: 10, opacity: 0.95 }}>NO PRÓXIMO DOMINGO DE CAUSO? 🔥</div>
           </div>
         </div>
       )}
       <SeloCusco t={t} at={SELO} num="#011" tema="SALAMANCA DO JARAU" cy={860} />
-      <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F10.s - 0.05)} words={WORDS} y={1545} />
+      <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F18.s - 0.05)} words={WORDS} y={1545} />
       {t > DURATION_11 - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - (DURATION_11 - 0.6)) / 0.6)})` }} />}
       <Audio src={staticFile('audio/v11_voz.mp3')} />
       <Audio src={staticFile('audio/v11_musica.mp3')} volume={0.7} />
