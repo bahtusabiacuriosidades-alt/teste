@@ -11,14 +11,14 @@ O Piá e a Guria não piscaram… e o Cusco passou o causo inteiro tremendo 😅
 
 É lenda! Contada por João Simões Lopes Neto no livro "Lendas do Sul" (1913). 📖
 
-🔥 Comenta qual lenda tu quer ouvir no próximo Domingo de Causo! 👇
+🔥 Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota nos stories! 👆
 
 #DomingoDeCauso #SalamancaDoJarau #Teiniaguá #LendasGaúchas #SimõesLopesNeto #Quaraí #RioGrandeDoSul #BahTuSabia
 ```
 
 ## TikTok
 ```
-🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Comenta qual lenda tu quer no próximo Domingo de Causo! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
+🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota nos stories! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
 ```
 
 ## YouTube Shorts
@@ -37,17 +37,20 @@ Domingo de Causo: o Lauro conta a lenda da Salamanca do Jarau, a teiniaguá, o s
 ```
 🔥 Domingo de Causo! Bah, tu sabia que, dizem, uma princesa encantada mora dentro do Cerro do Jarau, lá perto de Quaraí? O Lauro contou a lenda na beira do fogo, e o Cusco morreu de medo 😅
 
-É lenda, registrada por João Simões Lopes Neto em "Lendas do Sul" (1913). Comenta qual lenda tu quer ouvir no próximo domingo! 👇
+É lenda, registrada por João Simões Lopes Neto em "Lendas do Sul" (1913). Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota nos stories! 👆
 
 #LendasGaúchas #SalamancaDoJarau #RioGrandeDoSul #BahTuSabia
 ```
 
 ## Primeiro comentário (fixar)
 ```
-🔥 QUAL É O PRÓXIMO CAUSO? Comenta a lenda que tu quer ouvir no próximo Domingo de Causo e curte as que tu quer ver! 👇
-🐍 M'Boitatá · 🐎 Negrinho do Pastoreio · 🌕 Lobisomem · ou outra que tua vó contava!
-(O Cusco já tá tremendo só de pensar 🐕😅)
+🔥 PRÓXIMO DOMINGO DE CAUSO: qual lenda o Lauro conta?
+🐍 M'Boitatá · 🐎 Negrinho do Pastoreio · ✨ Mãe do Ouro
+Vota na enquete dos stories ou comenta aqui! (O Cusco já tá tremendo 🐕😅)
 ```
+
+## Enquete dos stories
+Pergunta: `Qual o próximo causo? 🔥` · Opções: `🐍 M'Boitatá` · `🐎 Negrinho do Pastoreio` · `✨ Mãe do Ouro`
 
 ## Tags do YouTube
 ```

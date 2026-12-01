@@ -42,7 +42,7 @@ Sons: tremida (chocalho bem baixo), pulo (boing baixo), latido curto no selo.
 | 14b | Guria | 1:13 | Ih, piá… em lenda nunca é tão fácil. | Guria cruza os braços, sorriso de quem sabe |
 | 15 | Lauro | 1:14 | Que nada. A moeda só trouxe azar. Ele devolveu… e o encanto se quebrou: o sacristão e a princesa ficaram livres. | moeda volta pro cerro, clarão, duas silhuetas saindo |
 | 17 | Lauro | 1:16 | E dizem que, em noite de lua, o Cerro do Jarau ainda brilha… E aí, Cusco? Tu aprova a história? | cerro brilha · o Cusco sai tremendo, late sem coragem e o **selo** carimba (câmera pertinho dele) |
-| 18 | Lauro | 1:25 | Comenta aí: qual lenda tu quer ouvir no próximo Domingo de Causo? | card `COMENTA 👇 QUAL LENDA TU QUER NO PRÓXIMO DOMINGO DE CAUSO?` |
+| 18 | Lauro | 1:23 | Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota lá nos stories! | card `🔥 PRÓXIMO CAUSO?` com as 3 opções e `VOTA NOS STORIES 👆` (enquete no Instagram) |
 
 Duração estimada: 1:25 a 1:35 (se passar de 1:30, acelero até 1,15 como no #010).
 

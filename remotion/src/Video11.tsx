@@ -39,7 +39,7 @@ const SELO = F17.e + 0.35;
 const M = {
   lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), lagartixa: W('lagartixa', F4.s), pedra: W('pedra', F4.s), guampa: W('guampa', F6.s), moca: W('moça', F6.s),
   condenado: W('condenado', F7.s), cusco2: W('Cusco', F17.s), tremeu: W('tremeu', F10.s), cerro: W('Cerro', F10.s), salamanca: W('Salamanca', F10.s),
-  sete: W('sete', F12.s), moeda: W('moeda', F13.s), devolveu: W('devolveu', F16.s), livres: W('livres', F16.s), brilha: W('brilha', F17.s), comenta: W('Comenta', F18.s),
+  sete: W('sete', F12.s), moeda: W('moeda', F13.s), devolveu: W('devolveu', F16.s), livres: W('livres', F16.s), brilha: W('brilha', F17.s), comenta: W('Próximo', F18.s),
 };
 const GLOSS_HITS = glossHits(WORDS, ['bah']);
 const PUF = 0.6; // estalo do fogo no começo
@@ -196,9 +196,11 @@ export const Video11: React.FC = () => {
       {t >= M.comenta + 0.2 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', transform: `scale(${pop(t, M.comenta + 0.2, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
-            <div style={{ fontSize: 76 }}>COMENTA 👇</div>
-            <div style={{ fontSize: 58, color: MUST }}>QUAL LENDA TU QUER</div>
-            <div style={{ fontSize: 40, marginTop: 10, opacity: 0.95 }}>NO PRÓXIMO DOMINGO DE CAUSO? 🔥</div>
+            <div style={{ fontSize: 50, color: MUST }}>🔥 PRÓXIMO CAUSO?</div>
+            <div style={{ fontSize: 50, marginTop: 6 }}>🐍 M'BOITATÁ</div>
+            <div style={{ fontSize: 50 }}>🐎 NEGRINHO DO PASTOREIO</div>
+            <div style={{ fontSize: 50 }}>✨ MÃE DO OURO</div>
+            <div style={{ fontSize: 36, marginTop: 10, color: MUST }}>VOTA NOS STORIES 👆</div>
           </div>
         </div>
       )}
