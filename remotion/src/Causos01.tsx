@@ -518,17 +518,7 @@ const N7: React.FC = () => (
     <div style={{ position: 'absolute', left: 0, right: 0, top: 390, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 30, color: GELO }}>
       (refugar = voltar atrás, como cavalo que empaca)
     </div>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 520, height: 520 }}>
-      <svg width={CW} height={520} viewBox="0 0 1080 520">
-        <g transform="translate(540,260) rotate(-6) scale(0.8)">
-          <rect x={-250} y={-230} width={500} height={460} rx={8} fill="#FFF6E2" stroke={INK} strokeWidth={8} />
-          <rect x={-215} y={-195} width={430} height={300} fill="#CDE6F2" stroke={INK} strokeWidth={5} />
-          <circle cx={0} cy={-45} r={120} fill="none" stroke="#B0302A" strokeWidth={10} opacity={0.85} />
-          <text x={0} y={10} textAnchor="middle" fontFamily={EMOJI} fontSize={190}>🐕</text>
-          <text x={0} y={175} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill={INK}>CARIMBADO PELO CUSCO</text>
-        </g>
-      </svg>
-    </div>
+    <SeloCusco t={0} at={0} num="#02" tema="CAUSOS DO LAURO" size={420} cx={540} cy={760} still />
     <div style={{ position: 'absolute', left: 70, right: 70, top: 1080, textAlign: 'center' }}>
       <div style={{ display: 'inline-block', background: GELO, border: `7px solid ${MUST}`, borderRadius: 30, padding: '18px 30px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 38, color: INK, lineHeight: 1.2 }}>
         Tu é gremista ou colorado?<br />COMENTA <span style={{ fontFamily: EMOJI }}>👇</span> <span style={{ fontSize: 28 }}>(com respeito, tchê!)</span>

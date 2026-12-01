@@ -1,4 +1,5 @@
 import React from 'react';
+import { Img, staticFile } from 'remotion';
 import { MUST, WORDS, isGaucho, pop, easeOut, clamp, Word } from '../lib';
 import { CuscoSit } from '../chars/Others';
 
@@ -105,60 +106,33 @@ export const Captions: React.FC<{ t: number; hidden: boolean; y?: number; words?
  * `at` = segundo do carimbo (junto com o latido). Fica ~1,5 s e sai girando.
  * Precisa de <CuscoDefs /> em algum <svg> da página (os gradientes são globais).
  */
-export const SeloCusco: React.FC<{ t: number; at: number; num: string; tema: string; size?: number; cx?: number; cy?: number; dur?: number }> = ({ t, at, num, tema, size = 620, cx = 540, cy = 900, dur = 1.5 }) => {
-  const lt = t - at;
+export const SeloCusco: React.FC<{ t: number; at: number; num: string; tema: string; size?: number; cx?: number; cy?: number; dur?: number; still?: boolean }> = ({ t, at, num, tema, size = 620, cx = 540, cy = 900, dur = 1.5, still = false }) => {
+  /* versão bonita (dez/2026, pedido do usuário): o selo ilustrado do Cusco da HQ #01 (public/img/selo_cusco.png,
+     com a patinha carimbada) + carimbo redondo vermelho com o número/tema + faixa "CARIMBADO PELO CUSCO" */
+  const lt = still ? 0.8 : t - at;
   if (lt < 0 || lt > dur + 0.45) return null;
   const inK = easeOut(lt / 0.16);
-  const outK = clamp((lt - dur) / 0.45);
+  const outK = still ? 0 : clamp((lt - dur) / 0.45);
   const s = (2.0 - 1.0 * inK) * (1 - outK * 0.9);
-  const rot = -7 + outK * 260;
+  const rot = (still ? -4 : -7) + outK * 260;
   const op = Math.min(inK * 1.2, 1) * (1 - outK);
   const postmark = clamp((lt - 0.18) / 0.06);
-  const n = 18; // dentes por lado
-  const W = 500, H = 600, r = 13;
-  let teeth = '';
-  for (let i = 0; i <= n; i++) {
-    teeth += `M${(i * W) / n},0 m-${r},0 a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 -${2 * r},0 `;
-    teeth += `M${(i * W) / n},${H} m-${r},0 a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 -${2 * r},0 `;
-  }
-  for (let i = 0; i <= Math.round((n * H) / W); i++) {
-    const y = (i * H) / Math.round((n * H) / W);
-    teeth += `M0,${y} m-${r},0 a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 -${2 * r},0 `;
-    teeth += `M${W},${y} m-${r},0 a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 -${2 * r},0 `;
-  }
   const ring = `${'BAH, TU SABIA? · ' + num + ' · ' + tema + ' · '}`;
+  const W = size, H = size * 1.18;
   return (
-    <div style={{ position: 'absolute', left: cx - size / 2, top: cy - size * 0.6, width: size, height: size * 1.2, transform: `rotate(${rot}deg) scale(${s})`, opacity: op, filter: 'drop-shadow(0 18px 30px rgba(0,0,0,.45))' }}>
-      <svg viewBox="-40 -40 580 680" width={size} height={size * 1.2}>
-        <defs>
-          <mask id="seloTeeth">
-            <rect x={-40} y={-40} width={580} height={680} fill="#fff" />
-            <path d={teeth} fill="#000" />
-          </mask>
-          <path id="seloRing" d="M370,250 m-125,0 a125,125 0 1,1 250,0 a125,125 0 1,1 -250,0" />
-        </defs>
-        <g mask="url(#seloTeeth)">
-          <rect x={-14} y={-14} width={W + 28} height={H + 28} fill="#FBF3DF" />
+    <div style={{ position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H, transform: `rotate(${rot}deg) scale(${s})`, opacity: op, filter: 'drop-shadow(0 18px 30px rgba(0,0,0,.5))' }}>
+      <Img src={staticFile('img/selo_cusco.png')} style={{ position: 'absolute', left: 0, top: 0, width: W, height: W * (606 / 596) }} />
+      <svg viewBox="0 0 600 708" width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>
+        <defs><path id="seloRing2" d="M455,150 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0" /></defs>
+        <g opacity={postmark * 0.9} transform="rotate(-14 455 150)">
+          <circle cx={455} cy={150} r={132} fill="rgba(255,250,240,.18)" stroke="#9E1F1F" strokeWidth={9} />
+          <circle cx={455} cy={150} r={88} fill="none" stroke="#9E1F1F" strokeWidth={5} />
+          <text fontFamily="Montserrat" fontWeight={900} fontSize={23} fill="#9E1F1F" letterSpacing={1}><textPath href="#seloRing2">{ring}</textPath></text>
+          <text x={455} y={166} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#9E1F1F">{num}</text>
         </g>
-        <rect x={26} y={26} width={W - 52} height={H - 52} fill="#E9D6B0" stroke="#B07A4A" strokeWidth={6} />
-        <rect x={40} y={40} width={W - 80} height={H - 210} fill="#BFD8E8" />
-        <path d={`M40,${H - 260} Q250,${H - 300} ${W - 40},${H - 260} L${W - 40},${H - 170} L40,${H - 170} Z`} fill="#7A9A4A" />
-        <g transform={`translate(250,${H - 190}) scale(0.95)`}>
-          <CuscoSit t={t} chew={false} tiltHead={10 + Math.sin(t * 6) * 6} />
-        </g>
-        <text x={250} y={H - 110} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#3A2410">🐕 CARIMBADO</text>
-        <text x={250} y={H - 62} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#3A2410">PELO CUSCO</text>
-                {/* carimbo redondo de correio, torto, tinta vermelho-escura */}
-        <g opacity={postmark * 0.85} transform="rotate(-14 370 250)">
-          <circle cx={370} cy={250} r={150} fill="none" stroke="#8E1B1B" strokeWidth={10} />
-          <circle cx={370} cy={250} r={100} fill="none" stroke="#8E1B1B" strokeWidth={5} />
-          <text fontFamily="Montserrat" fontWeight={900} fontSize={27} fill="#8E1B1B" letterSpacing={1}>
-            <textPath href="#seloRing">{ring}</textPath>
-          </text>
-          <text x={370} y={265} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#8E1B1B">{num}</text>
-          {[0, 1, 2, 3].map((k) => (
-            <path key={k} d={`M520,${185 + k * 34} q30,-16 60,0 t60,0 t60,0`} stroke="#8E1B1B" strokeWidth={8} fill="none" />
-          ))}
+        <g transform="translate(290,655) rotate(-3)">
+          <rect x={-262} y={-40} width={524} height={78} rx={14} fill="#D9A021" stroke="#1E1B18" strokeWidth={6} />
+          <text x={0} y={12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={31} fill="#1E1B18">🐕 CARIMBADO PELO CUSCO</text>
         </g>
       </svg>
     </div>
