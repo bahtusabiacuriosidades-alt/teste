@@ -1,14 +1,14 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import './fonts';
-import { FPS, MUST, kf, clamp, pop, makeVoice, Word } from './lib';
+import { FPS, MUST, kf, clamp, pop, makeVoice, Word, glossHits } from './lib';
 import { Lauro, LauroDefs, Expr, ArmPose } from './chars/Lauro';
 import { Pia, PiaDefs, PiaExpr, PiaArms } from './chars/Pia';
 import { Guria, GuriaDefs, GuriaExpr, GuriaArms } from './chars/Guria';
 import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
 import { NoiteCauso, StageLivro, StageTeiniagua, StageGuampa, StageCondenado, StageCerro, MetricProvas, StageMoeda } from './scenes/Causo';
 import { Cam, Shot } from './camera';
-import { HUD, BigText, Captions, SeloCusco } from './ui/Overlays';
+import { HUD, BigText, Captions, SeloCusco, Glossario } from './ui/Overlays';
 import rms11 from './data/v11/rms.json';
 import words11 from './data/v11/words.json';
 import falas11 from './data/v11/falas.json';
@@ -41,6 +41,7 @@ const M = {
   condenado: W('condenado', F7.s), cusco2: W('Cusco', F17.s), tremeu: W('tremeu', F10.s), cerro: W('Cerro', F10.s), salamanca: W('Salamanca', F10.s),
   sete: W('sete', F12.s), moeda: W('moeda', F13.s), devolveu: W('devolveu', F16.s), livres: W('livres', F16.s), brilha: W('brilha', F17.s), comenta: W('Comenta', F18.s),
 };
+const GLOSS_HITS = glossHits(WORDS, ['bah']);
 const PUF = 0.6; // estalo do fogo no começo
 
 const GROUND = 1868;
@@ -203,6 +204,7 @@ export const Video11: React.FC = () => {
       )}
       <SeloCusco t={t} at={SELO} num="#011" tema="SALAMANCA DO JARAU" cy={860} />
       <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F18.s - 0.05)} words={WORDS} y={1545} />
+      <Glossario t={t} hits={GLOSS_HITS} hidden={t > SELO - 0.2 && t < SELO + 1.9} />
       {t > DURATION_11 - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - (DURATION_11 - 0.6)) / 0.6)})` }} />}
       <Audio src={staticFile('audio/v11_voz.mp3')} />
       <Audio src={staticFile('audio/v11_musica.mp3')} volume={0.7} />

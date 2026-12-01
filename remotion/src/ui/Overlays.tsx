@@ -164,3 +164,19 @@ export const SeloCusco: React.FC<{ t: number; at: number; num: string; tema: str
     </div>
   );
 };
+
+/* Popup simples ao lado da legenda explicando palavra gaúcha (ou de lenda), na primeira vez que aparece. */
+export const Glossario: React.FC<{ t: number; hits: { at: number; k: string; v: string }[]; y?: number; dur?: number; hidden?: boolean }> = ({ t, hits, y = 1400, dur = 2.3, hidden = false }) => {
+  if (hidden) return null;
+  const h = [...hits].reverse().find((x) => t >= x.at && t < x.at + dur);
+  if (!h) return null;
+  const out = clamp((h.at + dur - t) / 0.2);
+  return (
+    <div style={{ position: 'absolute', right: 36, top: y, opacity: out, transform: `scale(${pop(t, h.at, 0.2)}) rotate(2deg)`, transformOrigin: 'right center' }}>
+      <div style={{ background: 'rgba(255,248,232,.96)', borderRadius: 22, padding: '10px 18px', border: `4px solid ${MUST}`, boxShadow: '0 8px 20px rgba(0,0,0,.4)', fontFamily: 'Montserrat, "Noto Color Emoji", sans-serif', maxWidth: 460, textAlign: 'right' }}>
+        <div style={{ fontWeight: 900, fontSize: 30, color: '#B07A00' }}>💬 {h.k.toUpperCase()}</div>
+        <div style={{ fontWeight: 800, fontSize: 30, color: '#1E1B18', lineHeight: 1.1 }}>= {h.v}</div>
+      </div>
+    </div>
+  );
+};

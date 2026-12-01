@@ -52,3 +52,35 @@ export const GAUCHO = new Set([
 export const makeVoice = (r: number[]) => (t: number) => r[Math.floor(t * FPS)] ?? 0;
 
 export const isGaucho = (w: string) => GAUCHO.has(w.toLowerCase().replace(/[?!.,"]/g, ''));
+
+/* Glossário rápido: palavra gaúcha (ou de lenda) → explicação curta para o popup ao lado da legenda.
+   Chaves em minúsculas, sem pontuação; expressões com várias palavras separadas por espaço. */
+export const GLOSS: Record<string, string> = {
+  'piá': 'guri, menino', 'guri': 'menino', 'guria': 'menina', 'tchê': 'amigo, parceiro', 'tri': 'muito, demais',
+  'guampa': 'chifre usado como copo', 'cerro': 'morro', 'coxilha': 'campo com morrinhos', 'galpão': 'rancho do campo',
+  'cusco': 'cachorro vira-lata', 'cuia': 'copo do chimarrão', 'chimarrão': 'mate amargo', 'bergamota': 'tangerina, mexerica',
+  'cacetinho': 'pão francês', 'cacetinhos': 'pães franceses', 'sinaleira': 'semáforo', 'pechada': 'batida de carro',
+  'causo': 'história contada', 'prenda': 'moça gaúcha', 'bombacha': 'calça larga do gaúcho', 'pago': 'terra natal',
+  'peleia': 'briga', 'lagartear': 'tomar sol', 'bagual': 'cavalo xucro; sujeito bom', 'guaiaca': 'cinto largo do gaúcho',
+  'teiniaguá': 'lagartixa encantada da lenda', 'salamanca': 'caverna encantada da lenda', 'moura': 'árabe da antiga Espanha',
+  'arredou o pé': 'desistiu, saiu do lugar', 'capaz': 'pode ser / nem pensar', 'bem capaz': 'nem pensar!',
+};
+const gnorm = (x: string) => x.toLowerCase().replace(/[?!.,…"“”:;]/g, '');
+/* primeira ocorrência de cada termo do glossário nas palavras do vídeo */
+export const glossHits = (words: Word[], skip: string[] = []): { at: number; k: string; v: string }[] => {
+  const seen = new Set<string>(skip);
+  const out: { at: number; k: string; v: string }[] = [];
+  const keys = Object.keys(GLOSS).sort((a, b) => b.split(' ').length - a.split(' ').length);
+  for (let i = 0; i < words.length; i++) {
+    for (const k of keys) {
+      if (seen.has(k)) continue;
+      const parts = k.split(' ');
+      if (parts.every((p, j) => words[i + j] && gnorm(words[i + j].w) === p)) {
+        seen.add(k);
+        out.push({ at: words[i].s, k: parts.map((_, j) => words[i + j].w.replace(/[?!.,…"“”:;]/g, '')).join(' '), v: GLOSS[k] });
+        break;
+      }
+    }
+  }
+  return out;
+};
