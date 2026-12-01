@@ -429,3 +429,111 @@ const E4: React.FC = () => (
   </Quadro>
 );
 export const SLIDES_E2 = [E1, E2, E3, E4];
+
+/* ======================= #02 versão bonita (imagens novas do Grok, dez/2026) =======================
+ * q1 cobre o slide inteiro; q2..q6 vieram com uma faixa lisa no alto (recortada): a arte fica embaixo,
+ * na largura toda, e os balões ficam no papel de cima. Altura da arte = 1080 × h/1264. */
+const ALT: Record<number, number> = { 2: 1303, 3: 1216, 4: 1210, 5: 1212, 6: 1187 };
+const topo = (n: number) => CH - Math.round((CW * ALT[n]) / 1264);
+const QuadroB: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean }> = ({ n, children, swipe = true }) => (
+  <AbsoluteFill style={{ backgroundColor: GELO }}>
+    <Paper />
+    <Img src={staticFile(`img/hq/c02/q${n}.jpg`)} style={{ position: 'absolute', left: 0, top: topo(n), width: CW, height: CH - topo(n), objectFit: 'cover' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: topo(n) - 5, height: 10, background: INK }} />
+    <div style={{ position: 'absolute', left: 24, top: 20, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 20, color: INK, opacity: 0.7 }}>
+      <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #02 · {n}/7
+    </div>
+    {children}
+    {swipe && <Swipe />}
+  </AbsoluteFill>
+);
+const N1: React.FC = () => (
+  <Quadro ep="c02" n={1}>
+    <Selo02 />
+    <Balao id="n1a" cx={225} cy={345} rx={190} ry={96} tip={[440, 505]} size={30}>Domingo vocês vão levar de três!</Balao>
+    <Balao id="n1b" cx={880} cy={330} rx={150} ry={80} tip={[615, 500]} size={36}>Quer apostar?</Balao>
+  </Quadro>
+);
+const N2: React.FC = () => {
+  const o = topo(2);
+  return (
+    <QuadroB n={2}>
+      <Balao id="n2a" cx={275} cy={140} rx={245} ry={96} tip={[330, o + 355]} size={29}>Quem perder varre o galpão uma semana inteira!</Balao>
+      <Balao id="n2b" cx={800} cy={125} rx={220} ry={82} tip={[715, o + 205]} size={26}>Olha a palavra empenhada, hein…</Balao>
+      <Balao id="n2c" cx={965} cy={o + 120} rx={98} ry={58} tip={[850, o + 375]} size={32} grito>Fechado!</Balao>
+      <Caption x={40} y={1205} w={430} size={21}>Os primos apostaram a faxina do galpão.</Caption>
+    </QuadroB>
+  );
+};
+const N3: React.FC = () => {
+  const o = topo(3);
+  return (
+    <QuadroB n={3}>
+      <Balao id="n3" cx={560} cy={160} rx={330} ry={112} tip={[70, o + 470]} size={52} grito>Gooooool do Inter!</Balao>
+      <Caption x={40} y={1215} w={600} size={21}>Domingo, no Gre-Nal… o Inter fez o gol e o Tavinho vibrou!</Caption>
+    </QuadroB>
+  );
+};
+const N4: React.FC = () => {
+  const o = topo(4);
+  return (
+    <QuadroB n={4}>
+      <Balao id="n4" cx={330} cy={175} rx={270} ry={100} tip={[240, o + 262]} size={34}>Não valeu! O juiz era colorado!</Balao>
+      <Caption x={640} y={60} w={400} size={21}>Pra não pagar a aposta, o Piá tentou sair de fininho…</Caption>
+      <Caption x={40} y={1215} w={480} size={22} bg={GELO}>Mas o Cusco não deixou ele fugir!</Caption>
+    </QuadroB>
+  );
+};
+const N5: React.FC = () => {
+  const o = topo(5);
+  return (
+    <QuadroB n={5}>
+      <Balao id="n5a" cx={235} cy={165} rx={200} ry={88} tip={[258, o + 105]} size={32}>Aposta é aposta, guri!</Balao>
+      <Balao id="n5b" cx={760} cy={175} rx={300} ry={135} tip={[905, o + 150]} size={25}>Gaúcho de palavra não <span style={{ color: TERRA }}>refuga</span>, piá. Ganhar é bom… mas saber perder é pra quem é grande.</Balao>
+    </QuadroB>
+  );
+};
+const N6: React.FC = () => {
+  const o = topo(6);
+  return (
+    <QuadroB n={6}>
+      <Balao id="n6a" cx={820} cy={170} rx={240} ry={122} tip={[655, o + 335]} size={25}>Bora, que no próximo Gre-Nal quem ganha é tu!</Balao>
+      <Balao id="n6b" cx={385} cy={160} rx={175} ry={80} tip={[480, o + 335]} size={30}>Vou cobrar, hein!</Balao>
+      <Sfx text="ATCHIM!" x={720} y={o + 790} size={82} rot={-8} fill={GELO} />
+    </QuadroB>
+  );
+};
+/* quadro 7: a lição, sobre a arte do quadro 1 escurecida */
+const N7: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: INK }}>
+    <Img src={staticFile('img/hq/c02/q1.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.38) saturate(0.8) blur(2px)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '6px 18px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 26, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+        <span style={{ fontFamily: EMOJI }}>🧉</span> A LIÇÃO DO CAUSO · 7/7
+      </div>
+    </div>
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 190, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 64, lineHeight: 1.02, color: GELO, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill', textShadow: `8px 10px 0 ${INK}`, transform: 'rotate(-2deg)' }}>
+      “PALAVRA DE GAÚCHO<br />NÃO SE <span style={{ color: MUST }}>REFUGA</span>.”
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 390, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 30, color: GELO }}>
+      (refugar = voltar atrás, como cavalo que empaca)
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 520, height: 520 }}>
+      <svg width={CW} height={520} viewBox="0 0 1080 520">
+        <g transform="translate(540,260) rotate(-6) scale(0.8)">
+          <rect x={-250} y={-230} width={500} height={460} rx={8} fill="#FFF6E2" stroke={INK} strokeWidth={8} />
+          <rect x={-215} y={-195} width={430} height={300} fill="#CDE6F2" stroke={INK} strokeWidth={5} />
+          <circle cx={0} cy={-45} r={120} fill="none" stroke="#B0302A" strokeWidth={10} opacity={0.85} />
+          <text x={0} y={10} textAnchor="middle" fontFamily={EMOJI} fontSize={190}>🐕</text>
+          <text x={0} y={175} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill={INK}>CARIMBADO PELO CUSCO</text>
+        </g>
+      </svg>
+    </div>
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 1080, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: GELO, border: `7px solid ${MUST}`, borderRadius: 30, padding: '18px 30px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 38, color: INK, lineHeight: 1.2 }}>
+        Tu é gremista ou colorado?<br />COMENTA <span style={{ fontFamily: EMOJI }}>👇</span> <span style={{ fontSize: 28 }}>(com respeito, tchê!)</span>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+export const SLIDES_E2B = [N1, N2, N3, N4, N5, N6, N7];
