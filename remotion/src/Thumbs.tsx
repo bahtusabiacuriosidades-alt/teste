@@ -332,3 +332,57 @@ export const Reel08: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+/* Capa de Reels do #010 (Porto Alegre e as enchentes): tom sóbrio, sem emoji de riso */
+export const Reel10: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <GuriaDefs />
+      <defs>
+        <filter id="r10Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+        <linearGradient id="r10T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#FFFFFF" /><stop offset="0.9" stopColor="#9FD0FF" /></linearGradient>
+      </defs>
+      <GuaibaWorld t={1} flags="rs" />
+      <rect width={RW} height={RH} fill="rgba(14,22,38,.45)" />
+      {Array.from({ length: 70 }).map((_, i) => {
+        const x = (i * 157.3) % RW, y = (i * 263.7) % RH;
+        return <line key={i} x1={x} y1={y} x2={x - 12} y2={y + 46} stroke="#C9D6E6" strokeWidth={3} strokeLinecap="round" opacity={0.35} />;
+      })}
+      {/* régua do Guaíba */}
+      <g transform="translate(975,1660)" filter="url(#r10Sh)" fontFamily="Montserrat" fontWeight={900}>
+        <rect x={-50} y={-420} width={100} height={420} fill="#fff" stroke="#1E1B18" strokeWidth={6} />
+        <rect x={-44} y={-5.33 * 60} width={88} height={5.33 * 60 - 4} fill="#2F5F8C" />
+        <line x1={-80} y1={-360} x2={70} y2={-360} stroke="#2E7D32" strokeWidth={10} />
+        <text x={-90} y={-350} textAnchor="end" fontSize={34} fill="#fff" stroke="#0B0B12" strokeWidth={8} paintOrder="stroke">6 m</text>
+        <line x1={-80} y1={-5.33 * 60} x2={70} y2={-5.33 * 60} stroke="#C62828" strokeWidth={8} />
+        <text x={-90} y={-5.33 * 60 + 12} textAnchor="end" fontSize={34} fill="#fff" stroke="#0B0B12" strokeWidth={8} paintOrder="stroke">5,33</text>
+      </g>
+      <g transform="translate(300,1710) scale(0.4)" filter="url(#r10Sh)">
+        <Lauro t={1.0} talk={0.5} expr="stern" arm="down" shadow={false} />
+      </g>
+      <g transform="translate(640,1712) scale(-0.42,0.42)" filter="url(#r10Sh)">
+        <Guria t={1.2} talk={0.6} expr="shock" arms="down" shadow={false} gaze={1} />
+      </g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,330)">
+          <rect x={-330} y={-62} width={660} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={48} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(540,470)" filter="url(#r10Sh)">
+          <text x={0} y={0} fontSize={92} fill="#fff" stroke="#0B0B12" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">🌊 PORTO ALEGRE</text>
+        </g>
+        <g transform="translate(540,630) rotate(-3)" filter="url(#r10Sh)">
+          <text x={0} y={0} fontSize={135} fill="#0B0B12" stroke="#0B0B12" strokeWidth={34} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>POR QUE</text>
+          <text x={0} y={0} fontSize={135} fill="url(#r10T)" stroke="#fff" strokeWidth={6} paintOrder="stroke" letterSpacing={-4}>POR QUE</text>
+          <text x={0} y={135} fontSize={135} fill="#0B0B12" stroke="#0B0B12" strokeWidth={34} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>ALAGOU?</text>
+          <text x={0} y={135} fontSize={135} fill="url(#r10T)" stroke="#fff" strokeWidth={6} paintOrder="stroke" letterSpacing={-4}>ALAGOU?</text>
+        </g>
+        <g transform="translate(540,890)" filter="url(#r10Sh)">
+          <rect x={-330} y={-58} width={660} height={96} rx={48} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+          <text x={0} y={10} fontSize={46} fill="#1E1B18">O QUE FALHOU EM 2024</text>
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
