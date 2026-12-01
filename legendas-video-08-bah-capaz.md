@@ -45,3 +45,13 @@ Comenta o nome da tua cidade: a mais curtida vira o próximo vídeo! 👇
 E conta aí: qual bah tu mais usa? 🤩 😞 😤 🤢 😂
 (Um comentário por cidade, pra não dividir os votos 😉)
 ```
+
+## Tags do YouTube (campo "Tags", separadas por vírgula)
+```
+bah, bah tu sabia, bah significado, o que significa bah, capaz, bem capaz, o que significa capaz, gauchês, sotaque gaúcho, gírias gaúchas, expressões gaúchas, dicionário gaúcho, jeito gaúcho, gaúcho, rio grande do sul, cultura gaúcha, porto alegre, entonação, curiosidades do rs, tradição gaúcha, humor gaúcho, shorts
+```
+
+## Hashtags extras (Instagram/TikTok, se quiser mais alcance)
+```
+#bah #bemcapaz #capaz #gauches #sotaquegaucho #giriasgauchas #expressoesgauchas #dicionariogaucho #gaucho #gaucha #riograndedosul #rs #portoalegre #culturagaucha #tradicaogaucha #humorgaucho #curiosidades #bahtusabia #reels #fyp
+```
