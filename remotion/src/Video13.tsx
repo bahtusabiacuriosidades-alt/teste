@@ -5,7 +5,7 @@ import { FPS, MUST, kf, clamp, pop, makeVoice, Word, glossHits } from './lib';
 import { Lauro, LauroDefs, Expr, ArmPose } from './chars/Lauro';
 import { Pia, PiaDefs, PiaExpr, PiaArms } from './chars/Pia';
 import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
-import { GuaibaWorld } from './scenes/Inter';
+import { EstadioWorld } from './scenes/Estadio';
 import { MetricZ4, MetricQuedas, StageJogos, StagePrecisam } from './scenes/GreNal13';
 import { Cam, Shot } from './camera';
 import { HUD, BigText, Captions, SeloCusco, Glossario } from './ui/Overlays';
@@ -70,7 +70,6 @@ const SHOTS: Shot[] = ([
   PIA(F3.s, 0.4),
   LAU(F4.s - 0.1, 0.5, 1.2), // volta pro Lauro assim que ele fala
   CARD(M.rebaix - 1.2, 0.6),
-  PIA(F5.s, 0.3),
   CARD(F6.s + 0.6, 0.5),
   CARD(M.a1991 - 0.7, 0.5),
   WIDE(F13.s, 0.6), // abre para o Cusco e o selo
@@ -135,7 +134,7 @@ export const Video13: React.FC = () => {
         <PiaDefs />
         <CuscoDefs />
         <Cam t={t} shots={SHOTS} punches={PUNCHES}>
-          <GuaibaWorld t={t} flags="rs" />
+          <EstadioWorld t={t} />
           {card && <g transform={`translate(540,${780 + (1 - cIn) * 50}) scale(${0.82 * (0.92 + 0.08 * cIn)})`} opacity={cIn}>{card.draw(t)}</g>}
           {(cRun || cStop || cSit) && (
             <g transform={`translate(${cRun || cStop ? cX : 600},${GROUND - 10 - (latindo ? Math.abs(Math.sin(t * 22)) * 10 : 0)})`}>
