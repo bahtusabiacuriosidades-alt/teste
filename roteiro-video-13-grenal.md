@@ -2,6 +2,7 @@
 
 **Formato:** curto, vertical 1080×1920, cerca de 1:12 com a chamada pra seguir · 2D · com o **Piá** (gremista).
 **Postar:** quarta, 2/12/2026, **antes das 21h30** (o vídeo fala "hoje à noite"). Depois do jogo, o vídeo perde o sentido: não repostar.
+**Ordem final (pedido do usuário):** o selo do Cusco vem logo depois do Piá dizer que vai torcer pro Inter também (fala 9 "E aí, Cusco? Tu aprova?" foi pra depois da 13). Áudio montado de `audio/v13/ordem2/` (falas renumeradas), `dialogo_final.py --id v13 --fator 1.0 --selo-depois 13`, legenda com `tools/v13_legenda.py`.
 **Regras:** clubes só com nome e cores (sem escudo, logo ou jogador) · respeito às duas torcidas · sem probabilidade nem conta de rebaixamento (as fontes divergem).
 
 ## Falas

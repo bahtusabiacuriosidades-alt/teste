@@ -11,13 +11,15 @@ while i<len(w):
     elif t=='Tio': x['w']='Tio…'
     elif t=='Grêmio' and 7<x['s']<9: x['w']='Grêmio…'
     elif t=='brasileirão': x['w']='Brasileirão'
-    elif t=='arena': x['w']='Arena,'
+    elif t in ('arena','área'): x['w']='Arena,'
+    elif t=='Mira' and w[i+1]['w']=='-Sol':
+        out.append(dict(x,w='Mirassol',e=w[i+1]['e'])); i+=2; continue
     elif t=='9h30':
         s,e=x['s'],x['e']
         out+=[dict(x,w='nove',e=round(s+(e-s)*.4,3)),dict(x,w='e',s=round(s+(e-s)*.4,3),e=round(s+(e-s)*.55,3)),dict(x,w='meia',s=round(s+(e-s)*.55,3))]
         i+=1; continue
     elif t=='hoje?' and x['s']>50: x['w']='hoje!'
-    elif t=='Bah' and x['s']>50: x['w']='Bah…'
+    elif t=='Bah' and x['s']>40: x['w']='Bah…'
     out.append(x); i+=1
 json.dump(out,open(p,'w'),ensure_ascii=False)
 print(' '.join(a['w'] for a in out))
