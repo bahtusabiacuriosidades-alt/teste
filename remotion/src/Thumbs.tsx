@@ -386,3 +386,56 @@ export const Reel10: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+/* Capa do Reels #013 — Gre-Nal na última rodada. Só cores dos clubes (azul × vermelho), sem escudo. */
+export const Reel13: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <PiaDefs />
+      <CuscoDefs />
+      <defs>
+        <filter id="r13Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+        <linearGradient id="r13A" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1E88E5" stopOpacity="0.72" /><stop offset="0.5" stopColor="#1E88E5" stopOpacity="0" /></linearGradient>
+        <linearGradient id="r13V" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stopColor="#D32F2F" stopOpacity="0" /><stop offset="1" stopColor="#D32F2F" stopOpacity="0.72" /></linearGradient>
+        <linearGradient id="r13T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#FFF6D6" /><stop offset="0.9" stopColor="#FFC93C" /></linearGradient>
+      </defs>
+      <GuaibaWorld t={1} flags="rs" />
+      <rect width={RW} height={RH} fill="rgba(10,8,20,.35)" />
+      <rect width={RW} height={RH} fill="url(#r13A)" />
+      <rect width={RW} height={RH} fill="url(#r13V)" />
+      <g transform="translate(290,1720) scale(0.42)" filter="url(#r13Sh)">
+        <Lauro t={1.0} talk={0.7} expr="shock" arm="pointSide" shadow={false} />
+      </g>
+      <g transform="translate(800,1722) scale(-0.44,0.44)" filter="url(#r13Sh)">
+        <Pia t={1.2} talk={0.8} expr="shock" arms="shrug" shadow={false} gaze={1} />
+      </g>
+      <g transform="translate(560,1720) scale(0.46)" filter="url(#r13Sh)">
+        <CuscoSit t={0.4} chew={false} tiltHead={-16} />
+      </g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,330)">
+          <rect x={-330} y={-62} width={660} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={48} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(540,480)" filter="url(#r13Sh)">
+          <text x={-40} y={0} textAnchor="end" fontSize={96} fill="#fff" stroke="#0B3D91" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">GRÊMIO</text>
+          <text x={0} y={-6} fontSize={64} fill="#FFE27A" stroke="#0B0B12" strokeWidth={12} paintOrder="stroke">×</text>
+          <text x={40} y={0} textAnchor="start" fontSize={96} fill="#fff" stroke="#8E0000" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">INTER</text>
+        </g>
+        <g transform="translate(540,660) rotate(-3)" filter="url(#r13Sh)">
+          {['OS DOIS', 'PODEM CAIR?'].map((s, i) => (
+            <g key={s}>
+              <text x={0} y={i * 150} fontSize={i ? 128 : 150} fill="#0B0B12" stroke="#0B0B12" strokeWidth={34} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>{s}</text>
+              <text x={0} y={i * 150} fontSize={i ? 128 : 150} fill="url(#r13T)" stroke="#fff" strokeWidth={6} paintOrder="stroke" letterSpacing={-4}>{s}</text>
+            </g>
+          ))}
+        </g>
+        <g transform="translate(540,950)" filter="url(#r13Sh)">
+          <rect x={-310} y={-58} width={620} height={96} rx={48} fill="#C62828" stroke="#fff" strokeWidth={6} />
+          <text x={0} y={10} fontSize={48} fill="#fff">🌙 HOJE · 21h30</text>
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
