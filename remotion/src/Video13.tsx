@@ -100,7 +100,7 @@ const Chip: React.FC<{ t: number; a: number; b: number; text: string; kind?: 'ba
 };
 
 const SFX: [string, number, number][] = [
-  ['apito', 0.0, 0.25], ['riser', 3.0, 0.14], ['boom', W('nunca', 0) , 0.18],
+  ['plim', 0.0, 0.3], ['ding', W('nunca', 0), 0.18],
   ['toin', F3.s + 0.05, 0.2],
   ['whoosh', M.rebaix - 1.2, 0.22], ['buzina', M.rebaix, 0.18], ['pop', M.rebaix - 0.4, 0.25],
   ['boing', F5.s, 0.2], ['tictac', M.p41 - 0.2, 0.14], ['ding', M.p41 + 0.7, 0.24],
