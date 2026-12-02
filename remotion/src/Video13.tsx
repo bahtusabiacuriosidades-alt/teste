@@ -68,6 +68,7 @@ const SHOTS: Shot[] = [
   { at: 0, x: 100, y: 1400, z: 1.3 },
   { at: 2.4, x: 540, y: 1300, z: 1.15, ease: 2.0 },
   PIA(F3.s, 0.4),
+  LAU(F4.s - 0.1, 0.5, 1.2), // volta pro Lauro assim que ele fala
   CARD(M.rebaix - 1.2, 0.6),
   PIA(F5.s, 0.3),
   CARD(F6.s + 0.6, 0.5),
