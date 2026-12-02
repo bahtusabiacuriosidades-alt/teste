@@ -36,6 +36,11 @@ Comenta: qual dos dois escapa?
 #bahtusabia #gremio #inter #grenal #brasileirao #futebolgaucho #shorts
 ```
 
+**Tags (YouTube):**
+```
+grêmio, inter, internacional, gre-nal, grenal, brasileirão 2026, última rodada, rebaixamento, zona de rebaixamento, z4, grêmio rebaixado, inter rebaixado, grêmio x mirassol, cruzeiro x inter, futebol gaúcho, rio grande do sul, porto alegre, gaúcho, bah tu sabia, curiosidades do futebol, shorts
+```
+
 ## Primeiro comentário (fixar)
 ```
 💙 ou ❤️? Comenta aqui qual dos dois escapa hoje! E se tu é gremista torcendo pro Inter (ou o contrário), confessa aí 😅🤝
