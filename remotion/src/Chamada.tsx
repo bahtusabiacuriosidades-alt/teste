@@ -15,7 +15,7 @@ const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 const PAD = 0.3;
 export const duracaoChamada = (d: ChamadaDados) => d.dur + PAD * 2;
 
-const CardSeguir: React.FC<{ d: ChamadaDados; voz: string; musica: string; t0: number; cusco: boolean }> = ({ d, voz, musica, t0, cusco }) => {
+const CardSeguir: React.FC<{ d: ChamadaDados; voz: string; musica: string; t0: number; cusco: boolean; yt: boolean }> = ({ d, voz, musica, t0, cusco, yt }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const D = duracaoChamada(d);
@@ -24,7 +24,7 @@ const CardSeguir: React.FC<{ d: ChamadaDados; voz: string; musica: string; t0: n
   const tl = t - PAD; // tempo dentro da fala
   const talk = tl > 0 && tl < d.dur ? d.rms[Math.min(d.rms.length - 1, Math.floor(tl * 30))] ?? 0 : 0;
   // a patada no botão: logo depois da palavra "segue/seguir" (ou aos 60% da fala)
-  const wSeg = d.words.find((w) => /segu/i.test(w.w));
+  const wSeg = d.words.find((w) => (yt ? /inscrev/i : /segu/i).test(w.w));
   const tap = PAD + (wSeg ? wSeg.e + 0.15 : d.dur * 0.6);
   const seguindo = t >= tap;
   const pata = t > tap - 0.35 && t < tap + 0.25 ? 1 : 0;
@@ -48,13 +48,13 @@ const CardSeguir: React.FC<{ d: ChamadaDados; voz: string; musica: string; t0: n
       {/* card */}
       <div style={{ position: 'absolute', left: 70, right: 70, top: 470, textAlign: 'center', transform: `scale(${pop(t, 0.05, 0.3)}) rotate(-2deg)` }}>
         <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.94)', border: `7px solid ${MUST}`, borderRadius: 40, padding: '34px 46px', fontFamily: FONT, fontWeight: 900, color: '#fff', boxShadow: '0 18px 40px rgba(0,0,0,.5)' }}>
-          <div style={{ fontSize: 46, color: MUST }}>👆 SEGUE O</div>
+          <div style={{ fontSize: 46, color: MUST }}>{yt ? '🔔 SE INSCREVE NO' : '👆 SEGUE O'}</div>
           <div style={{ fontSize: 92, lineHeight: 1.05, WebkitTextStroke: '3px #000' }}>BAH, TU SABIA?</div>
           <div style={{ fontSize: 34, marginTop: 8, opacity: 0.9 }}>pra não perder os próximos!</div>
           {/* botão */}
           <div style={{ marginTop: 30, display: 'flex', justifyContent: 'center' }}>
-            <div style={{ transform: `scale(${seguindo ? pop(t, tap, 0.25) : 1 + 0.04 * Math.sin(t * 10)})`, background: seguindo ? '#EFEFEF' : '#0095F6', color: seguindo ? '#1E1B18' : '#fff', borderRadius: 22, padding: '20px 70px', fontSize: 58, fontWeight: 900, border: '5px solid #fff', boxShadow: '0 10px 22px rgba(0,0,0,.45)' }}>
-              {seguindo ? 'SEGUINDO ✓' : 'SEGUIR'}
+            <div style={{ transform: `scale(${seguindo ? pop(t, tap, 0.25) : 1 + 0.04 * Math.sin(t * 10)})`, background: seguindo ? '#EFEFEF' : yt ? '#FF0000' : '#0095F6', color: seguindo ? '#1E1B18' : '#fff', borderRadius: 22, padding: '20px 70px', fontSize: 58, fontWeight: 900, border: '5px solid #fff', boxShadow: '0 10px 22px rgba(0,0,0,.45)' }}>
+              {yt ? (seguindo ? 'INSCRITO ✓' : 'INSCREVER-SE') : seguindo ? 'SEGUINDO ✓' : 'SEGUIR'}
             </div>
           </div>
         </div>
@@ -78,7 +78,8 @@ const CardSeguir: React.FC<{ d: ChamadaDados; voz: string; musica: string; t0: n
 };
 
 /** Envolve um vídeo pronto: congela em t0, mostra a chamada e continua. */
-export const ComChamada: React.FC<{ Comp: React.FC; t0: number; d: ChamadaDados; voz: string; musica: string; cusco?: boolean }> = ({ Comp, t0, d, voz, musica, cusco = true }) => {
+/** yt = versão do YouTube Shorts: fala "te inscreve" e o botão vermelho INSCREVER-SE vira INSCRITO ✓. */
+export const ComChamada: React.FC<{ Comp: React.FC; t0: number; d: ChamadaDados; voz: string; musica: string; cusco?: boolean; yt?: boolean }> = ({ Comp, t0, d, voz, musica, cusco = true, yt = false }) => {
   const T0 = Math.round(t0 * FPS);
   const DF = Math.round(duracaoChamada(d) * FPS);
   return (
@@ -86,7 +87,7 @@ export const ComChamada: React.FC<{ Comp: React.FC; t0: number; d: ChamadaDados;
       <Sequence from={0} durationInFrames={T0}><Comp /></Sequence>
       <Sequence from={T0} durationInFrames={DF}>
         <AbsoluteFill style={{ filter: 'blur(16px) brightness(0.75)', transform: 'scale(1.06)' }}><Freeze frame={T0}><Comp /></Freeze></AbsoluteFill>
-        <CardSeguir d={d} voz={voz} musica={musica} t0={t0} cusco={cusco} />
+        <CardSeguir d={d} voz={voz} musica={musica} t0={t0} cusco={cusco} yt={yt} />
       </Sequence>
       <Sequence from={T0 + DF}>
         <Sequence from={-T0}><Comp /></Sequence>

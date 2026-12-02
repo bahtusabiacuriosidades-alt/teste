@@ -40,6 +40,7 @@ import ch10 from './data/chamadas/v10.json';
 import ch11 from './data/chamadas/v11.json';
 import ch12 from './data/chamadas/v12.json';
 import ch13 from './data/chamadas/v13.json';
+import ch13yt from './data/chamadas/v13_yt.json';
 /* chamada pra seguir depois do gancho: [id, componente, duração base, t0 (entre a 1ª e a 2ª fala), dados, música, cusco] */
 const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean][] = [
   ['Video07S', Video07, DURATION_07, 3.64, ch07 as ChamadaDados, 'audio/v07_musica.mp3', true],
@@ -78,6 +79,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video13" component={Video13} durationInFrames={Math.round(DURATION_13 * FPS)} fps={FPS} width={1080} height={1920} />
+    {/* versão YouTube Shorts (te inscreve / INSCREVER-SE) */}
+    <Composition id="Video13Y" component={() => <ComChamada Comp={Video13} t0={5.38} d={ch13yt as ChamadaDados} voz="audio/chamada_v13_yt.wav" musica="audio/v13_musica.mp3" yt />} durationInFrames={Math.round((DURATION_13 + duracaoChamada(ch13yt as ChamadaDados)) * FPS)} fps={FPS} width={1080} height={1920} />
     {CHAMADAS.map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_${id.slice(5, 7) === '09' ? 'v09' : 'v' + id.slice(5, 7)}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
     <Still id="FundoDeserto" component={FundoDeserto} width={1080} height={1920} />
     <Still id="FundoCoxilha" component={FundoCoxilha} width={1080} height={1920} />
