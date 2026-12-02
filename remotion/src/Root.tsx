@@ -47,7 +47,7 @@ const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean
   ['Video10S', Video10, DURATION_10, 6.53, ch10 as ChamadaDados, 'audio/v10_musica.mp3', true],
   ['Video11S', Video11, DURATION_11, 5.235, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
   ['Video12S', Video12, DURATION_12, 5.52, ch12 as ChamadaDados, 'audio/v12_musica.mp3', true],
-  ['Video13S', Video13, DURATION_13, 5.75, ch13 as ChamadaDados, 'audio/v13_musica.mp3', true],
+  ['Video13S', Video13, DURATION_13, 5.38, ch13 as ChamadaDados, 'audio/v13_musica.mp3', true],
 ];
 
 export const RemotionRoot: React.FC = () => (

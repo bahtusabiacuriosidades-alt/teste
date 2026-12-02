@@ -28,7 +28,7 @@
 
 **CURTO · LAURO**
 ```
-[tense] Bah, tu sabia que hoje à noite pode acontecer uma coisa que nunca aconteceu no futebol gaúcho?
+[excited] Bah, tu sabia que hoje à noite pode acontecer uma coisa que NUNCA aconteceu no futebol gaúcho?!
 
 [excited] Antes de eu contar, já segue o Bah, tu sabia? pra não perder nenhuma!
 
