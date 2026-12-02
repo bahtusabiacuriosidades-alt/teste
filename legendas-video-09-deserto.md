@@ -32,6 +32,11 @@ Fontes: Atlas da Arenização (UFRGS, 2001) e entrevista de Dirce Suertegaray ao
 #Alegrete #Pampa #Shorts
 ```
 
+**Tags do Shorts (YouTube):**
+```
+deserto no rs, areais do pampa, arenização, alegrete, deserto de alegrete, são francisco de assis, manoel viana, pampa gaúcho, rio grande do sul, gaúcho, curiosidades do rs, curiosidades gaúchas, bah tu sabia, geografia do rs, shorts
+```
+
 ## Primeiro comentário (fixar)
 ```
 🏆 VOTAÇÃO ABERTA: comenta o nome da tua cidade e curte as que tu quer ver! A cidade mais curtida vai ser o próximo vídeo do Bah, tu sabia? 👇

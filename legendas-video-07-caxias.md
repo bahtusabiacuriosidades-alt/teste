@@ -32,6 +32,11 @@ Números: população do IBGE (Censo 2022); temperaturas são médias aproximada
 #CaxiasDoSul #SerraGaúcha #Shorts
 ```
 
+**Tags do Shorts (YouTube):**
+```
+caxias do sul, campo dos bugres, história de caxias, serra gaúcha, imigração italiana, rio grande do sul, gaúcho, curiosidades do rs, curiosidades gaúchas, bah tu sabia, história do rs, cidades gaúchas, shorts
+```
+
 ## Primeiro comentário (fixar)
 ```
 🏆 VOTAÇÃO ABERTA: comenta o nome da tua cidade e curte as que tu quer ver! A cidade mais curtida vai ser o próximo vídeo do Bah, tu sabia? 👇
