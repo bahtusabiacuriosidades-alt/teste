@@ -10,7 +10,11 @@ const TINTA = '#3B2614';
 const RUBI = '#E0262E';
 
 /* ---------- cenário: noite, lua, Cerro do Jarau, galpão e fogo de chão ---------- */
-export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: number; fogoX?: number; w?: number; h?: number }> = ({ t, fogo = 1, cerroBrilho = 0, fogoX = 540, w = 1080, h = 1920 }) => {
+/* cenario: 'galpao' (original: lua pequena, cerro ao fundo e galpão) · 'campo' (#012: campo aberto, lua cheia
+   enorme no horizonte, umbu e tropilha) · 'cerro' (#011: ao pé do Cerro do Jarau, grande e perto, com a furna) */
+export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: number; fogoX?: number; w?: number; h?: number; cenario?: 'galpao' | 'campo' | 'cerro' }> = ({ t, fogo = 1, cerroBrilho = 0, fogoX = 540, w = 1080, h = 1920, cenario = 'galpao' }) => {
+  if (cenario === 'campo') return <CampoLua t={t} fogo={fogo} fogoX={fogoX} w={w} h={h} />;
+  if (cenario === 'cerro') return <PeDoCerro t={t} fogo={fogo} cerroBrilho={cerroBrilho} fogoX={fogoX} w={w} h={h} />;
   const horizon = h * 0.7;
   const flick = 0.85 + 0.15 * Math.sin(t * 13) * Math.sin(t * 7.3 + 1);
   return (
@@ -44,9 +48,18 @@ export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: numb
         <rect x={-40} y={-80} width={60} height={50} fill="#FFB65C" opacity={0.75 * flick} />
       </g>
       <path d={`M-700,${h * 0.82} Q${w * 0.4},${h * 0.79} ${w + 700},${h * 0.82} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#231A12" />
-      {/* fogo de chão */}
-      <g transform={`translate(${fogoX},${h * 0.955})`}>
-        <ellipse cx={0} cy={-60} rx={520 * fogo} ry={420 * fogo} fill="url(#ncFire)" opacity={flick} />
+      <FogoChao t={t} fogo={fogo} fogoX={fogoX} h={h} />
+    </g>
+  );
+};
+
+/* fogo de chão (identidade do Domingo de Causo, vai em todos os cenários) */
+const FogoChao: React.FC<{ t: number; fogo: number; fogoX: number; h: number }> = ({ t, fogo, fogoX, h }) => {
+  const flick = 0.85 + 0.15 * Math.sin(t * 13) * Math.sin(t * 7.3 + 1);
+  return (
+    <g transform={`translate(${fogoX},${h * 0.955})`}>
+        <defs><radialGradient id="fcFire" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFB347" stopOpacity="0.75" /><stop offset="0.5" stopColor="#FF7A1A" stopOpacity="0.25" /><stop offset="1" stopColor="#FF7A1A" stopOpacity="0" /></radialGradient></defs>
+        <ellipse cx={0} cy={-60} rx={520 * fogo} ry={420 * fogo} fill="url(#fcFire)" opacity={flick} />
         {[[-60, -10, 18], [-20, 0, 26], [30, -5, 20], [65, 5, 16]].map(([x, r, rr], i) => <rect key={i} x={x - 60} y={-12} width={140} height={22} rx={10} fill="#4A2E18" transform={`rotate(${r} ${x} 0)`} />)}
         {[0, 1, 2, 3, 4].map((i) => {
           const hh = (90 + 40 * Math.sin(t * 9 + i * 1.7)) * fogo;
@@ -58,6 +71,138 @@ export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: numb
           return <circle key={i} cx={Math.sin(i * 3 + t) * 40 * life + (i - 5) * 8} cy={-60 - life * 380 * fogo} r={4 * (1 - life)} fill="#FFD27A" opacity={1 - life} />;
         })}
       </g>
+  );
+};
+
+const Estrelas: React.FC<{ t: number; w: number; top: number; n?: number }> = ({ t, w, top, n = 120 }) => (
+  <>
+    {Array.from({ length: n }).map((_, i) => {
+      const x = ((i * 173.7) % (w + 1200)) - 600, y = ((i * 97.3) % (top + 500)) - 500;
+      return <circle key={i} cx={x} cy={y} r={1.5 + (i % 3)} fill="#fff" opacity={0.35 + 0.4 * Math.abs(Math.sin(t * (0.8 + (i % 5) * 0.3) + i))} />;
+    })}
+  </>
+);
+
+/* #012 · campo aberto do pampa com lua cheia nascendo, umbu solitário e tropilha pastando (o Negrinho pastoreava cavalos) */
+const CampoLua: React.FC<{ t: number; fogo: number; fogoX: number; w: number; h: number }> = ({ t, fogo, fogoX, w, h }) => {
+  const horizon = h * 0.66;
+  const mx = w * 0.3, my = horizon - 150;
+  const cavalo = (x: number, y: number, s: number, flip: number, i: number) => {
+    const pasta = Math.max(0, Math.sin(t * 0.7 + i * 2)) * 18; // abaixa a cabeça pra pastar
+    return (
+      <g key={i} transform={`translate(${x},${y}) scale(${s * flip},${s})`} fill="#07090F">
+        <ellipse cx={0} cy={-62} rx={62} ry={26} />
+        <path d={`M48,-74 L78,${-118 + pasta} L96,${-112 + pasta} L104,${-90 + pasta * 1.6} L92,${-84 + pasta * 1.6} L70,-60 Z`} />
+        <path d="M-60,-70 Q-82,-50 -76,-18" stroke="#07090F" strokeWidth={8} fill="none" />
+        {[-44, -28, 30, 46].map((lx, j) => <rect key={j} x={lx - 5} y={-46} width={10} height={46} />)}
+      </g>
+    );
+  };
+  return (
+    <g>
+      <defs>
+        <linearGradient id="clSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#050A1A" />
+          <stop offset="0.55" stopColor="#1B2B55" />
+          <stop offset="0.85" stopColor="#4A4A70" />
+          <stop offset="1" stopColor="#8A6E6A" />
+        </linearGradient>
+        <radialGradient id="clMoon"><stop offset="0" stopColor="#FFF1C8" stopOpacity="0.7" /><stop offset="0.45" stopColor="#FFE6A8" stopOpacity="0.18" /><stop offset="1" stopColor="#FFE6A8" stopOpacity="0" /></radialGradient>
+        <radialGradient id="clMoonFace" cx="40%" cy="38%"><stop offset="0" stopColor="#FFFBEA" /><stop offset="1" stopColor="#F3DFAE" /></radialGradient>
+        <linearGradient id="clChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1F2B2A" /><stop offset="1" stopColor="#141A14" /></linearGradient>
+      </defs>
+      <rect x={-700} y={-700} width={w + 1400} height={horizon + 700} fill="url(#clSky)" />
+      <Estrelas t={t} w={w} top={horizon - 420} n={140} />
+      {/* lua cheia grande nascendo no horizonte */}
+      <circle cx={mx} cy={my} r={560} fill="url(#clMoon)" />
+      <circle cx={mx} cy={my} r={190} fill="url(#clMoonFace)" />
+      {[[-60, -40, 38], [50, 30, 28], [-10, 70, 22], [70, -60, 18], [-80, 50, 14]].map(([x, y, r], i) => <circle key={i} cx={mx + x} cy={my + y} r={r} fill="#E2CC98" opacity={0.55} />)}
+      {/* nuvens finas passando na frente da lua */}
+      {[0, 1].map((i) => {
+        const x = ((t * 14 + i * 700) % 1900) - 700;
+        return <ellipse key={i} cx={x} cy={my + 40 + i * 110} rx={260} ry={16} fill="#2A3358" opacity={0.55} />;
+      })}
+      {/* coxilhas suaves, sem casa nenhuma: campo aberto */}
+      <path d={`M-700,${horizon} Q${w * 0.2},${horizon - 40} ${w * 0.55},${horizon - 10} T${w + 700},${horizon - 25} L${w + 700},${horizon + 60} L-700,${horizon + 60} Z`} fill="#0C1220" />
+      {/* umbu solitário */}
+      <g transform={`translate(${w * 0.82},${horizon + 10})`} fill="#06080E">
+        <path d="M-26,0 Q-40,-60 -14,-140 L14,-140 Q34,-60 26,0 Z" />
+        {[[-120, -190, 120], [0, -240, 140], [110, -185, 115], [-60, -270, 90], [70, -265, 95]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r * (1 + 0.015 * Math.sin(t * 1.3 + i))} />)}
+      </g>
+      {/* tropilha pastando na lua */}
+      {cavalo(w * 0.05, horizon + 22, 0.9, 1, 0)}
+      {cavalo(w * 0.42, horizon + 30, 1.05, -1, 1)}
+      {cavalo(w * 0.58, horizon + 18, 0.75, 1, 2)}
+      <path d={`M-700,${horizon + 30} Q${w * 0.4},${horizon + 10} ${w + 700},${horizon + 40} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="url(#clChao)" />
+      {/* capim ao vento */}
+      {Array.from({ length: 60 }).map((_, i) => {
+        const x = -500 + i * 36, y = h * 0.8 + ((i * 53) % 90);
+        const sw = Math.sin(t * 1.8 + i * 0.6) * 10;
+        return <path key={i} d={`M${x},${y} q${sw * 0.5},-30 ${sw},-56 M${x + 8},${y} q${sw * 0.4},-22 ${sw + 10},-40`} stroke="#2E3B2A" strokeWidth={4} fill="none" strokeLinecap="round" />;
+      })}
+      <path d={`M-700,${h * 0.84} Q${w * 0.4},${h * 0.81} ${w + 700},${h * 0.84} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#1D1710" />
+      <FogoChao t={t} fogo={fogo} fogoX={fogoX} h={h} />
+    </g>
+  );
+};
+
+/* #011 · ao pé do Cerro do Jarau: o cerro grande e perto, de topo achatado, com a furna (a Salamanca) que brilha
+   conforme cerroBrilho; lua minguante pequena à direita, céu arroxeado, pedras e macegas em primeiro plano */
+const PeDoCerro: React.FC<{ t: number; fogo: number; cerroBrilho: number; fogoX: number; w: number; h: number }> = ({ t, fogo, cerroBrilho, fogoX, w, h }) => {
+  const horizon = h * 0.72;
+  const fx = w * 0.4, fy = horizon - 230; // boca da furna
+  const pulso = 0.8 + 0.2 * Math.sin(t * 2.2);
+  const brilho = 0.25 + 0.75 * cerroBrilho; // a furna sempre tem um fiozinho de luz
+  return (
+    <g>
+      <defs>
+        <linearGradient id="pcSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0A0716" />
+          <stop offset="0.55" stopColor="#2A1A3F" />
+          <stop offset="1" stopColor="#4B2A44" />
+        </linearGradient>
+        <linearGradient id="pcCerro" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3B2D4C" />
+          <stop offset="1" stopColor="#15101C" />
+        </linearGradient>
+        <radialGradient id="pcFurna"><stop offset="0" stopColor="#FF6A3C" stopOpacity="0.95" /><stop offset="0.4" stopColor="#E0262E" stopOpacity="0.35" /><stop offset="1" stopColor="#E0262E" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect x={-700} y={-700} width={w + 1400} height={horizon + 700} fill="url(#pcSky)" />
+      <Estrelas t={t} w={w} top={horizon - 560} n={110} />
+      {/* lua minguante */}
+      <g transform={`translate(${w * 0.86},${h * 0.12})`}>
+        <path d="M0,-56 A56,56 0 1,0 0,56 A42,52 0 1,1 0,-56 Z" fill="#F7EBC8" transform="rotate(-20)" />
+      </g>
+      {/* cerro distante à direita */}
+      <path d={`M${w * 0.55},${horizon} C${w * 0.75},${horizon - 120} ${w * 0.95},${horizon - 140} ${w + 700},${horizon - 60} L${w + 700},${horizon + 40} L${w * 0.55},${horizon + 40} Z`} fill="#1E1628" />
+      {/* Cerro do Jarau: grande, perto, topo achatado, paredões de pedra */}
+      <path d={`M-700,${horizon + 40} L-700,${horizon - 120} C${w * -0.2},${horizon - 220} ${w * 0.02},${horizon - 390} ${w * 0.12},${horizon - 450} L${w * 0.66},${horizon - 470} C${w * 0.76},${horizon - 400} ${w * 0.86},${horizon - 220} ${w * 1.02},${horizon - 60} L${w * 1.1},${horizon + 40} Z`} fill="url(#pcCerro)" />
+      {/* veios e paredões */}
+      {[[0.16, 0.2], [0.28, 0.12], [0.52, 0.18], [0.6, 0.3]].map(([x, k], i) => (
+        <path key={i} d={`M${w * x},${horizon - 445} q${-30 + i * 10},120 ${-10},${260 * (1 + k)}`} stroke="#3A2E48" strokeWidth={6} fill="none" opacity={0.7} />
+      ))}
+      <path d={`M${w * 0.12},${horizon - 450} L${w * 0.66},${horizon - 470}`} stroke="#4A3A5A" strokeWidth={8} opacity={0.6} />
+      {/* a furna da Salamanca */}
+      <ellipse cx={fx} cy={fy} rx={480} ry={300} fill="url(#pcFurna)" opacity={brilho * pulso * 0.8} />
+      <path d={`M${fx - 70},${fy + 60} Q${fx - 60},${fy - 50} ${fx},${fy - 60} Q${fx + 60},${fy - 50} ${fx + 70},${fy + 60} Z`} fill="#0A0508" />
+      <path d={`M${fx - 50},${fy + 60} Q${fx - 40},${fy - 30} ${fx},${fy - 38} Q${fx + 40},${fy - 30} ${fx + 50},${fy + 60} Z`} fill="#FF7A4A" opacity={brilho * pulso} />
+      {/* faíscas saindo da furna */}
+      {Array.from({ length: 8 }).map((_, i) => {
+        const life = ((t * 0.35 + i * 0.125) % 1);
+        return <circle key={i} cx={fx + Math.sin(i * 2.3 + t * 0.8) * 60 * life} cy={fy - life * 260} r={4 * (1 - life)} fill="#FFB38A" opacity={(1 - life) * brilho} />;
+      })}
+      {/* chão: macega e pedras */}
+      <path d={`M-700,${horizon + 10} Q${w * 0.4},${horizon - 20} ${w + 700},${horizon + 20} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#1A1A1E" />
+      {[[-0.3, 0.735, 46], [1.25, 0.738, 54], [-0.05, 0.742, 30], [1.05, 0.74, 34]].map(([x, y, r], i) => (
+        <ellipse key={i} cx={w * x} cy={h * y} rx={r} ry={r * 0.5} fill="#25212B" />
+      ))}
+      {Array.from({ length: 40 }).map((_, i) => {
+        const x = -480 + i * 52, y = h * 0.79 + ((i * 41) % 60);
+        const sw = Math.sin(t * 1.5 + i) * 8;
+        return <path key={i} d={`M${x},${y} q${sw},-26 ${sw * 1.5},-48`} stroke="#3A3030" strokeWidth={4} fill="none" strokeLinecap="round" />;
+      })}
+      <path d={`M-700,${h * 0.83} Q${w * 0.4},${h * 0.8} ${w + 700},${h * 0.83} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#22170F" />
+      <FogoChao t={t} fogo={fogo} fogoX={fogoX} h={h} />
     </g>
   );
 };

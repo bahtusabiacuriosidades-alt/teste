@@ -161,7 +161,7 @@ export const Video11: React.FC = () => {
           </radialGradient>
         </defs>
         <Cam t={t} shots={SHOTS} punches={PUNCHES} breath={0.6}>
-          <NoiteCauso t={t} fogo={fogo} cerroBrilho={cerroBrilho} fogoX={FOGO_X} />
+          <NoiteCauso t={t} fogo={fogo} cerroBrilho={cerroBrilho} fogoX={FOGO_X} cenario="cerro" />
           <g transform={`translate(${LX},${GROUND}) scale(${LS})`}>
             <Lauro t={t} talk={talkL(t)} expr={pick(t, LEXPR, 'talk')} arm={pick(t, LARM, 'down')} armWobble={Math.sin(t * 2) * 2} walk={0} hop={0}
               cuiaRaise={t > F3.s - 0.6 && t < F3.s + 0.6 ? Math.sin(((t - F3.s + 0.6) / 1.2) * Math.PI) : 0} />
