@@ -18,12 +18,13 @@ Faltam 4 semanas para o **Rodeio Crioulo de Coxilha Bonita** (cidade fictícia).
 Lugares: o galpão do Lauro, o salão de madeira do **CTG Mate Amargo** (fictício), a estrada até Coxilha Bonita, o parque do rodeio com tablado, arquibancada de madeira, barracas e cavalos.
 
 ## Estrutura de cada capítulo (10 páginas, pedida pelo usuário)
-1. **Página 1:** resolução do susto ou da briga do capítulo anterior (no cap. 1, a apresentação).
-2. **Páginas 2 a 4:** a dupla principal (Guria e Piá; são crianças, sem romance) discute o problema e termina com uma **descoberta pequena**.
-3. **Páginas 5 a 6:** corte para os rivais (Bento e Bela) tramando algo contra a dupla, ou para o núcleo cômico (Lauro, Cusco, Dona Cota).
-4. **Páginas 7 a 9:** o protagonista vai até um lugar importante sem saber que está caindo numa armadilha (sempre leve: pegadinha, mal-entendido, nunca perigo de verdade).
-5. **Página 10 (gancho):** ele abre a porta e dá de cara com quem não devia + card da votação A ou B.
-Os gêmeos aprontam, mas não são maus: as armadilhas são pegadinhas de rivalidade, e no fim eles ajudam.
+É um **molde de ritmo**, não uma lista de fatos obrigatórios. Cada bloco tem uma função dramática, e o que acontece dentro dele muda a cada capítulo. O que importa é que seja **expressivo**: emoção forte nas caras, ação clara, virada no fim.
+1. **Página 1 · alívio:** resolve a tensão que ficou do capítulo anterior (susto, briga, dúvida). No cap. 1, apresenta a turma.
+2. **Páginas 2 a 4 · o coração:** a dupla principal (Guria e Piá; são crianças, sem romance) lida com o problema do capítulo e sai com uma **pequena virada** (descoberta, ideia, revelação).
+3. **Páginas 5 a 6 · corte:** muda o foco para outro núcleo: os rivais aprontando, o núcleo cômico (Lauro, Cusco, Dona Cota), um mistério correndo em paralelo…
+4. **Páginas 7 a 9 · a subida:** o protagonista avança rumo a algo importante enquanto o leitor sente que vem coisa (armadilha, surpresa, erro, encontro). A tensão cresce página a página.
+5. **Página 10 · o gancho:** o momento de impacto (encontro inesperado, revelação, susto, decisão difícil), cortado no auge, + card da votação A ou B.
+Variar o tipo de gancho: nem sempre porta, nem sempre armadilha, nem sempre os gêmeos. Os rivais aprontam, mas não são maus (no fim ajudam).
 
 ## Arco fixo (o voto muda o caminho, não o destino)
 | Cap. | Dia | Título | Acontece | Gancho A × B |
