@@ -1,6 +1,6 @@
 # Capítulo 1 · O Cartaz · prompts do Grok (estilo cartoon)
 
-**Como usar:** 1) gere a **imagem 0** (folha de personagens), anexando 2 imagens da HQ #03 só como referência de roupa. 2) Escolha a melhor e anexe ela em todas as 10 páginas. 3) Cole cada prompt inteiro.
+**Como usar:** 1) gere a **imagem 0** (folha de personagens), anexando 2 imagens da HQ #03 só como referência de roupa. 2) Anexe a folha aprovada (`hq/temporada01/folha_personagens.jpg`, v3) em todas as 10 páginas. 3) Cole cada prompt inteiro.
 
 ## Imagem 0 · folha de personagens (não vai no post)
 ```
