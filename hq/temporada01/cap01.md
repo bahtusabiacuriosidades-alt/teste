@@ -1,7 +1,7 @@
 # Temporada 1 · Capítulo 1 · O CARTAZ
 **Postar:** sábado 5/12 · **votação até segunda 7/12, 12h** · capítulo 2 sai na terça 8/12.
 10 imagens do Grok + eu monto os balões. Molde de ritmo (ver `biblia.md`): abertura → coração da dupla com pequena virada → corte → subida → impacto. Como é a estreia, a página 1 apresenta a turma.
-**No Grok:** anexar 2 imagens de referência da HQ #03 (`remotion/public/img/hq/c03/q1.jpg` e `q4.jpg`) e colar o prompt inteiro de cada página.
+**Estilo (pedido do usuário, 3/12): cartoon de animação 2D, cores vivas, público de 10 a 25 anos.** No Grok: gerar primeiro a **folha de personagens** (imagem 0) e anexá-la em todas as 10 páginas. Prompts prontos em `cap01_prompts_grok.md`.
 
 ## Roteiro
 | # | Função | O que acontece | Balões e textos (eu ponho) |
@@ -21,7 +21,7 @@
 Cada prompt = a Base + a cena numerada (no chat vai tudo junto, pronto pra colar).
 
 ### Base (já está dentro de cada prompt)
-Ilustração de HQ vertical 4:5, mesmo estilo e mesmos personagens das imagens anexadas: traço de nanquim fino, pintura digital suave, cores levemente dessaturadas, luz quente. SEM NENHUM TEXTO, letra, número ou balão na imagem. Deixar só uma faixa estreita no topo (cerca de 10% da altura) com fundo liso; o resto é a cena, com personagens grandes e bem enquadrados. Todas as mãos com 5 dedos. O gaúcho de bigode segura a cuia de chimarrão SEMPRE na mão direita. O cachorro caramelo tem a orelha DIREITA em pé e a orelha ESQUERDA DOBRADA caída para frente, coração branco no peito e lencinho mostarda. Expressões faciais bem marcadas e exageradas, estilo HQ, com linguagem corporal clara.
+Ilustração de HQ vertical 4:5 em estilo cartoon de série de animação 2D moderna, para público jovem: contornos limpos e arredondados, cores vivas e saturadas, sombreado simples (cel shading), fundos coloridos e alegres, olhos grandes e muito expressivos, proporções estilizadas (cabeças um pouco maiores, corpos simples e dinâmicos). Use as imagens anexadas só para saber como são os personagens (roupas, cabelos, cores), NÃO para o estilo do desenho. SEM NENHUM TEXTO, letra, número ou balão na imagem. Deixar só uma faixa estreita no topo (cerca de 10% da altura) com fundo liso; o resto é a cena, com personagens grandes e bem enquadrados. Todas as mãos com 5 dedos. O gaúcho de bigode segura a cuia de chimarrão SEMPRE na mão direita. O cachorro caramelo tem a orelha DIREITA em pé e a orelha ESQUERDA DOBRADA caída para frente, coração branco no peito e lencinho mostarda. Expressões de desenho animado, bem exageradas, com poses cheias de energia e linhas de movimento.
 
 1. PLANO ABERTO, fim de tarde dourado, frente de um galpão de madeira no campo. O gaúcho de bigode, de pé num caixote, prega um cartaz grande e totalmente em branco na porta com um martelo na mão esquerda; a cuia está num banquinho ao lado. Expressão dele: sorriso largo e orgulhoso, sobrancelhas levantadas, olhando para as crianças por cima do ombro. A menina de prenda na ponta dos pés, mãos nas bochechas, boca aberta de empolgação, olhos brilhando. O menino de boné azul para trás, com uma bola de futebol embaixo do braço, bocejando de tédio, olhando para o outro lado. O cachorro caramelo sentado, cabeça inclinada, rabo abanando.
 2. CLOSE da menina de prenda com o nariz quase encostado no cartaz em branco (o cartaz ocupa a lateral do quadro). Olhos enormes e brilhando, com reflexo de luz, sorriso de orelha a orelha, bochechas coradas, mãos juntas apertadas no peito, flor no cabelo. Brilhinhos no ar ao redor do rosto. Luz dourada do pôr do sol.
