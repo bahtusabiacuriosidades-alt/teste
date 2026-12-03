@@ -9,6 +9,7 @@ import { RED } from './scenes/Inter';
 import { Guria, GuriaDefs } from './chars/Guria';
 import { RSFlag, VERDE, VERMELHO, AMARELO } from './scenes/Farroupilha';
 import { GuaibaWorld } from './scenes/Inter';
+import { PadariaWorld } from './scenes/Padaria';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -434,6 +435,54 @@ export const Reel13: React.FC = () => (
         <g transform="translate(540,950)" filter="url(#r13Sh)">
           <rect x={-310} y={-58} width={620} height={96} rx={48} fill="#C62828" stroke="#fff" strokeWidth={6} />
           <text x={0} y={10} fontSize={48} fill="#fff">🌙 HOJE · 21h30</text>
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
+
+/* Capa do Reels #014 — "Pede um cacetinho em SP pra ver" (versão nova do #001). Cenário da padaria de manhã. */
+export const Reel14: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <GuriaDefs />
+      <CuscoDefs />
+      <defs>
+        <filter id="r14Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+        <linearGradient id="r14T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#FFF6D6" /><stop offset="0.9" stopColor="#FFC93C" /></linearGradient>
+        <radialGradient id="r14V" cx="50%" cy="40%" r="75%"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></radialGradient>
+      </defs>
+      <PadariaWorld t={1} porta={1} />
+      <rect width={RW} height={RH} fill="rgba(20,10,0,.28)" />
+      <rect width={RW} height={RH} fill="url(#r14V)" />
+      <g transform="translate(300,1740) scale(0.42)" filter="url(#r14Sh)">
+        <Lauro t={1.0} talk={0.7} expr="laugh" arm="pointSide" shadow={false} />
+      </g>
+      <g transform="translate(810,1742) scale(-0.44,0.44)" filter="url(#r14Sh)">
+        <Guria t={1.2} talk={0.8} expr="shock" arms="shrug" shadow={false} gaze={1} />
+      </g>
+      <g transform="translate(570,1740) scale(0.46)" filter="url(#r14Sh)">
+        <CuscoSit t={0.4} chew tiltHead={-16} />
+      </g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,300)">
+          <rect x={-330} y={-62} width={660} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={48} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(540,470) rotate(-3)" filter="url(#r14Sh)">
+          {[['PEDE UM', 110], ['CACETINHO', 150], ['EM SP PRA VER', 96]].map(([s, f], i) => (
+            <g key={s as string}>
+              <text x={0} y={[0, 168, 318][i]} fontSize={f as number} fill="#0B0B12" stroke="#0B0B12" strokeWidth={34} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>{s}</text>
+              <text x={0} y={[0, 168, 318][i]} fontSize={f as number} fill={i === 1 ? 'url(#r14T)' : '#fff'} stroke="#fff" strokeWidth={i === 1 ? 6 : 0} paintOrder="stroke" letterSpacing={-4}>{s}</text>
+            </g>
+          ))}
+        </g>
+        <text x={930} y={440} fontSize={120} fontFamily={EMOJI} transform="rotate(14,930,440)">🥖</text>
+        <text x={130} y={450} fontSize={100} fontFamily={EMOJI}>😂</text>
+        <g transform="translate(540,1000)" filter="url(#r14Sh)">
+          <rect x={-340} y={-58} width={680} height={96} rx={48} fill="#2F6B3A" stroke="#fff" strokeWidth={6} />
+          <text x={0} y={10} fontSize={46} fill="#fff">🗣️ DICIONÁRIO GAÚCHO</text>
         </g>
       </g>
     </svg>
