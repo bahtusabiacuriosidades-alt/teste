@@ -60,6 +60,7 @@ export const GLOSS: Record<string, string> = {
   'guampa': 'chifre usado como copo', 'cerro': 'morro', 'coxilha': 'campo com morrinhos', 'galpão': 'rancho do campo',
   'cusco': 'cachorro vira-lata', 'cuia': 'copo do chimarrão', 'chimarrão': 'mate amargo', 'bergamota': 'tangerina, mexerica',
   'cacetinho': 'pão francês', 'cacetinhos': 'pães franceses', 'sinaleira': 'semáforo', 'pechada': 'batida de carro',
+  'te aprochega': 'chega mais', 'aprochega': 'chega mais',
   'causo': 'história contada', 'prenda': 'moça gaúcha', 'bombacha': 'calça larga do gaúcho', 'pago': 'terra natal',
   'peleia': 'briga', 'lagartear': 'tomar sol', 'bagual': 'cavalo xucro; sujeito bom', 'guaiaca': 'cinto largo do gaúcho',
   'teiniaguá': 'lagartixa encantada da lenda', 'salamanca': 'caverna encantada da lenda', 'moura': 'árabe da antiga Espanha',

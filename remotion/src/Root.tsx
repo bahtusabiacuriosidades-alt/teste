@@ -30,6 +30,7 @@ import { Video10, DURATION_10 } from './Video10';
 import { Video11, DURATION_11 } from './Video11';
 import { Video12, DURATION_12 } from './Video12';
 import { Video13, DURATION_13 } from './Video13';
+import { Video14, DURATION_14 } from './Video14';
 import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, CW, CH } from './Causos01';
 
 import { ComChamada, duracaoChamada, ChamadaDados } from './Chamada';
@@ -41,6 +42,8 @@ import ch11 from './data/chamadas/v11.json';
 import ch12 from './data/chamadas/v12.json';
 import ch13 from './data/chamadas/v13.json';
 import ch13yt from './data/chamadas/v13_yt.json';
+import ch14 from './data/chamadas/v14.json';
+import ch14yt from './data/chamadas/v14_yt.json';
 import ch07yt from './data/chamadas/v07_yt.json';
 import ch09yt from './data/chamadas/v09_yt.json';
 import ch10yt from './data/chamadas/v10_yt.json';
@@ -54,6 +57,7 @@ const CHAMADAS_YT: [string, React.FC, number, number, ChamadaDados, string, stri
   ['Video11Y', Video11, DURATION_11, 5.235, ch11yt as ChamadaDados, 'audio/chamada_v11_yt.wav', 'audio/v11_musica.mp3', true],
   ['Video12Y', Video12, DURATION_12, 5.52, ch12yt as ChamadaDados, 'audio/chamada_v12_yt.wav', 'audio/v12_musica.mp3', true],
   ['Video13Y', Video13, DURATION_13, 5.38, ch13yt as ChamadaDados, 'audio/chamada_v13_yt.wav', 'audio/v13_musica.mp3', true],
+  ['Video14Y', Video14, DURATION_14, 5.62, ch14yt as ChamadaDados, 'audio/chamada_v14_yt.wav', 'audio/v14_musica.mp3', true],
 ];
 /* chamada pra seguir depois do gancho: [id, componente, duração base, t0 (entre a 1ª e a 2ª fala), dados, música, cusco] */
 const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean][] = [
@@ -63,6 +67,7 @@ const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean
   ['Video11S', Video11, DURATION_11, 5.235, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
   ['Video12S', Video12, DURATION_12, 5.52, ch12 as ChamadaDados, 'audio/v12_musica.mp3', true],
   ['Video13S', Video13, DURATION_13, 5.38, ch13 as ChamadaDados, 'audio/v13_musica.mp3', true],
+  ['Video14S', Video14, DURATION_14, 5.62, ch14 as ChamadaDados, 'audio/v14_musica.mp3', true],
 ];
 
 export const RemotionRoot: React.FC = () => (
@@ -92,6 +97,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video10" component={Video10} durationInFrames={Math.round(DURATION_10 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video14" component={Video14} durationInFrames={Math.round(DURATION_14 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video13" component={Video13} durationInFrames={Math.round(DURATION_13 * FPS)} fps={FPS} width={1080} height={1920} />
     {CHAMADAS_YT.map(([id, C, dur, t0, d, voz, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={voz} musica={mus} cusco={cusco} yt />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
     {CHAMADAS.map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_${id.slice(5, 7) === '09' ? 'v09' : 'v' + id.slice(5, 7)}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
