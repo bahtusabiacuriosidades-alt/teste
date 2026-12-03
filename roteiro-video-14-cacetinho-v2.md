@@ -11,7 +11,7 @@
 | Só o Lauro (e um atendente paulista) | Lauro + **Guria** (ela imita a paulista, pergunta e fecha a frase de efeito) + Cusco |
 | "Segue pra mais bah" só no fim | **Chamada pra seguir logo depois do gancho** (card + botão que o Cusco aperta) e versão Shorts com "te inscreve" |
 | Cusco aparece no fim | **Selo do Cusco no meio:** "E aí, Cusco? Tu aprova?", o Cusco rouba um cacetinho do saco do Lauro, late e o selo cai |
-| Sem métricas | **Mapa "como chama o pão francês pelo Brasil"** (só com nomes confirmados) |
+| Sem métricas | **Mapa "como chama o pão francês pelo Brasil"** (Minas, Ceará, Pará) |
 | Cenários soltos (padaria, festa, quintal, lancheria) | **Um cenário só e novo:** `PadariaWorld`, esquina de Porto Alegre **de manhã cedo**, padaria com toldo e vitrine de cacetinhos, sinaleira na esquina (serve pra "sinaleira" e pra "pechada") |
 | "Capaz" e "negrinho" | **Fora:** "capaz" já foi tema do #008, e "negrinho" confundiria com o #012 (Negrinho do Pastoreio) |
 | "Como chama na tua cidade?" | **"Comenta a tua cidade":** como chama o pão francês aí, e a cidade mais curtida vira o próximo vídeo |
@@ -29,7 +29,7 @@
 | 4 | Lauro | Pois é, guria! Aqui no Rio Grande do Sul a gente tem um dicionário só nosso. Te aprochega, que eu traduzo. | popup `💬 TE APROCHEGA = chega mais` · livrinho `📖 DICIONÁRIO GAÚCHO` abre |
 | 5 | Lauro | Cacetinho é o pão francês. Aquele quentinho, de casquinha, da padaria de manhã cedo. | card que vira `CACETINHO → PÃO FRANCÊS 🥖` · vapor saindo do saco · whoosh + ding |
 | 6 | Guria | E em outros lugares, tio? | |
-| 7 | Lauro | Cada canto do Brasil tem um nome: em Minas é pão de sal, no Ceará é carioquinha… e na Bahia também é cacetinho! | **mapa do Brasil** acendendo os estados com o nome (só os confirmados; ver "O que conferir") · fonte pequena embaixo |
+| 7 | Lauro | Cada canto do Brasil tem um nome: em Minas é pão de sal, no Ceará é carioquinha… e no Pará é pão careca! | **mapa do Brasil** acendendo os estados com o nome (só os confirmados; ver "O que conferir") · fonte pequena embaixo |
 | 8 | Guria | E bergamota? | |
 | 9 | Lauro | Bergamota é a tangerina. Ou mexerica. Ou poncã. Depende de onde tu é… mas aqui é bergamota e pronto! | card `BERGAMOTA → TANGERINA / MEXERICA / PONCÃ 🍊` · Lauro joga a bergamota pra cima e pega no "pronto" |
 | 10 | Lauro | Sinaleira é o semáforo. Pros paulistas, o farol. | a sinaleira da esquina fica vermelha · card `SINALEIRA → SEMÁFORO 🚦` |
@@ -57,7 +57,7 @@ Cerca de 220 palavras. Se passar de 1:30 (sem a chamada), acelerar com `dialogo_
 
 [warm] Cacetinho é o pão francês. Aquele quentinho, de casquinha, da padaria de manhã cedo.
 
-[storytelling] Cada canto do Brasil tem um nome: em Minas é pão de sal, no Ceará é carioquinha… e na Bahia também é cacetinho!
+[storytelling] Cada canto do Brasil tem um nome: em Minas é pão de sal, no Ceará é carioquinha… e no Pará é pão careca!
 
 [playful] Bergamota é a tangerina. Ou mexerica. Ou poncã. Depende de onde tu é… mas aqui é bergamota e pronto!
 
@@ -113,10 +113,10 @@ Custo estimado: cerca de 1.300 a 1.500 créditos (20 falas, uma por chamada; o #
 
 ## Fontes
 - Dicionário do #001 (`roteiro-video-01-cacetinho.md`).
-- Nomes regionais do pão francês: a conferir em fonte (dicionários regionais, matérias sobre os nomes do pão pelo Brasil) antes de gravar.
+- Nomes regionais do pão francês: https://www.itatiaia.com.br/gastronomia/dia-do-pao-frances-veja-os-apelidos-do-nosso-pao-de-sal-em-todo-o-brasil/ · https://guide.michelin.com/br/pt_BR/article/news-and-views/afinal-qual-e-o-nome · https://www.correiobraziliense.com.br/webstories/flipar/2025/08/7222195-o-popular-paozinho-tem-varios-nomes-pelo-brasil-como-voce-chama.html
 
 ## O que conferir antes de gravar
-- [ ] **Bahia também chama de cacetinho** (Salvador). Se não confirmar, trocar a fala 7 por uma versão sem a Bahia.
-- [ ] **"Pão de sal" em Minas** e **"carioquinha" no Ceará**. Só entram no mapa os nomes confirmados. Outros possíveis, se confirmados: "pão jacó" (Sergipe), "pão careca" (Pará).
+- [x] "Pão de sal" (MG), "carioquinha" (CE), "pão careca" (PA): confirmados (Itatiaia, Correio Braziliense, Guia Michelin).
+- [x] **Bahia saiu:** as fontes divergem (umas dizem "pão de sal", outras "cacetinho" só na parte perto de Sergipe).
 - [ ] "Farol" como semáforo em São Paulo.
 - [ ] Cenário diferente do último vídeo postado (o `PadariaWorld` é novo e de manhã; os últimos foram noite, pôr do sol e estádio).
