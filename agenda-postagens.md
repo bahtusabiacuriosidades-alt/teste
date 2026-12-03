@@ -8,13 +8,14 @@
 | Data | Vídeo |
 |---|---|
 | (antes) | #008 Um "bah", mil significados |
+| (antes) | #001 Dicionário gaúcho (cacetinho). A versão refeita dele ("#014" no branch `claude/domingo-causo-video-render-uf92ku`) foi **só pro Kwai**: não entra na agenda nem na numeração do canal |
 | (antes) | HQs #01 "A cuia do Lauro" e #02 "O Gre-Nal do Piá" |
 | qua 2/12 | #013 O Gre-Nal pode cair junto? (vídeo do dia, não repostar) |
 
 ## Próximos dias
 | Data | Dia | Quadro | O que postar | Arquivos | Cenário | Situação |
 |---|---|---|---|---|---|---|
-| sex 4/12 | (pedido do usuário) | HQ | **HQ #03 "O obrigado da Guria"** (roda de mate) | `hq/causo03/enredo.md` · `hq/causo03/legendas.md` | (carrossel) | **aguardando as 6 imagens do Grok** |
+| qui 3/12 | quinta | HQ | **HQ #03 "O obrigado da Guria"** (roda de mate) | `hq/causo03/enredo.md` · `hq/causo03/legendas.md` | (carrossel) | **aguardando as 6 imagens do Grok** |
 | sex 4/12 | sexta | cidade | **#010 Porto Alegre e as enchentes** (venceu a enquete) | `videos/video10_poa_enchente_curto.mp4` · `_shorts.mp4` · `legendas-video-10-poa-enchente.md` | pôr do sol no Guaíba | pronto |
 | sáb 5/12 | sábado | (livre) | ainda sem quadro (sugestão: tradição, dança ou comida) | | | |
 | dom 6/12 | domingo | Domingo de Causo | **#012 O Negrinho do Pastoreio** (estreia do quadro) | `videos/video12_negrinho_pastoreio_curto.mp4` · `_shorts.mp4` · `legendas-video-12-negrinho-pastoreio.md` | campo aberto com lua cheia | pronto · **pôr a enquete nos stories**: Salamanca do Jarau × M'Boitatá × Mãe do Ouro |
