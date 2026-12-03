@@ -49,5 +49,7 @@ cacetinho, pão francês, dicionário gaúcho, palavras gaúchas, gírias gaúch
 
 ## Primeiro comentário (fixar)
 ```
-🥖 Votação aberta: comenta a TUA cidade e como chama o pão francês aí! A cidade com o comentário mais curtido vira o próximo vídeo do Bah, tu sabia? 👇
+🥖 Comenta a TUA cidade e como chama o pão francês aí! A cidade mais curtida vira o próximo vídeo 👇
+
+E já que tamo falando de padaria… BISCOITO ou BOLACHA? 👀🍪
 ```
