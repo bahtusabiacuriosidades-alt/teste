@@ -527,3 +527,98 @@ const N7: React.FC = () => (
   </AbsoluteFill>
 );
 export const SLIDES_E2B = [N1, N2, N3, N4, N5, N6, N7];
+
+/* ======================= Causos do Lauro #03 · O "obrigado" da Guria (dez/2026) =======================
+ * Imagens do Grok em public/img/hq/c03/q1..q6.jpg (1264 de largura, faixa lisa do alto já recortada).
+ * A arte vai na largura toda, encostada embaixo; os balões ficam no papel de cima e na parede de madeira. */
+const ALT3: Record<number, number> = { 1: 1435, 2: 1436, 3: 1438, 4: 1440, 5: 1441, 6: 1443 };
+const topo3 = (n: number) => CH - Math.round((CW * ALT3[n]) / 1264);
+const QuadroC: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean; tag?: boolean }> = ({ n, children, swipe = true, tag = true }) => (
+  <AbsoluteFill style={{ backgroundColor: GELO }}>
+    <Paper />
+    <Img src={staticFile(`img/hq/c03/q${n}.jpg`)} style={{ position: 'absolute', left: 0, top: topo3(n), width: CW, height: CH - topo3(n), objectFit: 'cover' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: topo3(n) - 5, height: 10, background: INK }} />
+    {tag && (
+      <div style={{ position: 'absolute', left: 24, top: 20, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 20, color: INK, opacity: 0.7 }}>
+        <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #03 · {n}/7
+      </div>
+    )}
+    {children}
+    {swipe && <Swipe />}
+  </AbsoluteFill>
+);
+const C1: React.FC = () => (
+  <QuadroC n={1} tag={false}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 18, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '6px 18px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 26, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+        <span style={{ fontFamily: EMOJI }}>🧉</span> CAUSOS DO LAURO · #03
+      </div>
+    </div>
+    <div style={{ position: 'absolute', left: 40, top: 108, width: 640, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 74, lineHeight: 1, color: GELO, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill', textShadow: `8px 10px 0 ${INK}`, transform: 'rotate(-2deg)' }}>
+      O <span style={{ color: MUST }}>“OBRIGADO”</span><br />DA GURIA
+    </div>
+    <Balao id="c1" cx={250} cy={400} rx={215} ry={80} tip={[175, 590]} size={29}>Hoje eu entro na roda de mate!</Balao>
+  </QuadroC>
+);
+const C2: React.FC = () => (
+  <QuadroC n={2}>
+    <Caption x={600} y={60} w={430} size={22}>Quem ceva toma o primeiro mate…</Caption>
+    <Balao id="c2" cx={300} cy={330} rx={250} ry={98} tip={[262, 590]} size={27}>Psiu! O primeiro é o mais amargo, ele toma pra gente!</Balao>
+  </QuadroC>
+);
+const C3: React.FC = () => (
+  <QuadroC n={3}>
+    <Balao id="c3a" cx={245} cy={360} rx={190} ry={78} tip={[195, 600]} size={36}>Obrigada, tio!</Balao>
+    <Balao id="c3b" cx={590} cy={230} rx={115} ry={62} tip={[790, 390]} size={38}>Hum…</Balao>
+  </QuadroC>
+);
+const C4: React.FC = () => (
+  <QuadroC n={4}>
+    <Caption x={420} y={60} w={610} size={22}>A cuia deu a volta… e passou reto pela Guria.</Caption>
+    <Balao id="c4" cx={210} cy={370} rx={130} ry={74} tip={[180, 600]} size={44} grito>Ué?!</Balao>
+  </QuadroC>
+);
+const C5: React.FC = () => {
+  const o = topo3(5);
+  return (
+    <QuadroC n={5}>
+      <Balao id="c5a" cx={270} cy={250} rx={240} ry={100} tip={[185, 585]} size={30} grito>Tio! Por que tu não me deu mais?!</Balao>
+      <Balao id="c5b" cx={600} cy={420} rx={150} ry={80} tip={[400, 590]} size={26}>Tu agradeceu, ué!</Balao>
+      <Sfx text="HAHAHA" x={330} y={o + 800} size={62} rot={-10} fill={GELO} />
+    </QuadroC>
+  );
+};
+const C6: React.FC = () => {
+  const o = topo3(6);
+  return (
+    <QuadroC n={6}>
+      <Balao id="c6a" cx={660} cy={215} rx={320} ry={92} tip={[765, 400]} size={25}>Na roda de mate, prenda, <span style={{ color: TERRA }}>“obrigado”</span> quer dizer <span style={{ color: TERRA }}>“chega pra mim”</span>!</Balao>
+      <Balao id="c6b" cx={175} cy={395} rx={160} ry={88} tip={[170, 575]} size={23}>Ahhh… então agora eu tomo até roncar!</Balao>
+      <Sfx text="RONC!" x={520} y={o + 640} size={70} rot={-8} fill={MUST} />
+    </QuadroC>
+  );
+};
+/* quadro 7: a lição, sobre a arte do quadro 1 escurecida */
+const C7: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: INK }}>
+    <Img src={staticFile('img/hq/c03/q1.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.38) saturate(0.8) blur(2px)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '6px 18px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 26, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+        <span style={{ fontFamily: EMOJI }}>🧉</span> A LIÇÃO DO CAUSO · 7/7
+      </div>
+    </div>
+    <div style={{ position: 'absolute', left: 50, right: 50, top: 180, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 58, lineHeight: 1.04, color: GELO, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill', textShadow: `8px 10px 0 ${INK}`, transform: 'rotate(-2deg)' }}>
+      “NA RODA DE MATE,<br /><span style={{ color: MUST }}>OBRIGADO</span> QUER<br />DIZER <span style={{ color: MUST }}>CHEGA</span>.”
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 430, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 30, color: GELO }}>
+      (e toma até a cuia roncar antes de devolver)
+    </div>
+    <SeloCusco t={0} at={0} num="#03" tema="CAUSOS DO LAURO" size={400} cx={540} cy={790} still />
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 1090, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: GELO, border: `7px solid ${MUST}`, borderRadius: 30, padding: '18px 30px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 36, color: INK, lineHeight: 1.2 }}>
+        Tu sabia dessa? Marca quem<br />sempre agradece o mate <span style={{ fontFamily: EMOJI }}>👇</span>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+export const SLIDES_C3 = [C1, C2, C3, C4, C5, C6, C7];

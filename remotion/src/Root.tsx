@@ -30,7 +30,7 @@ import { Video10, DURATION_10 } from './Video10';
 import { Video11, DURATION_11 } from './Video11';
 import { Video12, DURATION_12 } from './Video12';
 import { Video13, DURATION_13 } from './Video13';
-import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, CW, CH } from './Causos01';
+import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3, CW, CH } from './Causos01';
 
 import { ComChamada, duracaoChamada, ChamadaDados } from './Chamada';
 import ch07 from './data/chamadas/v07.json';
@@ -71,6 +71,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Causos01-capa-ia" component={() => <Capa3D img="img/hq/capa_ia.jpg" balloon={[560, 170, 400, 370]} titleTop={1040} />} width={CW} height={CH} />
     {SLIDES_E2.map((C, i) => <Still key={'e2' + i} id={`Causos02-${i + 1}`} component={C} width={CW} height={CH} />)}
     {SLIDES_E2B.map((C, i) => <Still key={'e2b' + i} id={`Causos02b-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_C3.map((C, i) => <Still key={'c3' + i} id={`Causos03-${i + 1}`} component={C} width={CW} height={CH} />)}
     {SLIDES_H.map((C, i) => <Still key={'h' + i} id={`Causos01-h${i + 1}`} component={C} width={CW} height={CH} />)}
     {SLIDES_G.map((C, i) => <Still key={i} id={`Causos01-g${i + 2}`} component={C} width={CW} height={CH} />)}
     <Still id="Causos01-capa-ilustra" component={() => <Capa3D img="img/hq/capa_ilustra.png" />} width={CW} height={CH} />
