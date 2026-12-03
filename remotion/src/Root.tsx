@@ -17,6 +17,7 @@ import { FPS } from './lib';
 import { Story02 } from './Story02';
 import { StoryGrenal } from './StoryGrenal';
 import { StoryCidades, StoryCidadesChamativo } from './StoryCidades';
+import { StoryTemporada } from './StoryTemporada';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel13 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
 import { CapaDestaque, CapaDestaqueBrilho } from './CapaDestaque';
@@ -120,6 +121,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryCidades" component={StoryCidades} width={1080} height={1920} />
     <Still id="StoryCidadesLimpo" component={StoryCidades} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryCidades2" component={StoryCidadesChamativo} width={1080} height={1920} />
+    <Still id="StoryTemporada" component={StoryTemporada} width={1080} height={1920} />
+    <Still id="StoryTemporadaLimpo" component={StoryTemporada} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryCidades2Limpo" component={StoryCidadesChamativo} width={1080} height={1920} defaultProps={{ placeholder: false }} />
   </>
 );
