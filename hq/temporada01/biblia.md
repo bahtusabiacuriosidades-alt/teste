@@ -17,11 +17,19 @@ Faltam 4 semanas para o **Rodeio Crioulo de Coxilha Bonita** (cidade fictícia).
 
 Lugares: o galpão do Lauro, o salão de madeira do **CTG Mate Amargo** (fictício), a estrada até Coxilha Bonita, o parque do rodeio com tablado, arquibancada de madeira, barracas e cavalos.
 
+## Estrutura de cada capítulo (10 páginas, pedida pelo usuário)
+1. **Página 1:** resolução do susto ou da briga do capítulo anterior (no cap. 1, a apresentação).
+2. **Páginas 2 a 4:** a dupla principal (Guria e Piá; são crianças, sem romance) discute o problema e termina com uma **descoberta pequena**.
+3. **Páginas 5 a 6:** corte para os rivais (Bento e Bela) tramando algo contra a dupla, ou para o núcleo cômico (Lauro, Cusco, Dona Cota).
+4. **Páginas 7 a 9:** o protagonista vai até um lugar importante sem saber que está caindo numa armadilha (sempre leve: pegadinha, mal-entendido, nunca perigo de verdade).
+5. **Página 10 (gancho):** ele abre a porta e dá de cara com quem não devia + card da votação A ou B.
+Os gêmeos aprontam, mas não são maus: as armadilhas são pegadinhas de rivalidade, e no fim eles ajudam.
+
 ## Arco fixo (o voto muda o caminho, não o destino)
 | Cap. | Dia | Título | Acontece | Gancho A × B |
 |---|---|---|---|---|
-| 1 | sáb 5/12 | O Cartaz | O cartaz do rodeio; a Guria quer dançar; o Piá recusa; os gêmeos desafiam | **A:** o Piá aceita o desafio · **B:** o Piá recusa e a Guria vai atrás de outro par |
-| 2 | ter 8/12 | (A) O Primeiro Ensaio · (B) O Par Errado | A: ensaio desastroso com a Dona Cota. B: o Tavinho vira par da Guria e dança bem; o Piá espia com ciúme | A: treinar escondido de noite × pedir ajuda ao avô (pelas histórias do Lauro). B: o Piá volta e pede a vaga × o Piá treina chula em segredo |
+| 1 | sáb 5/12 | O Cartaz | O cartaz do rodeio; a Guria quer dançar; o Piá recusa; os gêmeos inventam uma "peneira de futebol" e ele cai no meio do ensaio da Dona Cota | **A:** o Piá fica e encara o ensaio · **B:** o Piá foge |
+| 2 | ter 8/12 | (A) O Primeiro Ensaio · (B) O Par Errado | A: ensaio desastroso; o Piá acerta o passo pensando em futebol; bilhete falso leva ele ao CTG dos gêmeos. B: a Guria dança com o Tavinho; descobrem que a peneira foi dos gêmeos; eles mandam o Piá buscar a bola e a Dona Cota está esperando | A: dançar sozinho na frente de todos × correr pro ensaio de verdade. B: pedir a vaga de volta × aprender chula em segredo com a Dona Cota |
 | 3 | qui 10/12 | Pé Esquerdo | Os caminhos se juntam: o Piá entra na dupla. Aprendem o **pezinho**. O Piá descobre a **chula** e se apaixona pela dança | dançar só com a Guria × se inscrever também na chula contra o Bento |
 | 4 | sáb 12/12 | O Vestido | O Cusco rasga o vestido da Guria às vésperas do ensaio geral | pedir um vestido emprestado à Bela × costurar com a Dona Cota |
 | 5 | ter 15/12 | A Lança Sumida | Some a lança de chula do CTG; todos suspeitam dos gêmeos | acusar os gêmeos × investigar primeiro (pista: pegadas de cachorro) |
