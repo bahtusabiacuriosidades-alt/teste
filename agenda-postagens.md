@@ -17,12 +17,13 @@
 |---|---|---|---|---|---|---|
 | qui 3/12 | quinta | HQ | **HQ #03 "O obrigado da Guria"** (roda de mate) | `hq/causo03/final/slide1..7.png` · `hq/causo03/legendas.md` | (carrossel) | pronta |
 | sex 4/12 | sexta | cidade | **#010 Porto Alegre e as enchentes** (venceu a enquete) | `videos/video10_poa_enchente_curto.mp4` · `_shorts.mp4` · `legendas-video-10-poa-enchente.md` | pôr do sol no Guaíba | pronto |
-| sáb 5/12 | sábado | (livre) | ainda sem quadro (sugestão: tradição, dança ou comida) | | | |
+| sáb 5/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 1: O Cartaz** (votação até seg 12h) | `hq/temporada01/cap01.md` | (carrossel) | falta gerar as 10 imagens no Grok |
 | dom 6/12 | domingo | Domingo de Causo | **#012 O Negrinho do Pastoreio** (estreia do quadro) | `videos/video12_negrinho_pastoreio_curto.mp4` · `_shorts.mp4` · `legendas-video-12-negrinho-pastoreio.md` | campo aberto com lua cheia | pronto · **pôr a enquete nos stories**: Salamanca do Jarau × M'Boitatá × Mãe do Ouro |
 | seg 7/12 | segunda | curiosidade | **#009 O RS tem um deserto?** (versão 2D) | `videos/video09_deserto_curto_2d.mp4` · `video09_deserto_2d_shorts.mp4` · `legendas-video-09-deserto.md` | areal do Pampa | pronto |
-| ter 8/12 | terça | HQ | HQ #04 | | (carrossel) | a fazer |
+| ter 8/12 | terça | HQ temporada | **Rumo ao Rodeio · Cap. 2** (versão A ou B, conforme a votação; até qua 20h) | `hq/temporada01/cap02.md` | (carrossel) | as duas versões escritas |
 | qua 9/12 | quarta | futebol | **#014** (tema novo de futebol gaúcho) | | estádio (de dia, `noite=0`) ou novo | **a fazer** |
-| qui 10/12 | quinta | HQ | próxima HQ | | (carrossel) | a fazer |
+| qui 10/12 | quinta | HQ temporada | **Rumo ao Rodeio · Cap. 3: Pé Esquerdo** (até sex 20h) | `hq/temporada01/biblia.md` | (carrossel) | a escrever |
+| sáb 12/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 4: O Vestido** | | (carrossel) | a escrever |
 | sex 11/12 | sexta | cidade | vencedora dos comentários "comenta a tua cidade" do #010. **Se for Caxias do Sul, o #007 está pronto** | `videos/video07_caxias_curto.mp4` · `video07_caxias_shorts.mp4` | Serra | depende da votação |
 | dom 13/12 | domingo | Domingo de Causo | vencedora da enquete do #012. **Se for a Salamanca do Jarau, o #011 está pronto** (antes de postar, trocar o fecho: hoje ele oferece o Negrinho, que já foi) | `videos/video11_salamanca_jarau_curto.mp4` · `_shorts.mp4` | ao pé do Cerro do Jarau | depende da enquete |
 | seg 14/12 | segunda | curiosidade | **#015** (tema novo) | | | a fazer |
