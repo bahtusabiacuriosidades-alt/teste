@@ -142,4 +142,4 @@ Vídeos curtos (Reels/TikTok/Shorts) e longos (YouTube) sobre **cultura, dança,
 | teste 3D | Protótipo "falso 3D" (10 s): Lauro e Cusco recortados das folhas 3D | `videos/teste3d_lauro_falso3d.mp4` · `Teste3D.tsx` · recortes em `public/img/3d/` · folhas em `previa/3d/` | só teste |
 | Lauro 3D (.glb) | Modelo do Hunyuan3D com esqueleto, cor e boca | `public/3d/lauro.glb` · `tools/lauro3d.py` | **descartado**: recomeçar do zero |
 
-Outros: stories em `stories/` (Tupanciretã, enquete Inter × Grêmio e 500 seguidores: `Story500.tsx`, vídeo de 8 s + foto). Roteiros em `roteiro-video-*.md`. Análise dos vídeos de referência em `engenharia-reversa-videos.md` e `roteiro-video-03-chimarrao.md` (seção 1).
+Outros: stories em `stories/` (resultado do Brasileirão 2026, Inter na Série B e Grêmio na A: `story13_grenal_resultado.png`, Still `StoryResultado13`; Tupanciretã, enquete Inter × Grêmio e 500 seguidores: `Story500.tsx`, vídeo de 8 s + foto). Roteiros em `roteiro-video-*.md`. Análise dos vídeos de referência em `engenharia-reversa-videos.md` e `roteiro-video-03-chimarrao.md` (seção 1).

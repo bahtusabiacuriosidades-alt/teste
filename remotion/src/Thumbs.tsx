@@ -10,6 +10,7 @@ import { Guria, GuriaDefs } from './chars/Guria';
 import { RSFlag, VERDE, VERMELHO, AMARELO } from './scenes/Farroupilha';
 import { GuaibaWorld } from './scenes/Inter';
 import { PadariaWorld } from './scenes/Padaria';
+import { EstadioWorld } from './scenes/Estadio';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -483,6 +484,56 @@ export const Reel14: React.FC = () => (
         <g transform="translate(540,1000)" filter="url(#r14Sh)">
           <rect x={-340} y={-58} width={680} height={96} rx={48} fill="#2F6B3A" stroke="#fff" strokeWidth={6} />
           <text x={0} y={10} fontSize={46} fill="#fff">🗣️ DICIONÁRIO GAÚCHO</text>
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
+
+/* Story do resultado (3/12/2026, dado pelo usuário): o Inter caiu pra Série B e o Grêmio ficou na Série A.
+   Tom de respeito (rivalidade com respeito), só nomes e cores dos clubes. Espaço livre no meio pra enquete do Instagram. */
+export const StoryResultado13: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <PiaDefs />
+      <CuscoDefs />
+      <defs>
+        <filter id="sr13Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+        <linearGradient id="sr13A" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1E88E5" stopOpacity="0.6" /><stop offset="0.5" stopColor="#1E88E5" stopOpacity="0" /></linearGradient>
+        <linearGradient id="sr13V" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stopColor="#D32F2F" stopOpacity="0" /><stop offset="1" stopColor="#D32F2F" stopOpacity="0.6" /></linearGradient>
+      </defs>
+      <EstadioWorld t={2} noite={1} />
+      <rect width={RW} height={RH} fill="rgba(8,8,18,.5)" />
+      <rect width={RW} height={RH} fill="url(#sr13A)" />
+      <rect width={RW} height={RH} fill="url(#sr13V)" />
+      <g transform="translate(320,1620) scale(0.32)" filter="url(#sr13Sh)">
+        <Lauro t={1.0} talk={0.3} expr="smile" arm="thumbsUp" shadow={false} />
+      </g>
+      <g transform="translate(770,1622) scale(-0.34,0.34)" filter="url(#sr13Sh)">
+        <Pia t={1.2} talk={0.3} expr="smile" arms="down" shadow={false} gaze={1} />
+      </g>
+      <g transform="translate(545,1622) scale(0.38)" filter="url(#sr13Sh)">
+        <CuscoSit t={0.4} chew={false} tiltHead={-12} />
+      </g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,310)">
+          <rect x={-360} y={-62} width={720} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={46} fill="#fff">⚽ FIM DO BRASILEIRÃO</text>
+        </g>
+        <text x={540} y={470} fontSize={58} fill="#fff" stroke="#0B0B12" strokeWidth={14} paintOrder="stroke">O GRE-NAL NÃO CAIU JUNTO</text>
+        <g transform="translate(540,600)" filter="url(#sr13Sh)">
+          <rect x={-470} y={-75} width={940} height={130} rx={34} fill="#1565C0" stroke="#fff" strokeWidth={6} />
+          <text x={0} y={14} fontSize={54} fill="#fff">💙 GRÊMIO FICA NA SÉRIE A</text>
+        </g>
+        <g transform="translate(540,760)" filter="url(#sr13Sh)">
+          <rect x={-470} y={-75} width={940} height={130} rx={34} fill="#C62828" stroke="#fff" strokeWidth={6} />
+          <text x={0} y={14} fontSize={54} fill="#fff">❤️ INTER VAI PRA SÉRIE B</text>
+        </g>
+        <text x={540} y={900} fontSize={36} fill="#fff" opacity={0.92} stroke="#0B0B12" strokeWidth={8} paintOrder="stroke">A 2ª QUEDA DO INTER (2016 E 2026)</text>
+        <g transform="translate(540,1010)" filter="url(#sr13Sh)">
+          <rect x={-330} y={-60} width={660} height={100} rx={50} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+          <text x={0} y={8} fontSize={44} fill="#1E1B18">🤝 FORÇA, COLORADOS!</text>
         </g>
       </g>
     </svg>
