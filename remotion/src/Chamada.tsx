@@ -95,3 +95,50 @@ export const ComChamada: React.FC<{ Comp: React.FC; t0: number; d: ChamadaDados;
     </AbsoluteFill>
   );
 };
+
+/* ===== Popup de seguir no canto (pedido do usuário, 4/12/2026): o vídeo NÃO pausa e ninguém pede nada.
+ * Um cartãozinho entra pelo canto direito (como notificação), a mãozinha toca no botão, ele vira SEGUINDO ✓
+ * (ou INSCRITO ✓ no Shorts) com pop + plim, e o cartão sai. Dura cerca de 2,8 s. */
+const POP_DUR = 2.8;
+const PopupSeguir: React.FC<{ at: number; yt: boolean }> = ({ at, yt }) => {
+  const t = useCurrentFrame() / FPS - at;
+  if (t < 0 || t > POP_DUR) return null;
+  const entra = easeOut(clamp(t / 0.3));
+  const sai = easeOut(clamp((t - (POP_DUR - 0.35)) / 0.35));
+  const tap = 1.05;
+  const feito = t >= tap;
+  const mao = clamp((t - 0.45) / 0.5);
+  const maoSai = clamp((t - tap - 0.25) / 0.3);
+  const btnScale = feito ? pop(t, tap, 0.25) : t > tap - 0.12 ? 0.9 : 1;
+  const cor = yt ? '#FF0000' : '#0095F6';
+  return (
+    <div style={{ position: 'absolute', right: 26, top: 150, transform: `translateX(${(1 - entra + sai) * 600}px) scale(0.85)`, transformOrigin: 'right top', fontFamily: FONT }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, background: 'rgba(255,255,255,.97)', borderRadius: 26, padding: '14px 16px 14px 14px', boxShadow: '0 12px 30px rgba(0,0,0,.35)' }}>
+        <div style={{ width: 74, height: 74, borderRadius: 40, background: MUST, border: '4px solid #1E1B18', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40 }}>🧉</div>
+        <div style={{ lineHeight: 1.05 }}>
+          <div style={{ fontWeight: 900, fontSize: 28, color: '#1E1B18' }}>Bah, tu sabia?</div>
+          <div style={{ fontWeight: 700, fontSize: 20, color: '#6B625A', marginTop: 4 }}>{yt ? 'canal de curiosidades do RS' : 'curiosidades do RS'}</div>
+        </div>
+        <div style={{ transform: `scale(${btnScale})`, background: feito ? '#E8E8E8' : cor, color: feito ? '#1E1B18' : '#fff', borderRadius: 14, padding: '14px 24px', fontWeight: 900, fontSize: 26, whiteSpace: 'nowrap' }}>
+          {yt ? (feito ? 'Inscrito ✓' : 'Inscrever-se') : feito ? 'Seguindo ✓' : 'Seguir'}
+        </div>
+      </div>
+      {/* mãozinha que toca no botão */}
+      <div style={{ position: 'absolute', right: 30 - (1 - mao) * 40, top: 70 + (1 - mao) * 160 + maoSai * 160, fontSize: 64, opacity: mao * (1 - maoSai), transform: `scale(${t > tap - 0.12 && t < tap + 0.1 ? 0.85 : 1})` }}>👆</div>
+    </div>
+  );
+};
+
+/** Envolve um vídeo pronto e põe o popup de seguir nos instantes `ats` (s), sem pausar nada. */
+export const ComPopup: React.FC<{ Comp: React.FC; ats: number[]; yt?: boolean }> = ({ Comp, ats, yt = false }) => (
+  <AbsoluteFill>
+    <Comp />
+    {ats.map((at) => (
+      <React.Fragment key={at}>
+        <PopupSeguir at={at} yt={yt} />
+        <Sequence from={Math.round(at * FPS)} layout="none"><Audio src={staticFile('sfx/pop.wav')} volume={0.35} /></Sequence>
+        <Sequence from={Math.round((at + 1.05) * FPS)} layout="none"><Audio src={staticFile('sfx/plim.wav')} volume={0.3} /></Sequence>
+      </React.Fragment>
+    ))}
+  </AbsoluteFill>
+);

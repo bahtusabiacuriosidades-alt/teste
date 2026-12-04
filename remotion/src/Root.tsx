@@ -34,7 +34,7 @@ import { Video13, DURATION_13 } from './Video13';
 import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3, CW, CH } from './Causos01';
 import { SLIDES_T1C1 } from './Temporada01';
 
-import { ComChamada, duracaoChamada, ChamadaDados } from './Chamada';
+import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
 import ch07 from './data/chamadas/v07_meio.json';
 import ch08 from './data/chamadas/v08.json';
 import ch09 from './data/chamadas/v09_meio.json';
@@ -69,6 +69,17 @@ const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean
   ['Video13S', Video13, DURATION_13, 5.38, ch13 as ChamadaDados, 'audio/v13_musica.mp3', true],
 ];
 
+/* Popup de seguir no canto, SEM pausar e sem fala (pedido do usuário, 4/12/2026; substitui a chamada com congelamento).
+   [id, componente, duração, instantes do popup]: logo depois do gancho e, quando o tom permite, depois do selo do Cusco
+   (nos causos, num gancho de suspense). O #010 só tem o do começo (depois do selo vem o trecho sóbrio de 2024). */
+const POPUPS: [string, React.FC, number, number[]][] = [
+  ['Video07', Video07, DURATION_07, [3.8, 56.4]],
+  ['Video092D', Video09_2D, DURATION_09_2D, [3.3, 56.3]],
+  ['Video10', Video10, DURATION_10, [6.8]],
+  ['Video11', Video11, DURATION_11, [5.4, 39.4]],
+  ['Video12', Video12, DURATION_12, [5.6, 48.4]],
+];
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Still id="Causos01-capa3d" component={Capa3D} width={CW} height={CH} />
@@ -99,8 +110,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video13" component={Video13} durationInFrames={Math.round(DURATION_13 * FPS)} fps={FPS} width={1080} height={1920} />
-    {CHAMADAS_YT.map(([id, C, dur, t0, d, voz, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={voz} musica={mus} cusco={cusco} yt />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
-    {CHAMADAS.map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_v${id.slice(5, 7)}${id.slice(5, 7) === '13' ? '' : '_meio'}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {POPUPS.map(([id, C, dur, ats]) => <Composition key={id + 'Y'} id={id + 'Y'} component={() => <ComPopup Comp={C} ats={ats} yt />} durationInFrames={Math.round(dur * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {POPUPS.map(([id, C, dur, ats]) => <Composition key={id + 'S'} id={id + 'S'} component={() => <ComPopup Comp={C} ats={ats} />} durationInFrames={Math.round(dur * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {CHAMADAS_YT.filter(([id]) => id === 'Video13Y').map(([id, C, dur, t0, d, voz, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={voz} musica={mus} cusco={cusco} yt />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {CHAMADAS.filter(([id]) => id === 'Video13S').map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_v${id.slice(5, 7)}${id.slice(5, 7) === '13' ? '' : '_meio'}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
     <Still id="FundoDeserto" component={FundoDeserto} width={1080} height={1920} />
     <Still id="FundoCoxilha" component={FundoCoxilha} width={1080} height={1920} />
     <Composition id="Teste3D" component={Teste3D} durationInFrames={Math.round(DURATION_T3D * FPS)} fps={FPS} width={1080} height={1920} />
