@@ -8,8 +8,8 @@ import { CW, CH, INK, GELO, TERRA, EMOJI, Paper, Caption, Sfx, Swipe, Balao } fr
  * Imagens do Grok (estilo cartoon) em public/img/hq/t1c01/q1..q10.jpg, com a faixa roxa do alto já recortada
  * (originais em t1c01/orig/). A arte vai na largura toda, encostada embaixo; o papel de cima segura título e balões.
  * Coordenadas: pt(n, x, y) converte um ponto da imagem ORIGINAL do Grok (1264×1568, com a faixa) para o slide. */
-const ALT: Record<number, number> = { 1: 1432, 2: 1436, 3: 1434, 4: 1434, 5: 1436, 6: 1428, 7: 1422, 8: 1360, 9: 1427, 10: 1357 };
-const BAND: Record<number, number> = { 1: 136, 2: 132, 3: 134, 4: 134, 5: 132, 6: 140, 7: 146, 8: 208, 9: 141, 10: 211 };
+const ALT: Record<number, number> = { 1: 1440, 2: 1440, 3: 1434, 4: 1434, 5: 1436, 6: 1430, 7: 1422, 8: 1360, 9: 1428, 10: 1357 };
+const BAND: Record<number, number> = { 1: 128, 2: 128, 3: 134, 4: 134, 5: 132, 6: 138, 7: 146, 8: 208, 9: 140, 10: 211 };
 const K = CW / 1264;
 const topo = (n: number) => CH - Math.round(ALT[n] * K);
 const pt = (n: number, x: number, y: number): [number, number] => [Math.round(x * K), Math.round(topo(n) + (y - BAND[n]) * K)];
@@ -50,18 +50,10 @@ const P1: React.FC = () => (
   </Pagina>
 );
 
-/* 2 · o cartaz */
+/* 2 · o cartaz (texto já desenhado pelo Grok) */
 const P2: React.FC = () => (
   <Pagina n={2}>
-    <div style={{ position: 'absolute', left: 30, top: 190, width: 330, transform: 'rotate(-2deg)', textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, color: '#5A2A14', lineHeight: 1.05 }}>
-      <div style={{ fontSize: 30, letterSpacing: 1 }}>RODEIO CRIOULO DE</div>
-      <div style={{ fontSize: 44, color: TERRA }}>COXILHA BONITA</div>
-      <div style={{ height: 6, background: '#5A2A14', margin: '14px 30px' }} />
-      <div style={{ fontSize: 34 }}>DANÇA MIRIM<br />EM PAR</div>
-      <div style={{ fontSize: 60, margin: '10px 0', fontFamily: EMOJI }}>💃🕺</div>
-      <div style={{ fontSize: 30, background: '#5A2A14', color: '#F6E7C8', padding: '6px 4px' }}>DAQUI 4 SEMANAS!</div>
-    </div>
-    <Balao id="t2" cx={250} cy={1010} rx={225} ry={115} tip={pt(2, 560, 860)} size={27} grito>Categoria mirim! Dança em par! Tio, eu PRECISO ir!</Balao>
+    <Balao id="t2" cx={810} cy={185} rx={245} ry={112} tip={pt(2, 640, 430)} size={26} grito>Categoria mirim! Dança em par! Tio, eu PRECISO ir!</Balao>
   </Pagina>
 );
 
@@ -91,23 +83,13 @@ const P5: React.FC = () => (
   </Pagina>
 );
 
-/* 6 · o cartaz falso */
-const P6: React.FC = () => {
-  const [px, py] = pt(6, 680, 270);
-  return (
-    <Pagina n={6}>
-      <div style={{ position: 'absolute', left: px - 125, top: py, width: 250, transform: 'rotate(-4deg)', textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, color: INK, lineHeight: 1.05 }}>
-        <div style={{ fontSize: 23 }}>PENEIRA DE</div>
-        <div style={{ fontSize: 34, color: VERM }}>FUTEBOL</div>
-        <div style={{ fontSize: 23 }}>MIRIM <span style={{ fontFamily: EMOJI }}>⚽</span></div>
-        <div style={{ fontSize: 20, marginTop: 8 }}>HOJE · 19H</div>
-        <div style={{ fontSize: 15, marginTop: 4 }}>SALÃO DO CTG<br />MATE AMARGO</div>
-      </div>
-      <Balao id="t6" cx={890} cy={225} rx={170} ry={88} tip={pt(6, 930, 560)} size={30} grito>Larga, cusco! Larga!</Balao>
-      <Sfx text="NHAC!" x={560} y={pt(6, 0, 1300)[1]} size={62} rot={-12} fill={MUST} />
-    </Pagina>
-  );
-};
+/* 6 · o cartaz falso (texto já desenhado pelo Grok) */
+const P6: React.FC = () => (
+  <Pagina n={6}>
+    <Balao id="t6" cx={890} cy={225} rx={170} ry={88} tip={pt(6, 930, 560)} size={30} grito>Larga, cusco! Larga!</Balao>
+    <Sfx text="NHAC!" x={560} y={pt(6, 0, 1300)[1]} size={62} rot={-12} fill={MUST} />
+  </Pagina>
+);
 
 /* 7 · o achado */
 const P7: React.FC = () => (
@@ -125,19 +107,13 @@ const P8: React.FC = () => (
   </Pagina>
 );
 
-/* 9 · na porta (placa do Grok coberta com a do CTG certo) */
-const P9: React.FC = () => {
-  const [x0, y0] = pt(9, 222, 250), [x1, y1] = pt(9, 735, 392);
-  return (
-    <Pagina n={9}>
-      <div style={{ position: 'absolute', left: x0, top: y0, width: x1 - x0, height: y1 - y0, background: 'linear-gradient(#7A4E2C, #5E3A1F)', border: '4px solid #3B2412', borderRadius: 6, boxShadow: 'inset 0 0 12px rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 36, whiteSpace: 'nowrap', color: '#F6E7C8', letterSpacing: 1, textShadow: '2px 2px 0 #2A170A' }}>
-        CTG MATE AMARGO
-      </div>
-      <Sfx text="TOC! TOC!" x={40} y={pt(9, 0, 900)[1]} size={50} rot={-8} fill={GELO} />
-      <Balao id="t9" cx={880} cy={430} rx={180} ry={105} tip={pt(9, 600, 380)} size={25}>(Já tão batendo bola lá dentro!)</Balao>
-    </Pagina>
-  );
-};
+/* 9 · na porta (placa já desenhada pelo Grok) */
+const P9: React.FC = () => (
+  <Pagina n={9}>
+    <Sfx text="TOC! TOC!" x={40} y={pt(9, 0, 900)[1]} size={50} rot={-8} fill={GELO} />
+    <Balao id="t9" cx={890} cy={540} rx={175} ry={100} tip={pt(9, 650, 560)} size={25}>(Já tão batendo bola lá dentro!)</Balao>
+  </Pagina>
+);
 
 /* 10 · o impacto */
 const P10: React.FC = () => (
