@@ -14,7 +14,7 @@ f=["[0:a]aformat=sample_rates=44100:channel_layouts=stereo[v]",
 labels=["[v]","[m]"]
 for i,(n,t,g) in enumerate(cues):
   inputs+=["-i",f"sfx/{n}.mp3"]; idx=i+2; ms=int(t*1000)
-  f.append(f"[{idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={g}dB,adelay={ms}|{ms}[s{i}]"); labels.append(f"[s{i}]")
+  f.append(f"[{idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={g+8}dB,adelay={ms}|{ms}[s{i}]"); labels.append(f"[s{i}]")
 f.append("".join(labels)+f"amix=inputs={len(labels)}:normalize=0:duration=first,volume=3dB,alimiter=limit=0.95,atrim=0:{D}[out]")
 cmd=["ffmpeg","-v","error","-y",*inputs,"-filter_complex",";".join(f),"-map","[out]","-c:a","pcm_s16le","work/mix.wav"]
 subprocess.run(cmd,check=True); print("ok")
