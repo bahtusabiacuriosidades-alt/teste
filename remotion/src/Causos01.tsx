@@ -12,12 +12,12 @@ import { MUST } from './lib';
 /* "Causos do Lauro" · HQ em carrossel (1080×1350, Instagram e TikTok).
  * Episódio #01: A cuia do Lauro (honestidade). Um Still por slide: Causos01_1 … Causos01_7. */
 export const CW = 1080, CH = 1350;
-const VERDE = '#2F6B3A', TERRA = '#A63A2B', GELO = '#F2EEE6', INK = '#1E1B18';
-const EMOJI = '"Noto Color Emoji", sans-serif';
+export const VERDE = '#2F6B3A', TERRA = '#A63A2B', GELO = '#F2EEE6', INK = '#1E1B18';
+export const EMOJI = '"Noto Color Emoji", sans-serif';
 const TOTAL = 7;
 
 /* --------------------------- peças da HQ --------------------------- */
-const Paper: React.FC = () => (
+export const Paper: React.FC = () => (
   <svg width={CW} height={CH} style={{ position: 'absolute', inset: 0 }}>
     <defs>
       <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -61,20 +61,20 @@ const Balloon: React.FC<{ x: number; y: number; w: number; tx: number; ty: numbe
 );
 
 /** Recordatório (caixa de narração) amarelo-mostarda. */
-const Caption: React.FC<{ x: number; y: number; w?: number; children: React.ReactNode; bg?: string; fg?: string; size?: number }> = ({ x, y, w, children, bg = MUST, fg = INK, size = 32 }) => (
+export const Caption: React.FC<{ x: number; y: number; w?: number; children: React.ReactNode; bg?: string; fg?: string; size?: number }> = ({ x, y, w, children, bg = MUST, fg = INK, size = 32 }) => (
   <div style={{ position: 'absolute', left: x, top: y, width: w, background: bg, color: fg, border: `6px solid ${INK}`, padding: '12px 22px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: size, letterSpacing: 0.5, boxShadow: `6px 7px 0 ${INK}`, textTransform: 'uppercase' }}>
     {children}
   </div>
 );
 
 /** Onomatopeia grande com contorno. */
-const Sfx: React.FC<{ text: string; x: number; y: number; size: number; rot?: number; fill?: string }> = ({ text, x, y, size, rot = -8, fill = MUST }) => (
+export const Sfx: React.FC<{ text: string; x: number; y: number; size: number; rot?: number; fill?: string }> = ({ text, x, y, size, rot = -8, fill = MUST }) => (
   <div style={{ position: 'absolute', left: x, top: y, transform: `rotate(${rot}deg)`, fontFamily: 'Montserrat', fontWeight: 900, fontSize: size, color: fill, WebkitTextStroke: `14px ${INK}`, paintOrder: 'stroke fill', letterSpacing: -2, textShadow: `8px 9px 0 ${INK}`, whiteSpace: 'nowrap' }}>
     {text}
   </div>
 );
 
-const Swipe: React.FC<{ text?: string }> = ({ text = 'ARRASTA PRO LADO' }) => (
+export const Swipe: React.FC<{ text?: string }> = ({ text = 'ARRASTA PRO LADO' }) => (
   <div style={{ position: 'absolute', right: 70, bottom: 62, background: INK, color: GELO, borderRadius: 40, padding: '12px 26px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 28 }}>
     {text} ➜
   </div>
@@ -289,7 +289,7 @@ const NaCaixa: React.FC<{ x: number; y: number; w: number; h: number; size: numb
 
 /* Balão de HQ clássico (oval ou grito) com rabinho curvo terminando na boca de quem fala e sombra pontilhada.
  * cx, cy, rx, ry: elipse do balão (px do slide); tip: ponta do rabinho (perto da boca). */
-const Balao: React.FC<{ cx: number; cy: number; rx: number; ry: number; tip: [number, number]; size?: number; grito?: boolean; children: React.ReactNode; id: string }> = ({ cx, cy, rx, ry, tip, size = 34, grito = false, children, id }) => {
+export const Balao: React.FC<{ cx: number; cy: number; rx: number; ry: number; tip: [number, number]; size?: number; grito?: boolean; children: React.ReactNode; id: string }> = ({ cx, cy, rx, ry, tip, size = 34, grito = false, children, id }) => {
   const [tx, ty] = tip;
   const a = Math.atan2((ty - cy) / ry, (tx - cx) / rx);
   const P = (t: number, k = 1) => [cx + rx * k * Math.cos(t), cy + ry * k * Math.sin(t)];

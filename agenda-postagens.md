@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|
 | qui 3/12 | quinta | HQ | **HQ #03 "O obrigado da Guria"** (roda de mate) | `hq/causo03/final/slide1..7.png` · `hq/causo03/legendas.md` | (carrossel) | pronta |
 | sex 4/12 | sexta | cidade | **#010 Porto Alegre e as enchentes** (venceu a enquete) | `videos/video10_poa_enchente_curto.mp4` · `_shorts.mp4` · `legendas-video-10-poa-enchente.md` | pôr do sol no Guaíba | pronto |
-| sáb 5/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 1: O Cartaz** (votação até seg 12h) | `hq/temporada01/cap01.md` | (carrossel) | falta gerar as 10 imagens no Grok |
+| sáb 5/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 1: O Cartaz** (votação até seg 12h) | `hq/temporada01/cap01_final/slide1..11.png` · legenda em `hq/temporada01/cap01.md` | (carrossel) | pronto |
 | dom 6/12 | domingo | Domingo de Causo | **#012 O Negrinho do Pastoreio** (estreia do quadro) | `videos/video12_negrinho_pastoreio_curto.mp4` · `_shorts.mp4` · `legendas-video-12-negrinho-pastoreio.md` | campo aberto com lua cheia | pronto · **pôr a enquete nos stories**: Salamanca do Jarau × M'Boitatá × Mãe do Ouro |
 | seg 7/12 | segunda | curiosidade | **#009 O RS tem um deserto?** (versão 2D) | `videos/video09_deserto_curto_2d.mp4` · `video09_deserto_2d_shorts.mp4` · `legendas-video-09-deserto.md` | areal do Pampa | pronto |
 | ter 8/12 | terça | HQ temporada | **Rumo ao Rodeio · Cap. 2** (versão A ou B, conforme a votação; até qua 20h) | `hq/temporada01/cap02.md` | (carrossel) | as duas versões escritas |
