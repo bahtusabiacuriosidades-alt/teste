@@ -77,6 +77,23 @@ Animação 3D de uma cozinha colorida mostrando por dentro como a geladeira func
 
 ---
 
+## Comentário fixado (todas as plataformas)
+
+```
+🤔 Qual aparelho da sua casa você quer que eu explique no próximo vídeo? Micro-ondas, ar-condicionado, privada, elevador… Escreve aqui 👇
+```
+
+Versão curta:
+```
+Próximo vídeo: o que você quer saber como funciona? 👇 Os mais pedidos viram vídeo! 🔍
+```
+
+Como fixar: poste o vídeo, comente com a conta do canal e fixe o comentário.
+- TikTok, Kwai e Instagram: segure o comentário e toque em "Fixar".
+- YouTube: toque nos três pontinhos ⋮ e depois em "Fixar".
+
+---
+
 ## Dicas de postagem
 
 - **Capa:** use `capa_geladeira_9x16.png` em todas as plataformas. No Instagram, ajuste a prévia do feed com `capa_geladeira_feed_4x5.png`: o título fica inteiro no corte 4:5.
