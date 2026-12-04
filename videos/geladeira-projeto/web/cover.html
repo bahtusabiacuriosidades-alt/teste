@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Baloo';font-weight:800;src:url('../node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2') format('woff2');}
+html,body{margin:0}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+(async()=>{
+await document.fonts.load('800 100px Baloo');
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});
+const bg=await load('../work/qa/bg_31.png'), logo=await load('logo.png');
+const c=document.getElementById('c'), g=c.getContext('2d'), W=1080, H=1920;
+// zoom background slightly toward fridge
+g.drawImage(bg, 0, 0, W, H);
+let gr=g.createLinearGradient(0,0,0,820); gr.addColorStop(0,'rgba(10,25,80,.85)'); gr.addColorStop(1,'rgba(10,25,80,0)'); g.fillStyle=gr; g.fillRect(0,0,W,820);
+gr=g.createLinearGradient(0,1500,0,H); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.45)'); g.fillStyle=gr; g.fillRect(0,1500,W,420);
+function txt(t,x,y,size,fill,rot=0,stroke='#141414',lw=22){g.save();g.translate(x,y);g.rotate(rot);g.font=`800 ${size}px Baloo`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=lw;g.strokeStyle=stroke;g.strokeText(t,0,0);g.fillStyle=fill;g.fillText(t,0,0);g.restore();}
+// logo
+g.save();g.beginPath();g.arc(W/2,170,95,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(W/2,170,88,0,7);g.clip();g.drawImage(logo,W/2-88,82,176,176);g.restore();
+// title
+txt('COMO FUNCIONA',W/2,400,128,'#ffffff',-.02);
+txt('A GELADEIRA?',W/2,555,158,'#ffc928',-.02,'#141414',26);
+// sticker
+g.save();g.translate(760,1330);g.rotate(-.08);
+g.fillStyle='#e0533b';g.strokeStyle='#141414';g.lineWidth=10;
+g.beginPath();g.roundRect(-250,-85,500,170,40);g.fill();g.stroke();
+g.font='800 66px Baloo';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('ELA NÃO',0,-28);g.fillText('FAZ FRIO! 🤯'.replace(' 🤯',''),0,36);g.restore();
+window.DONE=true;
+})();
+</script></body></html>

@@ -782,6 +782,7 @@ function ending(t) {
 window.renderAt = function (t) {
   update(t); renderer.render(scene, camera);
   ctx.drawImage(glCanvas, 0, 0, W, H);
+  if (new URLSearchParams(location.search).get('clean')) return;
   // soft vignette
   const g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75);
   g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(40,20,0,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);

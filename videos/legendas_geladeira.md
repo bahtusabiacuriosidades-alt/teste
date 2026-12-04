@@ -1,0 +1,84 @@
+# Legendas – "Como funciona a geladeira?"
+
+Vídeo: `o_curioso_geladeira_seguir.mp4` (TikTok, Kwai, Instagram) · `o_curioso_geladeira_inscrever.mp4` (YouTube Shorts)
+Capa: `capa_geladeira_9x16.png` (todas) · `capa_geladeira_feed_4x5.png` (grade do Instagram)
+
+---
+
+## TikTok
+
+```
+A geladeira NÃO fabrica frio 🤯❄️ Ela faz outra coisa bem mais esperta…
+
+Você sabia dessa? Comenta GELADEIRA 👇
+
+#comofunciona #curiosidades #geladeira #ciencia #aprendanotiktok
+```
+
+---
+
+## Kwai
+
+```
+Sua geladeira não faz frio! 😱 Ela tira o calor de dentro e joga pra fora ❄️🔥
+
+Comenta GELADEIRA se você não sabia 👇 e segue o Curioso pra mais!
+
+#comofunciona #curiosidades #geladeira #ciencia #kwaibrasil
+```
+
+---
+
+## YouTube Shorts
+
+**Título** (até 100 caracteres):
+```
+Como funciona a geladeira? Ela NÃO fabrica frio! 🤯 #shorts
+```
+
+**Descrição:**
+```
+A geladeira não fabrica frio: ela carrega o calor de dentro pra fora! 🤯
+Neste Short você vê o caminho completo do gás: evaporador, compressor, serpentina, tubo capilar e termostato.
+
+💬 Comente GELADEIRA se você não sabia dessa!
+🔔 Inscreva-se no O Curioso pra descobrir como funcionam as coisas do seu dia a dia.
+
+#shorts #comofunciona #curiosidades #geladeira #ciencia
+```
+
+---
+
+## Instagram (Reels)
+
+```
+Sua geladeira NÃO fabrica frio. 🤯❄️
+
+Ela é uma máquina que carrega o calor de dentro pra fora:
+🔵 Evaporador: rouba o calor da comida
+⚙️ Compressor: aperta o gás (é ele que faz o barulhinho)
+🔥 Serpentina: solta o calor atrás da geladeira
+❄️ Tubo capilar: derruba a pressão e o gás volta gelado
+🌡️ Termostato: desliga o motor na temperatura certa
+
+Por isso a parte de trás da geladeira é quente!
+
+💬 Comenta GELADEIRA se você não sabia dessa
+📌 Salva pra mostrar pra alguém
+👉 Segue o Curioso pra entender como as coisas funcionam
+
+#comofunciona #curiosidades #geladeira #ciencia #aprendizado
+```
+
+**Texto alternativo (acessibilidade):**
+```
+Animação 3D de uma cozinha colorida mostrando por dentro como a geladeira funciona: o gás passa pelo evaporador, compressor, serpentina e tubo capilar, levando o calor de dentro pra fora.
+```
+
+---
+
+## Dicas de postagem
+
+- **Capa:** use `capa_geladeira_9x16.png` em todas as plataformas. No Instagram, ajuste a prévia do feed com `capa_geladeira_feed_4x5.png`: o título fica inteiro no corte 4:5.
+- **Fixe um comentário** com a pergunta: "Qual aparelho da sua casa você quer que eu explique agora?" Isso gera ideias para os próximos vídeos.
+- **Hashtags:** 4 ou 5 por post rendem mais que listas longas.
