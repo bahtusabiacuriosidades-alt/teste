@@ -47,6 +47,35 @@ Neste Short você vê o caminho completo do gás: evaporador, compressor, serpen
 #shorts #comofunciona #curiosidades #geladeira #ciencia
 ```
 
+**Descrição completa (versão pro):**
+```
+Sua geladeira NÃO fabrica frio! 🤯❄️ Ela é uma máquina que carrega o calor de dentro pra fora.
+
+Neste Short você vê, passo a passo, o caminho do gás dentro da geladeira:
+🔵 Evaporador: rouba o calor da comida
+⚙️ Compressor: aperta o gás (é ele que faz aquele barulhinho)
+🔥 Serpentina: solta o calor atrás da geladeira (por isso ela é quente!)
+❄️ Tubo capilar: derruba a pressão e o gás volta gelado
+🌡️ Termostato: desliga o motor na temperatura certa
+
+💬 Comente GELADEIRA se você não sabia dessa!
+🔔 Inscreva-se no O Curioso: todo vídeo explica como funciona algo do seu dia a dia, de um jeito simples e animado.
+
+#shorts #comofunciona #geladeira #curiosidades #ciencia
+```
+
+**Tags** (campo "Tags" do YouTube Studio, cole tudo):
+```
+como funciona a geladeira, como funciona geladeira, geladeira, como a geladeira gela, por que a geladeira gela, por que atrás da geladeira é quente, compressor da geladeira, serpentina geladeira, evaporador, tubo capilar, termostato, gás da geladeira, ciclo de refrigeração, refrigeração, como funciona, curiosidades, ciência, física, ciência do dia a dia, animação educativa, explicação simples, o curioso, shorts
+```
+
+**Primeiro comentário (fixar):**
+```
+🤔 Você já tinha colocado a mão atrás da geladeira e sentido que é quente? Agora sabe o porquê! 🔥
+
+👉 Qual aparelho você quer ver no próximo Short? Micro-ondas, ar-condicionado, privada, elevador… Os mais pedidos viram vídeo! 👇
+```
+
 ---
 
 ## Instagram (Reels)
