@@ -46,30 +46,30 @@ const P1: React.FC = () => (
       </div>
     </div>
     <Titulo x={560} y={150} size={96}>RUMO AO<br /><span style={{ color: MUST }}>RODEIO</span></Titulo>
-    <Balao id="t1" cx={250} cy={225} rx={215} ry={82} tip={pt(1, 400, 500)} size={28}>Olha só o que chegou, gurizada!</Balao>
+    <Balao id="t1" cx={250} cy={215} rx={215} ry={82} tip={[300, 342]} size={28}>Olha só o que chegou, gurizada!</Balao>
   </Pagina>
 );
 
 /* 2 · o cartaz (texto já desenhado pelo Grok) */
 const P2: React.FC = () => (
   <Pagina n={2}>
-    <Balao id="t2" cx={810} cy={185} rx={245} ry={112} tip={pt(2, 640, 430)} size={26} grito>Categoria mirim! Dança em par! Tio, eu PRECISO ir!</Balao>
+    <Balao id="t2" cx={810} cy={185} rx={245} ry={112} tip={[520, 330]} size={26} grito>Categoria mirim! Dança em par! Tio, eu PRECISO ir!</Balao>
   </Pagina>
 );
 
 /* 3 · o pedido */
 const P3: React.FC = () => (
   <Pagina n={3}>
-    <Balao id="t3a" cx={215} cy={235} rx={195} ry={92} tip={pt(3, 230, 590)} size={28}>Dança comigo? Por favorzinho!</Balao>
-    <Balao id="t3b" cx={830} cy={190} rx={225} ry={118} tip={pt(3, 760, 330)} size={26} grito>DANÇAR?! Nem morto! Eu sou jogador, guria!</Balao>
+    <Balao id="t3a" cx={215} cy={205} rx={195} ry={88} tip={[150, 335]} size={28}>Dança comigo? Por favorzinho!</Balao>
+    <Balao id="t3b" cx={860} cy={175} rx={210} ry={100} tip={[595, 292]} size={26} grito>DANÇAR?! Nem morto! Eu sou jogador, guria!</Balao>
   </Pagina>
 );
 
 /* 4 · a chula do avô */
 const P4: React.FC = () => (
   <Pagina n={4}>
-    <Balao id="t4a" cx={255} cy={165} rx={235} ry={100} tip={pt(4, 330, 470)} size={25}>Pois o teu avô dançava <span style={{ color: TERRA }}>chula</span> que dava gosto, piá!</Balao>
-    <Balao id="t4b" cx={830} cy={175} rx={205} ry={88} tip={pt(4, 860, 400)} size={27}>Chula? Que bicho é esse?</Balao>
+    <Balao id="t4a" cx={255} cy={165} rx={235} ry={100} tip={[240, 345]} size={25}>Pois o teu avô dançava <span style={{ color: TERRA }}>chula</span> que dava gosto, piá!</Balao>
+    <Balao id="t4b" cx={830} cy={175} rx={205} ry={88} tip={[705, 368]} size={27}>Chula? Que bicho é esse?</Balao>
     <Caption x={30} y={1172} w={540} size={19} bg={GELO}>* Chula: dança em que o peão sapateia em volta de uma lança deitada no chão, sem encostar nela.</Caption>
   </Pagina>
 );
@@ -78,15 +78,15 @@ const P4: React.FC = () => (
 const P5: React.FC = () => (
   <Pagina n={5}>
     <Caption x={30} y={56} w={560} size={21}>Bento e Bela, campeões mirins do CTG vizinho.</Caption>
-    <Balao id="t5a" cx={640} cy={245} rx={215} ry={82} tip={pt(5, 640, 690)} size={26}>O guri de boné tem medo de dançar…</Balao>
-    <Balao id="t5b" cx={860} cy={420} rx={205} ry={92} tip={pt(5, 1000, 620)} size={23}>Então vamos ver se ele tem medo de passar vergonha.</Balao>
+    <Balao id="t5a" cx={640} cy={245} rx={215} ry={82} tip={[500, 455]} size={26}>O guri de boné tem medo de dançar…</Balao>
+    <Balao id="t5b" cx={870} cy={395} rx={200} ry={85} tip={[962, 498]} size={23}>Então vamos ver se ele tem medo de passar vergonha.</Balao>
   </Pagina>
 );
 
 /* 6 · o cartaz falso (texto já desenhado pelo Grok) */
 const P6: React.FC = () => (
   <Pagina n={6}>
-    <Balao id="t6" cx={890} cy={225} rx={170} ry={88} tip={pt(6, 930, 560)} size={30} grito>Larga, cusco! Larga!</Balao>
+    <Balao id="t6" cx={890} cy={225} rx={170} ry={88} tip={[885, 370]} size={30} grito>Larga, cusco! Larga!</Balao>
     <Sfx text="NHAC!" x={560} y={pt(6, 0, 1300)[1]} size={62} rot={-12} fill={MUST} />
   </Pagina>
 );
@@ -94,15 +94,15 @@ const P6: React.FC = () => (
 /* 7 · o achado */
 const P7: React.FC = () => (
   <Pagina n={7}>
-    <Balao id="t7" cx={820} cy={275} rx={235} ry={120} tip={pt(7, 560, 620)} size={27} grito>PENEIRA?! HOJE?! Eu sabia que iam me descobrir!</Balao>
+    <Balao id="t7" cx={820} cy={275} rx={235} ry={120} tip={[565, 400]} size={27} grito>PENEIRA?! HOJE?! Eu sabia que iam me descobrir!</Balao>
   </Pagina>
 );
 
 /* 8 · a corrida */
 const P8: React.FC = () => (
   <Pagina n={8}>
-    <Balao id="t8a" cx={250} cy={150} rx={230} ry={92} tip={pt(8, 210, 560)} size={25}>Piá! Hoje às sete no CTG é o…</Balao>
-    <Balao id="t8b" cx={870} cy={235} rx={185} ry={78} tip={pt(8, 780, 480)} size={27}>Depois tu me conta!</Balao>
+    <Balao id="t8a" cx={250} cy={150} rx={230} ry={92} tip={[200, 415]} size={25}>Piá! Hoje às sete no CTG é o…</Balao>
+    <Balao id="t8b" cx={870} cy={235} rx={185} ry={78} tip={[800, 338]} size={27}>Depois tu me conta!</Balao>
     <Sfx text="VUPT!" x={40} y={pt(8, 0, 1240)[1]} size={72} rot={-10} fill={MUST} />
   </Pagina>
 );
@@ -111,14 +111,14 @@ const P8: React.FC = () => (
 const P9: React.FC = () => (
   <Pagina n={9}>
     <Sfx text="TOC! TOC!" x={40} y={pt(9, 0, 900)[1]} size={50} rot={-8} fill={GELO} />
-    <Balao id="t9" cx={890} cy={540} rx={175} ry={100} tip={pt(9, 650, 560)} size={25}>(Já tão batendo bola lá dentro!)</Balao>
+    <Balao id="t9" cx={890} cy={540} rx={175} ry={100} tip={[605, 470]} size={25}>(Já tão batendo bola lá dentro!)</Balao>
   </Pagina>
 );
 
 /* 10 · o impacto */
 const P10: React.FC = () => (
   <Pagina n={10}>
-    <Balao id="t10" cx={520} cy={135} rx={400} ry={92} tip={pt(10, 900, 690)} size={29}>Atrasado, guri. A peneira aqui… é de <span style={{ color: VERM }}>DANÇA</span>.</Balao>
+    <Balao id="t10" cx={520} cy={135} rx={400} ry={92} tip={[800, 478]} size={29}>Atrasado, guri. A peneira aqui… é de <span style={{ color: VERM }}>DANÇA</span>.</Balao>
     <Sfx text="PLOFT" x={150} y={pt(10, 0, 900)[1]} size={58} rot={-14} fill={GELO} />
   </Pagina>
 );
