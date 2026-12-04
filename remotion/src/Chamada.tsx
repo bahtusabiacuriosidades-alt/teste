@@ -6,7 +6,7 @@ import { Lauro, LauroDefs } from './chars/Lauro';
 import { CuscoSit, CuscoDefs } from './chars/Others';
 import { Captions } from './ui/Overlays';
 
-/* Chamada pra seguir logo depois do gancho (pedido do usuário, dez/2026).
+/* Chamada pra seguir (pedido do usuário, dez/2026). Vai NO MEIO do vídeo, nunca logo depois do gancho (derrubava a retenção).
  * O vídeo original pausa (congela) no fim da 1ª fala; entra um card com o Lauro falando a chamada,
  * o botão SEGUIR, o Cusco dando a patada e o botão virando SEGUINDO ✓; depois o vídeo continua de onde parou.
  * Áudio da chamada: public/audio/chamada_vNN.wav · palavras e volume: src/data/chamadas/vNN.json */
@@ -24,7 +24,7 @@ const CardSeguir: React.FC<{ d: ChamadaDados; voz: string; musica: string; t0: n
   const tl = t - PAD; // tempo dentro da fala
   const talk = tl > 0 && tl < d.dur ? d.rms[Math.min(d.rms.length - 1, Math.floor(tl * 30))] ?? 0 : 0;
   // a patada no botão: logo depois da palavra "segue/seguir" (ou aos 60% da fala)
-  const wSeg = d.words.find((w) => (yt ? /inscrev/i : /segu/i).test(w.w));
+  const wSeg = d.words.find((w) => (yt ? /inscrev/i : /^segu(e|ir)\b/i).test(w.w));
   const tap = PAD + (wSeg ? wSeg.e + 0.15 : d.dur * 0.6);
   const seguindo = t >= tap;
   const pata = t > tap - 0.35 && t < tap + 0.25 ? 1 : 0;

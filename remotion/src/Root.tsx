@@ -35,35 +35,37 @@ import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3,
 import { SLIDES_T1C1 } from './Temporada01';
 
 import { ComChamada, duracaoChamada, ChamadaDados } from './Chamada';
-import ch07 from './data/chamadas/v07.json';
+import ch07 from './data/chamadas/v07_meio.json';
 import ch08 from './data/chamadas/v08.json';
-import ch09 from './data/chamadas/v09.json';
-import ch10 from './data/chamadas/v10.json';
-import ch11 from './data/chamadas/v11.json';
-import ch12 from './data/chamadas/v12.json';
+import ch09 from './data/chamadas/v09_meio.json';
+import ch10 from './data/chamadas/v10_meio.json';
+import ch11 from './data/chamadas/v11_meio.json';
+import ch12 from './data/chamadas/v12_meio.json';
 import ch13 from './data/chamadas/v13.json';
 import ch13yt from './data/chamadas/v13_yt.json';
-import ch07yt from './data/chamadas/v07_yt.json';
-import ch09yt from './data/chamadas/v09_yt.json';
-import ch10yt from './data/chamadas/v10_yt.json';
-import ch11yt from './data/chamadas/v11_yt.json';
-import ch12yt from './data/chamadas/v12_yt.json';
+import ch07yt from './data/chamadas/v07_meio_yt.json';
+import ch09yt from './data/chamadas/v09_meio_yt.json';
+import ch10yt from './data/chamadas/v10_meio_yt.json';
+import ch11yt from './data/chamadas/v11_meio_yt.json';
+import ch12yt from './data/chamadas/v12_meio_yt.json';
 /* versão YouTube Shorts ("te inscreve", botão INSCREVER-SE): [id, componente, duração base, t0, dados, áudio da chamada, música, cusco] */
 const CHAMADAS_YT: [string, React.FC, number, number, ChamadaDados, string, string, boolean][] = [
-  ['Video07Y', Video07, DURATION_07, 3.64, ch07yt as ChamadaDados, 'audio/chamada_v07_yt.wav', 'audio/v07_musica.mp3', true],
-  ['Video092DY', Video09_2D, DURATION_09_2D, 3.16, ch09yt as ChamadaDados, 'audio/chamada_v09_yt.wav', 'audio/v09_musica.mp3', true],
-  ['Video10Y', Video10, DURATION_10, 6.53, ch10yt as ChamadaDados, 'audio/chamada_v10_yt.wav', 'audio/v10_musica.mp3', true],
-  ['Video11Y', Video11, DURATION_11, 5.235, ch11yt as ChamadaDados, 'audio/chamada_v11_yt.wav', 'audio/v11_musica.mp3', true],
-  ['Video12Y', Video12, DURATION_12, 5.52, ch12yt as ChamadaDados, 'audio/chamada_v12_yt.wav', 'audio/v12_musica.mp3', true],
+  ['Video07Y', Video07, DURATION_07, 56.5, ch07yt as ChamadaDados, 'audio/chamada_v07_meio_yt.wav', 'audio/v07_musica.mp3', true],
+  ['Video092DY', Video09_2D, DURATION_09_2D, 56.47, ch09yt as ChamadaDados, 'audio/chamada_v09_meio_yt.wav', 'audio/v09_musica.mp3', true],
+  ['Video10Y', Video10, DURATION_10, 37.2, ch10yt as ChamadaDados, 'audio/chamada_v10_meio_yt.wav', 'audio/v10_musica.mp3', true],
+  ['Video11Y', Video11, DURATION_11, 39.44, ch11yt as ChamadaDados, 'audio/chamada_v11_meio_yt.wav', 'audio/v11_musica.mp3', true],
+  ['Video12Y', Video12, DURATION_12, 48.43, ch12yt as ChamadaDados, 'audio/chamada_v12_meio_yt.wav', 'audio/v12_musica.mp3', true],
   ['Video13Y', Video13, DURATION_13, 5.38, ch13yt as ChamadaDados, 'audio/chamada_v13_yt.wav', 'audio/v13_musica.mp3', true],
 ];
-/* chamada pra seguir depois do gancho: [id, componente, duração base, t0 (entre a 1ª e a 2ª fala), dados, música, cusco] */
+/* chamada pra seguir NO MEIO do vídeo (dez/2026; antes era logo depois do gancho e derrubava a retenção):
+   [id, componente, duração base, t0 (silêncio entre falas, depois do selo; nos causos, num gancho de suspense), dados, música, cusco].
+   Áudios cortados sem o "antes de eu te contar" por tools/chamada_meio.py. O #013 ficou na versão antiga (já postado). */
 const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean][] = [
-  ['Video07S', Video07, DURATION_07, 3.64, ch07 as ChamadaDados, 'audio/v07_musica.mp3', true],
-  ['Video092DS', Video09_2D, DURATION_09_2D, 3.16, ch09 as ChamadaDados, 'audio/v09_musica.mp3', true],
-  ['Video10S', Video10, DURATION_10, 6.53, ch10 as ChamadaDados, 'audio/v10_musica.mp3', true],
-  ['Video11S', Video11, DURATION_11, 5.235, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
-  ['Video12S', Video12, DURATION_12, 5.52, ch12 as ChamadaDados, 'audio/v12_musica.mp3', true],
+  ['Video07S', Video07, DURATION_07, 56.5, ch07 as ChamadaDados, 'audio/v07_musica.mp3', true],
+  ['Video092DS', Video09_2D, DURATION_09_2D, 56.47, ch09 as ChamadaDados, 'audio/v09_musica.mp3', true],
+  ['Video10S', Video10, DURATION_10, 37.2, ch10 as ChamadaDados, 'audio/v10_musica.mp3', true],
+  ['Video11S', Video11, DURATION_11, 39.44, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
+  ['Video12S', Video12, DURATION_12, 48.43, ch12 as ChamadaDados, 'audio/v12_musica.mp3', true],
   ['Video13S', Video13, DURATION_13, 5.38, ch13 as ChamadaDados, 'audio/v13_musica.mp3', true],
 ];
 
@@ -98,7 +100,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video13" component={Video13} durationInFrames={Math.round(DURATION_13 * FPS)} fps={FPS} width={1080} height={1920} />
     {CHAMADAS_YT.map(([id, C, dur, t0, d, voz, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={voz} musica={mus} cusco={cusco} yt />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
-    {CHAMADAS.map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_${id.slice(5, 7) === '09' ? 'v09' : 'v' + id.slice(5, 7)}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {CHAMADAS.map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_v${id.slice(5, 7)}${id.slice(5, 7) === '13' ? '' : '_meio'}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
     <Still id="FundoDeserto" component={FundoDeserto} width={1080} height={1920} />
     <Still id="FundoCoxilha" component={FundoCoxilha} width={1080} height={1920} />
     <Composition id="Teste3D" component={Teste3D} durationInFrames={Math.round(DURATION_T3D * FPS)} fps={FPS} width={1080} height={1920} />
