@@ -724,13 +724,60 @@ function comic(t, text, a, b, x, y, color = '#ff3b3b') {
 }
 
 const logoImg = new Image(); logoImg.src = 'logo.png';
-function ending(t) {
-  if (t < 91.0) return; const k = backOut(prog(t, 91.0, 91.5));
-  ctx.save(); ctx.translate(W / 2, 470); ctx.scale(k, k);
-  ctx.beginPath(); ctx.arc(0, 0, 190, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-  ctx.beginPath(); ctx.arc(0, 0, 180, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(logoImg, -180, -180, 360, 360);
+const MODE = new URLSearchParams(location.search).get('mode') || 'seguir';
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function check(x, y, s, col) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 10 * s; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x - 16 * s, y); ctx.lineTo(x - 4 * s, y + 13 * s); ctx.lineTo(x + 18 * s, y - 14 * s); ctx.stroke(); ctx.restore(); }
+function bell(x, y, s, col, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = col;
+  ctx.beginPath(); ctx.moveTo(-22, 14); ctx.quadraticCurveTo(-20, -26, 0, -26); ctx.quadraticCurveTo(20, -26, 22, 14); ctx.lineTo(28, 20); ctx.lineTo(-28, 20); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 26, 7, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(0, -29, 5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+function finger(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-.45); ctx.scale(s, s);
+  ctx.lineWidth = 9; ctx.strokeStyle = '#141414'; ctx.fillStyle = '#e8a77a';
+  rr(-38, 0, 76, 210, 38); ctx.fill(); ctx.stroke();                 // index finger
+  rr(-80, 150, 170, 190, 60); ctx.fill(); ctx.stroke();              // fist
+  rr(-24, 14, 48, 50, 20); ctx.fillStyle = '#f7d0b4'; ctx.fill();    // nail
   ctx.restore();
-  tag(t, 'COMENTE: GELADEIRA', 91.2, 999, W / 2, 760, -.03);
+}
+function ending(t) {
+  if (t < 91.0) return;
+  const k = backOut(prog(t, 91.0, 91.45));
+  // card
+  ctx.save(); ctx.translate(W / 2, 560); ctx.scale(k, k);
+  ctx.fillStyle = 'rgba(255,255,255,.94)'; rr(-330, -270, 660, 560, 60); ctx.fill();
+  ctx.lineWidth = 8; ctx.strokeStyle = '#141414'; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.arc(0, -110, 128, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(logoImg, -128, -238, 256, 256); ctx.restore();
+  ctx.beginPath(); ctx.arc(0, -110, 128, 0, Math.PI * 2); ctx.lineWidth = 8; ctx.strokeStyle = '#ffc928'; ctx.stroke();
+  ctx.font = '800 64px Baloo'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#141414';
+  ctx.fillText('O Curioso', 0, 62);
+  // button
+  const tap = 94.05; const press = t >= tap - .08 && t < tap + .12 ? .9 : 1;
+  const done = t >= tap;
+  ctx.save(); ctx.translate(0, 180); ctx.scale(press, press);
+  if (MODE === 'seguir') {
+    ctx.fillStyle = done ? '#e4e6eb' : '#1d8cf8'; rr(-230, -55, 460, 110, 26); ctx.fill();
+    ctx.font = '800 60px Baloo'; ctx.fillStyle = done ? '#141414' : '#ffffff';
+    if (done) { ctx.fillText('Seguindo', -20, 4); check(150, 0, 1.3, '#141414'); } else ctx.fillText('Seguir', 0, 4);
+  } else {
+    ctx.fillStyle = done ? '#e4e6eb' : '#e62117'; rr(-270, -55, 540, 110, 55); ctx.fill();
+    ctx.font = '800 52px Baloo'; ctx.fillStyle = done ? '#141414' : '#ffffff';
+    if (done) { ctx.fillText('INSCRITO', -10, 4); bell(170, -2, 1.05, '#141414', Math.sin((t - tap) * 30) * .35 * Math.max(0, 1 - (t - tap) / 1.2)); }
+    else ctx.fillText('INSCREVER-SE', 0, 4);
+  }
+  ctx.restore();
+  // ripple
+  if (t >= tap && t < tap + .6) { const r = prog(t, tap, tap + .6); ctx.beginPath(); ctx.arc(185, 180, 40 + r * 220, 0, Math.PI * 2);
+    ctx.lineWidth = 14 * (1 - r); ctx.strokeStyle = MODE === 'seguir' ? 'rgba(29,140,248,.8)' : 'rgba(230,33,23,.8)'; ctx.stroke(); }
+  ctx.restore();
+  // finger: slides in, taps, leaves
+  if (t > 93.2) {
+    const inK = ease(prog(t, 93.2, 93.85)), outK = ease(prog(t, 94.9, 95.6));
+    const dip = t >= tap - .12 && t < tap + .12 ? 24 : 0;
+    const fx = W / 2 + 185, fy = 560 + 180 + 15 + dip;
+    finger(lerp(fx + 420, fx, inK) + outK * 500, lerp(fy + 600, fy, inK) + outK * 700, 1);
+  }
+  tag(t, 'COMENTE: GELADEIRA', 91.2, 999, W / 2, 960, -.03);
 }
 window.renderAt = function (t) {
   update(t); renderer.render(scene, camera);
