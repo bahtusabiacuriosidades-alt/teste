@@ -4,7 +4,7 @@ Prepara o áudio de um vídeo novo do "Bah, tu sabia?" para o Remotion.
 
 O que faz:
   1. Normaliza a locução do ElevenLabs (estéreo, -14.5 LUFS) -> public/audio/<id>_voz.mp3
-  2. Transcreve com tempo por palavra (faster-whisper)          -> src/data/<id>/words.json
+  2. Transcreve com tempo por palavra (WhisperX)                -> src/data/<id>/words.json
   3. Mede o volume da voz por quadro (move a boca)              -> src/data/<id>/rms.json
   4. Monta a trilha de fundo alinhada                           -> public/audio/<id>_musica.mp3
      - o "breque" (parada) da música cai em --breque segundos (opcional)
@@ -12,7 +12,7 @@ O que faz:
   5. Imprime a transcrição com tempos (para montar as cenas)
 
 Uso (dentro da pasta remotion/):
-  pip install faster-whisper librosa
+  pip install whisperx librosa
   python3 tools/preparar_audio.py --id v05 --voz /caminho/ElevenLabs.mp3 --acorde 78.0 --breque 46.6
 
 Depois de rodar: confira words.json e corrija palavras que a transcrição errou
@@ -60,14 +60,11 @@ def main():
 
     # 2) transcrição com tempo por palavra
     import numpy as np, wave, librosa
-    from faster_whisper import WhisperModel
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from transcrever import palavras as transcrever  # WhisperX (cai no faster-whisper se faltar)
     mono = os.path.join(tmp, 'mono16k.wav')
     sh(['ffmpeg', '-v', 'error', '-y', '-i', a.voz, '-ac', '1', '-ar', '16000', mono])
-    w = wave.open(mono)
-    audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-    model = WhisperModel('small', device='cpu', compute_type='int8')
-    segs, _ = model.transcribe(audio, language='pt', word_timestamps=True)
-    palavras = [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
+    palavras = transcrever(mono)
     fix = dict(CORRECOES_PADRAO, **json.loads(a.corrigir))
     words = [{'w': re.sub(r'[.,:]+$', '', fix.get(t, t)), 's': round(s, 2), 'e': round(e, 2)} for t, s, e in palavras]
     json.dump(words, open(os.path.join(ROOT, 'src', 'data', a.id, 'words.json'), 'w'), ensure_ascii=False)

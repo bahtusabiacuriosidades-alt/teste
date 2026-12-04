@@ -57,13 +57,14 @@ Vídeos curtos (Reels/TikTok/Shorts) e longos (YouTube) sobre **cultura, dança,
    Alternativa: o usuário gera no aplicativo e manda o MP3.
 3. Rodar a preparação do áudio (dentro de `remotion/`):
    ```bash
-   pip install faster-whisper librosa
+   pip install whisperx librosa   # 1ª vez: NLTK_ALLOW_PROXIED_URLOPEN=1 python3 -c "import nltk; nltk.download('punkt_tab')"
    python3 tools/preparar_audio.py --id vXX --voz /caminho/audio.mp3 --acorde <seg_final> [--breque <seg_da_virada>] [--musica-lufs -35]
    ```
    Se o usuário mandar **um arquivo só** com todas as falas em sequência (como no #005), corte com `tools/separar_falas.py --voz … --words … --spec tools/spec/vXX.json --saida pasta/` (o spec lista o início de cada fala na ordem do áudio) e depois use o `montar_dialogo.py`. Se o Piá vier na voz do Lauro, use `--agudo P=3` (método "natural", tipo fita; o rubberband soou robótico). Para trocar só a voz de um vídeo já renderizado, use `--igualar falas_antigo.json`, renderize só o áudio (`--codec=wav`) e junte com a imagem antiga no ffmpeg.
    Se o diálogo passar de 1:30 no curto, acelerar o `dialogo.mp3` com `atempo` (até cerca de 1.15) e dividir os tempos do `falas.json` pelo mesmo fator (feito no #006). `--compactar` encurta pausas internas.
    Vídeo acima de 100 MB não sobe pro GitHub: recomprimir com x264 2-pass a cerca de 2000 kbps.
    Com dois personagens gravados separados (`01_L.mp3`, `02_P.mp3`…), rode antes `python3 tools/montar_dialogo.py --id vXX --pasta /caminho/falas` e use `out/tmp_vXX/dialogo.mp3` como `--voz`; ele também gera `src/data/vXX/falas.json` (quem fala quando).
+   **Transcrição com WhisperX (desde 4/12/2026, pedido do usuário):** `tools/transcrever.py` (Whisper `small` + alinhamento wav2vec2 em português; cai no faster-whisper se o WhisperX faltar). Acerta melhor o tempo de cada palavra (no #009 o faster-whisper punha o "Num" 0,5 s adiantado; o WhisperX acertou), mas o texto continua precisando de conferência (ex.: "UFRGS" virou "Urgis"). Primeira execução baixa os modelos (cerca de 1 min).
    Isso gera `public/audio/vXX_voz.mp3`, `public/audio/vXX_musica.mp3`, `src/data/vXX/words.json` e `src/data/vXX/rms.json`. **Conferir e corrigir as palavras da legenda.**
 4. Criar `src/VideoXX.tsx` (com câmera e mais de um personagem: `Video05.tsx` vertical e `Video05L.tsx` horizontal; ou copiar o mais parecido: `Video03.tsx` para passo a passo, `Video04.tsx` para história, `Video04L.tsx` para YouTube horizontal, `Video02.tsx` para tom sério) e registrar em `src/Root.tsx`.
 5. Testar com quadros isolados (`npx remotion still … --frame=N --scale=0.3`), olhar e corrigir sobreposições.
