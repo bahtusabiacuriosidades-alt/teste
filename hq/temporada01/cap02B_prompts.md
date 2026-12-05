@@ -89,7 +89,7 @@ Ilustração de HQ vertical 4:5 no MESMO ESTILO das imagens anexadas: ilustraç�
 
 Personagens: MENINO de 10 anos, cabelo castanho ondulado e bagunçado, boné azul virado para trás, camiseta listrada azul e branca, bermuda azul, tênis azuis. CACHORRO vira-lata caramelo, orelha DIREITA em pé e orelha ESQUERDA DOBRADA caída para frente (quando ele olha para o leitor, a orelha em pé fica do lado ESQUERDO de quem olha a imagem), peito branco, lencinho mostarda no pescoço.
 
-Cena: Close dramático. No último salto, a bota (tênis azul) do menino desce em cheio no meio da lança de madeira deitada no chão, e a madeira racha em dois, lascas voando. O menino congelado de horror, olhos arregalados e boca aberta. O cachorro caramelo tapa os olhos com a pata. Ao fundo, o galpão de madeira com a porta iluminada por dentro, no início da noite.
+Cena: Close dramático. No último salto, o tênis azul do menino desce em cheio no meio da lança de madeira deitada no chão, e a madeira racha em dois, lascas voando. O menino congelado de horror, olhos arregalados e boca aberta. O cachorro caramelo tapa os olhos com a pata. Ao fundo, o galpão de madeira com a porta iluminada por dentro, no início da noite.
 ```
 
 ## Card A/B (eu monto, sem imagem)
