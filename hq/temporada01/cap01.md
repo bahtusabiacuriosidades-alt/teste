@@ -48,3 +48,18 @@ Comenta A ou B 👇 (vale até segunda, 12h). A história segue na terça!
 
 #CausosDoLauro #RumoAoRodeio #Rodeio #CTG #Chula #Prenda #CulturaGaúcha #RioGrandeDoSul #HQ #BahTuSabia
 ```
+
+## Legenda (TikTok)
+```
+O Piá caiu numa armadilha dos gêmeos 😳 E agora? VOCÊ decide! 👇
+
+🤠 Rumo ao Rodeio · Cap. 1: O Cartaz
+A Guria quer dançar no rodeio, o Piá só quer saber de bola… e uma "peneira de futebol" muito suspeita apareceu na cerca. 👀
+
+🅰️ Ele fica e encara o ensaio
+🅱️ Ele dá meia-volta e foge
+
+Comenta A ou B até segunda, 12h! A mais votada vira o capítulo 2 na terça. 🧉
+
+#hq #quadrinhos #gaucho #riograndedosul #ctg #tradicaogaucha #bahtusabia #causosdolauro #rumoaorodeio #historiainterativa
+```
