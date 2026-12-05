@@ -2,3 +2,6 @@ node_modules
 work/frames*/
 work/qa/
 work/voz16.wav
+work/*.log
+work/*.wav
+out/
