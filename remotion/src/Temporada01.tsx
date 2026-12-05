@@ -8,8 +8,8 @@ import { CW, CH, INK, GELO, TERRA, EMOJI, Paper, Caption, Sfx, Swipe, Balao } fr
  * Imagens do Grok (estilo cartoon) em public/img/hq/t1c01/q1..q10.jpg, com a faixa roxa do alto já recortada
  * (originais em t1c01/orig/). A arte vai na largura toda, encostada embaixo; o papel de cima segura título e balões.
  * Coordenadas: pt(n, x, y) converte um ponto da imagem ORIGINAL do Grok (1264×1568, com a faixa) para o slide. */
-const ALT: Record<number, number> = { 1: 1440, 2: 1440, 3: 1434, 4: 1434, 5: 1436, 6: 1430, 7: 1422, 8: 1360, 9: 1428, 10: 1357 };
-const BAND: Record<number, number> = { 1: 128, 2: 128, 3: 134, 4: 134, 5: 132, 6: 138, 7: 146, 8: 208, 9: 140, 10: 211 };
+const ALT: Record<number, number> = { 1: 1440, 2: 1440, 3: 1434, 4: 1434, 5: 1436, 6: 1430, 7: 1426, 8: 1360, 9: 1428, 10: 1357 };
+const BAND: Record<number, number> = { 1: 128, 2: 128, 3: 134, 4: 134, 5: 132, 6: 138, 7: 142, 8: 208, 9: 140, 10: 211 };
 const K = CW / 1264;
 const topo = (n: number) => CH - Math.round(ALT[n] * K);
 const pt = (n: number, x: number, y: number): [number, number] => [Math.round(x * K), Math.round(topo(n) + (y - BAND[n]) * K)];
@@ -91,10 +91,10 @@ const P6: React.FC = () => (
   </Pagina>
 );
 
-/* 7 · o achado */
+/* 7 · o achado (v3, 5/12: o Piá de costas lendo o papel na cerca; a v1 ficou em t1c01/v1/) */
 const P7: React.FC = () => (
   <Pagina n={7}>
-    <Balao id="t7" cx={820} cy={275} rx={235} ry={120} tip={[565, 400]} size={27} grito>PENEIRA?! HOJE?! Eu sabia que iam me descobrir!</Balao>
+    <Balao id="t7" cx={825} cy={262} rx={232} ry={112} tip={[640, 400]} size={27} grito>PENEIRA?! HOJE?! Eu sabia que iam me descobrir!</Balao>
   </Pagina>
 );
 
