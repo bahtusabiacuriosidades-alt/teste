@@ -50,6 +50,7 @@ Comenta A ou B 👇 (vale até segunda, 12h). A história segue na terça!
 ```
 
 ## Legenda (TikTok)
+**Título (campo de título do modo foto):** `RUMO AO RODEIO · Cap. 1: O Cartaz 🤠 Você decide o final!`
 ```
 O Piá caiu numa armadilha dos gêmeos 😳 E agora? VOCÊ decide! 👇
 
