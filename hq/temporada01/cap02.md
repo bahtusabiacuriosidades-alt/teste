@@ -36,3 +36,18 @@ Molde de ritmo (ver `biblia.md`): alívio → coração da dupla com pequena vir
 - 🅰️🅱️ ele fica no pezinho; o Bento o provoca com a chula e a vontade cresce.
 - 🅱️🅰️ ele conta a verdade; o Lauro leva a lança à Dona Cota pra consertar, e o Piá pede a vaga de volta.
 - 🅱️🅱️ ele tenta consertar sozinho com fita e cola, piora tudo, e a Guria (que viu) o leva à Dona Cota. Em todos os casos o Tavinho torce o pé jogando bola e devolve a vaga, rindo ("eu sou colorado, não sou bailarino!").
+
+## 🅰️ pronta (5/12)
+11 slides em `hq/temporada01/cap02A_final/` (Stills `T1C2A-1..11` em `remotion/src/Temporada01C2A.tsx`). Imagens geradas no **Muse** (prompts em `cap02A_prompts.md`) em `remotion/public/img/hq/t1c02a/q1..q10.jpg` (faixa roxa recortada; originais em `orig/`, versões descartadas em `orig/v1/`). Página 10 espelhada pra cuia ficar na mão direita; na 5, apagado um coração branco solto na pata do Cusco.
+
+### Legenda do post (🅰️)
+Vocês escolheram: o Piá FICOU! 🤠 E o primeiro ensaio foi… um desastre. Até a Guria lembrar que dançar é que nem jogar bola: um-dois… tabela! ⚽💃
+Mas a noite guardava outra surpresa: o Cusco achou no galpão uma lança que ninguém via fazia mais de 30 anos. E a Dona Cota ficou pálida quando viu. 👀
+
+💬 Pezinho: dança gaúcha de pares, uma das recolhidas por Paixão Côrtes e Barbosa Lessa na pesquisa das danças tradicionais.
+
+E agora? Comenta A ou B 👇 (vale até quarta, 20h)
+🅰️ O Piá quer aprender a chula com a lança do avô
+🅱️ O Piá fica só no pezinho com a Guria
+
+#BahTuSabia #CausosDoLauro #RumoAoRodeio #HQ #Gaúcho #CTG #Tradicionalismo #RioGrandeDoSul #Pezinho #Chula
