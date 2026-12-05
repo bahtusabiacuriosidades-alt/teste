@@ -1,7 +1,7 @@
 # Legendas – "Como funciona a descarga?"
 
 Vídeo: `o_curioso_descarga_seguir.mp4` (TikTok, Kwai, Instagram) · `o_curioso_descarga_inscrever.mp4` (YouTube Shorts)
-Capa: `capa_descarga_9x16.png` (todas) · `capa_descarga_feed_4x5.png` (grade do Instagram)
+Capa: `capa_descarga_9x16.png` (todas) · `capa_descarga_feed_4x5.png` (grade do Instagram). Texto da capa: "SUA DESCARGA NÃO EMPURRA… ELA SUGA!"
 
 ---
 

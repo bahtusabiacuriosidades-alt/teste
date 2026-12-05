@@ -5,23 +5,30 @@ html,body{margin:0}</style></head><body><canvas id="c" width="1080" height="1920
 (async()=>{
 await document.fonts.load('800 100px Baloo');
 const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});
-const bg=await load('../work/qa/bg_2.png'), logo=await load('logo.png');
+const bg=await load('../work/qa/bg_30.2.png'), logo=await load('logo.png');
 const c=document.getElementById('c'), g=c.getContext('2d'), W=1080, H=1920;
-// zoom background slightly toward fridge
-g.drawImage(bg, 0, 0, W, H);
-let gr=g.createLinearGradient(0,0,0,820); gr.addColorStop(0,'rgba(10,25,80,.85)'); gr.addColorStop(1,'rgba(10,25,80,0)'); g.fillStyle=gr; g.fillRect(0,0,W,820);
-gr=g.createLinearGradient(0,1500,0,H); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.45)'); g.fillStyle=gr; g.fillRect(0,1500,W,420);
+// zoom on the toilet (shift down to leave room for title)
+const z=1.12; g.drawImage(bg, -40, 170, W*z, H*z);
+let gr=g.createLinearGradient(0,0,0,760); gr.addColorStop(0,'rgba(8,30,90,.95)'); gr.addColorStop(.75,'rgba(8,30,90,.75)'); gr.addColorStop(1,'rgba(8,30,90,0)'); g.fillStyle=gr; g.fillRect(0,0,W,760);
+gr=g.createLinearGradient(0,1450,0,H); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.5)'); g.fillStyle=gr; g.fillRect(0,1450,W,470);
 function txt(t,x,y,size,fill,rot=0,stroke='#141414',lw=22){g.save();g.translate(x,y);g.rotate(rot);g.font=`800 ${size}px Baloo`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=lw;g.strokeStyle=stroke;g.strokeText(t,0,0);g.fillStyle=fill;g.fillText(t,0,0);g.restore();}
 // logo
-g.save();g.beginPath();g.arc(W/2,170,95,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(W/2,170,88,0,7);g.clip();g.drawImage(logo,W/2-88,82,176,176);g.restore();
+g.save();g.beginPath();g.arc(W/2,150,85,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(W/2,150,78,0,7);g.clip();g.drawImage(logo,W/2-78,72,156,156);g.restore();
 // title
-txt('COMO FUNCIONA',W/2,400,128,'#ffffff',-.02);
-txt('A DESCARGA?',W/2,555,158,'#ffc928',-.02,'#141414',26);
-// sticker
-g.save();g.translate(640,1420);g.rotate(-.08);
+txt('SUA DESCARGA',W/2,340,118,'#ffffff',-.02);
+txt('NÃO EMPURRA…',W/2,470,118,'#ffffff',-.02);
+txt('ELA SUGA!',W/2,640,200,'#ffc928',-.03,'#141414',30);
+// sticker with arrow pointing to the column
+g.save();g.translate(740,1470);g.rotate(-.07);
 g.fillStyle='#1d8cf8';g.strokeStyle='#141414';g.lineWidth=10;
-g.beginPath();g.roundRect(-300,-85,600,170,40);g.fill();g.stroke();
-g.font='800 66px Baloo';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText('ELA NÃO EMPURRA,',0,-28);g.fillText('ELA SUGA!',0,36);g.restore();
+g.beginPath();g.roundRect(-270,-100,540,200,44);g.fill();g.stroke();
+g.font='800 70px Baloo';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
+g.fillText('IGUAL',0,-34);g.fillText('CANUDINHO!',0,40);g.restore();
+// arrow
+g.save();g.lineCap='round';g.lineJoin='round';
+const ar=(lw,col)=>{g.lineWidth=lw;g.strokeStyle=col;g.beginPath();g.moveTo(500,1420);g.quadraticCurveTo(330,1420,300,1260);g.stroke();
+ g.beginPath();g.moveTo(245,1310);g.lineTo(300,1240);g.lineTo(360,1300);g.stroke();};
+ar(42,'#141414');ar(22,'#ffc928');g.restore();
 window.DONE=true;
 })();
 </script></body></html>
