@@ -94,7 +94,7 @@ const P5: React.FC = () => (
 const P6: React.FC = () => (
   <Pagina n={6}>
     <Caption x={30} y={128} w={440} size={20}>Fazia mais de 30 anos que ninguém tirava ela dali.</Caption>
-    <Balao id="c6" cx={230} cy={310} rx={160} ry={68} tip={[505, 375]} size={27}>…a lança do pai.</Balao>
+    <Balao id="c6" cx={230} cy={330} rx={160} ry={68} tip={[560, 420]} size={27}>…a lança do pai.</Balao>
   </Pagina>
 );
 
