@@ -132,18 +132,49 @@ for (let i = 0; i < 6; i++) { const r = cyl(.36, .36, .06, '#7a828b', 16, -1.4 +
 
 // ================= TOILET (half body behind the cut plane) =================
 const TS = 1.4; const TOI = new THREE.Group(); TOI.scale.setScalar(TS); scene.add(TOI);
-const PROFILE = [[-.44, 0], [.16, 0], [.2, .1], [.33, .3], [.4, .42], [.41, .46], [-.44, .46], [-.46, .38], [-.46, .1]];
-const shape = new THREE.Shape(); PROFILE.forEach(([x, y], i) => i ? shape.lineTo(x, y) : shape.moveTo(x, y));
-const ceramic = mat('#f4f6f8', { roughness: .35, flatShading: false });
-const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: .38, bevelEnabled: false }), ceramic);
-body.position.z = -.385; body.castShadow = body.receiveShadow = true; TOI.add(body);
-const seat = new THREE.Mesh(new THREE.TorusGeometry(.26, .035, 8, 24, Math.PI), mat('#ffffff', { roughness: .4 }));
-seat.rotation.x = Math.PI / 2; seat.rotation.z = 0; seat.position.set(.04, .485, -.005); seat.scale.set(1.2, 1, 1); TOI.add(seat);
-// tank (3D half) — group moves with tankY
+// smooth side profile of the toilet (facing +x), shared by the 3D body and the 2D cut face
+function profilePath(P) {
+  P.m(-.40, 0); P.l(.22, 0); P.q(.255, 0, .245, .04);
+  P.b(.17, .12, .2, .22, .32, .29);
+  P.b(.42, .34, .455, .42, .435, .475); P.q(.43, .49, .40, .49);
+  P.l(-.40, .49); P.q(-.462, .49, -.466, .42);
+  P.b(-.47, .3, -.452, .12, -.442, .05); P.q(-.44, 0, -.40, 0);
+}
+function bowlPath(P) { P.m(-.075, .49); P.b(-.065, .30, .0, .125, .11, .118); P.b(.225, .11, .35, .28, .385, .49); P.l(-.075, .49); }
+const shapePen = sh => ({ m: (x, y) => sh.moveTo(x, y), l: (x, y) => sh.lineTo(x, y), q: (a, b, x, y) => sh.quadraticCurveTo(a, b, x, y), b: (a, b, c, d, x, y) => sh.bezierCurveTo(a, b, c, d, x, y) });
+const shape = new THREE.Shape(); profilePath(shapePen(shape));
+const ceramic = new THREE.MeshStandardMaterial({ color: '#f7f9fb', roughness: .22, metalness: .02 });
+const body = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: .33, curveSegments: 28, bevelEnabled: true, bevelThickness: .03, bevelSize: .022, bevelSegments: 5 }), ceramic);
+body.position.z = -.36; body.castShadow = body.receiveShadow = true; TOI.add(body);
+// seat ring (half) + hinge
+const seatM = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .3 });
+const seat = new THREE.Mesh(new THREE.TorusGeometry(.215, .042, 12, 32, Math.PI), seatM);
+seat.rotation.x = Math.PI / 2; seat.position.set(.15, .515, -.004); seat.scale.set(1.3, 1.05, .55); seat.castShadow = true; TOI.add(seat);
+box(.05, .03, .06, mat('#c9d1d9', { metalness: .6, roughness: .25 }), -.1, .5, -.12, TOI);
+// floor bolt caps + soft contact shadow
+for (const x of [-.3, .12]) sph(.028, ceramic, x, .02, -.33, TOI, 2);
+const shadowC = document.createElement('canvas'); shadowC.width = shadowC.height = 128; { const g = shadowC.getContext('2d'); const r = g.createRadialGradient(64, 64, 8, 64, 64, 64); r.addColorStop(0, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }
+const csh = new THREE.Mesh(new THREE.PlaneGeometry(1.15, .55), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowC), transparent: true, depthWrite: false }));
+csh.rotation.x = -Math.PI / 2; csh.position.set(-.05, .004, -.2); TOI.add(csh);
+// water supply: chrome valve on the wall + flexible hose to the tank
+const chrome = mat('#dfe5ea', { metalness: .75, roughness: .18, flatShading: false });
+const valveB = cyl(.035, .035, .08, chrome, 12, -.52, .3, -.26, TOI); valveB.rotation.z = Math.PI / 2;
+sph(.03, chrome, -.48, .33, -.26, TOI, 2);
+const hose = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-.48, .3, -.26), V(-.43, .32, -.26), V(-.41, .4, -.26), V(-.42, .47, -.26)]), 20, .014, 8), chrome); TOI.add(hose);
+// tank (3D half) — rounded, with overhanging lid and chrome dual-flush button
 const tankG = new THREE.Group(); TOI.add(tankG);
-box(.38, .58, .36, ceramic, -.32, .75, -.19, tankG);
-box(.42, .05, .38, '#ffffff', -.32, 1.065, -.2, tankG);
-const btn3 = cyl(.05, .05, .03, '#c9d1d9', 12, -.32, 1.1, -.12, tankG);
+function rbox(w, h, d, r, m, x, y, z, parent) {
+  const sh = new THREE.Shape(); const X = -w / 2, Y = -h / 2;
+  sh.moveTo(X + r, Y); sh.lineTo(X + w - r, Y); sh.quadraticCurveTo(X + w, Y, X + w, Y + r); sh.lineTo(X + w, Y + h - r); sh.quadraticCurveTo(X + w, Y + h, X + w - r, Y + h);
+  sh.lineTo(X + r, Y + h); sh.quadraticCurveTo(X, Y + h, X, Y + h - r); sh.lineTo(X, Y + r); sh.quadraticCurveTo(X, Y, X + r, Y);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: d - .04, curveSegments: 10, bevelEnabled: true, bevelThickness: .02, bevelSize: .015, bevelSegments: 4 });
+  const mm = new THREE.Mesh(g, m); mm.position.set(x, y, z - (d - .04) / 2); mm.castShadow = mm.receiveShadow = true; (parent || scene).add(mm); return mm;
+}
+rbox(.41, .575, .34, .04, ceramic, -.32, .7525, -.19, tankG);
+rbox(.44, .05, .37, .02, ceramic, -.32, 1.065, -.2, tankG);
+const btn3 = new THREE.Group(); btn3.position.set(-.32, 1.095, -.16); tankG.add(btn3);
+cyl(.055, .055, .016, chrome, 20, 0, 0, 0, btn3);
+const bh1 = cyl(.024, .024, .02, chrome, 16, -.022, .008, 0, btn3), bh2 = cyl(.024, .024, .02, chrome, 16, .022, .008, 0, btn3);
 
 // ---------- the cut face: an animated 2D diagram on a plane at z≈0 ----------
 const X0 = -.66, X1 = .66, Y0 = -1.58, Y1 = 1.16, S = 470;
@@ -190,7 +221,11 @@ function poop(x, y, s, rot = 0, squash = 1) {
   cg.fillStyle = '#111'; cg.beginPath(); cg.arc(-11, -19, 3.5, 0, 7); cg.arc(13, -19, 3.5, 0, 7); cg.fill();
   cg.restore();
 }
-const WATER = '#3ba7ff', WATER_D = '#1f7fd6', INNER = '#cfd9e2', CER = '#fbfcfd', LINE = '#22303c';
+const WATER = '#3ba7ff', WATER_D = '#1f7fd6', INNER = '#cfd9e2', CER = '#fbfcfd', LINE = '#2a3a4a';
+const canvasPen = { m: (x, y) => cg.moveTo(px(x), py(y)), l: (x, y) => cg.lineTo(px(x), py(y)), q: (a, b, x, y) => cg.quadraticCurveTo(px(a), py(b), px(x), py(y)), b: (a, b, c, d, x, y) => cg.bezierCurveTo(px(a), py(b), px(c), py(d), px(x), py(y)) };
+function pathFill(fn, fill, stroke, lw = .01) { cg.beginPath(); fn(canvasPen); cg.closePath(); if (fill) { cg.fillStyle = fill; cg.fill(); } if (stroke) { cg.lineWidth = lw * S; cg.strokeStyle = stroke; cg.lineJoin = 'round'; cg.stroke(); } }
+function lgrad(x0, y0, x1, y1, stops) { const g = cg.createLinearGradient(px(x0), py(y0), px(x1), py(y1)); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function rrect(x0, y0, x1, y1, r, fill, stroke, lw = .008) { cg.beginPath(); cg.roundRect(px(x0), py(y1), (x1 - x0) * S, (y1 - y0) * S, r * S); if (fill) { cg.fillStyle = fill; cg.fill(); } if (stroke) { cg.lineWidth = lw * S; cg.strokeStyle = stroke; cg.stroke(); } }
 // state that update() fills each frame
 const ST = {};
 function drawCut(t) {
@@ -204,16 +239,26 @@ function drawCut(t) {
     strokePts([V(-.35, .02, 0), dp, de], PIPE_W * 2, '#3e444b');
   }
   // ---- ceramic cut face ----
-  poly(PROFILE, CER, LINE, .014);
-  // ceramic hatch hint
-  cg.save(); poly(PROFILE); cg.clip(); cg.globalAlpha = .07; cg.strokeStyle = '#000'; cg.lineWidth = 2;
-  for (let k = -40; k < 40; k++) { cg.beginPath(); cg.moveTo(px(-.6 + k * .03), py(0)); cg.lineTo(px(-.1 + k * .03), py(.5)); cg.stroke(); } cg.restore();
+  const CERG = lgrad(-.45, .49, .35, 0, [[0, '#ffffff'], [.6, '#f2f6f9'], [1, '#dbe4ec']]);
+  const INNG = lgrad(0, .49, 0, .1, [[0, '#e9eff5'], [1, '#bfcdda']]);
+  pathFill(profilePath, CERG, LINE, .011);
+  // soft inner shading along the cut edge
+  cg.save(); pathFill(profilePath); cg.clip(); cg.lineWidth = .05 * S; cg.strokeStyle = 'rgba(120,145,170,.18)'; pathFill(profilePath, null, 'rgba(120,145,170,.18)', .05); cg.restore();
   // bowl cavity
-  poly(BOWL, INNER, LINE, .01);
+  pathFill(bowlPath, INNG, LINE, .009);
   // channel (walls then inside)
   const full = [...tp, V(-.35, -.32, 0)];
-  strokePts(full, PIPE_W * 2 + .026, LINE); strokePts(full, PIPE_W * 2, INNER);
-  poly(BOWL, INNER); // re-cover joint
+  strokePts(full, PIPE_W * 2 + .022, LINE); strokePts(full, PIPE_W * 2, '#cdd9e4');
+  pathFill(bowlPath, INNG); // re-cover joint
+  // rim lips with the little rinse channel
+  for (const [x, w] of [[-.06, .05], [.37, .05]]) { cg.beginPath(); cg.ellipse(px(x), py(.468), w * S * .7, .026 * S, 0, 0, 7); cg.fillStyle = '#fbfdff'; cg.fill(); cg.lineWidth = .006 * S; cg.strokeStyle = LINE; cg.stroke();
+    cg.beginPath(); cg.ellipse(px(x), py(.47), w * S * .32, .011 * S, 0, 0, 7); cg.fillStyle = '#b9c8d6'; cg.fill(); }
+  // glossy highlights
+  cg.save(); cg.globalAlpha = .9; cg.strokeStyle = '#ffffff'; cg.lineCap = 'round'; cg.lineWidth = .012 * S;
+  cg.beginPath(); cg.moveTo(px(.405), py(.43)); cg.quadraticCurveTo(px(.415), py(.37), px(.36), py(.31)); cg.stroke();
+  cg.lineWidth = .008 * S; cg.beginPath(); cg.moveTo(px(-.44), py(.38)); cg.quadraticCurveTo(px(-.45), py(.25), px(-.43), py(.12)); cg.stroke(); cg.restore();
+  // seat (cut): front and back pieces sitting on the rim
+  rrect(.2, .49, .445, .53, .018, '#ffffff', LINE, .007); rrect(-.13, .49, .03, .53, .018, '#ffffff', LINE, .007);
   if (ST.pipeGrow > 0) strokePts([V(-.35, -.01, 0), dp, de], PIPE_W * 2, '#3e444b');
   // ---- water ----
   // still water held in the trap (seal)
@@ -224,7 +269,7 @@ function drawCut(t) {
   }
   // bowl water (clip bowl, fill below level)
   const lvl = ST.level;
-  if (lvl > .1) { cg.save(); poly(BOWL); cg.clip(); cg.fillStyle = WATER; cg.fillRect(0, py(lvl), cutC.width, cutC.height); cg.fillStyle = 'rgba(255,255,255,.55)'; cg.fillRect(0, py(lvl), cutC.width, .012 * S); cg.restore(); }
+  if (lvl > .1) { cg.save(); pathFill(bowlPath); cg.clip(); cg.fillStyle = lgrad(0, lvl, 0, .1, [[0, '#6cc8ff'], [1, '#1f86e0']]); cg.fillRect(0, py(lvl), cutC.width, cutC.height); cg.fillStyle = 'rgba(255,255,255,.7)'; cg.beginPath(); for (let i = 0; i <= 40; i++) { const xx = -.1 + i * .0125; const yy = lvl + Math.sin(xx * 40 + t * 5) * .004; i ? cg.lineTo(px(xx), py(yy)) : cg.moveTo(px(xx), py(yy)); } cg.lineTo(px(.4), py(lvl - .012)); cg.lineTo(px(-.1), py(lvl - .012)); cg.closePath(); cg.fill(); cg.restore(); }
   // full siphon column (fraction along trap + down pipe)
   const all = [...tp, ...DOWN.map(p => p.clone()), V(-.35, -1.5, 0)];
   if (ST.column > 0) {
@@ -243,7 +288,7 @@ function drawCut(t) {
   // water pouring in from the rim / cup
   if (ST.pour > 0) {
     cg.globalAlpha = ST.pour; cg.beginPath();
-    const x0 = ST.pourX ?? .2; cg.moveTo(px(x0 - .02), py(.47)); cg.lineTo(px(x0 + .02), py(.47)); cg.lineTo(px(x0 + .015), py(lvl)); cg.lineTo(px(x0 - .015), py(lvl)); cg.closePath();
+    const x0 = ST.pourX ?? .2; cg.moveTo(px(x0 - .02), py(.48)); cg.lineTo(px(x0 + .02), py(.48)); cg.lineTo(px(x0 + .015), py(lvl)); cg.lineTo(px(x0 - .015), py(lvl)); cg.closePath();
     cg.fillStyle = WATER; cg.fill(); cg.globalAlpha = 1;
   }
   // poop
@@ -252,12 +297,13 @@ function drawCut(t) {
   if (ST.tank > 0) {
     const dy = ST.tankY;
     cg.save(); cg.translate(0, -dy * S); cg.globalAlpha = Math.min(1, ST.tank * 1.5);
-    poly([[-.51, .46], [-.13, .46], [-.13, 1.04], [-.51, 1.04]], CER, LINE, .014);
-    poly([[-.485, .49], [-.155, .49], [-.155, 1.02], [-.485, 1.02]], '#e6eef5', LINE, .008);
+    rrect(-.525, .465, -.115, 1.045, .045, lgrad(-.52, 1.0, -.12, .5, [[0, '#ffffff'], [1, '#dde6ee']]), LINE, .011);
+    rrect(-.5, .49, -.14, 1.02, .025, lgrad(0, 1.02, 0, .49, [[0, '#eef3f8'], [1, '#cfdbe6']]), LINE, .007);
+    rrect(-.545, 1.04, -.095, 1.09, .02, lgrad(0, 1.09, 0, 1.04, [[0, '#ffffff'], [1, '#e3eaf0']]), LINE, .009);
     // water in tank
     const tl = ST.tankLvl;
-    if (tl > .5) { cg.fillStyle = WATER; cg.globalAlpha = .9; cg.fillRect(px(-.485), py(tl), (.33) * S, (tl - .49) * S); cg.globalAlpha = 1;
-      cg.fillStyle = 'rgba(255,255,255,.5)'; cg.fillRect(px(-.485), py(tl), .33 * S, .01 * S); }
+    if (tl > .5) { cg.save(); cg.beginPath(); cg.roundRect(px(-.5), py(1.02), .36 * S, .53 * S, .025 * S); cg.clip(); cg.fillStyle = lgrad(0, tl, 0, .49, [[0, '#6cc8ff'], [1, '#1f86e0']]); cg.globalAlpha = .92; cg.fillRect(px(-.5), py(tl), .36 * S, (tl - .49) * S); cg.globalAlpha = 1;
+      cg.fillStyle = 'rgba(255,255,255,.6)'; cg.fillRect(px(-.5), py(tl), .36 * S, .009 * S); cg.restore(); }
     // overflow tube
     poly([[-.24, .5], [-.21, .5], [-.21, .97], [-.24, .97]], '#f2f2f2', LINE, .006);
     // outlet + flapper (obturador)
@@ -277,7 +323,7 @@ function drawCut(t) {
     // water from tank to rim / bowl
     if (ST.flapper > .3 && tl > .5) { cg.fillStyle = WATER; cg.globalAlpha = .9; cg.beginPath(); cg.moveTo(px(-.3), py(.47)); cg.quadraticCurveTo(px(-.2), py(.40), px(-.07), py(.42)); cg.lineTo(px(-.07), py(.36)); cg.quadraticCurveTo(px(-.2), py(.36), px(-.25), py(.46)); cg.fill(); cg.globalAlpha = 1; }
     // button
-    poly([[-.37, 1.04], [-.27, 1.04], [-.27, 1.065 - ST.press * .015], [-.37, 1.065 - ST.press * .015]], '#c9d1d9', LINE, .006);
+    rrect(-.37, 1.09, -.27, 1.11 - ST.press * .012, .008, lgrad(0, 1.11, 0, 1.09, [[0, '#ffffff'], [1, '#aab4be']]), LINE, .005);
     cg.restore();
   }
   cutTex.needsUpdate = true;
@@ -356,9 +402,9 @@ function setCam(p0, p1, l0, l1, k) {
 function poopOnPath(u, m = 1) {
   const all = [...pathPts(m), ...DOWN.map(p => p.clone())];
   const p = polyline(all, 0, Math.max(.001, u)).pop();
-  return { x: p.x, y: p.y + .01, s: .8, r: u * 9, sq: 1 };
+  return { x: p.x, y: p.y + .01, s: 1.2, r: u * 9, sq: 1 };
 }
-const BOWL_POOP = (lvl, t) => ({ x: .17, y: Math.min(lvl, .34) - .02 + Math.sin(t * 3) * .006, s: 1, r: Math.sin(t * 2) * .08 });
+const BOWL_POOP = (lvl, t) => ({ x: .17, y: Math.min(lvl, .34) - .02 + Math.sin(t * 3) * .006, s: 1.7, r: Math.sin(t * 2) * .08 });
 // one flush sequence, reused by A and G/H. tb = button time; returns state pieces
 function flush(t, T) {
   const flap = prog(t, T.flap, T.flap + .2) * (1 - prog(t, T.tank1, T.tank1 + .3));
@@ -487,7 +533,7 @@ function update(t) {
       c.position.set(-.8 + rnd(i + 9) * 4.4, 3.3 - f * (1.0 + rnd(i + 3)), -2.9 + rnd(i + 5) * 2.8);
       c.rotation.set(f * 4 + i, f * 3, f * 5); if (c.position.y < .02) c.position.y = .02; });
   }
-  tankG.position.y = ST.tankY; tankG.visible = ST.tank > .3; btn3.position.y = 1.1 - ST.press * .015;
+  tankG.position.y = ST.tankY; tankG.visible = ST.tank > .3; bh1.position.y = bh2.position.y = .008 - ST.press * .012;
   drawCut(t);
 }
 
