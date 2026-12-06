@@ -12,7 +12,7 @@
 | 4 | Pequena virada | O Lauro conta da chula do avô; o Piá fica curioso sem querer | Lauro: "Pois o teu avô dançava chula que dava gosto, piá!" · Piá: "Chula? Que bicho é esse?" · Lauro: "O peão sapateia em volta de uma lança no chão, sem encostar nela. Que nem drible!" · Piá (pensando): "…que nem drible?" |
 | 5 | Corte | Os gêmeos ouviram tudo escondidos | Recordatório: "Bento e Bela, campeões mirins do CTG vizinho." · Bento: "O guri de boné tem medo de dançar…" · Bela: "Então vamos ver se ele tem medo de passar vergonha." |
 | 6 | Corte | Prendem um cartaz falso na cerca; o Cusco quase estraga tudo | No papel: "PENEIRA DE FUTEBOL MIRIM · HOJE 19H · SALÃO DO CTG MATE AMARGO" · Bento: "Larga, cusco! Larga!" · "NHAC!" |
-| 7 | Subida | O Piá acha o papel e explode de alegria | Piá: "PENEIRA?! HOJE?!" · Piá: "Eu sabia que um dia iam me descobrir!" |
+| 7 | Subida | O Piá acha o papel e explode de alegria (**v3, 5/12:** visto de costas, lendo o papel preso na cerca, com o texto da "peneira" à vista; prompt "Imagem 7 (v3)", com as páginas 6 e 7 anexadas como referência de estilo em `cap01_prompts_grok.md`) | Piá: "PENEIRA?! HOJE?!" · Piá: "Eu sabia que um dia iam me descobrir!" |
 | 8 | Subida | Ele dispara pela estrada; a Guria tenta avisar | Guria: "Piá! Hoje às sete no CTG é o…" · Piá (já longe): "Depois tu me conta!" · "VUPT!" |
 | 9 | Subida | Na porta do CTG, confiante, ouvindo batidas lá dentro | "TOC! TOC! TOC!" (de dentro) · Piá (pensando): "Já tão batendo bola lá dentro!" |
 | 10 | Impacto | A porta se abre: Dona Cota, a roda de dança, os gêmeos rindo na janela | Dona Cota: "Atrasado, guri. A peneira aqui… é de DANÇA." · "PLOFT" · Card: **E AGORA, PIÁ?** · 🅰️ "Ele fica e encara o ensaio" · 🅱️ "Ele dá meia-volta e foge" · `COMENTA A OU B 👇 · vale até segunda 12h` |
@@ -47,4 +47,20 @@ Faltam 4 semanas pro Rodeio Crioulo de Coxilha Bonita. A Guria quer dançar, o P
 Comenta A ou B 👇 (vale até segunda, 12h). A história segue na terça!
 
 #CausosDoLauro #RumoAoRodeio #Rodeio #CTG #Chula #Prenda #CulturaGaúcha #RioGrandeDoSul #HQ #BahTuSabia
+```
+
+## Legenda (TikTok)
+**Título (campo de título do modo foto):** `RUMO AO RODEIO · Cap. 1: O Cartaz 🤠 Você decide o final!`
+```
+O Piá caiu numa armadilha dos gêmeos 😳 E agora? VOCÊ decide! 👇
+
+🤠 Rumo ao Rodeio · Cap. 1: O Cartaz
+A Guria quer dançar no rodeio, o Piá só quer saber de bola… e uma "peneira de futebol" muito suspeita apareceu na cerca. 👀
+
+🅰️ Ele fica e encara o ensaio
+🅱️ Ele dá meia-volta e foge
+
+Comenta A ou B até segunda, 12h! A mais votada vira o capítulo 2 na terça. 🧉
+
+#hq #quadrinhos #gaucho #riograndedosul #ctg #tradicaogaucha #bahtusabia #causosdolauro #rumoaorodeio #historiainterativa
 ```

@@ -23,7 +23,7 @@ Molde de ritmo (ver `biblia.md`): alívio → coração da dupla com pequena vir
 | 1 | Alívio | CAPA. Noite. O menino de boné chega correndo ao galpão e se esconde no meio dos fardos de feno, ofegante; o cachorro caramelo se esconde junto e só fica o rabo de fora. O gaúcho de bigode, cuia na mão direita, olha o rabo e segura o riso. | Título: O PAR ERRADO · Lauro: "Fugiu da peneira, foi?" · Piá (abafado): "Não tem peneira nenhuma! Era DANÇA!" |
 | 2 | Coração | De manhã, a menina de prenda de mãos na cintura encara o menino sentado num caixote, de braços cruzados e cara amarrada. | Guria: "Tu me deixou sozinha na frente de todo mundo!" · Piá: "Tu sabia que era dança e não me avisou!" |
 | 3 | Coração | A menina vira as costas de nariz empinado, segurando as lágrimas; o menino faz pouco caso, mas olha de canto, arrependido. | Guria: "Então eu vou dançar com o Tavinho!" · Piá: "Pode ir! Não tô nem aí!" (tá, sim) |
-| 4 | Pequena virada | Os dois olham juntos o papel da "peneira", com um cantinho mordido; no papel está escrito "PENEIRA DE" / "FUTEBOL" (em vermelho) / "MIRIM" / "HOJE 19H" / "CTG MATE AMARGO", e num canto um carimbo redondo vermelho escrito "CTG LAÇO FIRME"; a menina aponta o carimbo. Os dois se olham, de boca aberta. | Guria: "Esse carimbo… é do CTG Laço Firme!" · Piá: "O CTG dos gêmeos!" · Os dois: "FORAM ELES!" |
+| 4 | Pequena virada | Os dois voltam à cerca de madeira da beira da estrada, onde o papel da "peneira" ainda está pregado (o mesmo papel branco, com o texto "PENEIRA DE" / "FUTEBOL" (em vermelho) / "MIRIM" / "HOJE 19H" / "CTG MATE AMARGO"). Presa no prego, balançando ao vento, uma fita de cabelo verde-água; a menina a segura entre os dedos. Os dois se olham, de boca aberta. | Guria: "Essa fita… é da Bela! A gêmea do CTG Laço Firme!" · Piá: "Então a peneira…" · Os dois: "FORAM ELES!" |
 | 5 | Corte | No salão do CTG, o primo de cabelo preto cacheado (TAVINHO, camiseta vermelha lisa, janelinha no dente) dança surpreendentemente bem com a menina de prenda; a senhora de bengala (DONA COTA) arregala os olhos por cima dos óculos. | Dona Cota: "Ora, ora… o colorado tem pé." · Tavinho: "Eu SOU a dança, dona!" |
 | 6 | Corte | A gaita começa e o cachorro caramelo, sentado no meio do salão, uiva junto, afinadíssimo; todo mundo para e olha. O Tavinho tropeça de tanto rir. | onomatopeias "♪ AUUUUUU ♪" e "HAHAHA" · Dona Cota: "Quem deixou esse cusco entrar?!" |
 | 7 | Subida | Fim de tarde, campinho de terra atrás do galpão. O menino de boné, sozinho e frustrado, chuta uma lata, dribla cones imaginários. O gaúcho de bigode aparece com algo comprido embrulhado num pano. | Lauro: "Bonito esse drible. Já viu como teu avô driblava?" |
@@ -36,3 +36,18 @@ Molde de ritmo (ver `biblia.md`): alívio → coração da dupla com pequena vir
 - 🅰️🅱️ ele fica no pezinho; o Bento o provoca com a chula e a vontade cresce.
 - 🅱️🅰️ ele conta a verdade; o Lauro leva a lança à Dona Cota pra consertar, e o Piá pede a vaga de volta.
 - 🅱️🅱️ ele tenta consertar sozinho com fita e cola, piora tudo, e a Guria (que viu) o leva à Dona Cota. Em todos os casos o Tavinho torce o pé jogando bola e devolve a vaga, rindo ("eu sou colorado, não sou bailarino!").
+
+## 🅰️ pronta (5/12)
+11 slides em `hq/temporada01/cap02A_final/` (Stills `T1C2A-1..11` em `remotion/src/Temporada01C2A.tsx`). Imagens geradas no **Muse** (prompts em `cap02A_prompts.md`) em `remotion/public/img/hq/t1c02a/q1..q10.jpg` (faixa roxa recortada; originais em `orig/`, versões descartadas em `orig/v1/`). Página 10 espelhada pra cuia ficar na mão direita; na 5, apagado um coração branco solto na pata do Cusco.
+
+### Legenda do post (🅰️)
+Vocês escolheram: o Piá FICOU! 🤠 E o primeiro ensaio foi… um desastre. Até a Guria lembrar que dançar é que nem jogar bola: um-dois… tabela! ⚽💃
+Mas a noite guardava outra surpresa: o Cusco achou no galpão uma lança que ninguém via fazia mais de 30 anos. E a Dona Cota ficou pálida quando viu. 👀
+
+💬 Pezinho: dança gaúcha de pares, uma das recolhidas por Paixão Côrtes e Barbosa Lessa na pesquisa das danças tradicionais.
+
+E agora? Comenta A ou B 👇 (vale até quarta, 20h)
+🅰️ O Piá quer aprender a chula com a lança do avô
+🅱️ O Piá fica só no pezinho com a Guria
+
+#BahTuSabia #CausosDoLauro #RumoAoRodeio #HQ #Gaúcho #CTG #Tradicionalismo #RioGrandeDoSul #Pezinho #Chula
