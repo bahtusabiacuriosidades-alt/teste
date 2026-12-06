@@ -524,3 +524,125 @@ export const Reel12: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* Estancieiro (vilão da lenda do Negrinho), meio corpo, iluminado de baixo pelo fogo. Origem: centro do queixo. */
+const Estancieiro: React.FC = () => (
+  <g>
+    <defs>
+      <linearGradient id="esPele" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#F08A3C" /><stop offset="0.45" stopColor="#A9653F" /><stop offset="1" stopColor="#3E2418" /></linearGradient>
+      <linearGradient id="esCasaco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1A1512" /><stop offset="0.7" stopColor="#2C211B" /><stop offset="1" stopColor="#6A3A1E" /></linearGradient>
+      <linearGradient id="esAro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FF8A2A" stopOpacity="0" /><stop offset="1" stopColor="#FF8A2A" stopOpacity="0.55" /></linearGradient>
+    </defs>
+    {/* ombros e casaco */}
+    <path d="M-340,620 Q-335,210 -120,120 L120,120 Q335,210 340,620 Z" fill="url(#esCasaco)" />
+    <path d="M-340,620 Q-335,210 -120,120 L120,120 Q335,210 340,620 Z" fill="url(#esAro)" />
+    <path d="M-62,118 L0,290 L62,118 Z" fill="#E9DCC8" />
+    {[-1, 1].map((k) => <circle key={k} cx={k * 150} cy={400} r={11} fill="#C9A24A" />)}
+    {/* pescoço curto e grosso */}
+    <path d="M-70,60 L-78,135 Q0,160 78,135 L70,60 Z" fill="#5A3322" />
+    {/* lenço vermelho */}
+    <path d="M-100,118 Q0,170 100,118 L66,172 Q0,205 -66,172 Z" fill="#9E1622" />
+    <path d="M-22,172 L-55,290 L0,250 L48,295 L22,172 Z" fill="#7E0F18" />
+    {/* cabeça: queixo largo */}
+    <ellipse cx={-122} cy={-30} rx={20} ry={36} fill="#6B3C26" />
+    <ellipse cx={122} cy={-30} rx={20} ry={36} fill="#6B3C26" />
+    <path d="M-112,-125 Q-126,-20 -104,50 Q-66,124 0,130 Q66,124 104,50 Q126,-20 112,-125 Q0,-175 -112,-125 Z" fill="url(#esPele)" />
+    {/* costeletas e barba por fazer */}
+    <path d="M-112,-112 L-100,-112 L-98,-10 L-110,-24 Z M112,-112 L100,-112 L98,-10 L110,-24 Z" fill="#1A100B" opacity={0.85} />
+    <path d="M-100,20 Q-66,118 0,124 Q66,118 100,20 Q70,70 0,74 Q-70,70 -100,20 Z" fill="#1A100B" opacity={0.35} />
+    {/* sombras do rosto */}
+    <path d="M-70,0 Q-60,40 -40,52" stroke="#5A2E1C" strokeWidth={5} fill="none" opacity={0.7} />
+    <path d="M70,0 Q60,40 40,52" stroke="#5A2E1C" strokeWidth={5} fill="none" opacity={0.7} />
+    <path d="M-80,-20 Q-60,-6 -40,-12 M80,-20 Q60,-6 40,-12" stroke="#5A2E1C" strokeWidth={4} fill="none" opacity={0.6} />
+    {/* olhos fundos e sobrancelhas de raiva */}
+    <ellipse cx={-48} cy={-55} rx={34} ry={20} fill="#140A06" />
+    <ellipse cx={48} cy={-55} rx={34} ry={20} fill="#140A06" />
+    <ellipse cx={-44} cy={-52} rx={14} ry={7} fill="#F3E2C4" />
+    <ellipse cx={44} cy={-52} rx={14} ry={7} fill="#F3E2C4" />
+    <circle cx={-40} cy={-52} r={5} fill="#120806" />
+    <circle cx={40} cy={-52} r={5} fill="#120806" />
+    <path d="M-92,-98 L-12,-66 L-14,-52 L-96,-80 Z" fill="#0F0B09" />
+    <path d="M92,-98 L12,-66 L14,-52 L96,-80 Z" fill="#0F0B09" />
+    <path d="M-14,-62 L-8,-80 M14,-62 L8,-80" stroke="#3A2015" strokeWidth={5} />
+    {/* nariz */}
+    <path d="M-6,-45 Q-26,15 -30,22 Q0,36 30,22 Q26,15 6,-45" fill="#B8714A" />
+    {/* bigode e boca brava */}
+    <path d="M-12,38 Q-75,25 -125,70 Q-135,80 -118,74 Q-70,52 -10,60 Z M12,38 Q75,25 125,70 Q135,80 118,74 Q70,52 10,60 Z" fill="#100B08" />
+    <path d="M-52,96 Q0,62 52,96 Q30,92 0,90 Q-30,92 -52,96 Z" fill="#2A0D08" />
+    <path d="M-38,86 Q0,68 38,86 L34,90 Q0,78 -34,90 Z" fill="#E8DCC6" />
+    {[-20, 0, 20].map((x) => <line key={x} x1={x} y1={74 + Math.abs(x) * 0.3} x2={x} y2={84 + Math.abs(x) * 0.2} stroke="#5A3A2A" strokeWidth={2} />)}
+    {/* chapéu */}
+    <path d="M-80,-165 Q-78,-250 0,-252 Q78,-250 80,-165 Z" fill="#0D0B0A" />
+    <rect x={-80} y={-180} width={160} height={18} fill="#4A1C12" />
+    <ellipse cx={0} cy={-162} rx={235} ry={42} fill="#0D0B0A" />
+    <ellipse cx={0} cy={-150} rx={235} ry={18} fill="#2A1A10" opacity={0.6} />
+  </g>
+);
+
+/* Capa do Reels #012 (versão 2, escolhida pelo usuário): o estancieiro bravo em primeiro plano, de costas pra lua
+   vermelha; lá atrás, o cavaleiro com as luzinhas. Nada de sofrimento na tela. */
+export const Reel12b: React.FC = () => {
+  const luz = Array.from({ length: 30 }).map((_, i) => ({ x: (i * 131.7) % 640, y: 1200 + ((i * 97.3) % 170), r: 4 + (i % 4) * 2 }));
+  const titulo = (txt: string, y: number, size: number) => (
+    <g key={txt}>
+      <text x={0} y={y} fontSize={size} fill="#FF1E2D" stroke="#FF1E2D" strokeWidth={14} filter="url(#r12Glow)" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#0B0B12" stroke="#0B0B12" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="url(#r12T)" stroke="#3A0008" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+        <defs>
+          <filter id="r12Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.7" /></filter>
+          <filter id="r12Glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="18" /></filter>
+          <filter id="r12Luz" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6" /></filter>
+          <linearGradient id="r12T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#F3E3C0" /><stop offset="1" stopColor="#C9A66B" /></linearGradient>
+          <radialGradient id="r12Vin" cx="50%" cy="52%" r="70%"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient>
+          <linearGradient id="r12Nevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9AA6C8" stopOpacity="0" /><stop offset="0.5" stopColor="#9AA6C8" stopOpacity="0.28" /><stop offset="1" stopColor="#9AA6C8" stopOpacity="0" /></linearGradient>
+          <radialGradient id="r12Fogo" cx="50%" cy="100%" r="60%"><stop offset="0" stopColor="#FF7A1A" stopOpacity="0.55" /><stop offset="1" stopColor="#FF7A1A" stopOpacity="0" /></radialGradient>
+        </defs>
+        <NoiteCauso t={2.2} cenario="campo" fogoX={790} />
+        <rect width={RW} height={RH} fill="#12020A" opacity={0.5} />
+        <circle cx={324} cy={1117} r={192} fill="#C0141E" opacity={0.42} />
+        <circle cx={324} cy={1117} r={420} fill="#C0141E" opacity={0.12} filter="url(#r12Glow)" />
+        {/* cavaleiro em silhueta na lua, cercado de luzinhas */}
+        <g transform="translate(330,1262) scale(1.1)" fill="#020306">
+          <ellipse cx={0} cy={-62} rx={62} ry={26} />
+          <path d="M48,-74 L82,-122 L100,-116 L106,-96 L92,-88 L70,-60 Z" />
+          <path d="M-60,-70 Q-90,-44 -80,-10" stroke="#020306" strokeWidth={9} fill="none" />
+          {[-44, -28, 30, 46].map((lx, j) => <rect key={j} x={lx - 5} y={-46} width={10} height={46} />)}
+          <path d="M-8,-84 L14,-84 L18,-128 L4,-136 L-10,-128 Z" />
+          <circle cx={6} cy={-148} r={13} />
+          <path d="M-12,-158 L24,-158 L16,-168 L-4,-168 Z" />
+        </g>
+        <rect x={0} y={1150} width={RW} height={300} fill="url(#r12Nevoa)" />
+        {luz.map((l, i) => (
+          <g key={i}>
+            <circle cx={l.x} cy={l.y} r={l.r * 3.2} fill="#FFC24A" opacity={0.35} filter="url(#r12Luz)" />
+            <circle cx={l.x} cy={l.y} r={l.r * 0.7} fill="#FFF3C4" />
+          </g>
+        ))}
+        {/* o estancieiro, de costas pra lua, bravo */}
+        <g transform="translate(770,1440) scale(1.05)" filter="url(#r12Sh)"><Estancieiro /></g>
+        <rect x={0} y={1300} width={RW} height={620} fill="url(#r12Fogo)" />
+        <rect width={RW} height={RH} fill="url(#r12Vin)" />
+        <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+          <g transform="translate(540,330)" filter="url(#r12Sh)">
+            <rect x={-310} y={-60} width={620} height={90} rx={45} fill="rgba(20,4,6,.92)" stroke="#E0202A" strokeWidth={5} />
+            <text x={0} y={2} fontSize={46} fill="#fff">🔥 DOMINGO DE CAUSO</text>
+          </g>
+          <g transform="translate(540,500) rotate(-2)">
+            {titulo('O ESTANCIEIRO', 0, 112)}
+            {titulo('NÃO', 140, 150)}
+            {titulo('ACREDITOU…', 280, 140)}
+          </g>
+          <g transform="translate(540,915)" filter="url(#r12Sh)">
+            <rect x={-470} y={-56} width={940} height={92} rx={46} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+            <text x={0} y={8} fontSize={36} fill="#1E1B18">🕯️ A LENDA DO NEGRINHO DO PASTOREIO</text>
+          </g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
