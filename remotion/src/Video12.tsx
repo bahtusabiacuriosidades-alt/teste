@@ -119,7 +119,7 @@ const SFX: [string, number, number][] = [
   ['riser', M.pingo - 0.4, 0.12], ['plim', M.pingo + 0.4, 0.15], ['plim', M.pingo + 1.2, 0.15], ['plim', M.pingo + 2.0, 0.15],
   // trecho sóbrio: só o vento
   ['vento', SOB_A + 0.3, 0.12],
-  ['sino', M.senhora2 - 0.6, 0.2], ['acerto', M.marca, 0.15],
+  ['passo', F11.s + 0.4, 0.35], ['passo', F11.s + 1.0, 0.35], ['passo', F11.s + 1.6, 0.35], ['passo', F11.s + 2.2, 0.3], ['sino', M.senhora2 - 0.6, 0.2], ['acerto', M.marca, 0.15],
   ['galope', F13.s + 0.6, 0.18],
   ['plim', F15.s + 0.2, 0.15],
   ['patinhas', M.cusco, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['ganido', SELO + 0.6, 0.25], ['patinhas', SELO + 1.3, 0.25],

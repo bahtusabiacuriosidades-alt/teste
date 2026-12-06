@@ -141,25 +141,57 @@ export const StageSobrio: React.FC<{ t: number; a: number }> = ({ t, a }) => (
   </Sepia>
 );
 
-/* a virada: o menino de pé, sem marca, ao lado de Nossa Senhora (vulto de luz) */
+/* o estancieiro (vulto, de perfil olhando pra esquerda), origem nos pés. anda = 0..1 do passo; susto = 0..1 */
+const Estancieiro: React.FC<{ t: number; anda: number; susto: number }> = ({ t, anda, susto }) => {
+  const sw = Math.sin(t * 9) * 18 * anda;
+  const cor = '#46301F', borda = '#8A6A44';
+  const braco = (base: number) => {
+    const ang = lerp(base, base > 0 ? 150 : 118, susto); // de pendurado para levantado na frente do rosto
+    return <rect x={-12} y={0} width={24} height={150} rx={12} fill={cor} stroke={borda} strokeWidth={3} transform={`translate(-10,-318) rotate(${ang})`} />;
+  };
+  return (
+    <g transform={`rotate(${8 * susto} 0 0)`}>
+      <rect x={-22} y={-160} width={36} height={160} rx={14} fill={cor} stroke={borda} strokeWidth={3} transform={`rotate(${sw} 0 -150)`} />
+      <rect x={-14} y={-160} width={36} height={160} rx={14} fill={cor} stroke={borda} strokeWidth={3} transform={`rotate(${-sw} 0 -150)`} />
+      {braco(10 + sw * 0.6)}
+      <path d="M-52,-330 L44,-330 L64,-140 L-62,-140 Z" fill={cor} stroke={borda} strokeWidth={3} />
+      <path d="M-24,-330 L-6,-250 L10,-330 Z" fill="#7E0F18" />
+      <circle cx={-4} cy={-372} r={40} fill={cor} stroke={borda} strokeWidth={3} />
+      <path d="M-44,-362 Q-62,-350 -66,-336 Q-50,-346 -34,-350 Z" fill="#120A06" />
+      <ellipse cx={-4} cy={-404} rx={92} ry={13} fill="#120A06" />
+      <path d="M-44,-406 Q-40,-452 -4,-454 Q32,-452 36,-406 Z" fill="#120A06" />
+      {braco(-6 - sw * 0.6)}
+      {susto > 0.05 && <text x={-30} y={-470} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={70} fill={LUZ} opacity={susto}>!</text>}
+    </g>
+  );
+};
+
+/* a virada: o estancieiro volta lá e encontra o menino de pé, sem marca, ao lado de Nossa Senhora (vulto de luz) */
 export const StageNossaSenhora: React.FC<{ t: number; a: number; luzT: number }> = ({ t, a, luzT }) => {
   const k = easeOut(clamp((t - luzT) / 1.2));
+  const passo = clamp((t - a) / 2.2);
+  const susto = easeOut(clamp((t - a - 3.5) / 0.45)); // leva o susto no "tava de pé"
+  const ex = lerp(560, 270, easeOut(passo)) + 45 * susto;
   return (
     <Sepia escuro>
       <rect x={-500} y={-500} width={1000} height={1000} fill="#1A120C" />
-      <circle cx={0} cy={-40} r={480 * k} fill={LUZ} opacity={0.22} />
-      <circle cx={0} cy={-40} r={300 * k} fill={LUZ} opacity={0.25} />
-      <g opacity={k} transform="translate(110,60)">
+      <path d="M-500,250 Q0,230 500,250 L500,500 L-500,500 Z" fill="#120C08" />
+      <circle cx={-150} cy={-40} r={480 * k} fill={LUZ} opacity={0.22} />
+      <circle cx={-150} cy={-40} r={300 * k} fill={LUZ} opacity={0.25} />
+      <g opacity={k} transform="translate(-300,60)">
         <ellipse cx={0} cy={-330} rx={70} ry={14} fill="none" stroke={LUZ} strokeWidth={8} />
         <circle cx={0} cy={-270} r={50} fill="#FFF6DA" />
         <path d="M-60,-240 Q0,-270 60,-240 L130,250 L-130,250 Z" fill="#FFF6DA" />
-        <path d="M-60,-240 Q-100,-120 -130,250" stroke="#E8D08A" strokeWidth={6} fill="none" />
+        <path d="M60,-240 Q100,-120 130,250" stroke="#E8D08A" strokeWidth={6} fill="none" />
       </g>
-      <g transform="translate(-150,140)" opacity={clamp((t - a - 0.2) / 0.6)}>
+      <g transform="translate(-60,140)" opacity={clamp((t - a - 2.8) / 0.6)}>
         <circle cx={0} cy={-190} r={40} fill="#5A3A22" />
         <path d="M-44,-152 L44,-152 L52,-10 L-52,-10 Z" fill="#7A5A3A" />
         <rect x={-42} y={-14} width={32} height={120} rx={12} fill="#5A3A22" />
         <rect x={10} y={-14} width={32} height={120} rx={12} fill="#5A3A22" />
+      </g>
+      <g transform={`translate(${ex},250) scale(0.95)`}>
+        <Estancieiro t={t} anda={passo < 1 ? 1 : 0} susto={susto} />
       </g>
       <g transform={`translate(0,-400) scale(${pop(t, luzT + 0.4, 0.3)})`}>
         <rect x={-260} y={-50} width={520} height={90} rx={22} fill="#3B2614" stroke={MUST} strokeWidth={5} />
