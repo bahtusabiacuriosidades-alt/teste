@@ -1,15 +1,18 @@
 import subprocess,sys
 END = len(sys.argv)>1 and sys.argv[1]=="end"
-D = 55.2 if END else 53.2
-cues=[("click",0.3,-6),("flush",0.5,-10),("pop",2.8,-12),("glub",3.1,-10),
- ("swoosh",4.2,-15),("click",7.0,-8),("pop",7.2,-14),("eca",9.2,-12),
- ("swoosh",10.5,-15),("pop",15.82,-8),("pop",19.3,-14),
- ("swoosh",21.0,-13),("pop",22.6,-12),("pop",24.68,-12),
- ("click",26.85,-4),("flush",27.2,-10),("pop",32.9,-12),("glub",34.3,-8),
- ("refill",35.4,-16),("tic",39.6,-4),("pop",41.0,-12),("pop",43.9,-12),
- ("party",45.96,-12),("swoosh",48.8,-14)]
-if END: cues += [("click",52.35,-4),("ding",52.42,-10),("swoosh",53.2,-16)]
-inputs=["-i","input/voz.mp3","-i","sfx/music2.mp3"]
+D = 60.4 if END else 58.4
+cues=[("meow",0.4,-8),("pop",2.4,-14),("click",5.2,-8),("meow",5.7,-10),("eca",7.45,-12),
+ ("swoosh",8.85,-14),("sand",9.6,-16),("thump",12.85,-6),("thump",13.7,-8),("sand",14.4,-8),("sand",15.9,-12),("pop",14.6,-12),
+ ("thump",17.0,-10),("scratch",17.85,-6),("swoosh",18.95,-14),("scratch",19.8,-16),("scratch",21.6,-16),
+ ("thump",23.6,-6),("scratch",24.3,-8),("pop",25.54,-12),
+ ("thump",27.9,-8),("thump",29.65,-8),("crash",29.9,-6),
+ *[("pop",t,-12) for t in (34.3,34.52,34.74,34.96)],*[("thump",t,-14) for t in (35.7,36.2,36.7,37.2)],
+ ("meow",38.6,-16),("swoosh",39.5,-12),("thump",39.85,-4),
+ ("pop",45.12,-12),("purr",45.9,-12),
+ *[("pop",t,-16) for t in (47.0,47.3,47.6,47.9)],("pop",48.9,-12),
+ ("party",51.18,-12),("purr",51.6,-8),("meow",53.2,-10),("swoosh",54.0,-14)]
+if END: cues += [("click",57.55,-4),("ding",57.62,-10),("swoosh",58.4,-16)]
+inputs=["-i","input/voz.mp3","-i","sfx/music1.mp3"]
 f=["[0:a]aformat=sample_rates=44100:channel_layouts=stereo[v]",
    f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo,atrim=0:{D},volume=-21dB,afade=t=in:d=1.0,afade=t=out:st={D-2.5}:d=2.5[m]"]
 labels=[]

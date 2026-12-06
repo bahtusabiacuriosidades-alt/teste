@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Baloo';font-weight:800;src:url('../node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2') format('woff2');}
+html,body{margin:0}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+(async()=>{
+await document.fonts.load('800 100px Baloo');
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});
+const bg=await load('../work/qa/bg_1.6.png'), logo=await load('logo.png');
+const c=document.getElementById('c'), g=c.getContext('2d'), W=1080, H=1920;
+g.drawImage(bg, 0, 60, W, H);
+let gr=g.createLinearGradient(0,0,0,780); gr.addColorStop(0,'rgba(120,40,10,.92)'); gr.addColorStop(.7,'rgba(120,40,10,.7)'); gr.addColorStop(1,'rgba(120,40,10,0)'); g.fillStyle=gr; g.fillRect(0,0,W,780);
+gr=g.createLinearGradient(0,1450,0,H); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.45)'); g.fillStyle=gr; g.fillRect(0,1450,W,470);
+function txt(t,x,y,size,fill,rot=0,stroke='#141414',lw=22){g.save();g.translate(x,y);g.rotate(rot);g.font=`800 ${size}px Baloo`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=lw;g.strokeStyle=stroke;g.strokeText(t,0,0);g.fillStyle=fill;g.fillText(t,0,0);g.restore();}
+g.save();g.beginPath();g.arc(W/2,150,85,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(W/2,150,78,0,7);g.clip();g.drawImage(logo,W/2-78,72,156,156);g.restore();
+txt('SEU GATO NÃO ESTÁ',W/2,335,100,'#ffffff',-.02);
+txt('DESTRUINDO A CASA…',W/2,450,100,'#ffffff',-.02);
+txt('ELE ESTÁ PEDINDO!',W/2,605,110,'#ffc928',-.03,'#141414',28);
+g.save();g.translate(W/2,1430);g.rotate(-.05);
+g.fillStyle='#1d8cf8';g.strokeStyle='#141414';g.lineWidth=10;
+g.beginPath();g.roundRect(-330,-95,660,190,44);g.fill();g.stroke();
+g.font='800 64px Baloo';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
+g.fillText('CADA BAGUNÇA',0,-32);g.fillText('TEM UM MOTIVO!',0,38);g.restore();
+window.DONE=true;
+})();
+</script></body></html>

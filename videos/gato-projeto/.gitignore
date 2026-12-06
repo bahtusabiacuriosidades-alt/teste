@@ -5,3 +5,6 @@ work/voz16.wav
 work/*.log
 work/*.wav
 out/
+work/*.log
+work/*.wav
+out/
