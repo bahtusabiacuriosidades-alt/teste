@@ -9,6 +9,7 @@ import { RED } from './scenes/Inter';
 import { Guria, GuriaDefs } from './chars/Guria';
 import { RSFlag, VERDE, VERMELHO, AMARELO } from './scenes/Farroupilha';
 import { GuaibaWorld } from './scenes/Inter';
+import { NoiteCauso } from './scenes/Causo';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -439,3 +440,87 @@ export const Reel13: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+/* Capa do Reels #012 — Domingo de Causo: O Negrinho do Pastoreio. Clima de medo pela atmosfera
+   (noite, névoa, luzinhas no campo, silhueta do cavaleiro na lua), sem mostrar o menino nem violência. */
+export const Reel12: React.FC = () => {
+  const luz = Array.from({ length: 34 }).map((_, i) => ({ x: (i * 211.7) % RW, y: 1215 + ((i * 97.3) % 150), r: 4 + (i % 4) * 2 }));
+  const titulo = (txt: string, y: number, size: number) => (
+    <g key={txt}>
+      <text x={0} y={y} fontSize={size} fill="#FF1E2D" opacity={1} filter="url(#r12Glow)" stroke="#FF1E2D" strokeWidth={14} letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#0B0B12" stroke="#0B0B12" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="url(#r12T)" stroke="#3A0008" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+        <LauroDefs />
+        <GuriaDefs />
+        <PiaDefs />
+        <CuscoDefs />
+        <defs>
+          <filter id="r12Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.7" /></filter>
+          <filter id="r12Glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="18" /></filter>
+          <filter id="r12Luz" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6" /></filter>
+          <linearGradient id="r12T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#F3E3C0" /><stop offset="1" stopColor="#C9A66B" /></linearGradient>
+          <radialGradient id="r12Vin" cx="50%" cy="52%" r="70%"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient>
+          <linearGradient id="r12Nevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9AA6C8" stopOpacity="0" /><stop offset="0.5" stopColor="#9AA6C8" stopOpacity="0.28" /><stop offset="1" stopColor="#9AA6C8" stopOpacity="0" /></linearGradient>
+        </defs>
+        <NoiteCauso t={2.2} cenario="campo" fogoX={540} />
+        {/* noite mais pesada, puxada pro vermelho */}
+        <rect width={RW} height={RH} fill="#12020A" opacity={0.5} />
+        <circle cx={324} cy={1117} r={192} fill="#C0141E" opacity={0.42} />
+        <circle cx={324} cy={1117} r={420} fill="#C0141E" opacity={0.12} filter="url(#r12Glow)" />
+        {/* cavaleiro em silhueta cruzando a lua */}
+        <g transform="translate(330,1262) scale(1.1)" fill="#020306">
+          <ellipse cx={0} cy={-62} rx={62} ry={26} />
+          <path d="M48,-74 L82,-122 L100,-116 L106,-96 L92,-88 L70,-60 Z" />
+          <path d="M-60,-70 Q-90,-44 -80,-10" stroke="#020306" strokeWidth={9} fill="none" />
+          {[-44, -28, 30, 46].map((lx, j) => <rect key={j} x={lx - 5} y={-46} width={10} height={46} />)}
+          <path d="M-8,-84 L14,-84 L18,-128 L4,-136 L-10,-128 Z" />
+          <circle cx={6} cy={-148} r={13} />
+          <path d="M-12,-158 L24,-158 L16,-168 L-4,-168 Z" />
+        </g>
+        {/* névoa rasteira */}
+        <rect x={0} y={1150} width={RW} height={300} fill="url(#r12Nevoa)" />
+        {/* luzinhas no campo */}
+        {luz.map((l, i) => (
+          <g key={i}>
+            <circle cx={l.x} cy={l.y} r={l.r * 3.2} fill="#FFC24A" opacity={0.35} filter="url(#r12Luz)" />
+            <circle cx={l.x} cy={l.y} r={l.r * 0.7} fill="#FFF3C4" />
+          </g>
+        ))}
+        {/* turma na beira do fogo */}
+        <g transform="translate(150,1905) scale(0.37)" filter="url(#r12Sh)">
+          <Lauro t={1.3} talk={0.4} expr="squint" arm="pointSide" shadow={false} />
+        </g>
+        <g transform="translate(600,1905) scale(-0.38,0.38)" filter="url(#r12Sh)">
+          <Guria t={1.1} talk={0.7} expr="shock" arms="down" shadow={false} gaze={1} />
+        </g>
+        <g transform="translate(790,1905) scale(-0.38,0.38)" filter="url(#r12Sh)">
+          <Pia t={1.4} talk={0.8} expr="shock" arms="shrug" shadow={false} gaze={1} />
+        </g>
+        <g transform="translate(960,1900) scale(0.4)" filter="url(#r12Sh)">
+          <CuscoSit t={0.4} chew={false} tiltHead={-18} />
+        </g>
+        <rect width={RW} height={RH} fill="url(#r12Vin)" />
+        <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+          <g transform="translate(540,330)" filter="url(#r12Sh)">
+            <rect x={-310} y={-60} width={620} height={90} rx={45} fill="rgba(20,4,6,.92)" stroke="#E0202A" strokeWidth={5} />
+            <text x={0} y={2} fontSize={46} fill="#fff">🔥 DOMINGO DE CAUSO</text>
+          </g>
+          <g transform="translate(540,505) rotate(-2)">
+            {titulo('ELE AINDA', 0, 128)}
+            {titulo('ANDA PELO', 132, 128)}
+            {titulo('CAMPO…', 264, 150)}
+          </g>
+          <g transform="translate(540,900)" filter="url(#r12Sh)">
+            <rect x={-470} y={-56} width={940} height={92} rx={46} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+            <text x={0} y={8} fontSize={36} fill="#1E1B18">🕯️ A LENDA DO NEGRINHO DO PASTOREIO</text>
+          </g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
