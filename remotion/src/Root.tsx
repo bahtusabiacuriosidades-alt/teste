@@ -20,7 +20,7 @@ import { StoryCidades, StoryCidadesChamativo } from './StoryCidades';
 import { StoryTemporada } from './StoryTemporada';
 import { StoryVenceuA } from './StoryVenceuA';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
-import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09 } from './Thumbs';
+import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
 import { Post1000, Post1000b } from './Post1000';
 import { Story1000, DURATION_S1000 } from './Story1000';
@@ -148,6 +148,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel12" component={Reel12} width={1080} height={1920} />
     <Still id="Reel12b" component={Reel12b} width={1080} height={1920} />
     <Still id="Reel09" component={Reel09} width={1080} height={1920} />
+    <Still id="Reel14" component={Reel14} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
     <Still id="StoryGrenalLimpo" component={StoryGrenal} width={1080} height={1920} defaultProps={{ placeholder: false }} />

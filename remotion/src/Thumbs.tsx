@@ -11,6 +11,8 @@ import { RSFlag, VERDE, VERMELHO, AMARELO } from './scenes/Farroupilha';
 import { GuaibaWorld } from './scenes/Inter';
 import { NoiteCauso } from './scenes/Causo';
 import { DesertoWorld, AreiaVento } from './scenes/Deserto';
+import { EstadioWorld } from './scenes/Estadio';
+import { Passaro } from './scenes/Juventude';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -712,6 +714,55 @@ export const Reel09: React.FC = () => (
         <g transform="translate(540,975)" filter="url(#r09Sh)">
           <rect x={-200} y={-42} width={400} height={66} rx={33} fill="rgba(20,16,12,.85)" />
           <text x={0} y={4} fontSize={36} fill="#FFE27A">📍 ALEGRETE</text>
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
+
+/* Capa do Reels #014 — Juventude: por que "Papo"? (só nome e cores; papagaio desenhado por nós) */
+export const Reel14: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <GuriaDefs />
+      <defs>
+        <filter id="r14Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+        <filter id="r14Glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26" /></filter>
+        <linearGradient id="r14T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#C8F5CF" /><stop offset="1" stopColor="#5FD37A" /></linearGradient>
+      </defs>
+      <EstadioWorld t={1} cores={['#1B7A3A', '#FFFFFF', '#43A047', '#FFFFFF', '#1B7A3A', '#A5D6A7']} noite={0} bandeiras={[['#1B7A3A', '#FFFFFF', '#1B7A3A'], ['#FFFFFF', '#1B7A3A', '#FFFFFF']]} />
+      <rect width={RW} height={RH} fill="rgba(6,30,14,.35)" />
+      <g transform="translate(300,1720) scale(0.42)" filter="url(#r14Sh)">
+        <Lauro t={1.0} talk={0.7} expr="laugh" arm="pointUp" shadow={false} />
+      </g>
+      <g transform="translate(700,1722) scale(-0.44,0.44)" filter="url(#r14Sh)">
+        <Guria t={1.2} talk={1} expr="shock" arms="shrug" shadow={false} gaze={1} />
+      </g>
+      {/* papagaio gigante entrando */}
+      <circle cx={830} cy={1080} r={170} fill="#7CFF9A" opacity={0.35} filter="url(#r14Glow)" />
+      <g transform="translate(830,1090) rotate(-12) scale(1.15)" filter="url(#r14Sh)"><Passaro t={0.07} peri={0} /></g>
+      <g transform="translate(560,1000) rotate(-6)" filter="url(#r14Sh)">
+        <path d="M-200,-60 L170,-60 Q200,-60 200,-30 L200,30 Q200,60 170,60 L40,60 L80,110 L-10,60 L-200,60 Q-230,60 -230,30 L-230,-30 Q-230,-60 -200,-60 Z" fill="#fff" stroke="#111" strokeWidth={6} />
+        <text x={-15} y={-8} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill="#1B7A3A">QUEM TEM PAPO</text>
+        <text x={-15} y={36} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill="#1B7A3A">É PAPAGAIO! 🦜</text>
+      </g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,330)">
+          <rect x={-330} y={-62} width={660} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={48} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(540,470)" filter="url(#r14Sh)">
+          <text x={0} y={0} fontSize={72} fill="#fff" stroke="#0B1A0F" strokeWidth={16} strokeLinejoin="round" paintOrder="stroke">POR QUE O JUVENTUDE</text>
+        </g>
+        <g transform="translate(540,660) rotate(-4)" filter="url(#r14Sh)">
+          <text x={0} y={0} fontSize={150} fill="#00E05A" stroke="#00E05A" strokeWidth={18} filter="url(#r14Glow)" letterSpacing={-4} opacity={0.6}>É O "PAPO"?</text>
+          <text x={0} y={0} fontSize={150} fill="#0B1A0F" stroke="#0B1A0F" strokeWidth={38} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>É O "PAPO"?</text>
+          <text x={0} y={0} fontSize={150} fill="url(#r14T)" stroke="#fff" strokeWidth={6} paintOrder="stroke" letterSpacing={-4}>É O "PAPO"?</text>
+        </g>
+        <g transform="translate(540,815)" filter="url(#r14Sh)">
+          <rect x={-360} y={-52} width={720} height={88} rx={44} fill="#1B7A3A" stroke="#fff" strokeWidth={5} />
+          <text x={0} y={8} fontSize={40} fill="#fff">💚🤍 HISTÓRIA · NOME · APELIDO</text>
         </g>
       </g>
     </svg>
