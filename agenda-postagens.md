@@ -20,7 +20,7 @@
 | sáb 5/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 1: O Cartaz** (votação até seg 12h) | `hq/temporada01/cap01_final/slide1..11.png` · legenda em `hq/temporada01/cap01.md` | (carrossel) | pronto |
 | dom 6/12 | domingo | Domingo de Causo | **#012 O Negrinho do Pastoreio** (estreia do quadro) | `videos/video12_negrinho_pastoreio_curto.mp4` · `_shorts.mp4` · `legendas-video-12-negrinho-pastoreio.md` | campo aberto com lua cheia | pronto · **pôr a enquete nos stories**: Salamanca do Jarau × M'Boitatá × Mãe do Ouro |
 | seg 7/12 | segunda | curiosidade | **#009 O RS tem um deserto?** (versão 2D) | `videos/video09_deserto_curto_2d.mp4` · `video09_deserto_2d_shorts.mp4` · `legendas-video-09-deserto.md` | areal do Pampa | pronto |
-| ter 8/12 | terça | HQ temporada | **Rumo ao Rodeio · Cap. 2** (versão A ou B, conforme a votação; até qua 20h) | `hq/temporada01/cap02.md` · 🅰️ pronta em `hq/temporada01/cap02A_final/slide1..11.png` | (carrossel) | 🅰️ pronta (imagens do Muse); 🅱️ só escrita (gerar se ganhar) |
+| ter 8/12 | terça | HQ temporada | **Rumo ao Rodeio · Cap. 2** 🅰️ O Primeiro Ensaio (🅰️ venceu a votação do cap. 1; nova votação até qua 20h) | `hq/temporada01/cap02.md` · 🅰️ pronta em `hq/temporada01/cap02A_final/slide1..11.png` | (carrossel) | pronta · story de votação `stories/story_voto_hq_cap02_sem_caixa.png` |
 | qua 9/12 | quarta | futebol | **#014** (tema novo de futebol gaúcho) | | estádio (de dia, `noite=0`) ou novo | **a fazer** |
 | qui 10/12 | quinta | HQ temporada | **Rumo ao Rodeio · Cap. 3: Pé Esquerdo** (até sex 20h) | `hq/temporada01/biblia.md` | (carrossel) | a escrever |
 | sáb 12/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 4: O Vestido** | | (carrossel) | a escrever |

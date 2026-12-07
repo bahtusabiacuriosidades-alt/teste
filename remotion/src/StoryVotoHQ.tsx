@@ -22,6 +22,16 @@ export const VOTO_T1C1: VotoHQ = {
   fundoB: 'img/hq/t1c01/q9.jpg',
 };
 
+export const VOTO_T1C2A: VotoHQ = {
+  cap: 'CAPÍTULO 2 · O PRIMEIRO ENSAIO',
+  pergunta: 'E AGORA, PIÁ?',
+  a: 'Aprender a chula com a lança do avô',
+  b: 'Ficar só no pezinho com a Guria',
+  prazo: '⏰ VALE ATÉ QUARTA, 20H',
+  fundoA: 'img/hq/t1c02a/q10.jpg',
+  fundoB: 'img/hq/t1c02a/q9.jpg',
+};
+
 const Opcao: React.FC<{ letra: string; txt: string; cor: string; rot: number }> = ({ letra, txt, cor, rot }) => (
   <div style={{ position: 'relative', width: 600, height: 140, background: '#FFF8E6', border: `7px solid ${INK}`, borderRadius: 22, boxShadow: `8px 8px 0 ${INK}`, transform: `rotate(${rot}deg)`, display: 'flex', alignItems: 'center', padding: '0 20px 0 96px', boxSizing: 'border-box' }}>
     <div style={{ position: 'absolute', left: -30, top: 12, width: 112, height: 112, borderRadius: 60, background: cor, border: `7px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#fff', WebkitTextStroke: `4px ${INK}`, paintOrder: 'stroke fill' }}>

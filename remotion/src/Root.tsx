@@ -18,7 +18,7 @@ import { Story02 } from './Story02';
 import { StoryGrenal } from './StoryGrenal';
 import { StoryCidades, StoryCidadesChamativo } from './StoryCidades';
 import { StoryTemporada } from './StoryTemporada';
-import { StoryVotoHQ } from './StoryVotoHQ';
+import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
 import { Post1000, Post1000b } from './Post1000';
@@ -151,6 +151,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryCidades2" component={StoryCidadesChamativo} width={1080} height={1920} />
     <Still id="StoryVotoT1C1" component={StoryVotoHQ} width={1080} height={1920} />
     <Still id="StoryVotoT1C1Limpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryVotoT1C2A" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A }} />
+    <Still id="StoryVotoT1C2ALimpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A, placeholder: false }} />
     <Still id="StoryTemporada" component={StoryTemporada} width={1080} height={1920} />
     <Still id="StoryTemporadaLimpo" component={StoryTemporada} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryCidades2Limpo" component={StoryCidadesChamativo} width={1080} height={1920} defaultProps={{ placeholder: false }} />
