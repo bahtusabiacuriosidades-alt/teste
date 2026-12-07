@@ -10,6 +10,7 @@ import { Guria, GuriaDefs } from './chars/Guria';
 import { RSFlag, VERDE, VERMELHO, AMARELO } from './scenes/Farroupilha';
 import { GuaibaWorld } from './scenes/Inter';
 import { NoiteCauso } from './scenes/Causo';
+import { DesertoWorld, AreiaVento } from './scenes/Deserto';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -646,3 +647,73 @@ export const Reel12b: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* Capa do Reels #009 — O RS tem um deserto? (areais do Pampa, Alegrete) */
+export const Reel09: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+      <LauroDefs />
+      <PiaDefs />
+      <CuscoDefs />
+      <defs>
+        <filter id="r09Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#2A1200" floodOpacity="0.65" /></filter>
+        <filter id="r09Glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
+        <linearGradient id="r09T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFF6D6" /><stop offset="0.55" stopColor="#FFC56B" /><stop offset="1" stopColor="#E0781E" /></linearGradient>
+        <radialGradient id="r09Sol"><stop offset="0" stopColor="#FFF4C2" /><stop offset="0.35" stopColor="#FFC24A" stopOpacity="0.8" /><stop offset="1" stopColor="#FF8A1E" stopOpacity="0" /></radialGradient>
+        <linearGradient id="r09Duna" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F2C27A" /><stop offset="0.5" stopColor="#E0A35E" /><stop offset="1" stopColor="#C98444" /></linearGradient>
+        <linearGradient id="r09Calor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FF7A1A" stopOpacity="0.35" /><stop offset="0.5" stopColor="#FFB347" stopOpacity="0.1" /><stop offset="1" stopColor="#7A2A08" stopOpacity="0.35" /></linearGradient>
+      </defs>
+      <DesertoWorld t={1.5} />
+      <AreiaVento t={1.5} forca={0.8} />
+      <rect width={RW} height={RH} fill="url(#r09Calor)" />
+      <rect width={RW} height={1000} fill="#C2440E" opacity={0.18} />
+      {/* sol escaldante */}
+      <circle cx={860} cy={300} r={420} fill="url(#r09Sol)" />
+      <circle cx={860} cy={300} r={110} fill="#FFF6D8" />
+      {/* dunas grandes de areia na frente do campo */}
+      <path d="M-50 1300 Q 180 1060 420 1210 Q 560 1290 700 1160 Q 880 1010 1130 1230 L1130 1920 L-50 1920 Z" fill="url(#r09Duna)" />
+      <path d="M-50 1300 Q 180 1060 420 1210" stroke="#FFE3A8" strokeWidth={6} fill="none" opacity={0.7} />
+      <path d="M700 1160 Q 880 1010 1130 1230" stroke="#FFE3A8" strokeWidth={6} fill="none" opacity={0.7} />
+      <path d="M-50 1500 Q 300 1380 600 1470 Q 850 1540 1130 1430 L1130 1920 L-50 1920 Z" fill="#D99A55" />
+      {Array.from({ length: 9 }).map((_, i) => (
+        <path key={'r' + i} d={`M${-40 + (i % 3) * 30} ${1560 + i * 38} q 140 -26 280 0 t 280 0 t 280 0 t 280 0`} stroke="#B9783C" strokeWidth={4} fill="none" opacity={0.45} />
+      ))}
+      {/* ondas de calor */}
+      {Array.from({ length: 6 }).map((_, i) => (
+        <path key={i} d={`M${-40} ${1180 + i * 22} q 60 -14 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0`} stroke="#FFE7B0" strokeWidth={3} fill="none" opacity={0.25} />
+      ))}
+      {/* turma: o Piá espantado, o Lauro apontando as dunas, o Cusco com a língua de fora */}
+      <g transform="translate(250,1720) scale(0.42)" filter="url(#r09Sh)">
+        <Lauro t={1.0} talk={0.6} expr="squint" arm="pointSide" shadow={false} />
+      </g>
+      <g transform="translate(640,1722) scale(-0.42,0.42)" filter="url(#r09Sh)">
+        <Pia t={1.2} talk={1} expr="shock" arms="shrug" shadow={false} gaze={1} />
+      </g>
+      <g transform="translate(880,1700) scale(0.46)" filter="url(#r09Sh)">
+        <CuscoSit t={0.4} chew={false} tiltHead={12} />
+      </g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(540,330)">
+          <rect x={-330} y={-62} width={660} height={92} rx={46} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={5} />
+          <text x={0} y={2} fontSize={48} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(540,480)" filter="url(#r09Sh)">
+          <text x={0} y={0} fontSize={96} fill="#fff" stroke="#2A1200" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">O RS TEM UM</text>
+        </g>
+        <g transform="translate(540,690) rotate(-4)" filter="url(#r09Sh)">
+          <text x={0} y={0} fontSize={162} fill="#FF7A1A" stroke="#FF7A1A" strokeWidth={20} filter="url(#r09Glow)" letterSpacing={-6} opacity={0.7}>DESERTO?!</text>
+          <text x={0} y={0} fontSize={162} fill="#2A1200" stroke="#2A1200" strokeWidth={40} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-6}>DESERTO?!</text>
+          <text x={0} y={0} fontSize={162} fill="url(#r09T)" stroke="#fff" strokeWidth={7} paintOrder="stroke" letterSpacing={-6}>DESERTO?!</text>
+        </g>
+        <g transform="translate(540,860)" filter="url(#r09Sh)">
+          <rect x={-380} y={-58} width={760} height={96} rx={48} fill="#D9A021" stroke="#2A1200" strokeWidth={6} />
+          <text x={0} y={10} fontSize={44} fill="#1E1B18">🏜️ DUNAS NO MEIO DO PAMPA</text>
+        </g>
+        <g transform="translate(540,975)" filter="url(#r09Sh)">
+          <rect x={-200} y={-42} width={400} height={66} rx={33} fill="rgba(20,16,12,.85)" />
+          <text x={0} y={4} fontSize={36} fill="#FFE27A">📍 ALEGRETE</text>
+        </g>
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
