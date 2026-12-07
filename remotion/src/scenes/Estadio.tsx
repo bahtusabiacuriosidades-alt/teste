@@ -8,8 +8,9 @@ const rnd = (i: number) => {
   return x - Math.floor(x);
 };
 
-export const EstadioWorld: React.FC<{ t: number; w?: number; h?: number; cores?: string[]; noite?: number }> = ({
+export const EstadioWorld: React.FC<{ t: number; w?: number; h?: number; cores?: string[]; noite?: number; bandeiras?: string[][] }> = ({
   t, w = 1080, h = 1920, cores = ['#1E88E5', '#111', '#FFFFFF', '#D32F2F', '#FFFFFF', '#90CAF9'], noite = 1,
+  bandeiras = [['#1E88E5', '#111', '#FFFFFF'], ['#D32F2F', '#FFFFFF', '#D32F2F']],
 }) => {
   const L = -600, R = w + 600, W = R - L;
   const roof = h * 0.43, up0 = h * 0.45, up1 = h * 0.6, lo0 = h * 0.62, lo1 = h * 0.735, led0 = h * 0.74, led1 = h * 0.77, pitch = h * 0.77;
@@ -69,7 +70,7 @@ export const EstadioWorld: React.FC<{ t: number; w?: number; h?: number; cores?:
       {crowd(lo0 + 6, lo1 - 6, 38, 12, 500)}
       {/* bandeirões só com as cores, balançando */}
       {[-260, 120, 520, 900, 1260].map((x, i) => {
-        const cs = i % 2 ? ['#D32F2F', '#FFFFFF', '#D32F2F'] : ['#1E88E5', '#111', '#FFFFFF'];
+        const cs = bandeiras[i % bandeiras.length];
         const sw = Math.sin(t * 3 + i) * 10;
         return (
           <g key={i} transform={`translate(${x},${lo0 - 10}) skewX(${sw})`}>
