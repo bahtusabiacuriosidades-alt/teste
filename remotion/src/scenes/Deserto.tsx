@@ -1,4 +1,5 @@
 import React from 'react';
+import { staticFile } from 'remotion';
 import { MUST, clamp, easeOut, easeInOut, lerp, pop } from '../lib';
 import { StageFrame } from './Gremio';
 import { RS } from './Mate';
@@ -256,6 +257,29 @@ export const MetricLinhaTempo: React.FC<{ t: number; a: number }> = ({ t, a }) =
       })}
       <text x={0} y={-330} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={54} fill={INK}>ORIGEM NATURAL</text>
       <text x={-470} y={470} fontFamily={F} fontWeight={700} fontSize={22} fill="rgba(20,16,12,.75)">fontes: Embrapa; Suertegaray (UFRGS)</text>
+    </StageFrame>
+  );
+};
+
+/* Foto real de um areal (enviada pelo usuário, 7/12/2026) no "Arenização". Aproximação lenta (Ken Burns). */
+export const FOTO_AREAL_CREDITO = '📷 Foto: reprodução';
+export const StageFotoAreal: React.FC<{ t: number; a: number; credito?: string }> = ({ t, a, credito = FOTO_AREAL_CREDITO }) => {
+  const lt = t - a;
+  const z = 1 + 0.1 * clamp(lt / 7.5);
+  return (
+    <StageFrame fill="#222">
+      <g transform={`scale(${z}) translate(0,${-20 * clamp(lt / 7.5)})`}>
+        <image href={staticFile('img/v09_areal_foto.png')} x={-500} y={-500} width={1000} height={1000} preserveAspectRatio="xMidYMid slice" />
+      </g>
+      <rect x={-500} y={-500} width={1000} height={250} fill="url(#fotoArealTopo)" />
+      <defs>
+        <linearGradient id="fotoArealTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.55" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
+      </defs>
+      <g transform={`translate(0,${-330}) scale(${0.9 + 0.1 * easeOut(clamp(lt / 0.4))})`}>
+        <rect x={-330} y={-40} width={660} height={74} rx={37} fill="#D9A021" stroke="#1E1B18" strokeWidth={5} />
+        <text x={0} y={12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#1E1B18">📷 UM AREAL DE VERDADE</text>
+      </g>
+      <text x={470} y={470} textAnchor="end" fontFamily="Montserrat" fontWeight={700} fontSize={24} fill="#fff" stroke="#000" strokeWidth={5} paintOrder="stroke" opacity={0.9}>{credito}</text>
     </StageFrame>
   );
 };

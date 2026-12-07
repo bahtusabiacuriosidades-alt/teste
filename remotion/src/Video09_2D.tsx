@@ -5,7 +5,7 @@ import { FPS, MUST, kf, clamp, pop, makeVoice, Word } from './lib';
 import { Lauro, LauroDefs, Expr, ArmPose } from './chars/Lauro';
 import { Pia, PiaDefs, PiaExpr, PiaArms } from './chars/Pia';
 import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
-import { DesertoWorld, AreiaVento, StageMapaAlegrete, MetricChuva, StageArenizacao, MetricCampos, MetricLinhaTempo } from './scenes/Deserto';
+import { DesertoWorld, AreiaVento, StageMapaAlegrete, MetricChuva, StageArenizacao, StageFotoAreal, MetricCampos, MetricLinhaTempo } from './scenes/Deserto';
 import { Cam, Shot } from './camera';
 import { HUD, BigText, Captions, SeloCusco } from './ui/Overlays';
 import rms09 from './data/v09/rms.json';
@@ -45,6 +45,7 @@ type Card = { a: number; b: number; draw: (t: number) => React.ReactNode };
 const CARDS: Card[] = [
   { a: M.mapa, b: M.mapa + 3.6, draw: (t) => <StageMapaAlegrete t={t} a={M.mapa} /> },
   { a: M.chuva, b: M.chuva + 4.0, draw: (t) => <MetricChuva t={t} a={M.chuva} /> },
+  { a: M.areniz, b: M.estagio - 0.15, draw: (t) => <StageFotoAreal t={t} a={M.areniz} /> },
   { a: M.estagio, b: F[9].e, draw: (t) => <StageArenizacao t={t} a={M.estagio} /> },
   { a: M.campos, b: M.flip + 1.6, draw: (t) => <MetricCampos t={t} a={M.campos} flipT={M.flip} /> },
   { a: M.tempo, b: F[14].e + 0.2, draw: (t) => <MetricLinhaTempo t={t} a={M.tempo} /> },
@@ -67,9 +68,7 @@ const SHOTS: Shot[] = [
   WIDE(F[5].s, 0.5),
   CARD(M.chuva - 0.2, 0.6),
   LAU(M.chuva + 4.1, 0.6, 1.22),
-  PIA(F[8].s, 0.35),
-  LAU(F[9].s, 0.5),
-  CARD(M.estagio - 0.2, 0.6),
+  CARD(M.areniz - 0.2, 0.6), // foto do areal (pedido do usuário, 7/12)
   WIDE(F[10].s, 0.6), // abre para o Cusco e o selo
   PIA(F[11].s, 0.4),
   LAU(F[12].s, 0.5),
