@@ -21,6 +21,7 @@ import { StoryTemporada } from './StoryTemporada';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
 import { Post1000, Post1000b } from './Post1000';
+import { Story1000, DURATION_S1000 } from './Story1000';
 import { CapaDestaque, CapaDestaqueBrilho } from './CapaDestaque';
 import { PreviewGuria } from './PreviewGuria';
 import { Teste3D, DURATION_T3D } from './Teste3D';
@@ -125,6 +126,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Story02Limpo" component={Story02} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryGrenal" component={StoryGrenal} width={1080} height={1920} />
     <Composition id="Story500" component={Story500} durationInFrames={Math.round(DURATION_S500 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Story1000" component={Story1000} durationInFrames={Math.round(DURATION_S1000 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Still id="Story1000Foto" component={Story1000} width={1080} height={1920} defaultProps={{ still: true }} />
     <Still id="Post1000" component={Post1000} width={1080} height={1350} />
     <Still id="Post1000b" component={Post1000b} width={1080} height={1350} />
     <Still id="Story500Foto" component={Story500} width={1080} height={1920} defaultProps={{ still: true }} />
