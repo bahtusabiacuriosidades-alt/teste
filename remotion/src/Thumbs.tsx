@@ -768,3 +768,48 @@ export const Reel14: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+/* #014 LONGO — thumbnail do YouTube (1280x720, exportar com --scale=1.5) */
+export const ThumbJuventude: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <LauroDefs />
+      <defs>
+        <filter id="tjSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#000" floodOpacity="0.6" /></filter>
+        <filter id="tjGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" /></filter>
+        <linearGradient id="tjT" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#C8F5CF" /><stop offset="1" stopColor="#5FD37A" /></linearGradient>
+        <linearGradient id="tjY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFE45C" /><stop offset="1" stopColor="#FF8A00" /></linearGradient>
+      </defs>
+      <EstadioWorld t={1} w={W} h={H} cores={['#1B7A3A', '#FFFFFF', '#43A047', '#FFFFFF', '#1B7A3A', '#A5D6A7']} noite={0} bandeiras={[['#1B7A3A', '#FFFFFF', '#1B7A3A'], ['#FFFFFF', '#1B7A3A', '#FFFFFF']]} />
+      <rect width={W} height={H} fill="rgba(6,30,14,.45)" />
+      <circle cx={250} cy={380} r={240} fill="#7CFF9A" opacity={0.25} filter="url(#tjGlow)" />
+      <g transform="translate(250,1180) scale(0.62)" filter="url(#tjSh)">
+        <Lauro t={1.0} talk={0.8} expr="shock" arm="pointUp" shadow={false} />
+      </g>
+      <g transform="translate(1165,600) rotate(10) scale(0.62)" filter="url(#tjSh)"><Passaro t={0.07} peri={0} /></g>
+      <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+        <g transform="translate(790,95)">
+          <rect x={-250} y={-44} width={500} height={70} rx={35} fill="rgba(20,16,12,.9)" stroke="#D9A021" strokeWidth={4} />
+          <text x={0} y={4} fontSize={36} fill="#fff">BAH, TU SABIA?</text>
+        </g>
+        <g transform="translate(790,220) rotate(-3)" filter="url(#tjSh)">
+          <text x={0} y={0} fontSize={68} fill="url(#tjY)" stroke="#1A0E00" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">SOLTEIROS × CASADOS</text>
+        </g>
+        <g transform="translate(790,370) rotate(-4)" filter="url(#tjSh)">
+          <text x={0} y={0} fontSize={132} fill="#00E05A" stroke="#00E05A" strokeWidth={16} filter="url(#tjGlow)" letterSpacing={-4} opacity={0.6}>CRIARAM UM</text>
+          <text x={0} y={0} fontSize={132} fill="#0B1A0F" stroke="#0B1A0F" strokeWidth={34} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>CRIARAM UM</text>
+          <text x={0} y={0} fontSize={132} fill="url(#tjT)" stroke="#fff" strokeWidth={5} paintOrder="stroke" letterSpacing={-4}>CRIARAM UM</text>
+        </g>
+        <g transform="translate(790,505) rotate(-4)" filter="url(#tjSh)">
+          <text x={0} y={0} fontSize={140} fill="#0B1A0F" stroke="#0B1A0F" strokeWidth={34} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-4}>CAMPEÃO?</text>
+          <text x={0} y={0} fontSize={140} fill="url(#tjY)" stroke="#fff" strokeWidth={5} paintOrder="stroke" letterSpacing={-4}>CAMPEÃO?</text>
+        </g>
+        <g transform="translate(700,640)" filter="url(#tjSh)">
+          <rect x={-330} y={-46} width={660} height={78} rx={39} fill="#1B7A3A" stroke="#fff" strokeWidth={5} />
+          <text x={0} y={8} fontSize={36} fill="#fff">💚🤍 JUVENTUDE · 1913 → 🏆 1999</text>
+        </g>
+      </g>
+      <Neon c="#3BFF7A" />
+    </svg>
+  </AbsoluteFill>
+);

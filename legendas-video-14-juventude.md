@@ -45,3 +45,41 @@ juventude, esporte clube juventude, juventude caxias do sul, papo, história do 
 (Um comentário por cidade, pra não dividir os votos 😉)
 💚🤍 Torcedor do Papo, conta aqui: qual o maior jogo que tu já viu no Jaconi?
 ```
+
+---
+
+## YouTube · VÍDEO LONGO (`videos/video14_juventude_youtube.mp4`, 3:50, thumbnail `thumbnails/thumb14_juventude.jpg`)
+
+**Título:**
+A HISTÓRIA DO JUVENTUDE: solteiros × casados criaram um campeão do Brasil? 💚🤍 | Bah, tu sabia? #014
+
+**Descrição:**
+Bah, tu sabia que o Juventude, de Caxias do Sul, nasceu de uma briga entre solteiros e casados? 😂
+Neste vídeo o Lauro conta pra Guria a história inteira do alviverde da Serra: o racha no Clube Juvenil, a fundação em 1913, a origem do nome, o apelido "Papo" (e o papagaio que virou periquito 🦜), a Quinta dos Pinheiros, o Alfredo Jaconi, o Ca-Ju, a Série B de 1994, o Gauchão invicto de 1998, a Copa do Brasil de 1999 e a Libertadores de 2000. 🏆
+
+📍 E tu? Comenta o nome da tua cidade: a mais curtida vira o próximo vídeo! 👇
+
+⏱️ Capítulos
+0:00 Intro: a história do Juventude
+0:17 A briga que criou um clube
+0:48 Por que "Juventude"?
+0:58 O apelido "Papo"
+1:22 A casa alviverde (Quinta dos Pinheiros e Jaconi)
+1:55 Ca-Ju
+2:34 Os anos 90
+2:59 Campeão do Brasil
+3:19 Libertadores
+3:32 Um clube centenário
+
+📚 Fontes: linha do tempo oficial do Juventude · CBF · Museu do Futebol · Wikipédia (E.C. Juventude, Ca-Ju, Estádio Alfredo Jaconi) · RSSSF (Copa do Brasil 1999) · site oficial do Palmeiras · Última Divisão. Onde as fontes divergem, falamos "numa das versões".
+Conteúdo educativo e de fã. Sem escudos nem marcas: só o nome e as cores dos clubes.
+
+#Juventude #CaxiasDoSul #FutebolGaúcho #RioGrandeDoSul #BahTuSabia #CaJu #CopaDoBrasil #Papo
+
+**Tags do YouTube:**
+```
+Juventude, Esporte Clube Juventude, história do Juventude, Juventude Caxias do Sul, Caxias do Sul, Papo, periquito, Alfredo Jaconi, Ca-Ju, Juventude x Caxias, Copa do Brasil 1999, Juventude campeão, Libertadores 2000, Série B 1994, Gauchão 1998, futebol gaúcho, Rio Grande do Sul, curiosidades do RS, Bah tu sabia, Lauro, Guria
+```
+
+**Comentário fixado:**
+💚🤍 Qual capítulo da história do Papo tu não conhecia? E comenta a tua cidade: a mais curtida vira o próximo vídeo! 👇

@@ -36,9 +36,9 @@ Clube só com nome e cores; papagaio desenhado por nós; patrocinador citado sem
 | | N15 | L | No ano seguinte, em 4 de dezembro de 1994, o Juventude foi campeão da Série B: dois a um no Goiás, no Jaconi! |
 | | N16 | L | E em 1998, campeão gaúcho pela primeira vez. E invicto! |
 | | N17 | G | E o maior título de todos? |
-| 7 · Campeão do Brasil | N18 | L | Esse veio em 1999, na Copa do Brasil. Na final, o adversário era o Botafogo, e o jogo de ida foi no Jaconi: dois a um pro Juventude. |
-| | 13 (reuso) | L | A maior façanha veio em 1999: campeão da Copa do Brasil, com um zero a zero contra o Botafogo, no Maracanã! |
+| 7 · Campeão do Brasil | 13 (reuso) | L | A maior façanha veio em 1999: campeão da Copa do Brasil, com um zero a zero contra o Botafogo, no Maracanã! |
 | | 14 (reuso) | G | No Maracanã?! E depois? |
+| | N18 | L | Calma, que antes teve o jogo de ida, no Jaconi: dois a um pro Juventude. Por isso o empate no Maracanã bastou! |
 | 8 · Libertadores | 15 (reuso) | L | Depois, a Libertadores de 2000. É o único clube do interior gaúcho que já jogou a Libertadores! |
 | | N19 | L | Um dos jogos foi em Caxias, contra o Palmeiras: empate em dois a dois, em abril de 2000. |
 | Fecho | N20 | L | Pois é, guria: de uma briga de solteiros nasceu um clube centenário, que já foi campeão do Brasil. |
@@ -61,3 +61,9 @@ Clube só com nome e cores; papagaio desenhado por nós; patrocinador citado sem
 - [ ] Data do patrocínio: 27/5/1993 (clube) × 25/5/1993 (Wikipédia) → falar só "em 1993".
 - [ ] Fusão Juventude + Caxias nos anos 1970: conferir o nome do time unificado se for mostrar na tela.
 - [ ] 2 × 2 com o Palmeiras em Caxias (20/4/2000): confirmado só na fonte do Palmeiras; conferir no RSSSF.
+
+## Produção (8/12)
+- Áudio: 21 falas novas no flow `i2YqVLOeXUpdT0PNSFen` (cerca de 1.750 créditos) + 16 do curto, em `audio/v14L/` (`novas/N01..N21.mp3`; ordem final `01..37`). Selo depois da fala 19 ("Tu aprova?"), respiro 1,9 s.
+- Legenda alinhada com o texto exato de cada fala (WhisperX align, números por extenso só para alinhar): script em `tools/alinhar_texto.py`.
+- Trilha emendada (0,2–110 s + 30–149 s + acorde) para cobrir 3:47.
+- `Video14L.tsx` (1920×1080) e quadros novos em `scenes/Juventude.tsx`; thumbnail `ThumbJuventude`.

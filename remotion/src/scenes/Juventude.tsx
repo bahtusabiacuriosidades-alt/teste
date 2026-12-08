@@ -182,8 +182,8 @@ export const StageJaconi: React.FC<{ t: number; a: number; jogT: number; treT: n
 };
 
 /* 6) MÉTRICA: a final de 1999 — ida 2×1, volta 0×0 → CAMPEÃO (virada) */
-export const MetricFinal: React.FC<{ t: number; a: number; zeroT: number; campeaoT: number }> = ({ t, a, zeroT, campeaoT }) => {
-  const k1 = pop(t, a + 0.2, 0.3), k2 = pop(t, zeroT, 0.3);
+export const MetricFinal: React.FC<{ t: number; a: number; zeroT: number; campeaoT: number; idaT?: number }> = ({ t, a, zeroT, campeaoT, idaT }) => {
+  const k1 = pop(t, idaT ?? a + 0.2, 0.3), k2 = pop(t, zeroT, 0.3);
   const camp = t > campeaoT;
   const Linha = ({ y, rot, placar, k }: { y: number; rot: string; placar: string; k: number }) => (
     <g transform={`translate(0,${y}) scale(${k})`} opacity={clamp(k)}>
@@ -231,6 +231,189 @@ export const MetricLiberta: React.FC<{ t: number; a: number; unicoT: number }> =
         <T x={0} y={34} s={34} c={MUST}>QUE JOGOU A LIBERTADORES</T>
       </g>
       <Fonte y={300}>mapa ilustrativo · fonte: CBF</Fonte>
+    </Painel>
+  );
+};
+
+/* ===================== #014 LONGO (YouTube) ===================== */
+
+/* cartão de título / capítulo, verde e branco */
+export const StageTitulo: React.FC<{ t: number; at: number; kicker: string; title: string; sub?: string }> = ({ t, at, kicker, title, sub }) => {
+  const k = pop(t, at, 0.3);
+  const lines = title.split('\n');
+  const fs = Math.min(104, 1500 / Math.max(...lines.map((l) => l.length)));
+  return (
+    <g transform={`scale(${k})`}>
+      <rect x={-460} y={-300} width={920} height={600} rx={40} fill={VERDE} stroke="#fff" strokeWidth={10} />
+      {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={-460 + i * 160} y={-300} width={80} height={600} fill="#fff" opacity={0.06} />)}
+      <rect x={-300} y={-230} width={600} height={64} rx={32} fill={MUST} />
+      <T x={0} y={-186} s={32} c="#1E1B18">{kicker}</T>
+      {lines.map((l, i) => <T key={i} x={0} y={-30 + i * (fs * 1.05) - ((lines.length - 1) * fs * 1.05) / 2 + 40} s={fs}>{l}</T>)}
+      {sub && <T x={0} y={230} s={34} c="#E8F5E9" w={800}>{sub}</T>}
+    </g>
+  );
+};
+
+/* araucária simples (desenho nosso) */
+const Pinheiro: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    <rect x={-7} y={-150} width={14} height={150} fill="#5D4037" />
+    {[0, 1, 2, 3].map((i) => <path key={i} d={`M${-80 + i * 8},${-150 + i * 28} Q0,${-200 + i * 28} ${80 - i * 8},${-150 + i * 28} Q0,${-168 + i * 28} ${-80 + i * 8},${-150 + i * 28} Z`} fill={i % 2 ? '#2E5D34' : '#3B7142'} />)}
+  </g>
+);
+
+/* 8) Quinta dos Pinheiros: campo de terra com araucárias, desde 1919; contador de décadas */
+export const StageQuinta: React.FC<{ t: number; a: number; anoT: number; decT: number }> = ({ t, a, anoT, decT }) => {
+  const k = pop(t, a + 0.1, 0.3);
+  const ano = pop(t, anoT, 0.3);
+  const d = clamp((t - decT) / 1.2);
+  return (
+    <Painel w={920} h={620} borda={VERDE_C}>
+      <g transform={`scale(${k})`}>
+        <rect x={-420} y={-200} width={840} height={280} rx={20} fill="#7FB0D6" />
+        <rect x={-420} y={-20} width={840} height={100} fill="#6B8E3D" />
+        <rect x={-300} y={0} width={600} height={70} fill="#8BA65A" stroke="#fff" strokeWidth={3} />
+        <line x1={0} y1={0} x2={0} y2={70} stroke="#fff" strokeWidth={3} />
+        {[-380, -330, -250, 250, 330, 390].map((x, i) => <Pinheiro key={i} x={x} y={-10 + (i % 2) * 8} s={0.75 + (i % 3) * 0.12} />)}
+        <path d="M-300,20 L-300,-20 L-250,-20 L-250,20 M300,20 L300,-20 L250,-20 L250,20" stroke="#fff" strokeWidth={6} fill="none" />
+      </g>
+      <g transform={`translate(0,-245) scale(${k})`}><T x={0} y={0} s={46} c="#A5D6A7">🌲 QUINTA DOS PINHEIROS</T></g>
+      <g transform={`translate(0,170) scale(${ano})`} opacity={clamp(ano)}>
+        <rect x={-260} y={-50} width={520} height={92} rx={24} fill={VERDE} stroke="#fff" strokeWidth={4} />
+        <T x={0} y={14} s={42}>DESDE 1919</T>
+      </g>
+      {t > decT && (
+        <g>
+          {[0, 1, 2].map((i) => (
+            <g key={i} transform={`translate(${-120 + i * 120},258) scale(${pop(t, decT + i * 0.35, 0.25)})`}>
+              <rect x={-52} y={-30} width={104} height={52} rx={12} fill={MUST} />
+              <T x={0} y={8} s={26} c="#1E1B18">{`DÉC. ${i + 1}`}</T>
+            </g>
+          ))}
+          <T x={250} y={268} s={30} a="start" o={d}>+</T>
+        </g>
+      )}
+    </Painel>
+  );
+};
+
+/* 9) Ca-Ju: Juventude (verde e branco) × Caxias (grená e branco) */
+export const GRENA = '#7B1E2B';
+export const StageCaJu: React.FC<{ t: number; a: number; caxT: number; flaT: number }> = ({ t, a, caxT, flaT }) => {
+  const k = pop(t, a + 0.1, 0.3), c = pop(t, caxT, 0.3), f = pop(t, flaT, 0.3);
+  const Lado = ({ x, cor, nome, ano, kk }: { x: number; cor: string; nome: string; ano: string; kk: number }) => (
+    <g transform={`translate(${x},20) scale(${kk})`} opacity={clamp(kk)}>
+      <rect x={-200} y={-150} width={400} height={300} rx={30} fill={cor} stroke="#fff" strokeWidth={6} />
+      <rect x={-200} y={40} width={400} height={30} fill="#fff" opacity={0.9} />
+      <T x={0} y={-40} s={52}>{nome}</T>
+      <T x={0} y={130} s={44} c={MUST}>{ano}</T>
+    </g>
+  );
+  return (
+    <Painel w={920} h={620}>
+      <g transform={`translate(0,-230) scale(${k})`}><T x={0} y={0} s={70} c={MUST}>⚔️ CA-JU</T></g>
+      <Lado x={-215} cor={VERDE} nome="JUVENTUDE" ano="1913" kk={k} />
+      <Lado x={215} cor={GRENA} nome="CAXIAS" ano="1935" kk={c} />
+      <T x={0} y={40} s={60} o={clamp(c)}>×</T>
+      {t > flaT && (
+        <g transform={`translate(215,232) scale(${f}) rotate(-3)`}>
+          <rect x={-230} y={-40} width={460} height={74} rx={20} fill="#fff" />
+          <T x={0} y={10} s={26} c={GRENA}>NASCEU COMO G.E. FLAMENGO</T>
+        </g>
+      )}
+      <Fonte y={292}>fonte: Wikipédia (Ca-Ju)</Fonte>
+    </Painel>
+  );
+};
+
+/* 10) A fusão dos anos 70 e a separação no fim de 1973 (virada: os dois viram um e se separam) */
+export const StageFusao: React.FC<{ t: number; a: number; juntaT: number; separaT: number; casalT: number }> = ({ t, a, juntaT, separaT, casalT }) => {
+  const k = pop(t, a + 0.1, 0.3);
+  const j = easeOut(clamp((t - juntaT) / 0.8)) * (1 - easeOut(clamp((t - separaT) / 0.8)));
+  const dx = lerp(230, 70, j);
+  const coracao = t > casalT;
+  return (
+    <Painel w={920} h={620}>
+      <T x={0} y={-235} s={40} c={MUST}>{t < separaT ? '🤝 ANOS 1970: UM TIME SÓ' : '💔 FIM DE 1973: CADA UM PRO SEU LADO'}</T>
+      <g transform={`scale(${k})`}>
+        <circle cx={-dx} cy={10} r={150} fill={VERDE} stroke="#fff" strokeWidth={6} opacity={0.92} />
+        <circle cx={dx} cy={10} r={150} fill={GRENA} stroke="#fff" strokeWidth={6} opacity={0.92} />
+        <T x={-dx - 20 * (1 - j)} y={22} s={34}>{j > 0.6 ? '' : 'JUVENTUDE'}</T>
+        <T x={dx + 20 * (1 - j)} y={22} s={34}>{j > 0.6 ? '' : 'CAXIAS'}</T>
+        {j > 0.6 && <T x={0} y={24} s={52} o={clamp((j - 0.6) / 0.3)}>JUNTOS!</T>}
+      </g>
+      {coracao && <g transform={`translate(0,-40) scale(${pop(t, casalT, 0.3) * 1.3})`}><T x={0} y={40} s={110}>💔</T></g>}
+      <Fonte y={292}>fonte: Wikipédia (Ca-Ju)</Fonte>
+    </Painel>
+  );
+};
+
+/* 11) 1993: patrocínio italiano (sem marca) → profissionalização */
+export const StagePatrocinio: React.FC<{ t: number; a: number; italiaT: number; proT: number }> = ({ t, a, italiaT, proT }) => {
+  const k = pop(t, a + 0.1, 0.3), i = pop(t, italiaT, 0.3), p = pop(t, proT, 0.3);
+  return (
+    <Painel w={920} h={600} borda={VERDE_C}>
+      <g transform={`translate(0,-190) scale(${k})`}><T x={0} y={0} s={120} c={MUST}>1993</T></g>
+      <g transform={`translate(0,-10) scale(${i})`} opacity={clamp(i)}>
+        <rect x={-150} y={-60} width={100} height={120} fill="#2E7D32" /><rect x={-50} y={-60} width={100} height={120} fill="#fff" /><rect x={50} y={-60} width={100} height={120} fill="#C62828" />
+        <T x={0} y={110} s={40}>🥛 EMPRESA ITALIANA DE LATICÍNIOS</T>
+      </g>
+      <g transform={`translate(0,215) scale(${p})`} opacity={clamp(p)}>
+        <rect x={-300} y={-46} width={600} height={88} rx={22} fill={VERDE} stroke="#fff" strokeWidth={4} />
+        <T x={0} y={12} s={38}>➡️ PROFISSIONALIZAÇÃO</T>
+      </g>
+      <Fonte y={285}>fonte: linha do tempo oficial do Juventude</Fonte>
+    </Painel>
+  );
+};
+
+/* 12) Placar genérico com as cores (sem escudo) */
+export const Placar: React.FC<{ t: number; at: number; casa: string; fora: string; gc: number; gf: number; corC: string; corF: string; rotulo: string; fonte: string; selo?: string; seloT?: number }> = ({ t, at, casa, fora, gc, gf, corC, corF, rotulo, fonte, selo, seloT = 1e9 }) => {
+  const k = pop(t, at, 0.3);
+  const n = (v: number, d: number) => Math.round(v * clamp((t - at - d) / 0.6));
+  return (
+    <Painel w={920} h={600}>
+      <T x={0} y={-225} s={34} c={MUST}>{rotulo}</T>
+      <g transform={`scale(${k})`}>
+        {[[-230, casa, corC], [230, fora, corF]].map(([x, nome, cor], i) => (
+          <g key={i} transform={`translate(${x},-40)`}>
+            <rect x={-200} y={-110} width={400} height={80} rx={20} fill={cor as string} stroke="#fff" strokeWidth={4} />
+            <T x={0} y={-56} s={nome.toString().length > 10 ? 34 : 40}>{nome}</T>
+            <T x={0} y={120} s={170}>{i === 0 ? n(gc, 0.2) : n(gf, 0.5)}</T>
+          </g>
+        ))}
+        <T x={0} y={60} s={80} o={0.7}>×</T>
+      </g>
+      {t > seloT && selo && (
+        <g transform={`translate(0,200) scale(${pop(t, seloT, 0.3)}) rotate(-3)`}>
+          <rect x={-310} y={-46} width={620} height={88} rx={24} fill={VERDE} stroke={MUST} strokeWidth={6} />
+          <T x={0} y={14} s={40}>{selo}</T>
+        </g>
+      )}
+      <Fonte y={285}>{fonte}</Fonte>
+    </Painel>
+  );
+};
+
+/* 13) Linha do tempo final: os marcos acendem um a um */
+export const MetricResumo: React.FC<{ t: number; a: number }> = ({ t, a }) => {
+  const M: [string, string][] = [['1913', 'FUNDAÇÃO'], ['1920', 'PAPO 🦜'], ['1975', 'JACONI'], ['1994', 'SÉRIE B'], ['1998', 'GAÚCHO'], ['1999', 'COPA DO BR'], ['2000', 'LIBERTA']];
+  const prog = clamp((t - a - 0.3) / 3.2) * M.length;
+  return (
+    <Painel w={920} h={560} borda={VERDE_C}>
+      <T x={0} y={-205} s={40} c="#A5D6A7">💚 DE UMA BRIGA DE SOLTEIROS…</T>
+      <line x1={-390} y1={10} x2={lerp(-390, 390, clamp(prog / (M.length - 1)))} y2={10} stroke={MUST} strokeWidth={10} strokeLinecap="round" />
+      {M.map(([ano, txt], i) => {
+        const x = -390 + i * 130, on = prog >= i;
+        return (
+          <g key={i} transform={`translate(${x},10)`} opacity={on ? 1 : 0.25}>
+            <circle r={on ? 22 * pop(t, a + 0.3 + (i * 3.2) / M.length, 0.25) : 14} fill={on ? VERDE_C : '#666'} stroke="#fff" strokeWidth={4} />
+            <T x={0} y={i % 2 ? 80 : -50} s={34} c={on ? MUST : '#999'}>{ano}</T>
+            <T x={0} y={i % 2 ? 116 : -88} s={19} w={800}>{txt}</T>
+          </g>
+        );
+      })}
+      <T x={0} y={225} s={40} o={clamp((t - a - 3.6) / 0.4)}>…A UM CLUBE CENTENÁRIO 🏆</T>
     </Painel>
   );
 };
