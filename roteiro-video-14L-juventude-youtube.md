@@ -8,8 +8,8 @@ Clube só com nome e cores; papagaio desenhado por nós; patrocinador citado sem
 | Cap. | Arquivo | Quem | Fala |
 |---|---|---|---|
 | Abertura | 01 (reuso) | L | Bah, tu sabia que o Juventude, de Caxias do Sul, nasceu de uma briga entre solteiros e casados? |
+| | N01 | L | Hoje eu te conto a história inteira dele: do nome ao apelido, do estádio ao título nacional. |
 | | 02 (reuso) | G | Briga de solteiro com casado? Isso dá história! |
-| | N01 | L | E dá! Hoje eu te conto a história inteira do Juventude: do nome ao apelido, do estádio ao título nacional. |
 | 1 · A briga que criou um clube | 03 (reuso) | L | Dá sim! Lá em Caxias tinha o Clube Juvenil… fundaram o Recreio da Juventude. |
 | | 04 (reuso) | L | E em 29 de junho de 1913, 35 jovens… fundaram o time. |
 | | N02 | L | E o primeiro jogo foi menos de um mês depois, em 20 de julho de 1913: quatro a zero no Serrano, de Carlos Barbosa! |
