@@ -112,3 +112,29 @@ Cena: Salão de madeira do CTG, ação congelada. Na porta, encostado no batente
 
 ## Se der 🅱️ (o Piá fica só no pezinho)
 Muda só o começo: na pág. 1 a Dona Cota guarda a lança num armário ("Isso aqui não é brinquedo"), nas págs. 2 a 4 a dupla ensaia o pezinho e acerta, e na pág. 4 o Bento aparece na janela e sapateia uma chula de provocação, e o Piá fica hipnotizado. Da 5 em diante segue igual (a vontade de dançar a chula cresce). Se a 🅱️ ganhar, eu reescrevo os prompts das págs. 1 a 4 na hora.
+
+## Pronto (9/12)
+11 slides em `hq/temporada01/cap03A_final/` (Stills `T1C3A-1..11` em `remotion/src/Temporada01C3A.tsx`; imagens do Muse em `remotion/public/img/hq/t1c03a/q1..q10.jpg`, faixa do alto recortada, originais em `orig/`). A página 7 (vassoura) foi espelhada para a orelha direita do Cusco ficar em pé. Papéis das páginas 6 e 9 conferidos (ortografia certa).
+
+## Legenda do post
+```
+🤠 RUMO AO RODEIO · Capítulo 3: PÉ ESQUERDO
+
+Vocês escolheram 🅰️: o Piá quer aprender a chula com a lança do avô!
+Mas a Dona Cota tem uma condição… e parece que ela conhece aquela lança muito bem. 👀
+
+E lá no CTG Laço Firme, o Bento já colocou o nome dele na lista. 🖊️
+
+👉 Arrasta pro lado e lê até o fim!
+
+E AGORA, PIÁ?
+🅰️ Dança só o pezinho com a Guria
+🅱️ Se inscreve também na chula contra o Bento
+
+COMENTA A OU B 👇 (vale até sexta, 20h). O capítulo 4 sai no sábado!
+
+💡 A chula é uma dança gaúcha de sapateio: os peões se revezam fazendo passos sobre e em volta de uma lança deitada no chão, sem encostar nela.
+
+#BahTuSabia #RumoAoRodeio #HQ #Gaucho #RioGrandeDoSul #Chula #CTG #Tradicionalismo #Prenda #Quadrinhos
+```
+**Comentário fixado:** `Qual vai ser? 🅰️ só o pezinho com a Guria ou 🅱️ chula contra o Bento? Vota aqui 👇`
