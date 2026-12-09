@@ -41,6 +41,7 @@ import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3,
 import { SLIDES_T1C1 } from './Temporada01';
 import { SLIDES_T1C2A } from './Temporada01C2A';
 import { SLIDES_T1C3A } from './Temporada01C3A';
+import { CapaSerieFutebol } from './CapaSerieFutebol';
 import { StoryMisterio14 } from './StoryMisterio14';
 import { ReelT1C03, DUR_T1C03, FPS_R } from './ReelT1C03';
 
@@ -165,6 +166,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryVotoT1C1" component={StoryVotoHQ} width={1080} height={1920} />
     <Still id="StoryVotoT1C1Limpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Composition id="ReelT1C03" component={ReelT1C03} durationInFrames={Math.ceil(DUR_T1C03 * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+    <Still id="CapaSerieFutebol" component={CapaSerieFutebol} width={1080} height={1920} />
     <Still id="StoryMisterio14" component={StoryMisterio14} width={1080} height={1920} />
     <Still id="StoryMisterio14Limpo" component={StoryMisterio14} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryVotoT1C2A" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A }} />
