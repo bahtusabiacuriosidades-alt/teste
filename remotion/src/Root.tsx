@@ -44,6 +44,7 @@ import { SLIDES_T1C3A } from './Temporada01C3A';
 import { CapaSerieFutebol } from './CapaSerieFutebol';
 import { CapaSerieCuriosidades } from './CapaSerieCuriosidades';
 import { CapaSerieContos } from './CapaSerieContos';
+import { CapaSerieCidades } from './CapaSerieCidades';
 import { StoryMisterio14 } from './StoryMisterio14';
 import { ReelT1C03, DUR_T1C03, FPS_R } from './ReelT1C03';
 
@@ -169,6 +170,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryVotoT1C1Limpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Composition id="ReelT1C03" component={ReelT1C03} durationInFrames={Math.ceil(DUR_T1C03 * FPS_R)} fps={FPS_R} width={1080} height={1920} />
     <Still id="CapaSerieFutebol" component={CapaSerieFutebol} width={1080} height={1920} />
+    <Still id="CapaSerieCidades" component={CapaSerieCidades} width={1080} height={1350} />
+    <Still id="CapaSerieCidadesReel" component={CapaSerieCidades} width={1080} height={1920} defaultProps={{ reel: true }} />
     <Still id="CapaSerieContos" component={CapaSerieContos} width={1080} height={1350} />
     <Still id="CapaSerieContosReel" component={CapaSerieContos} width={1080} height={1920} defaultProps={{ reel: true }} />
     <Still id="CapaSerieCuriosidades" component={CapaSerieCuriosidades} width={1080} height={1350} />
