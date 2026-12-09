@@ -12,7 +12,8 @@ const RUBI = '#E0262E';
 /* ---------- cenário: noite, lua, Cerro do Jarau, galpão e fogo de chão ---------- */
 /* cenario: 'galpao' (original: lua pequena, cerro ao fundo e galpão) · 'campo' (#012: campo aberto, lua cheia
    enorme no horizonte, umbu e tropilha) · 'cerro' (#011: ao pé do Cerro do Jarau, grande e perto, com a furna) */
-export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: number; fogoX?: number; w?: number; h?: number; cenario?: 'galpao' | 'campo' | 'cerro' }> = ({ t, fogo = 1, cerroBrilho = 0, fogoX = 540, w = 1080, h = 1920, cenario = 'galpao' }) => {
+export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: number; fogoX?: number; w?: number; h?: number; cenario?: 'galpao' | 'campo' | 'cerro' | 'serros'; raio?: number; ouro?: number }> = ({ t, fogo = 1, cerroBrilho = 0, fogoX = 540, w = 1080, h = 1920, cenario = 'galpao', raio = 0, ouro = 0 }) => {
+  if (cenario === 'serros') return <SerraTemporal t={t} fogo={fogo} fogoX={fogoX} w={w} h={h} raio={raio} ouro={ouro} />;
   if (cenario === 'campo') return <CampoLua t={t} fogo={fogo} fogoX={fogoX} w={w} h={h} />;
   if (cenario === 'cerro') return <PeDoCerro t={t} fogo={fogo} cerroBrilho={cerroBrilho} fogoX={fogoX} w={w} h={h} />;
   const horizon = h * 0.7;
@@ -369,5 +370,63 @@ export const StageMoeda: React.FC<{ t: number; a: number; devolveT?: number; liv
         </g>
       )}
     </Sepia>
+  );
+};
+
+/* #015 · serra de pedra em noite de temporal (A Mãe do Ouro): nuvens carregadas, serrania recortada e um cerro alto
+   onde o raio cai (prop raio 0..1 = clarão); ouro 0..1 acende um brilho dourado dentro do cerro */
+const SerraTemporal: React.FC<{ t: number; fogo: number; fogoX: number; w: number; h: number; raio: number; ouro: number }> = ({ t, fogo, fogoX, w, h, raio, ouro }) => {
+  const horizon = h * 0.68;
+  const px = w * 0.64, py = horizon - 430; // pico do cerro grande
+  const nuvem = (i: number) => {
+    const x = ((t * (10 + i * 3) + i * 520) % 2300) - 800, y = h * 0.06 + (i % 4) * 95;
+    return <ellipse key={i} cx={x} cy={y} rx={420 + (i % 3) * 90} ry={70 + (i % 2) * 30} fill={i % 2 ? '#1E2238' : '#262B45'} opacity={0.85} />;
+  };
+  const bolt = `M${px - 60},-700 L${px - 10},${py - 520} L${px - 70},${py - 470} L${px + 10},${py - 260} L${px - 40},${py - 230} L${px + 4},${py}`;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#07080F" />
+          <stop offset="0.55" stopColor="#1A1D33" />
+          <stop offset="1" stopColor="#3A3350" />
+        </linearGradient>
+        <radialGradient id="stOuro"><stop offset="0" stopColor="#FFD54A" stopOpacity="0.95" /><stop offset="0.5" stopColor="#FFB300" stopOpacity="0.35" /><stop offset="1" stopColor="#FFB300" stopOpacity="0" /></radialGradient>
+        <radialGradient id="stFlash" cx="64%" cy="10%" r="90%"><stop offset="0" stopColor="#E8ECFF" stopOpacity="0.9" /><stop offset="1" stopColor="#8FA0FF" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect x={-700} y={-700} width={w + 1400} height={horizon + 700} fill="url(#stSky)" />
+      <Estrelas t={t} w={w} top={horizon - 700} n={50} />
+      {Array.from({ length: 9 }).map((_, i) => nuvem(i))}
+      {raio > 0 && <rect x={-700} y={-700} width={w + 1400} height={horizon + 700} fill="url(#stFlash)" opacity={raio * 0.8} />}
+      {/* serrania ao fundo (gente amontoada que virou serra comprida) */}
+      <path d={`M-700,${horizon - 60} L-300,${horizon - 170} L-120,${horizon - 120} L60,${horizon - 230} L200,${horizon - 150} L330,${horizon - 210} L460,${horizon - 130} L${w + 700},${horizon - 90} L${w + 700},${horizon + 60} L-700,${horizon + 60} Z`} fill={raio > 0.3 ? '#2A2F4E' : '#121528'} />
+      {/* o cerro grande, de pedra, onde o raio cai */}
+      <path d={`M${px - 420},${horizon + 20} L${px - 300},${horizon - 180} L${px - 210},${horizon - 230} L${px - 120},${py + 90} L${px - 40},${py + 20} L${px},${py} L${px + 50},${py + 40} L${px + 130},${py + 110} L${px + 230},${horizon - 220} L${px + 330},${horizon - 120} L${px + 460},${horizon + 20} Z`} fill={raio > 0.3 ? '#3A3B55' : '#17192B'} />
+      {/* fendas da pedra e as "covas" (olhos e boca) bem discretas */}
+      <path d={`M${px - 140},${py + 160} l40,60 l-20,70 M${px + 90},${py + 170} l-30,80 l30,60`} stroke="#0A0B15" strokeWidth={6} fill="none" opacity={0.7} />
+      <ellipse cx={px - 70} cy={py + 230} rx={22} ry={14} fill="#07080F" opacity={0.75} />
+      <ellipse cx={px + 40} cy={py + 228} rx={22} ry={14} fill="#07080F" opacity={0.75} />
+      <ellipse cx={px - 15} cy={py + 330} rx={50} ry={22} fill="#07080F" opacity={0.75} />
+      {/* mato no topo (os cabelos) */}
+      {Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={px - 120 + i * 30} cy={py + 70 - Math.abs(i - 4) * -14 - 40} r={20 + (i % 3) * 4} fill="#0D140F" />)}
+      {ouro > 0 && <ellipse cx={px - 20} cy={py + 260} rx={260} ry={230} fill="url(#stOuro)" opacity={ouro * (0.75 + 0.25 * Math.sin(t * 5))} />}
+      {raio > 0.15 && (
+        <g opacity={Math.min(1, raio * 1.4)}>
+          <path d={bolt} stroke="#C9D3FF" strokeWidth={22} fill="none" strokeLinejoin="round" opacity={0.35} />
+          <path d={bolt} stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinejoin="round" />
+        </g>
+      )}
+      {/* campo e pedras em primeiro plano */}
+      <path d={`M-700,${horizon + 20} Q${w * 0.3},${horizon - 10} ${w * 0.7},${horizon + 25} T${w + 700},${horizon + 10} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#151B16" />
+      {[[w * 0.08, h * 0.79, 70], [w * 0.92, h * 0.8, 90], [w * 0.75, h * 0.77, 40]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.55} fill="#252630" />)}
+      {Array.from({ length: 50 }).map((_, i) => {
+        const x = -500 + i * 44, y = h * 0.8 + ((i * 53) % 80);
+        const sw = Math.sin(t * 3.2 + i * 0.6) * 16; // vento de temporal
+        return <path key={i} d={`M${x},${y} q${sw * 0.5},-30 ${sw},-56 M${x + 8},${y} q${sw * 0.4},-22 ${sw + 10},-40`} stroke="#2A3326" strokeWidth={4} fill="none" strokeLinecap="round" />;
+      })}
+      <path d={`M-700,${h * 0.84} Q${w * 0.4},${h * 0.81} ${w + 700},${h * 0.84} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#1D1710" />
+      <FogoChao t={t} fogo={fogo} fogoX={fogoX} h={h} />
+      {raio > 0 && <rect x={-700} y={-700} width={w + 1400} height={h + 1400} fill="#DDE4FF" opacity={raio * 0.18} />}
+    </g>
   );
 };

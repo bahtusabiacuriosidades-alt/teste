@@ -25,7 +25,7 @@
 | qui 10/12 | quinta | HQ temporada | **Rumo ao Rodeio · Cap. 3: Pé Esquerdo** (até sex 20h) | `hq/temporada01/biblia.md` | (carrossel) | a escrever |
 | sáb 12/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 4: O Vestido** | | (carrossel) | a escrever |
 | sex 11/12 | sexta | cidade | vencedora dos comentários "comenta a tua cidade" do #010. **Se for Caxias do Sul, o #007 está pronto** | `videos/video07_caxias_curto.mp4` · `video07_caxias_shorts.mp4` | Serra | depende da votação |
-| dom 13/12 | domingo | Domingo de Causo | vencedora da enquete do #012. **Se for a Salamanca do Jarau, o #011 está pronto** (antes de postar, trocar o fecho: hoje ele oferece o Negrinho, que já foi) | `videos/video11_salamanca_jarau_curto.mp4` · `_shorts.mp4` | ao pé do Cerro do Jarau | depende da enquete |
+| dom 13/12 | domingo | Domingo de Causo | **#015 A Mãe do Ouro** (venceu a enquete do #012) | `videos/video15_mae_do_ouro_curto.mp4` · `_shorts.mp4` · `legendas-video-15-mae-do-ouro.md` | serra de pedra em noite de temporal | pronto · **pôr a enquete nos stories**: M'Boitatá × Salamanca do Jarau × Lunar de Sepé |
 | seg 14/12 | segunda | curiosidade | **#015** (tema novo) | | | a fazer |
 
 ## Conferência dos cenários em sequência
