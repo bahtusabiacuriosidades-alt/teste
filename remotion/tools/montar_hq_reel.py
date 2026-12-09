@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Monta o diálogo do Reels da HQ (Temporada 1) com pausas por fala.
+Uso: python3 tools/montar_hq_reel.py --id t1c03 --pasta ../audio/t1c03
+Arquivos NN_X.(mp3|wav): X = L Lauro, P Piá (+3 semitons), G Guria, C Dona Cota, B Bento, E Bela.
+Saída: public/audio/<id>_voz.wav e src/data/<id>/falas.json"""
+import argparse, glob, json, os, re, subprocess
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# pausa ANTES da fala n (s); padrão 0.35
+PAUSA = {1: 0.4, 5: 0.7, 8: 0.7, 9: 1.1, 10: 1.4, 12: 0.8, 15: 0.7, 17: 0.8, 19: 1.0, 20: 0.9, 23: 0.8, 26: 0.8, 27: 0.9, 28: 1.1}
+AGUDO = {'P': 3}
+
+def dur(p):
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+
+ap = argparse.ArgumentParser(); ap.add_argument('--id', required=True); ap.add_argument('--pasta', required=True); a = ap.parse_args()
+tmp = os.path.join(ROOT, 'out', 'tmp_' + a.id); os.makedirs(tmp, exist_ok=True)
+arqs = sorted((int(m.group(1)), m.group(2), p) for p in glob.glob(os.path.join(a.pasta, '*')) if (m := re.match(r'^(\d+)_([A-Z])\.', os.path.basename(p))))
+partes, falas, t = [], [], 0.0
+for n, q, p in arqs:
+    g = PAUSA.get(n, 0.35)
+    s = os.path.join(tmp, f's{n:02d}.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', str(g), s], check=True)
+    partes.append(s); t += g
+    tom = ''
+    if q in AGUDO:
+        r = 2 ** (AGUDO[q] / 12); tom = f'aresample=48000,asetrate={48000 * r:.0f},aresample=48000,atempo={1 / r:.5f},'
+    o = os.path.join(tmp, f'f{n:02d}.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af',
+                    'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' + tom + 'loudnorm=I=-16:TP=-2,aresample=48000',
+                    '-ac', '1', '-ar', '48000', o], check=True)
+    d = dur(o)
+    falas.append({'n': n, 'quem': q, 's': round(t, 3), 'e': round(t + d, 3)}); partes.append(o); t += d
+lista = os.path.join(tmp, 'lista.txt'); open(lista, 'w').write(''.join(f"file '{p}'\n" for p in partes))
+saida = os.path.join(ROOT, 'public', 'audio', f'{a.id}_voz.wav')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, saida], check=True)
+os.makedirs(os.path.join(ROOT, 'src', 'data', a.id), exist_ok=True)
+json.dump(falas, open(os.path.join(ROOT, 'src', 'data', a.id, 'falas.json'), 'w'))
+print(f'{len(falas)} falas, {t:.1f}s')
+for f in falas: print(f"{f['n']:02d} {f['quem']} {f['s']:6.2f}-{f['e']:6.2f}")
