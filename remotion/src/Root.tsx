@@ -41,6 +41,7 @@ import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3,
 import { SLIDES_T1C1 } from './Temporada01';
 import { SLIDES_T1C2A } from './Temporada01C2A';
 import { SLIDES_T1C3A } from './Temporada01C3A';
+import { StoryMisterio14 } from './StoryMisterio14';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
 import ch07 from './data/chamadas/v07_meio.json';
@@ -162,6 +163,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryCidades2" component={StoryCidadesChamativo} width={1080} height={1920} />
     <Still id="StoryVotoT1C1" component={StoryVotoHQ} width={1080} height={1920} />
     <Still id="StoryVotoT1C1Limpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryMisterio14" component={StoryMisterio14} width={1080} height={1920} />
+    <Still id="StoryMisterio14Limpo" component={StoryMisterio14} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryVotoT1C2A" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A }} />
     <Still id="StoryVotoT1C2ALimpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A, placeholder: false }} />
     <Still id="StoryVenceuT1C1" component={StoryVenceuA} width={1080} height={1920} />
