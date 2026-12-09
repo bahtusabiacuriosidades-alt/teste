@@ -88,6 +88,18 @@ const PAGS: Pg[] = [
     ],
     fx: [{ t: E(26) + 0.25, text: 'FWIP', x: 640, y: 430, size: 46, rot: -12, fill: MUST }] },
 ];
+// ajusta cada plano fechado para o balão da fala caber na tela (longe dos 250 px de cima e das bordas)
+for (const p of PAGS) {
+  const k0 = H / (CH - topo(p.n));
+  for (const c of p.cams) {
+    if (c.z < 1) continue;
+    const b = p.bal.find((x) => x.t >= c.t - 0.05 && x.t - c.t < 0.6);
+    if (!b) continue;
+    const hw = W / 2 / (k0 * c.z), up = (H / 2 - 270) / (k0 * c.z);
+    c.x = Math.min(Math.max(c.x, b.cx + b.rx + 30 - hw), b.cx - b.rx - 30 + hw);
+    c.y = Math.min(c.y, b.cy - b.ry * 1.25 - 10 + up);
+  }
+}
 const CARD = S(28) - 0.5;
 const fimPag = (i: number) => (i + 1 < PAGS.length ? PAGS[i + 1].ini : CARD);
 
