@@ -15,7 +15,7 @@ import falas14 from './data/v14/falas.json';
 
 /* #014 (curto, vertical) — Quarta do futebol: Juventude, a história, a origem do nome e do apelido "Papo".
    Com a Guria. Estádio de dia, torcida verde e branca. Só nome e cores do clube. */
-export const DURATION_14 = 90.9;
+export const DURATION_14 = 90.3;
 const rms = makeVoice(rms14 as number[]);
 const FALAS = falas14 as { n: number; quem: string; s: number; e: number }[];
 const F = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -173,9 +173,9 @@ export const Video14: React.FC = () => {
       {t >= F16.s + 0.5 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', transform: `scale(${pop(t, F16.s + 0.5, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.88)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
-            <div style={{ fontSize: 76 }}>COMENTA 👇</div>
-            <div style={{ fontSize: 58, color: MUST }}>A TUA CIDADE</div>
-            <div style={{ fontSize: 34, marginTop: 10, opacity: 0.9 }}>A MAIS CURTIDA É O PRÓXIMO VÍDEO</div>
+            <div style={{ fontSize: 50 }}>QUAL É O TEU</div>
+            <div style={{ fontSize: 68, color: MUST }}>TIME DO CORAÇÃO? ⚽</div>
+            <div style={{ fontSize: 40, marginTop: 10 }}>COMENTA AQUI EMBAIXO 👇</div>
           </div>
         </div>
       )}

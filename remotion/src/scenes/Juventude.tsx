@@ -139,7 +139,7 @@ export const StagePapo: React.FC<{ t: number; a: number; debocheT: number; papag
         <T x={0} y={48} s={46} c="#C62828">POUCO FUTEBOL!"</T>
       </g>
       {t > papagaioT && (
-        <g transform={`translate(${lerp(560, -200, vooK)},${lerp(-260, 110, vooK)}) rotate(${gira})`}>
+        <g transform={`translate(${lerp(560, -250, vooK)},${lerp(-260, 175, vooK)}) rotate(${gira}) scale(${lerp(1, 0.82, vooK)})`}>
           <Passaro t={t} peri={peri} bate={vooK < 1 ? 1 : 0.25} />
         </g>
       )}
@@ -217,13 +217,16 @@ export const MetricLiberta: React.FC<{ t: number; a: number; unicoT: number }> =
   return (
     <Painel w={900} h={640} borda={VERDE_C}>
       <T x={0} y={-250} s={38} c="#A5D6A7">🌎 LIBERTADORES 2000</T>
-      <g transform={`translate(-330,-215) scale(${0.95 * (0.9 + 0.1 * k)})`} opacity={k}>
+      <clipPath id="libClip"><rect x={-446} y={-296} width={892} height={592} rx={36} /></clipPath>
+      <g clipPath="url(#libClip)">
+      <g transform={`translate(-300,-205) scale(${0.82 * (0.9 + 0.1 * k)})`} opacity={k}>
         <path d={RS} fill="#33402E" stroke="#6B7F5E" strokeWidth={8} strokeLinejoin="round" />
         {/* outras cidades do interior, apagadas */}
         {[[130, 420], [220, 300], [330, 560], [280, 200], [180, 520], [410, 470], [520, 230]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={10} fill="#78909C" />)}
         <circle cx={480} cy={300} r={40 * pulso} fill={VERDE_C} opacity={0.35} />
         <circle cx={480} cy={300} r={18} fill={MUST} stroke="#fff" strokeWidth={5} />
         <text x={480} y={260} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#fff">CAXIAS</text>
+      </g>
       </g>
       <g transform={`translate(0,215) scale(${u})`} opacity={clamp(u)}>
         <rect x={-400} y={-56} width={800} height={104} rx={26} fill={VERDE} stroke={MUST} strokeWidth={6} />

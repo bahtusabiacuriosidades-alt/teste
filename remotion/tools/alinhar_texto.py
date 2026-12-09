@@ -14,7 +14,7 @@ C={'01':'Bah, tu sabia que o Juventude de Caxias do Sul nasceu de uma briga entr
 '13':'A maior façanha veio em 1999: campeão da Copa do Brasil, com um 0 a 0 contra o Botafogo, no Maracanã!',
 '14':'No Maracanã? E depois?',
 '15':'Depois, a Libertadores de 2000. É o único clube do interior gaúcho que já jogou a Libertadores!',
-'16':'Comenta o nome da tua cidade! A mais curtida vira o próximo vídeo!',
+'16':'E tu? Qual é o teu time do coração? Comenta aqui embaixo!',
 'N01':'Hoje eu te conto a história inteira dele: do nome ao apelido, do estádio ao título nacional.',
 'N02':'E o primeiro jogo foi menos de um mês depois, em 20 de julho de 1913: 4 a 0 no Serrano, de Carlos Barbosa!',
 'N03':'Já estreou goleando!',

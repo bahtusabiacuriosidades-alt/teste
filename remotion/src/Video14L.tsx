@@ -19,7 +19,7 @@ import falasL from './data/v14L/falas.json';
 
 /* #014 LONGO (YouTube, horizontal 1920x1080, ~3:50) — A história do Juventude, com a Guria.
    Reaproveita as 16 falas do curto + 21 novas. Estádio de dia, verde e branco. Só nome e cores dos clubes. */
-export const DURATION_14L = 230.0;
+export const DURATION_14L = 229.0;
 const W = 1920, H = 1080;
 const rms = makeVoice(rmsL as number[]);
 const FALAS = falasL as { n: number; quem: string; s: number; e: number }[];
@@ -108,7 +108,7 @@ const SEGS: Seg[] = [
   { a: f(34).s, b: f(35).s, draw: (t) => <Placar t={t} at={M.palmeiras - 0.3} casa="JUVENTUDE" fora="PALMEIRAS" gc={2} gf={2} corC={VERDE} corF="#1B5E20" rotulo="🌎 LIBERTADORES · CAXIAS · ABRIL DE 2000" fonte="fonte: Palmeiras (site oficial)" /> },
   CAP(9),
   { a: f(35).s + 1.5, b: f(37).s, draw: (t) => <MetricResumo t={t} a={f(35).s + 1.5} /> },
-  { a: f(37).s, b: 999, draw: (t) => <StageTitulo t={t} at={f(37).s + 0.1} kicker="COMENTA 👇" title={'A TUA\nCIDADE'} sub="a mais curtida é o próximo vídeo" /> },
+  { a: f(37).s, b: 999, draw: (t) => <StageTitulo t={t} at={f(37).s + 0.1} kicker="E TU? ⚽" title={'QUAL TEU TIME\nDO CORAÇÃO?'} sub="comenta aqui embaixo 👇" /> },
 ];
 const CUTS = SEGS.map((s) => s.a).filter((a) => a > 0);
 

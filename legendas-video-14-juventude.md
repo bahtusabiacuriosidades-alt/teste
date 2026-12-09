@@ -12,14 +12,14 @@ Em 1999, campeão da Copa do Brasil com um 0 a 0 no Maracanã 🏆 E, segundo a 
 
 A Guria perguntou, o Lauro contou, e o Cusco carimbou 🐕📮
 
-🏆 Comenta o nome da TUA cidade: a mais curtida vai ser o próximo vídeo! 👇
+⚽ E tu? Qual é o teu time do coração? Comenta aqui embaixo! 👇
 
 #Juventude #CaxiasDoSul #SerraGaúcha #FutebolGaúcho #Papo #CopaDoBrasil #RioGrandeDoSul #Gaúcho #BahTuSabia
 ```
 
 ## TikTok
 ```
-O Juventude nasceu de uma briga entre solteiros e casados?! 💚🤍 E o apelido "Papo" veio de um deboche: "muito papo e pouco futebol"… "quem tem papo é papagaio!" 🦜 Comenta a tua cidade: a mais curtida é o próximo vídeo! 🏆 #Juventude #CaxiasDoSul #futebolgaúcho #RioGrandeDoSul #gaúcho #curiosidades #BahTuSabia
+O Juventude nasceu de uma briga entre solteiros e casados?! 💚🤍 E o apelido "Papo" veio de um deboche: "muito papo e pouco futebol"… "quem tem papo é papagaio!" 🦜 E tu, qual é o teu time do coração? Comenta aqui embaixo! ⚽👇 #Juventude #CaxiasDoSul #futebolgaúcho #RioGrandeDoSul #gaúcho #curiosidades #BahTuSabia
 ```
 
 ## YouTube Shorts
@@ -41,14 +41,13 @@ juventude, esporte clube juventude, juventude caxias do sul, papo, história do 
 
 ## Primeiro comentário (fixar)
 ```
-🏆 VOTAÇÃO ABERTA: comenta o nome da tua cidade e curte as que tu quer ver! A cidade mais curtida vai ser o próximo vídeo do Bah, tu sabia? 👇
-(Um comentário por cidade, pra não dividir os votos 😉)
+⚽ Qual é o teu time do coração? Comenta aqui embaixo e vamos ver qual torcida aparece mais! 👇💚🤍
 💚🤍 Torcedor do Papo, conta aqui: qual o maior jogo que tu já viu no Jaconi?
 ```
 
 ---
 
-## YouTube · VÍDEO LONGO (`videos/video14_juventude_youtube.mp4`, 3:50, thumbnail `thumbnails/thumb14_juventude.jpg`)
+## YouTube · VÍDEO LONGO (`videos/video14_juventude_youtube.mp4`, 3:49, thumbnail `thumbnails/thumb14_juventude.jpg`)
 
 **Título:**
 A HISTÓRIA DO JUVENTUDE: solteiros × casados criaram um campeão do Brasil? 💚🤍 | Bah, tu sabia? #014
@@ -57,7 +56,7 @@ A HISTÓRIA DO JUVENTUDE: solteiros × casados criaram um campeão do Brasil? �
 Bah, tu sabia que o Juventude, de Caxias do Sul, nasceu de uma briga entre solteiros e casados? 😂
 Neste vídeo o Lauro conta pra Guria a história inteira do alviverde da Serra: o racha no Clube Juvenil, a fundação em 1913, a origem do nome, o apelido "Papo" (e o papagaio que virou periquito 🦜), a Quinta dos Pinheiros, o Alfredo Jaconi, o Ca-Ju, a Série B de 1994, o Gauchão invicto de 1998, a Copa do Brasil de 1999 e a Libertadores de 2000. 🏆
 
-📍 E tu? Comenta o nome da tua cidade: a mais curtida vira o próximo vídeo! 👇
+⚽ E tu? Qual é o teu time do coração? Comenta aqui embaixo! 👇
 
 ⏱️ Capítulos
 0:00 Intro: a história do Juventude
@@ -82,4 +81,4 @@ Juventude, Esporte Clube Juventude, história do Juventude, Juventude Caxias do 
 ```
 
 **Comentário fixado:**
-💚🤍 Qual capítulo da história do Papo tu não conhecia? E comenta a tua cidade: a mais curtida vira o próximo vídeo! 👇
+💚🤍 Qual capítulo da história do Papo tu não conhecia? E qual é o teu time do coração? Comenta aqui embaixo! ⚽👇
