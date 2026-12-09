@@ -167,6 +167,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryVotoT1C1Limpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Composition id="ReelT1C03" component={ReelT1C03} durationInFrames={Math.ceil(DUR_T1C03 * FPS_R)} fps={FPS_R} width={1080} height={1920} />
     <Still id="CapaSerieFutebol" component={CapaSerieFutebol} width={1080} height={1920} />
+    <Still id="CapaSerieFutebolPost" component={CapaSerieFutebol} width={1080} height={1350} defaultProps={{ post: true }} />
     <Still id="StoryMisterio14" component={StoryMisterio14} width={1080} height={1920} />
     <Still id="StoryMisterio14Limpo" component={StoryMisterio14} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryVotoT1C2A" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A }} />
