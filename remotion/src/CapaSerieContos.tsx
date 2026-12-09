@@ -51,8 +51,8 @@ export const CapaSerieContos: React.FC<{ reel?: boolean }> = ({ reel = false }) 
           <g transform={`translate(540,${L.t2}) rotate(-3)`} filter="url(#ctSh)">{titulo('DO', 84, 'url(#ctBranco)')}</g>
           <g transform={`translate(540,${L.t3}) rotate(-3)`} filter="url(#ctSh)">{titulo('CUSCO', 200, 'url(#ctOuro)')}</g>
           <g transform={`translate(540,${L.faixa})`} filter="url(#ctSh)">
-            <rect x={-410} y={-50} width={820} height={86} rx={43} fill="#D9A021" stroke="#fff" strokeWidth={5} />
-            <text x={0} y={8} fontSize={38} fill="#1A1208">🕯️ LENDAS E CAUSOS DO RS 👻</text>
+            <rect x={-455} y={-50} width={910} height={86} rx={43} fill="#D9A021" stroke="#fff" strokeWidth={5} />
+            <text x={0} y={7} fontSize={35} fill="#1A1208">TODO DOMINGO · LENDAS E CAUSOS DO RS</text>
           </g>
         </g>
 
