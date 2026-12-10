@@ -6,7 +6,7 @@
 
 ## O canal
 Vídeos curtos (Reels/TikTok/Shorts) e longos (YouTube) sobre **cultura, dança, curiosidades e história do Rio Grande do Sul**.
-- **Todo vídeo começa obrigatoriamente com "Bah, tu sabia…?"**, a primeira coisa falada e mostrada.
+- **Todo vídeo começa obrigatoriamente com "Bah, tu sabia…?"**, a primeira coisa falada e mostrada. **Quem fala o "Bah, tu sabia…?" é sempre o Lauro** (pedido do usuário, 10/12/2026); o Piá ou a Guria podem emendar o gancho logo depois.
 - Curtos: **1:00 a 1:30**, vertical 1080×1920. Longos do YouTube: **cerca de 5 min**, horizontal 1920×1080, com capítulos.
 - Narração gerada pelo usuário no **ElevenLabs** (voz "Lauro", modelo v3/v4). O usuário manda o MP3 e eu monto o vídeo.
 - Tudo é feito em **Remotion** (pasta `remotion/`). O usuário autorizou o uso de keyframes e animação procedural.

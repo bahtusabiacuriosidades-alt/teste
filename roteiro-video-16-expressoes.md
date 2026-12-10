@@ -5,7 +5,7 @@
 **Personagens:** Lauro, Piá e Guria (ideia do usuário: os exemplos passam pelos três; exceção ao revezamento, como nos vídeos de dança) e o Cusco nas cenas 3 e 4, mais o selo.
 **Cenário:** novo, **pátio de galpão numa manhã de sol**, com churrasqueira de chão, varal, gaita encostada no banco e um butiazeiro. Reaproveita objetos das cenas (butiazeiro, gaita, churrasqueira). Não repete a noite do #015.
 **Regras do canal respeitadas:**
-- abre com "Bah, tu sabia…?";
+- **o Lauro abre** com "Bah, tu sabia…?" (sempre ele), e o Piá emenda o gancho olhando pra câmera;
 - selo do Cusco no meio, depois da 3ª expressão, com o "E aí, Cusco? Tu aprova?";
 - seguir por popup no canto, sem pausar: um depois do gancho e outro no fim, depois do "Qual expressão faltou?";
 - popup de glossário nas palavras gaúchas;
@@ -24,28 +24,29 @@
 
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
-| 1 | Piá | 0:00 | Bah, tu sabia que tem gaúcho que acha que fala gaúcho… e não fala? Tu fala gaúcho mesmo, ou só acha que fala? | **Piá olhando pra câmera**, close · "BAH, TU SABIA…?" · popup de seguir no fim |
-| 2 | Lauro | 0:06 | Então vamos ver. Cinco expressões, e tu me diz quantas tu conhece. | contador `0/5` no canto (vai subindo a cada cena) |
+| 1 | Lauro | 0:00 | Bah, tu sabia que tem muito gaúcho que acha que fala gaúcho… e não fala? | o Lauro chega pelo pátio caminhando, de cuia na mão · "BAH, TU SABIA…?" |
+| 2 | Piá | 0:04 | Tu fala gaúcho mesmo, ou só acha que fala? | **Piá olhando pra câmera**, close, desconfiado · popup de seguir no fim |
+| 3 | Lauro | 0:06 | Então vamos ver. Cinco expressões, e tu me diz quantas tu conhece. | contador `0/5` no canto (vai subindo a cada cena) |
 | | | | **1 · ME CAIU OS BUTIÁ DO BOLSO** | título da cena entra girando |
-| 3 | Lauro | 0:11 | Me caiu os butiá do bolso! | **literal:** os butiás saltam do bolso da bombacha do Piá e quicam no chão (pop, pop, pop) |
-| 4 | Guria | 0:13 | Quer dizer que a gente levou um susto. Tipo quando o Piá arrumou o quarto sozinho. | **de verdade:** card `= LEVAR UM SUSTO, FICAR PASMO` · o Lauro de boca aberta |
-| 5 | Piá | 0:19 | Ô! | Piá ofendido, braços cruzados |
+| 4 | Lauro | 0:11 | Me caiu os butiá do bolso! | **literal:** os butiás saltam do bolso da bombacha do Piá e quicam no chão (pop, pop, pop) |
+| 5 | Guria | 0:13 | Quer dizer que a gente levou um susto. Tipo quando o Piá arrumou o quarto sozinho. | **de verdade:** card `= LEVAR UM SUSTO, FICAR PASMO` · o Lauro de boca aberta |
+| 6 | Piá | 0:19 | Ô! | Piá ofendido, braços cruzados |
 | | | | **2 · TÁ NA CAPA DA GAITA** | |
-| 6 | Lauro | 0:21 | E depois do baile, eu tô na capa da gaita. | **literal:** o Lauro espremido dentro da capa da gaita, só o chapéu pra fora |
-| 7 | Piá | 0:25 | Tradução: o tio tá morto de cansado. | **de verdade:** card `= EXAUSTO, NO LIMITE` · Lauro desaba no banco, a cuia quase cai |
+| 7 | Lauro | 0:21 | E depois do baile, eu tô na capa da gaita. | **literal:** o Lauro espremido dentro da capa da gaita, só o chapéu pra fora |
+| 8 | Piá | 0:25 | Tradução: o tio tá morto de cansado. | **de verdade:** card `= EXAUSTO, NO LIMITE` · Lauro desaba no banco, a cuia quase cai |
 | | | | **3 · NÃO TÁ MORTO QUEM PELEIA** | |
-| 8 | Piá | 0:29 | O meu time tá perdendo de dois a zero… | **literal:** o Cusco se finge de morto, patas pra cima, e de repente pula e briga com uma meia (grr) |
-| 9 | Piá | 0:32 | …mas não tá morto quem peleia! | **de verdade:** card `= ENQUANTO TEM LUTA, TEM CHANCE` · Piá de punho erguido · placar genérico 0×2 sem cores de clube |
-| 10 | Lauro | 0:37 | E aí, Cusco? Tu aprova? | o Cusco entra correndo, late e o **selo** carimba (`#016 · EXPRESSÕES`) |
+| 9 | Piá | 0:29 | O meu time tá perdendo de dois a zero… | **literal:** o Cusco se finge de morto, patas pra cima, e de repente pula e briga com uma meia (grr) |
+| 10 | Piá | 0:32 | …mas não tá morto quem peleia! | **de verdade:** card `= ENQUANTO TEM LUTA, TEM CHANCE` · Piá de punho erguido · placar genérico 0×2 sem cores de clube |
+| 11 | Lauro | 0:37 | E aí, Cusco? Tu aprova? | o Cusco entra correndo, late e o **selo** carimba (`#016 · EXPRESSÕES`) |
 | | | | **4 · VAI TE DEITAR** | |
-| 11 | Piá | 0:42 | Tio, o Cusco sabe falar inglês. | Piá sério, o Cusco "posa" |
-| 12 | Lauro | 0:45 | Ah, vai te deitar, piá! | **literal:** o Piá obedece e deita no pelego, com travesseiro e tudo (boing) |
-| 13 | Guria | 0:48 | Não é pra dormir! Quer dizer "me deixa", "deixa de bobagem". | **de verdade:** card `= ME DEIXA, DEIXA DE BOBAGEM` |
+| 12 | Piá | 0:42 | Tio, o Cusco sabe falar inglês. | Piá sério, o Cusco "posa" |
+| 13 | Lauro | 0:45 | Ah, vai te deitar, piá! | **literal:** o Piá obedece e deita no pelego, com travesseiro e tudo (boing) |
+| 14 | Guria | 0:48 | Não é pra dormir! Quer dizer "me deixa", "deixa de bobagem". | **de verdade:** card `= ME DEIXA, DEIXA DE BOBAGEM` |
 | | | | **5 · PUXAR A BRASA PRO MEU ASSADO** | |
-| 14 | Guria | 0:53 | Quem dança melhor no CTG? Eu voto em mim! | **literal:** a Guria, com a pinça, puxa as brasas da churrasqueira pro espeto dela; o espeto do Piá fica sem fogo |
-| 15 | Piá | 0:57 | Tá puxando a brasa pro teu assado! | **de verdade:** card `= PUXAR PRO PRÓPRIO LADO` |
-| 16 | Lauro | 1:01 | Ou seja: cada um puxando pro seu lado. Bem gaúcho. | os três rindo, contador chega a `5/5` com ding |
-| 17 | Lauro | 1:06 | E aí, quantas tu conhecia? E qual expressão faltou? Comenta aqui que a mais pedida vai pra parte dois! | card `COMENTA 👇 QUAL EXPRESSÃO FALTOU?` · popup de seguir no final |
+| 15 | Guria | 0:53 | Quem dança melhor no CTG? Eu voto em mim! | **literal:** a Guria, com a pinça, puxa as brasas da churrasqueira pro espeto dela; o espeto do Piá fica sem fogo |
+| 16 | Piá | 0:57 | Tá puxando a brasa pro teu assado! | **de verdade:** card `= PUXAR PRO PRÓPRIO LADO` |
+| 17 | Lauro | 1:01 | Ou seja: cada um puxando pro seu lado. Bem gaúcho. | os três rindo, contador chega a `5/5` com ding |
+| 18 | Lauro | 1:06 | E aí, quantas tu conhecia? E qual expressão faltou? Comenta aqui que a mais pedida vai pra parte dois! | card `COMENTA 👇 QUAL EXPRESSÃO FALTOU?` · popup de seguir no final |
 
 Duração estimada: cerca de 1:15 a 1:25. Se passar de 1:30, acelero até 1,12.
 
@@ -60,7 +61,7 @@ butiá = frutinha de palmeira do RS · gaita = acordeom, sanfona · peleia = bri
 
 **CURTO · PIÁ**
 ```
-[playful] Bah, tu sabia que tem gaúcho que acha que fala gaúcho… e não fala? [mischievously] Tu fala gaúcho mesmo, ou só acha que fala?
+[mischievously] Tu fala gaúcho mesmo, ou só acha que fala?
 
 [offended] Ô!
 
@@ -77,6 +78,8 @@ butiá = frutinha de palmeira do RS · gaita = acordeom, sanfona · peleia = bri
 
 **CURTO · LAURO**
 ```
+[excited] Bah, tu sabia que tem muito gaúcho que acha que fala gaúcho… e não fala?
+
 [warm] Então vamos ver. Cinco expressões, e tu me diz quantas tu conhece.
 
 [surprised] Me caiu os butiá do bolso!
