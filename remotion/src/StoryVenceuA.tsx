@@ -14,8 +14,8 @@ const INK = '#1A1208';
 const CORES = ['#FFE27A', '#FFFFFF', '#1F6FA8', '#C62828', '#6E9A45', '#F48FB1'];
 
 type P = { placeholder?: boolean; manchete?: string; mancheteSize?: number; sub?: string; img?: string; imgPos?: string; etiqueta?: string; chamada?: string };
-/** Cap. 3 → 4 (10/12/2026): venceu a 🅰️, o Piá dança só o pezinho com a Guria. */
-export const VENCEU_T1C3 = { manchete: 'SÓ O PEZINHO!', mancheteSize: 90, sub: '…o Piá cumpre a promessa com a Guria! 💃', img: 'img/hq/t1c03a/q10.jpg', imgPos: 'center 30%', etiqueta: 'ONDE PARAMOS 👀', chamada: 'CAPÍTULO 4 SAI SÁBADO! 📚' };
+/** Cap. 2 → 3 (10/12/2026): venceu a 🅰️, o Piá quer aprender a chula com a lança do avô. */
+export const VENCEU_T1C2 = { manchete: 'A LANÇA DO AVÔ!', mancheteSize: 78, sub: '…o Piá vai aprender a chula! 🕺', img: 'img/hq/t1c03a/q1.jpg', imgPos: 'center 40%', etiqueta: 'PRÉVIA 👀', chamada: 'CAPÍTULO 3 SAI HOJE! 📚' };
 export const StoryVenceuA: React.FC<P> = ({ placeholder = true, manchete = 'O PIÁ FICA!', mancheteSize = 112, sub = '…e vai encarar o ensaio de dança! 💃', img = 'img/hq/t1c02a/q1.jpg', imgPos = 'center 35%', etiqueta = 'PRÉVIA 👀', chamada = 'CAPÍTULO 2 SAI AMANHÃ! 📚' }) => (
   <AbsoluteFill style={{ backgroundColor: '#1F6FA8', overflow: 'hidden' }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
