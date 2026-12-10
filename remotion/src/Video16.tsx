@@ -15,7 +15,7 @@ import falas16 from './data/v16/falas.json';
 
 /* #016 (curto, vertical) — Segunda da curiosidade: Tu fala gaúcho mesmo? 5 expressões (parte 1).
    Lauro, Piá, Guria e o Cusco num pátio de galpão de manhã. Cada expressão: quadro ao pé da letra → vira o sentido de verdade. */
-export const DURATION_16 = 70.2;
+export const DURATION_16 = 72.8;
 const rms = makeVoice(rms16 as number[]);
 const FALAS = falas16 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
