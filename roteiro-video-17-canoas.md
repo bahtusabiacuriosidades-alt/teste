@@ -30,7 +30,7 @@
 
 | # | Quem | Fala | Tela |
 |---|---|---|---|
-| 1 | Lauro | Bah, tu sabia…? Se tu é de Canoas e não sabe por que a cidade tem esse nome… esse vídeo é pra ti. Foi por causa de um barquinho! | o trem para na estação e o Lauro desce com a cuia · "BAH, TU SABIA…?" · popup de seguir no fim |
+| 1 | Lauro | Bah, tu sabia…? Se tu é do Rio Grande do Sul e não sabe por que Canoas tem esse nome… esse vídeo é pra ti. Foi por causa de um barquinho! | o trem para na estação e o Lauro desce com a cuia · "BAH, TU SABIA…?" · popup de seguir no fim |
 | 2 | Piá | Canoas ganhou a votação, tio! Agora conta tudo! | Piá pulando de alegria · chip `🏆 A MAIS VOTADA NOS COMENTÁRIOS` |
 | 3 | Lauro | Tudo começou com o trem. Em 1874 abriu a linha de Porto Alegre a São Leopoldo, e ali no meio nasceu uma estação. | **métrica 1:** linha do tempo, com o 1874 acendendo · trem desenhado no mapa entre POA e São Leopoldo |
 | 4 | Piá | Tá, mas e as canoas? | Piá de braços abertos procurando |
@@ -58,7 +58,7 @@ Duração estimada: cerca de 1:20. Se passar de 1:30, acelero até 1,12.
 
 **CURTO · LAURO**
 ```
-[excited] Bah, tu sabia…? Se tu é de Canoas e não sabe por que a cidade tem esse nome… esse vídeo é pra ti. Foi por causa de um barquinho!
+[excited] Bah, tu sabia…? Se tu é do Rio Grande do Sul e não sabe por que Canoas tem esse nome… esse vídeo é pra ti. Foi por causa de um barquinho!
 
 [warm] Tudo começou com o trem. Em mil oitocentos e setenta e quatro abriu a linha de Porto Alegre a São Leopoldo, e ali no meio nasceu uma estação.
 
