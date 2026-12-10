@@ -38,13 +38,7 @@ export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, ca
       </div>
     </div>
 
-    <div style={{ position: 'absolute', top: 1440, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, fontFamily: FONT }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: '#C62828', borderRadius: 40, padding: '8px 12px 8px 28px', border: '5px solid #fff', boxShadow: '0 10px 24px rgba(0,0,0,.45)', fontWeight: 900, fontSize: 38, color: '#fff' }}>
-        TU DECIDE O FINAL · VOTA
-        {['A', 'B'].map((l, k) => (
-          <div key={l} style={{ width: 62, height: 62, borderRadius: 40, background: k ? INK : '#1F6FA8', border: '4px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 38 }}>{l}</div>
-        ))}
-      </div>
+    <div style={{ position: 'absolute', top: 1540, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, fontFamily: FONT }}>
       <div style={{ fontWeight: 800, fontSize: 30, color: '#fff', ...contorno(7) }}>BAH, TU SABIA? · HQ 📚</div>
     </div>
   </AbsoluteFill>
