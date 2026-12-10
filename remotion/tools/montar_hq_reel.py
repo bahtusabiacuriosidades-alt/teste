@@ -14,8 +14,10 @@ def dur(p):
 
 ap = argparse.ArgumentParser(); ap.add_argument('--id', required=True); ap.add_argument('--pasta', required=True)
 ap.add_argument('--fator', type=float, default=1.0, help='acelera as falas (atempo), ex. 1.12')
+ap.add_argument('--rapido', action='append', default=[], help='acelera mais um personagem, ex. C=1.25 (multiplica o --fator)')
 ap.add_argument('--pausas', type=float, default=1.0, help='multiplica as pausas, ex. 0.65')
 a = ap.parse_args()
+RAP = {k: float(v) for k, v in (x.split('=') for x in a.rapido)}
 tmp = os.path.join(ROOT, 'out', 'tmp_' + a.id); os.makedirs(tmp, exist_ok=True)
 arqs = sorted((int(m.group(1)), m.group(2), p) for p in glob.glob(os.path.join(a.pasta, '*')) if (m := re.match(r'^(\d+)_([A-Z])\.', os.path.basename(p))))
 partes, falas, t = [], [], 0.0
@@ -24,7 +26,8 @@ for n, q, p in arqs:
     s = os.path.join(tmp, f's{n:02d}.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=mono', '-t', str(g), s], check=True)
     partes.append(s); t += g
-    tom = f'atempo={a.fator},' if a.fator != 1 else ''
+    fq = a.fator * RAP.get(q, 1.0)
+    tom = f'atempo={fq:.4f},' if fq != 1 else ''
     if q in AGUDO:
         r = 2 ** (AGUDO[q] / 12); tom += f'aresample=48000,asetrate={48000 * r:.0f},aresample=48000,atempo={1 / r:.5f},'
     o = os.path.join(tmp, f'f{n:02d}.wav')
