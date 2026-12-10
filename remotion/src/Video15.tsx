@@ -36,10 +36,12 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
 };
 
 const [F1, F2, F3, F4, F7, F8, F9, F10, F11, F12, F13, F14, F15, F17, F18, F19, F20] = [1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20].map(Fa);
+// CTA de seguir só no final (pedido do usuário, 10/12/2026)
+export const POPUPS_15 = [F20.s + 0.5];
 /* selo só no final: o Cusco aprova a história, com medo */
 const SELO = F19.e + 0.35;
 const M = {
-  raios: W('raios', 0), mesmos: W('mesmos', 0), lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), castigo: W('castigo', F4.s), pedra: W('pedra', W('virou', F4.s)),
+  raios: W('raio', 0), mesmos: W('mesmo', 0), lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), castigo: W('castigo', F4.s), pedra: W('pedra', W('virou', F4.s)),
   rocha: W('rocha', F7.s), terra: W('terra', F7.s), mato: W('mato', F7.s), olhos: W('olhos', F7.s), ouro: W('ouro', F9.s),
   alma: W('alma', F11.s), perdao: W('Perdão', F11.s), troveja: W('troveja', F12.s), socorro: W('socorro', F12.s), chamando: W('chamando', F12.s),
   estoura: W('estoura', F13.s), mudando: W('mudando', F13.s), brabos: W('brabos', F15.s), temporal: W('temporal', F15.s), teima: W('teima', F15.s),

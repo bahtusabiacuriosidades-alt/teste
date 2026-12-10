@@ -34,7 +34,8 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
 
 const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17] = Array.from({ length: 17 }, (_, i) => Fa(i + 1));
 export const SELO_17 = F11.e + 0.35;
-export const POPUPS_17 = [F1.e + 0.3, SELO_17 + 1.9];
+// CTA de seguir só no final (pedido do usuário, 10/12/2026)
+export const POPUPS_17 = [F17.s + 0.5];
 const SELO = SELO_17;
 const M = {
   trem: W('trem', F3.s), y1874: W('1874', F3.s), chamava: W('chamava', F5.s), capao: W('Capão', W('Canoas', F5.s) + 0.2), canoa: W('canoa', F6.s), varias: W('várias', F6.s),

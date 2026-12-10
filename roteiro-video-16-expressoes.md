@@ -11,6 +11,8 @@
 - popup de glossário nas palavras gaúchas;
 - nada de dado inventado.
 
+> **Gancho viral (10/12/2026):** fórmula 2 · "Ninguém fala, mas eu vou falar", logo depois do "Bah, tu sabia…?" (fala 1 regravada; a antiga ficou em `audio/v16/antigo_gancho/`). Popup de seguir só no final.
+
 ## Sentidos conferidos
 | Expressão | Sentido | Fonte |
 |---|---|---|
@@ -24,7 +26,7 @@
 
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
-| 1 | Lauro | 0:00 | Bah, tu sabia que tem muito gaúcho que acha que fala gaúcho… e não fala? | o Lauro chega pelo pátio caminhando, de cuia na mão · "BAH, TU SABIA…?" |
+| 1 | Lauro | 0:00 | Bah, tu sabia…? Ninguém fala, mas eu vou falar: tem muito gaúcho que acha que fala gaúcho… e não fala. | o Lauro chega pelo pátio caminhando, de cuia na mão · "BAH, TU SABIA…?" |
 | 2 | Piá | 0:04 | Tu fala gaúcho mesmo, ou só acha que fala? | **Piá olhando pra câmera**, close, desconfiado · popup de seguir no fim |
 | 3 | Lauro | 0:06 | Então vamos ver. Cinco expressões, e tu me diz quantas tu conhece. | contador `0/5` no canto (vai subindo a cada cena) |
 | | | | **1 · ME CAIU OS BUTIÁ DO BOLSO** | título da cena entra girando |
@@ -78,7 +80,7 @@ butiá = frutinha de palmeira do RS · gaita = acordeom, sanfona · peleia = bri
 
 **CURTO · LAURO**
 ```
-[excited] Bah, tu sabia que tem muito gaúcho que acha que fala gaúcho… e não fala?
+[excited] Bah, tu sabia…? [conspiratorial] Ninguém fala, mas eu vou falar: tem muito gaúcho que acha que fala gaúcho… e não fala.
 
 [warm] Então vamos ver. Cinco expressões, e tu me diz quantas tu conhece.
 

@@ -35,6 +35,8 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
 };
 
 const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18] = Array.from({ length: 18 }, (_, i) => Fa(i + 1));
+// CTA de seguir só no final (pedido do usuário, 10/12/2026)
+export const POPUPS_16 = [F18.s + 0.5];
 const SELO = F11.e + 0.35;
 const M = {
   cinco: W('Cinco', F3.s), caiu: W('caiu', F4.s), querB: W('Quer', F5.s), capa: W('capa', F7.s), traducao: W('Tradução', F8.s),

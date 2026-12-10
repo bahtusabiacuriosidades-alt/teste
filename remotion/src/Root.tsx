@@ -35,8 +35,8 @@ import { Video09_2D, DURATION_09_2D } from './Video09_2D';
 import { Video10, DURATION_10 } from './Video10';
 import { Video11, DURATION_11 } from './Video11';
 import { Video12, DURATION_12 } from './Video12';
-import { Video15, DURATION_15 } from './Video15';
-import { Video16, DURATION_16 } from './Video16';
+import { Video15, DURATION_15, POPUPS_15 } from './Video15';
+import { Video16, DURATION_16, POPUPS_16 } from './Video16';
 import { Video17, DURATION_17, POPUPS_17 } from './Video17';
 import { Video13, DURATION_13 } from './Video13';
 import { Video14, DURATION_14 } from './Video14';
@@ -96,8 +96,8 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video11', Video11, DURATION_11, [5.4, 39.4]],
   ['Video12', Video12, DURATION_12, [5.6, 48.4]],
   ['Video14', Video14, DURATION_14, [9.4, 62.2]],
-  ['Video15', Video15, DURATION_15, [6.9, 43.85]],
-  ['Video16', Video16, DURATION_16, [8.57, 66.95]],
+  ['Video15', Video15, DURATION_15, POPUPS_15],
+  ['Video16', Video16, DURATION_16, POPUPS_16],
   ['Video17', Video17, DURATION_17, POPUPS_17],
 ];
 

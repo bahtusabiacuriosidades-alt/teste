@@ -6,6 +6,8 @@
 **Cenário:** um novo, **"serra de pedra" em noite de temporal**: cerros escuros ao fundo, raios caindo no topo de um deles, fogo de chão na frente. O fogo fica igual aos outros domingos, mas o fundo muda, porque não pode repetir o campo com lua do #012. Prop nova `cenario: 'serros'` no `NoiteCauso`.
 **Tom:** suspense gostoso, sem violência. O "castigo do céu" é só contado. Na tela aparecem as pessoas virando pedra em silhueta.
 
+> **Gancho viral (10/12/2026):** fórmula 3 · "Posso te dar um conselho?", logo depois do "Bah, tu sabia…?" (fala 1 regravada; a antiga ficou em `audio/v15/antigo_gancho/`). Popup de seguir só no final.
+
 ## Fonte principal
 J. Simões Lopes Neto, *Lendas do Sul* (Pelotas, 1913), parte "Argumento de outras lendas missioneiras": **"A mãe do ouro"** e, logo depois, **"Serros Bravos"**. O texto é de domínio público, no [Projeto Gutenberg #2837](https://www.gutenberg.org/ebooks/2837).
 
@@ -24,7 +26,7 @@ Outra versão, de fora do RS: em outras regiões do Brasil, ligada ao ciclo do o
 
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
-| 1 | Lauro | 0:00 | Bah, tu sabia que tem gente que diz que os raios caem sempre nos mesmos cerros… porque tem alguém lá dentro pedindo socorro? | "BAH, TU SABIA…?" · raio no topo do cerro ao fundo (trovão) · Cusco pula de susto |
+| 1 | Lauro | 0:00 | Bah, tu sabia…? Posso te dar um conselho? Se tu vir raio caindo sempre no mesmo cerro… não chega perto. Tem alguém lá dentro pedindo socorro. | "BAH, TU SABIA…?" · raio no topo do cerro ao fundo (trovão) · Cusco pula de susto |
 | 2 | Piá | 0:07 | Alguém dentro do cerro, tio? Bah, isso aí é mentira! | Piá de braços cruzados, provocador |
 | 3 | Lauro | 0:10 | É lenda, piá. A Mãe do Ouro. O Simões Lopes Neto contou ela no livro Lendas do Sul. Escuta… | card do livro `LENDAS DO SUL · 1913` |
 | 4 | Lauro | 0:16 | Dizem que, num tempo antigo, as serras de pedra eram gente. Gente viva. Até que veio um castigo do céu… e todo mundo virou pedra onde tava. | quadro sépia: silhuetas de gente que **escurecem e viram pedra** (virada) |
@@ -59,7 +61,7 @@ trovão e raio (novo, gerado com ffmpeg: estalo + ronco grave), vento, fogo, gri
 
 **CURTO · LAURO**
 ```
-[whispers] Bah, tu sabia que tem gente que diz que os raios caem sempre nos mesmos cerros… porque tem alguém lá dentro pedindo socorro?
+[whispers] Bah, tu sabia…? Posso te dar um conselho? Se tu vir raio caindo sempre no mesmo cerro… não chega perto. Tem alguém lá dentro pedindo socorro.
 
 [storytelling] É lenda, piá. A Mãe do Ouro. O Simões Lopes Neto contou ela no livro Lendas do Sul. [whispers] Escuta…
 
