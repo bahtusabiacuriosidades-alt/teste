@@ -26,7 +26,7 @@
 | sáb 12/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 4: O Vestido** | | (carrossel) | a escrever |
 | sex 11/12 | sexta | cidade | vencedora dos comentários "comenta a tua cidade" do #010. **Se for Caxias do Sul, o #007 está pronto** | `videos/video07_caxias_curto.mp4` · `video07_caxias_shorts.mp4` | Serra | depende da votação |
 | dom 13/12 | domingo | Domingo de Causo | **#015 A Mãe do Ouro** (venceu a enquete do #012) | `videos/video15_mae_do_ouro_curto.mp4` · `_shorts.mp4` · `legendas-video-15-mae-do-ouro.md` | serra de pedra em noite de temporal | pronto · **pôr a enquete nos stories**: M'Boitatá × Salamanca do Jarau × Lunar de Sepé |
-| seg 14/12 | segunda | curiosidade | **#016 Tu fala gaúcho mesmo? 5 expressões (parte 1)** (Lauro, Piá e Guria) | roteiro e legendas em `roteiro-video-16-expressoes.md` | pátio de galpão de manhã (novo) | roteiro pronto · falta gerar as vozes e montar |
+| seg 14/12 | segunda | curiosidade | **#016 Tu fala gaúcho mesmo? 5 expressões (parte 1)** (Lauro, Piá e Guria) | `videos/video16_expressoes_curto.mp4` · `video16_expressoes_shorts.mp4` · `legendas-video-16-expressoes.md` | pátio de galpão de manhã (novo) | pronto |
 
 ## Conferência dos cenários em sequência
 Estádio (#013) → HQ → Guaíba (#010) → campo com lua (#012) → areal (#009) → HQ → **#014 (sem areal)** → HQ → Serra (#007, se Caxias) → serra de pedra em temporal (#015) → pátio de galpão de manhã (#016). Nenhum repete o anterior.
