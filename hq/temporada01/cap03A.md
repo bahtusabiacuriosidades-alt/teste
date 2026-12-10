@@ -138,3 +138,43 @@ COMENTA A OU B 👇 (vale até sexta, 20h). O capítulo 4 sai no sábado!
 #BahTuSabia #RumoAoRodeio #HQ #Gaucho #RioGrandeDoSul #Chula #CTG #Tradicionalismo #Prenda #Quadrinhos
 ```
 **Comentário fixado:** `Qual vai ser? 🅰️ só o pezinho com a Guria ou 🅱️ chula contra o Bento? Vota aqui 👇`
+
+## Legenda do Reels narrado (10/12)
+**Instagram / TikTok**
+```
+🤠 RUMO AO RODEIO · Capítulo 3: PÉ ESQUERDO 🦶
+
+Vocês escolheram 🅰️: o Piá vai aprender a chula com a lança do avô!
+Mas a Dona Cota tem uma condição… e parece que ela conhece aquela lança muito bem. 👀
+
+E lá no CTG Laço Firme, o Bento já botou o nome dele na lista. 🖊️
+
+🔊 Assiste com som até o fim!
+
+E AGORA, PIÁ?
+🅰️ Dança só o pezinho com a Guria
+🅱️ Se inscreve também na chula contra o Bento
+
+COMENTA A OU B 👇 (vale até sexta, 20h). O capítulo 4 sai no sábado!
+
+💡 A chula é uma dança gaúcha de sapateio: os peões se revezam fazendo passos sobre e em volta de uma lança deitada no chão, sem encostar nela.
+
+#BahTuSabia #RumoAoRodeio #HQ #Gaucho #RioGrandeDoSul #Chula #CTG #Tradicionalismo #Prenda #Quadrinhos #Reels
+```
+**YouTube Shorts · título:** `O Piá vai aprender a CHULA? 🤠 Rumo ao Rodeio · Cap. 3 #shorts`
+**YouTube Shorts · descrição:**
+```
+Capítulo 3 de RUMO AO RODEIO, a HQ gaúcha do Bah, tu sabia? 🤠
+O Piá quer aprender a chula com a lança do avô, mas a Dona Cota tem uma condição… e o Bento já tá na lista!
+
+E AGORA, PIÁ?
+🅰️ Dança só o pezinho com a Guria
+🅱️ Se inscreve também na chula contra o Bento
+Comenta A ou B 👇 (vale até sexta, 20h)
+
+💡 Chula: dança gaúcha de sapateio em que os peões se revezam fazendo passos sobre e em volta de uma lança deitada no chão, sem encostar nela.
+
+#shorts #BahTuSabia #RumoAoRodeio #Gaucho #RioGrandeDoSul
+```
+**Tags do YouTube:** `rumo ao rodeio, bah tu sabia, hq gaúcha, quadrinhos, chula, dança gaúcha, ctg, tradicionalismo gaúcho, prenda, rio grande do sul, gaúcho, cultura gaúcha, história em quadrinhos, animação, piá`
+**Comentário fixado:** `Qual vai ser? 🅰️ só o pezinho com a Guria ou 🅱️ chula contra o Bento? Vota aqui 👇`
