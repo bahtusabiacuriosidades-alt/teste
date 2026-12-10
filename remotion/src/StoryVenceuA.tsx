@@ -13,7 +13,10 @@ const COMIC = 'ComicNeue, Montserrat, "Noto Color Emoji", sans-serif';
 const INK = '#1A1208';
 const CORES = ['#FFE27A', '#FFFFFF', '#1F6FA8', '#C62828', '#6E9A45', '#F48FB1'];
 
-export const StoryVenceuA: React.FC<{ placeholder?: boolean }> = ({ placeholder = true }) => (
+type P = { placeholder?: boolean; manchete?: string; mancheteSize?: number; sub?: string; img?: string; imgPos?: string; etiqueta?: string; chamada?: string };
+/** Cap. 3 → 4 (10/12/2026): venceu a 🅰️, o Piá dança só o pezinho com a Guria. */
+export const VENCEU_T1C3 = { manchete: 'SÓ O PEZINHO!', mancheteSize: 90, sub: '…o Piá cumpre a promessa com a Guria! 💃', img: 'img/hq/t1c03a/q10.jpg', imgPos: 'center 30%', etiqueta: 'ONDE PARAMOS 👀', chamada: 'CAPÍTULO 4 SAI SÁBADO! 📚' };
+export const StoryVenceuA: React.FC<P> = ({ placeholder = true, manchete = 'O PIÁ FICA!', mancheteSize = 112, sub = '…e vai encarar o ensaio de dança! 💃', img = 'img/hq/t1c02a/q1.jpg', imgPos = 'center 35%', etiqueta = 'PRÉVIA 👀', chamada = 'CAPÍTULO 2 SAI AMANHÃ! 📚' }) => (
   <AbsoluteFill style={{ backgroundColor: '#1F6FA8', overflow: 'hidden' }}>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
       <PiaDefs />
@@ -54,21 +57,21 @@ export const StoryVenceuA: React.FC<{ placeholder?: boolean }> = ({ placeholder 
     </div>
     <div style={{ position: 'absolute', top: 420, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22, transform: 'rotate(-2deg)' }}>
       <div style={{ width: 150, height: 150, borderRadius: 80, background: '#1F6FA8', border: `9px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 100, color: '#fff', WebkitTextStroke: `5px ${INK}`, paintOrder: 'stroke fill' }}>A</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 112, lineHeight: 1, color: '#FFE27A', WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill' }}>O PIÁ FICA!</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: mancheteSize, lineHeight: 1, color: '#FFE27A', WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill' }}>{manchete}</div>
     </div>
     <div style={{ position: 'absolute', top: 590, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: '#fff', border: `6px solid ${INK}`, borderRadius: 18, padding: '8px 24px', fontFamily: COMIC, fontWeight: 700, fontSize: 38, color: INK, transform: 'rotate(1.5deg)', boxShadow: `7px 7px 0 ${INK}` }}>
-        …e vai encarar o ensaio de dança! 💃
+        {sub}
       </div>
     </div>
 
     {/* prévia do cap. 2: 1ª página */}
     <div style={{ position: 'absolute', top: 700, left: 170, width: 740, height: 560, transform: 'rotate(-2.5deg)' }}>
       <div style={{ width: '100%', height: '100%', border: `9px solid ${INK}`, background: '#fff', boxShadow: `14px 16px 0 rgba(6,20,40,.6)`, overflow: 'hidden' }}>
-        <Img src={staticFile('img/hq/t1c02a/q1.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%' }} />
+        <Img src={staticFile(img)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: imgPos }} />
       </div>
       <div style={{ position: 'absolute', top: -30, right: -40, background: '#C62828', border: `6px solid ${INK}`, borderRadius: 14, padding: '8px 18px', fontFamily: FONT, fontWeight: 900, fontSize: 32, color: '#fff', transform: 'rotate(8deg)', boxShadow: `6px 6px 0 ${INK}` }}>
-        PRÉVIA 👀
+        {etiqueta}
       </div>
     </div>
 
@@ -85,7 +88,7 @@ export const StoryVenceuA: React.FC<{ placeholder?: boolean }> = ({ placeholder 
     {/* chamada + contagem regressiva */}
     <div style={{ position: 'absolute', top: 1300, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, fontFamily: FONT }}>
       <div style={{ background: '#C62828', color: '#fff', borderRadius: 40, padding: '12px 30px', fontWeight: 900, fontSize: 38, border: '5px solid #fff', boxShadow: '0 10px 24px rgba(0,0,0,.35)' }}>
-        CAPÍTULO 2 SAI AMANHÃ! 📚
+        {chamada}
       </div>
       <div style={{ fontWeight: 800, fontSize: 30, color: '#fff', WebkitTextStroke: `7px ${INK}`, paintOrder: 'stroke fill' }}>
         valeu por votar, tchê! 🧉
