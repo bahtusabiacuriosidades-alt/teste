@@ -24,7 +24,7 @@
 | qua 9/12 | quarta | futebol | **#014 Juventude: o time da Serra campeão do Brasil** (com a Guria) | `videos/video14_juventude_curto.mp4` · `video14_juventude_shorts.mp4` · capa `thumbnails/capa14_juventude_reels.jpg` · `legendas-video-14-juventude.md` | estádio (de dia, `noite=0`) ou novo | pronto |
 | qui 10/12 | quinta | HQ temporada | **Rumo ao Rodeio · Cap. 3 🅰️ Pé Esquerdo** (em Reels narrado; votação até sex 20h) | `videos/hq_t1c03_pe_esquerdo_reels.mp4` · slides em `hq/temporada01/cap03A_final/` · legenda em `hq/temporada01/cap03A.md` | (Reels da HQ) | pronto |
 | sáb 12/12 | sábado | HQ temporada | **Rumo ao Rodeio · Cap. 4: O Vestido** | | (carrossel) | a escrever |
-| sex 11/12 | sexta | cidade | **#017 Canoas** (a mais votada nos comentários do #010), com o Piá | roteiro `roteiro-video-17-canoas.md` | estação de trem antiga no fim da tarde (novo) | roteiro pronto · falta aprovar, gerar as vozes e montar |
+| sex 11/12 | sexta | cidade | **#017 Canoas** (a mais votada nos comentários do #010), com o Piá | `videos/video17_canoas_curto.mp4` · `video17_canoas_shorts.mp4` · `legendas-video-17-canoas.md` | estação de trem antiga no fim da tarde (novo) | pronto |
 | dom 13/12 | domingo | Domingo de Causo | **#015 A Mãe do Ouro** (venceu a enquete do #012) | `videos/video15_mae_do_ouro_curto.mp4` · `_shorts.mp4` · `legendas-video-15-mae-do-ouro.md` | serra de pedra em noite de temporal | pronto · **pôr a enquete nos stories**: M'Boitatá × Salamanca do Jarau × Lunar de Sepé |
 | seg 14/12 | segunda | curiosidade | **#016 Tu fala gaúcho mesmo? 5 expressões (parte 1)** (Lauro, Piá e Guria) | `videos/video16_expressoes_curto.mp4` · `video16_expressoes_shorts.mp4` · `legendas-video-16-expressoes.md` | pátio de galpão de manhã (novo) | pronto |
 
@@ -32,7 +32,7 @@
 Estádio (#013) → HQ → Guaíba (#010) → campo com lua (#012) → areal (#009) → HQ → **#014 (sem areal)** → HQ → Serra (#007, se Caxias) → serra de pedra em temporal (#015) → pátio de galpão de manhã (#016). Nenhum repete o anterior.
 
 ## Pendências
-- **Sexta 11/12:** #017 Canoas em produção (o #007 de Caxias continua pronto pra outra sexta).
+- **Sexta 11/12:** #017 Canoas pronto (o #007 de Caxias continua pronto pra outra sexta). Depois de postar, ver nos comentários qual cidade é a próxima.
 - **Sábado 12/12:** resultado da votação do cap. 3 pra fazer o cap. 4.
 - **Domingo 13/12:** depois de postar o #015, pôr nos stories a enquete M'Boitatá × Salamanca do Jarau × Lunar de Sepé.
 - **Segunda 14/12:** antes de postar o #016, conferir as fontes de "não tá morto quem peleia" e da versão com "assado".
