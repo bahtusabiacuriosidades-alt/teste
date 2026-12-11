@@ -57,7 +57,7 @@ const chuvaK = (t: number) => kf(t, [[0, 0], [M.cai - 0.3, 0], [M.cai + 0.15, 0.
 const aguaK = (t: number) => kf(t, [[0, 0], [M.chuva, 0], [M.peixinho - 0.2, 1], [F7.s + 2, 1], [F7.e - 1, 0], [F8.e - 0.4, 0], [F8.e + 0.4, 1]]);
 const peixesK = (t: number) => (t < M.peixinho - 0.4 ? 0 : t < F8.e ? clamp((t - (M.peixinho - 0.4)) / 1) * aguaK(t) : aguaK(t));
 /* abertura: chove peixe do céu até o "Pois olha…" (scratch e volta o seco) */
-const chovePeixeK = (t: number) => kf(t, [[0, 0], [M.cai - 0.1, 0], [M.cai + 0.25, 1], [M.pois - 0.1, 1], [M.pois + 0.05, 0]]);
+const chovePeixeK = (t: number) => kf(t, [[0, 0], [M.cai - 0.1, 0], [M.cai + 0.25, 1], [M.pois - 0.1, 1], [M.pois + 0.05, 0], [M.chuva + 0.2, 0], [M.chuva + 0.9, 1], [F5.e + 0.2, 1], [F5.e + 0.9, 0]]);
 const lavouraK = (t: number) => kf(t, [[0, 0], [M.drena - 0.2, 0], [M.drena + 1.2, 1], [F15.s - 0.1, 1], [M.poca, 0]]);
 
 const GROUND = 1868;
@@ -120,7 +120,7 @@ const SFX: [string, number, number][] = [
   ['ding', F2.s + 0.2, 0.2],
   ['whoosh', M.peixes - 0.3, 0.15], ['plim', M.nuvens, 0.22],
   ['trovao', M.chuva - 0.6, 0.35], ['chuva', M.chuva - 0.2, 0.2], ['agua', M.chuva + 1.2, 0.18],
-  ['plim', M.peixinho, 0.2], ['plim', M.peixinho + 0.25, 0.18], ['plim', M.peixinho + 0.5, 0.18],
+  ['plim', M.chuva + 0.9, 0.16], ['agua', M.ceu, 0.2], ['plim', M.peixinho, 0.2], ['plim', M.peixinho + 0.25, 0.18], ['plim', M.peixinho + 0.5, 0.18],
   ['whoosh', F7.s, 0.15], ['pop', M.ovos, 0.2], ['pop', M.seca, 0.2], ['pop', M.chuva2, 0.2],
   ['patinhas', F8.s - 0.2, 0.3], ['scratch', F8.s + 0.6, 0.12], ['agua', PULO - 0.1, 0.25], ['boing', PULO + 0.25, 0.22],
   ['chuva', F8.e, 0.1], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['patinhas', SELO + 1.3, 0.25],
