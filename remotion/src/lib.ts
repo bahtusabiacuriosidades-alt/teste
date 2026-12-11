@@ -61,7 +61,7 @@ export const GLOSS: Record<string, string> = {
   'cusco': 'cachorro vira-lata', 'cuia': 'copo do chimarrão', 'chimarrão': 'mate amargo', 'bergamota': 'tangerina, mexerica',
   'cacetinho': 'pão francês', 'cacetinhos': 'pães franceses', 'sinaleira': 'semáforo', 'pechada': 'batida de carro',
   'causo': 'história contada', 'prenda': 'moça gaúcha', 'bombacha': 'calça larga do gaúcho', 'pago': 'terra natal',
-  'peleia': 'briga', 'lagartear': 'tomar sol', 'bagual': 'cavalo xucro; sujeito bom', 'guaiaca': 'cinto largo do gaúcho',
+  'charco': 'poça grande no campo', 'banhado': 'área alagada, brejo', 'peleia': 'briga', 'lagartear': 'tomar sol', 'bagual': 'cavalo xucro; sujeito bom', 'guaiaca': 'cinto largo do gaúcho',
   'teiniaguá': 'lagartixa encantada da lenda', 'salamanca': 'caverna encantada da lenda', 'moura': 'árabe da antiga Espanha',
   'arredou o pé': 'desistiu, saiu do lugar', 'estancieiro': 'dono de estância (fazenda)', 'carreira': 'corrida de cavalos', 'baio': 'cavalo cor de palha', 'tropilha': 'grupo de cavalos', 'pastorear': 'cuidar dos animais no campo', 'campear': 'procurar no campo', 'cerros': 'morros', 'veios': 'filetes de minério na pedra', 'brabos': 'bravos, furiosos', 'teima': 'insiste', 'medonho': 'de dar medo', 'capaz': 'pode ser / nem pensar', 'bem capaz': 'nem pensar!', 'butiá': 'frutinha de palmeira do RS', 'gaita': 'acordeom, sanfona', 'pelego': 'pele de ovelha para sentar e deitar', 'assado': 'churrasco', 'ctg': 'Centro de Tradições Gaúchas', 'capão': 'mato no meio do campo', 'chácaras': 'sítios perto da cidade', 'veraneio': 'temporada de verão', 'veranear': 'passar o verão',
 };
