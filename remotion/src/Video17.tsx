@@ -14,7 +14,7 @@ import falas17 from './data/v17/falas.json';
 
 /* #017 (curto, vertical) — Sexta das cidades: Canoas (a mais votada nos comentários do #010). Lauro, Piá e o Cusco.
    Cenário novo: estação de trem antiga no fim da tarde. Trecho da enchente de 2024 sóbrio (fala 15). */
-export const DURATION_17 = 90.2;
+export const DURATION_17 = 88.0;
 const rms = makeVoice(rms17 as number[]);
 const FALAS = falas17 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -32,10 +32,12 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
   return v;
 };
 
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17] = Array.from({ length: 17 }, (_, i) => Fa(i + 1));
+/* selo do Cusco só no final, depois do pedido de comentário (pedido do usuário, 11/12/2026): a fala do Cusco (F11) é a última do áudio */
+const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F12, F13, F14, F15, F16, F17, F11] = Array.from({ length: 17 }, (_, i) => Fa(i + 1));
 export const SELO_17 = F11.e + 0.35;
 // CTA de seguir só no final (pedido do usuário, 10/12/2026)
-export const POPUPS_17 = [F17.s + 0.5];
+// popup de seguir nos primeiros 10 s e no final (pedido do usuário, 11/12/2026)
+export const POPUPS_17 = [F2.s + 0.5, F17.s + 0.5];
 const SELO = SELO_17;
 const M = {
   trem: W('trem', F3.s), y1874: W('1874', F3.s), chamava: W('chamava', F5.s), capao: W('Capão', W('Canoas', F5.s) + 0.2), canoa: W('canoa', F6.s), varias: W('várias', F6.s),
@@ -71,7 +73,7 @@ const CARD = (at: number, ease?: number): Shot => ({ at, x: 560, y: 830, z: 1.05
 const WIDE = (at: number, ease?: number): Shot => ({ at, x: 540, y: 980, z: 1, ease });
 const PIA = (at: number, ease?: number, z = 1.4): Shot => ({ at, x: 760, y: 1530, z, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 340, y: 1460, z, ease });
-const SHOTS: Shot[] = [
+const SHOTS: Shot[] = ([
   { at: 0, x: 480, y: 1150, z: 1.05 },
   PIA(F2.s - 0.1, 0.35),
   CARD(M.trem - 0.4, 0.5),
@@ -90,14 +92,14 @@ const SHOTS: Shot[] = [
   CARD(F14.s - 0.2, 0.4),
   { at: F15.s - 0.2, x: 540, y: 1250, z: 1.12, ease: 1.2 }, // sóbrio: devagar
   WIDE(F17.s, 0.6),
-];
+] as Shot[]).sort((a, b) => a.at - b.at);
 const PUNCHES = [M.canoa, SELO, M.terceira];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = [[0, 'talk'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'laugh'], [F5.s + 1, 'talk'], [F7.s, 'laugh'], [F8.s, 'talk'], [F9.s, 'smile'], [F10.s, 'laugh'], [F11.s, 'delight'], [SELO, 'laugh'], [F12.s, 'talk'], [F13.s, 'smile'], [F14.s, 'delight'], [F15.s, 'sad'], [F17.s, 'smile'], [F17.e, 'wink']];
-const LARM: [number, ArmPose][] = [[0, 'wave'], [F1.e, 'down'], [M.trem, 'pointSide'], [F3.e, 'down'], [F5.s, 'wag'], [F5.e, 'down'], [F6.s, 'pointUp'], [F6.e, 'down'], [F10.s, 'thumbsUp'], [F10.e, 'down'], [F11.s, 'pointDown'], [SELO + 0.6, 'down'], [F12.s - 0.2, 'pointUp'], [F12.e, 'down'], [F14.s, 'thumbsUp'], [F14.e, 'down'], [M.comenta, 'pointSide'], [F17.e, 'thumbsUp']];
-const PEXPR: [number, PiaExpr][] = [[0, 'smile'], [F2.s, 'laugh'], [F2.e, 'smile'], [F4.s, 'talk'], [F4.e, 'smile'], [F7.s, 'laugh'], [F7.e, 'smile'], [F9.s, 'shock'], [F9.e, 'smug'], [F10.s, 'laugh'], [F11.s, 'smile'], [F13.s, 'talk'], [F13.e, 'smile'], [F14.s, 'shock'], [F15.s, 'pout'], [F16.s, 'talk'], [F16.e, 'pout'], [F17.s, 'smile'], [F17.e, 'laugh']];
-const PARMS: [number, PiaArms][] = [[0, 'down'], [F2.s, 'cheer'], [F2.e, 'down'], [F4.s, 'shrug'], [F4.e, 'down'], [F7.s, 'present'], [F7.e, 'down'], [F9.s, 'shrug'], [F9.e, 'cross'], [F11.s, 'down'], [F13.s, 'present'], [F13.e, 'down'], [F17.e, 'cheer']];
+const LEXPR: [number, Expr][] = ([[0, 'talk'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'laugh'], [F5.s + 1, 'talk'], [F7.s, 'laugh'], [F8.s, 'talk'], [F9.s, 'smile'], [F10.s, 'laugh'], [F11.s, 'delight'], [SELO, 'laugh'], [F12.s, 'talk'], [F13.s, 'smile'], [F14.s, 'delight'], [F15.s, 'sad'], [F17.s, 'smile'], [F17.e, 'wink']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
+const LARM: [number, ArmPose][] = ([[0, 'wave'], [F1.e, 'down'], [M.trem, 'pointSide'], [F3.e, 'down'], [F5.s, 'wag'], [F5.e, 'down'], [F6.s, 'pointUp'], [F6.e, 'down'], [F10.s, 'thumbsUp'], [F10.e, 'down'], [F11.s, 'pointDown'], [SELO + 0.6, 'down'], [F12.s - 0.2, 'pointUp'], [F12.e, 'down'], [F14.s, 'thumbsUp'], [F14.e, 'down'], [M.comenta, 'pointSide'], [F17.e, 'thumbsUp']] as [number, ArmPose][]).sort((a, b) => a[0] - b[0]);
+const PEXPR: [number, PiaExpr][] = ([[0, 'smile'], [F2.s, 'laugh'], [F2.e, 'smile'], [F4.s, 'talk'], [F4.e, 'smile'], [F7.s, 'laugh'], [F7.e, 'smile'], [F9.s, 'shock'], [F9.e, 'smug'], [F10.s, 'laugh'], [F11.s, 'smile'], [F13.s, 'talk'], [F13.e, 'smile'], [F14.s, 'shock'], [F15.s, 'pout'], [F16.s, 'talk'], [F16.e, 'pout'], [F17.s, 'smile'], [F17.e, 'laugh']] as [number, PiaExpr][]).sort((a, b) => a[0] - b[0]);
+const PARMS: [number, PiaArms][] = ([[0, 'down'], [F2.s, 'cheer'], [F2.e, 'down'], [F4.s, 'shrug'], [F4.e, 'down'], [F7.s, 'present'], [F7.e, 'down'], [F9.s, 'shrug'], [F9.e, 'cross'], [F11.s, 'down'], [F13.s, 'present'], [F13.e, 'down'], [F17.e, 'cheer']] as [number, PiaArms][]).sort((a, b) => a[0] - b[0]);
 
 const SFX: [string, number, number][] = [
   ['apito', 0.1, 0.25], ['vento', 0.0, 0.08],
@@ -176,7 +178,7 @@ export const Video17: React.FC = () => {
           <div style={{ display: 'inline-block', background: 'rgba(16,24,40,.82)', color: '#fff', borderRadius: 30, padding: '22px 40px', fontSize: 62, border: '4px solid #9CC0DA' }}>💙 FORÇA, CANOAS</div>
         </div>
       )}
-      {t >= M.comenta - 0.3 && (
+      {t >= M.comenta - 0.3 && t < F11.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, M.comenta - 0.3, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 58, color: MUST }}>COMENTA 👇</div>
@@ -186,7 +188,7 @@ export const Video17: React.FC = () => {
         </div>
       )}
       <SeloCusco t={t} at={SELO} num="#017" tema="CANOAS" cy={860} />
-      <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F12.s - 0.05)} words={WORDS} y={1545} />
+      <Captions t={t} hidden={t < 0.05 || t > SELO} words={WORDS} y={1545} />
       <Glossario t={t} hits={GLOSS_HITS} hidden={(t > SELO - 0.2 && t < SELO + 1.9) || t > SOB_A} />
       {t > DURATION_17 - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - (DURATION_17 - 0.6)) / 0.6)})` }} />}
       <Audio src={staticFile('audio/v17_voz.mp3')} />

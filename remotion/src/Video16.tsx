@@ -15,7 +15,7 @@ import falas16 from './data/v16/falas.json';
 
 /* #016 (curto, vertical) — Segunda da curiosidade: Tu fala gaúcho mesmo? 5 expressões (parte 1).
    Lauro, Piá, Guria e o Cusco num pátio de galpão de manhã. Cada expressão: quadro ao pé da letra → vira o sentido de verdade. */
-export const DURATION_16 = 72.8;
+export const DURATION_16 = 70.5;
 const rms = makeVoice(rms16 as number[]);
 const FALAS = falas16 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -34,10 +34,13 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
   return v;
 };
 
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18] = Array.from({ length: 18 }, (_, i) => Fa(i + 1));
+/* selo do Cusco só no final, depois do pedido de comentário (pedido do usuário, 11/12/2026): a fala do Cusco (F11) é a última do áudio */
+const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F12, F13, F14, F15, F16, F17, F18, F11] = Array.from({ length: 18 }, (_, i) => Fa(i + 1));
 // CTA de seguir só no final (pedido do usuário, 10/12/2026)
-export const POPUPS_16 = [F18.s + 0.5];
+// popup de seguir nos primeiros 10 s e no final (pedido do usuário, 11/12/2026)
+export const POPUPS_16 = [F2.s + 0.5, F18.s + 0.5];
 const SELO = F11.e + 0.35;
+const LATE = F10.e - 0.2; // o Cusco late (sem selo) e o Piá pergunta se ele fala inglês
 const M = {
   cinco: W('Cinco', F3.s), caiu: W('caiu', F4.s), querB: W('Quer', F5.s), capa: W('capa', F7.s), traducao: W('Tradução', F8.s),
   perdendo: W('perdendo', F9.s), mas: W('mas', F10.s), peleia: W('peleia', F10.s), cusco: W('Cusco', F11.s), ingles: W('inglês', F12.s),
@@ -69,7 +72,7 @@ const CARD = (at: number, ease?: number): Shot => ({ at, x: 560, y: 830, z: 1.05
 const WIDE = (at: number, ease?: number): Shot => ({ at, x: 540, y: 980, z: 1, ease });
 const KIDS = (at: number, ease?: number, z = 1.3): Shot => ({ at, x: 820, y: 1540, z, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 320, y: 1460, z, ease });
-const SHOTS: Shot[] = [
+const SHOTS: Shot[] = ([
   { at: 0, x: 380, y: 1300, z: 1.12 },
   { at: F2.s - 0.1, x: 690, y: 1480, z: 1.55, ease: 0.35 }, // Piá olhando pra câmera
   WIDE(F3.s, 0.5),
@@ -84,12 +87,12 @@ const SHOTS: Shot[] = [
   CARD(F15.s - 0.2, 0.4),
   WIDE(F17.s, 0.6),
   { at: F18.s, x: 540, y: 1100, z: 1.06, ease: 0.6 },
-];
+] as Shot[]).sort((a, b) => a.at - b.at);
 const PUNCHES = [M.caiu + 0.3, M.mas, SELO, M.deitar + 0.4];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = [[0, 'talk'], [F1.e, 'smile'], [F3.s, 'talk'], [F4.s, 'shock'], [F4.e, 'smile'], [F5.s, 'laugh'], [F7.s, 'sad'], [F7.e, 'squint'], [F8.s, 'laugh'], [F9.s, 'smile'], [F11.s, 'delight'], [SELO, 'laugh'], [F12.s, 'squint'], [F13.s, 'laugh'], [F13.e, 'smile'], [F15.s, 'squint'], [F16.s, 'laugh'], [F17.s, 'laugh'], [F18.s, 'talk'], [F18.e, 'wink']];
-const LARM: [number, ArmPose][] = [[0, 'wave'], [F1.e, 'down'], [M.cinco - 0.2, 'pointUp'], [F3.e, 'down'], [F4.s, 'pointDown'], [F4.e, 'down'], [F7.s, 'down'], [F11.s, 'pointDown'], [SELO + 0.6, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [F17.s, 'thumbsUp'], [F17.e, 'down'], [M.qual, 'pointSide'], [F18.e, 'thumbsUp']];
+const LEXPR: [number, Expr][] = ([[0, 'talk'], [F1.e, 'smile'], [F3.s, 'talk'], [F4.s, 'shock'], [F4.e, 'smile'], [F5.s, 'laugh'], [F7.s, 'sad'], [F7.e, 'squint'], [F8.s, 'laugh'], [F9.s, 'smile'], [F11.s, 'delight'], [SELO, 'laugh'], [F12.s, 'squint'], [F13.s, 'laugh'], [F13.e, 'smile'], [F15.s, 'squint'], [F16.s, 'laugh'], [F17.s, 'laugh'], [F18.s, 'talk'], [F18.e, 'wink']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
+const LARM: [number, ArmPose][] = ([[0, 'wave'], [F1.e, 'down'], [M.cinco - 0.2, 'pointUp'], [F3.e, 'down'], [F4.s, 'pointDown'], [F4.e, 'down'], [F7.s, 'down'], [F11.s, 'pointDown'], [SELO + 0.6, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [F17.s, 'thumbsUp'], [F17.e, 'down'], [M.qual, 'pointSide'], [F18.e, 'thumbsUp']] as [number, ArmPose][]).sort((a, b) => a[0] - b[0]);
 const PEXPR: [number, PiaExpr][] = [[0, 'smile'], [F2.s, 'smug'], [F2.e, 'smile'], [F5.s, 'smile'], [M.querB + 1.2, 'shock'], [F6.s, 'pout'], [F7.s, 'smile'], [F8.s, 'laugh'], [F8.e, 'smile'], [F9.s, 'pout'], [M.mas, 'talk'], [F10.e, 'smug'], [F12.s, 'talk'], [F12.e, 'smile'], [F13.s, 'shock'], [F14.s, 'pout'], [F15.s, 'shock'], [F16.s, 'smug'], [F17.s, 'laugh'], [F18.e, 'laugh']];
 const PARMS: [number, PiaArms][] = [[0, 'down'], [F2.s, 'present'], [F2.e, 'down'], [F6.s, 'cross'], [F7.s, 'down'], [M.mas, 'cheer'], [F10.e + 0.4, 'down'], [F12.s, 'present'], [F12.e, 'down'], [F16.s, 'cross'], [F16.e, 'down'], [F18.e, 'cheer']];
 const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [F5.s, 'laugh'], [F5.e, 'smile'], [F12.s, 'smug'], [F14.s, 'laugh'], [F14.e, 'smile'], [F15.s, 'smug'], [F16.s, 'pout'], [F17.s, 'laugh'], [F18.e, 'laugh']];
@@ -101,7 +104,7 @@ const SFX: [string, number, number][] = [
   ['plim', VIR[0], 0.22], ['boing', F6.s, 0.18],
   ['whoosh', F7.s - 0.1, 0.15], ['toin', M.capa - 0.2, 0.2], ['plim', VIR[1], 0.22],
   ['whoosh', F9.s - 0.1, 0.15], ['latido_cusco2', M.mas + 0.05, 0.35], ['scratch', M.mas + 0.3, 0.15], ['plim', VIR[2], 0.22],
-  ['patinhas', M.cusco, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['patinhas', SELO + 1.3, 0.25],
+  ['latido_cusco2', LATE, 0.4], ['patinhas', M.cusco, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['patinhas', SELO + 1.3, 0.25],
   ['toin', M.ingles, 0.18],
   ['whoosh', M.vai - 0.3, 0.15], ['boing', M.deitar + 0.3, 0.25], ['plim', VIR[3], 0.22],
   ['whoosh', F15.s - 0.1, 0.15], ['fogo', F15.s + 0.6, 0.25], ['whoosh', F15.s + 0.9, 0.2], ['plim', VIR[4], 0.22],
@@ -121,7 +124,7 @@ export const Video16: React.FC = () => {
   const cRun = (t > C_GO && t < C_STOP) || (t > C_BACK && t < C_HOME);
   const cX = t >= C_GO && t <= C_HOME ? kf(t, [[C_GO, CX], [C_STOP, 560], [C_BACK, 560], [C_HOME, CX]]) : CX;
   const cDir = t > C_GO && t < C_STOP ? -1 : 1;
-  const cHop = Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : 0;
+  const cHop = Math.abs(t - SELO) < 0.4 || (t > LATE && t < LATE + 0.6) ? Math.abs(Math.sin(t * 22)) * 10 : 0;
   const ingles = t > F12.s && t < F13.s;
   const tilt = t >= C_STOP && t <= C_BACK ? -18 : ingles ? -22 + Math.sin(t * 3) * 4 : Math.sin(t * 1.5) * 6;
   const lx = LX(t);
@@ -175,7 +178,7 @@ export const Video16: React.FC = () => {
           <div style={{ transform: `scale(${pop(t, M.cusco - 0.1)})`, background: MUST, color: '#1E1B18', borderRadius: 40, padding: '14px 30px', fontFamily: FONT, fontWeight: 900, fontSize: 44, border: '4px solid #fff' }}>🐕 TU APROVA, CUSCO?</div>
         </div>
       )}
-      {t >= M.qual && (
+      {t >= M.qual && t < F11.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, M.qual, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 56, color: MUST }}>COMENTA 👇</div>
@@ -186,7 +189,7 @@ export const Video16: React.FC = () => {
         </div>
       )}
       <SeloCusco t={t} at={SELO} num="#016" tema="EXPRESSÕES" cy={860} />
-      <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F12.s - 0.05)} words={WORDS} y={1545} />
+      <Captions t={t} hidden={t < 0.05 || t > SELO} words={WORDS} y={1545} />
       <Glossario t={t} hits={GLOSS_HITS} hidden={(t > SELO - 0.2 && t < SELO + 1.9) || t > M.qual} />
       {t > DURATION_16 - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - (DURATION_16 - 0.6)) / 0.6)})` }} />}
       <Audio src={staticFile('audio/v16_voz.mp3')} />
