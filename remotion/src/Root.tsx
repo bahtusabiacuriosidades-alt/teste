@@ -22,6 +22,7 @@ import { StoryTemporada } from './StoryTemporada';
 import { StoryVenceuA, VENCEU_T1C2 } from './StoryVenceuA';
 import { StoryHojeHQ } from './StoryHojeHQ';
 import { StoryCanoas } from './StoryCanoas';
+import { Reel17 } from './Reel17';
 import { CapaHQ, CAPA_T1C3 } from './CapaHQ';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude } from './Thumbs';
@@ -179,6 +180,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel12b" component={Reel12b} width={1080} height={1920} />
     <Still id="Reel09" component={Reel09} width={1080} height={1920} />
     <Still id="Reel14" component={Reel14} width={1080} height={1920} />
+    <Still id="Reel17" component={Reel17} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
     <Still id="ThumbJuventude" component={ThumbJuventude} width={1280} height={720} />
