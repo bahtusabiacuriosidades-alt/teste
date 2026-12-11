@@ -15,7 +15,7 @@ import falas18 from './data/v18/falas.json';
 /* #018 (curto, vertical) — Segunda da curiosidade: o peixe que "cai das nuvens" (peixes-anuais do Pampa).
    Lauro, Guria e o Cusco num charco do Pampa de manhã (cenário novo BanhadoWorld). Gancho: fórmula 5.
    Falas 13 e 14 (espécies ameaçadas) em tom sério: cor mais fria, música a 50%. */
-export const DURATION_18 = 86.6;
+export const DURATION_18 = 84.7;
 const rms = makeVoice(rms18 as number[]);
 const FALAS = falas18 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -33,7 +33,8 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
   return v;
 };
 
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16] = Array.from({ length: 16 }, (_, i) => Fa(i + 1));
+/* selo do Cusco só no final, depois do pedido de comentário (pedido do usuário, 11/12/2026): a fala do Cusco (F9) é a última do áudio */
+const [F1, F2, F3, F4, F5, F6, F7, F8, F10, F11, F12, F13, F14, F15, F16, F9] = Array.from({ length: 16 }, (_, i) => Fa(i + 1));
 export const SELO_18 = F9.e + 0.35;
 // CTA de seguir só no final (pedido do usuário, 10/12/2026)
 export const POPUPS_18 = [F16.s + 0.5];
@@ -53,7 +54,7 @@ const sob = (t: number) => clamp((t - SOB_A) / 0.6) * clamp((SOB_B + 0.6 - t) / 
 
 /* estado do charco */
 const PULO = F8.e + 0.25; // o peixinho pula na frente do Cusco
-const chuvaK = (t: number) => kf(t, [[0, 0], [M.cai - 0.3, 0], [M.cai + 0.15, 0.8], [M.pois - 0.1, 0.8], [M.pois + 0.05, 0], [M.chuva - 0.7, 0], [M.chuva + 0.5, 1], [F6.e, 1], [F7.s + 3, 0], [F8.e - 0.3, 0], [F8.e + 0.3, 0.45], [SELO + 2.5, 0.45], [F10.e + 1, 0]]);
+const chuvaK = (t: number) => kf(t, [[0, 0], [M.cai - 0.3, 0], [M.cai + 0.15, 0.8], [M.pois - 0.1, 0.8], [M.pois + 0.05, 0], [M.chuva - 0.7, 0], [M.chuva + 0.5, 1], [F6.e, 1], [F7.s + 3, 0], [F8.e - 0.3, 0], [F8.e + 0.3, 0.45], [F10.s + 2, 0.45], [F10.e, 0]]);
 const aguaK = (t: number) => kf(t, [[0, 0], [M.chuva, 0], [M.peixinho - 0.2, 1], [F7.s + 2, 1], [F7.e - 1, 0], [F8.e - 0.4, 0], [F8.e + 0.4, 1]]);
 const peixesK = (t: number) => (t < M.peixinho - 0.4 ? 0 : t < F8.e ? clamp((t - (M.peixinho - 0.4)) / 1) * aguaK(t) : aguaK(t));
 /* abertura: chove peixe do céu até o "Pois olha…" (scratch e volta o seco) */
@@ -82,7 +83,7 @@ const WIDE = (at: number, ease?: number): Shot => ({ at, x: 540, y: 1100, z: 1, 
 const GUR = (at: number, ease?: number, z = 1.4): Shot => ({ at, x: 830, y: 1530, z, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 330, y: 1460, z, ease });
 const CHARCO = (at: number, ease?: number, z = 1.3, x = 600): Shot => ({ at, x, y: 1620, z, ease });
-const SHOTS: Shot[] = [
+const SHOTS: Shot[] = ([
   { at: 0, x: 460, y: 1250, z: 1.08 },
   { at: M.cai - 0.2, x: 540, y: 1000, z: 1.0, ease: 0.35 }, // abre pro céu: chove peixe
   LAU(M.barro - 0.4, 0.4, 1.2),
@@ -94,8 +95,6 @@ const SHOTS: Shot[] = [
   GUR(F6.s, 0.35),
   CARD(F7.s - 0.2, 0.4),
   CHARCO(F8.s, 0.4, 1.35, 760),
-  LAU(F9.s, 0.35),
-  { at: SELO - 0.6, x: 720, y: 1560, z: 1.25, ease: 0.4 },
   GUR(F10.s, 0.35),
   CARD(M.medem - 0.5, 0.45),
   { at: F12.s, x: 540, y: 1420, z: 1.12, ease: 0.4 },
@@ -103,14 +102,15 @@ const SHOTS: Shot[] = [
   { at: F14.s, x: 560, y: 1480, z: 1.12, ease: 1.2 }, // sério: devagar sobre o charco virando lavoura
   GUR(F15.s, 0.6, 1.3),
   WIDE(F16.s, 0.6),
-];
+  { at: F9.s, x: 640, y: 1500, z: 1.2, ease: 0.4 }, // o Cusco entra pro selo final
+] as Shot[]).sort((a, b) => a.at - b.at);
 const PUNCHES = [M.chuva, SELO, M.bagual];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = [[0, 'talk'], [M.cai, 'delight'], [M.pois, 'squint'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'talk'], [M.ceu, 'laugh'], [F5.e, 'smile'], [F7.s, 'talk'], [F8.s, 'laugh'], [F9.s, 'wink'], [SELO, 'laugh'], [F11.s, 'laugh'], [F11.s + 1, 'talk'], [M.bagual, 'delight'], [F12.s, 'laugh'], [F13.s, 'stern'], [F15.s, 'smile'], [F16.s, 'talk'], [F16.e, 'wink']];
-const LARM: [number, ArmPose][] = [[0, 'down'], [M.cai, 'pointUp'], [M.pois, 'pointDown'], [F1.e, 'down'], [M.peixes, 'pointSide'], [F3.e, 'down'], [M.chuva - 0.4, 'pointUp'], [F5.e, 'down'], [F7.s, 'pointDown'], [F7.e, 'down'], [F9.s, 'pointSide'], [SELO + 0.6, 'down'], [M.bagual, 'thumbsUp'], [F12.e, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [M.drena, 'pointDown'], [F14.e, 'down'], [M.conta, 'pointSide'], [F16.e, 'thumbsUp']];
-const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [M.cai + 0.3, 'shock'], [M.pois, 'pout'], [F2.s, 'shock'], [F2.e, 'pout'], [F4.s, 'talk'], [F4.e, 'smile'], [M.chuva, 'shock'], [M.peixinho, 'laugh'], [F5.e, 'smile'], [F6.s, 'talk'], [F6.e, 'smile'], [F8.s, 'laugh'], [F8.e + 0.3, 'shock'], [F9.s, 'laugh'], [F10.s, 'talk'], [F10.e, 'smile'], [M.bagual, 'shock'], [F12.s, 'laugh'], [F13.s, 'sad'], [F15.s, 'smile'], [F16.e, 'laugh']];
-const GARMS: [number, GuriaArms][] = [[0, 'down'], [F2.s, 'shrug'], [F2.e, 'hips'], [F4.s, 'shrug'], [F4.e, 'down'], [M.peixinho, 'cheer'], [F5.e, 'down'], [F6.s, 'present'], [F6.e, 'down'], [F8.s, 'present'], [F8.e, 'down'], [F10.s, 'count'], [F10.e, 'down'], [F12.s, 'cheer'], [F12.e, 'down'], [F13.s, 'cross'], [F14.e, 'down'], [F15.s, 'present'], [F15.e, 'skirt'], [F16.e, 'cheer']];
+const LEXPR: [number, Expr][] = ([[0, 'talk'], [M.cai, 'delight'], [M.pois, 'squint'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'talk'], [M.ceu, 'laugh'], [F5.e, 'smile'], [F7.s, 'talk'], [F8.s, 'laugh'], [F9.s, 'wink'], [SELO, 'laugh'], [F11.s, 'laugh'], [F11.s + 1, 'talk'], [M.bagual, 'delight'], [F12.s, 'laugh'], [F13.s, 'stern'], [F15.s, 'smile'], [F16.s, 'talk'], [F16.e, 'wink']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
+const LARM: [number, ArmPose][] = ([[0, 'down'], [M.cai, 'pointUp'], [M.pois, 'pointDown'], [F1.e, 'down'], [M.peixes, 'pointSide'], [F3.e, 'down'], [M.chuva - 0.4, 'pointUp'], [F5.e, 'down'], [F7.s, 'pointDown'], [F7.e, 'down'], [F9.s, 'pointSide'], [SELO + 0.6, 'down'], [M.bagual, 'thumbsUp'], [F12.e, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [M.drena, 'pointDown'], [F14.e, 'down'], [M.conta, 'pointSide'], [F16.e, 'thumbsUp']] as [number, ArmPose][]).sort((a, b) => a[0] - b[0]);
+const GEXPR: [number, GuriaExpr][] = ([[0, 'smile'], [M.cai + 0.3, 'shock'], [M.pois, 'pout'], [F2.s, 'shock'], [F2.e, 'pout'], [F4.s, 'talk'], [F4.e, 'smile'], [M.chuva, 'shock'], [M.peixinho, 'laugh'], [F5.e, 'smile'], [F6.s, 'talk'], [F6.e, 'smile'], [F8.s, 'laugh'], [F8.e + 0.3, 'shock'], [F9.s, 'laugh'], [F10.s, 'talk'], [F10.e, 'smile'], [M.bagual, 'shock'], [F12.s, 'laugh'], [F13.s, 'sad'], [F15.s, 'smile'], [F16.e, 'laugh']] as [number, GuriaExpr][]).sort((a, b) => a[0] - b[0]);
+const GARMS: [number, GuriaArms][] = ([[0, 'down'], [F2.s, 'shrug'], [F2.e, 'hips'], [F4.s, 'shrug'], [F4.e, 'down'], [M.peixinho, 'cheer'], [F5.e, 'down'], [F6.s, 'present'], [F6.e, 'down'], [F8.s, 'present'], [F8.e, 'down'], [F10.s, 'count'], [F10.e, 'down'], [F12.s, 'cheer'], [F12.e, 'down'], [F13.s, 'cross'], [F14.e, 'down'], [F15.s, 'present'], [F15.e, 'skirt'], [F16.e, 'cheer']] as [number, GuriaArms][]).sort((a, b) => a[0] - b[0]);
 
 const SFX: [string, number, number][] = [
   ['vento', 0.0, 0.1],
@@ -140,13 +140,15 @@ export const Video18: React.FC = () => {
   const lHop = jump(t, M.barro - 0.25, 0.3, 26) + jump(t, M.bagual, 0.3, 30);
   const sb = sob(t);
   /* Cusco: sentado à direita; na fala 8 corre até o charco e cava; leva susto com o peixinho; late no selo e volta */
-  const C_GO = F8.s - 0.3, C_STOP = C_GO + 0.7, C_BACK = SELO + 1.2, C_HOME = C_BACK + 0.8;
-  const cRun = (t > C_GO && t < C_STOP) || (t > C_BACK && t < C_HOME);
-  const cX = t >= C_GO && t <= C_HOME ? kf(t, [[C_GO, CX], [C_STOP, CAVA_X], [C_BACK, CAVA_X], [C_HOME, CX]]) : CX;
-  const cDir = t > C_GO && t < C_STOP ? -1 : 1;
+  /* cava na fala 8, volta pro lugar; no fim (fala do selo) corre pro meio, late e o selo carimba */
+  const C_GO = F8.s - 0.3, C_STOP = C_GO + 0.7, C_BACK = PULO + 1.4, C_HOME = C_BACK + 0.8;
+  const S_GO = F9.s, S_STOP = S_GO + 0.7, SELO_X = 700;
+  const cRun = (t > C_GO && t < C_STOP) || (t > C_BACK && t < C_HOME) || (t > S_GO && t < S_STOP);
+  const cX = kf(t, [[C_GO, CX], [C_STOP, CAVA_X], [C_BACK, CAVA_X], [C_HOME, CX], [S_GO, CX], [S_STOP, SELO_X]]);
+  const cDir = (t > C_GO && t < C_STOP) || (t > S_GO && t < S_STOP) ? -1 : 1;
   const cava = t > C_STOP && t < PULO ? 1 : 0;
   const cHop = Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : jump(t, PULO + 0.2, 0.45, 70);
-  const tilt = t >= C_STOP && t <= C_BACK ? -18 : Math.sin(t * 1.5) * 6;
+  const tilt = (t >= C_STOP && t <= C_BACK) || t >= S_STOP ? -18 : Math.sin(t * 1.5) * 6;
   const pulo = t >= PULO && t <= PULO + 0.9 ? (t - PULO) / 0.65 : -1;
   const musVol = (f: number) => 0.8 * (1 - 0.5 * sob(f / FPS));
   return (
@@ -186,7 +188,7 @@ export const Video18: React.FC = () => {
           <div style={{ transform: `scale(${pop(t, F9.s)})`, background: MUST, color: '#1E1B18', borderRadius: 40, padding: '14px 30px', fontFamily: FONT, fontWeight: 900, fontSize: 44, border: '4px solid #fff' }}>🐕 TU APROVA, CUSCO?</div>
         </div>
       )}
-      {t >= M.conta - 0.3 && (
+      {t >= M.conta - 0.3 && t < F9.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, M.conta - 0.3, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 58, color: MUST }}>COMENTA 👇</div>
@@ -196,7 +198,7 @@ export const Video18: React.FC = () => {
         </div>
       )}
       <SeloCusco t={t} at={SELO} num="#018" tema="PEIXES-DAS-NUVENS" cy={860} />
-      <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F10.s - 0.05)} words={WORDS} y={1545} />
+      <Captions t={t} hidden={t < 0.05 || t > SELO} words={WORDS} y={1545} />
       <Glossario t={t} hits={GLOSS_HITS} hidden={t > SELO - 0.2 && t < SELO + 1.9} />
       {t > DURATION_18 - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - (DURATION_18 - 0.6)) / 0.6)})` }} />}
       <Audio src={staticFile('audio/v18_voz.mp3')} />

@@ -33,6 +33,8 @@ Não repete a estação de trem do #017 nem a noite do #015.
 - Se o *A. bagual* é mesmo do RS (as notícias de 2014 falam em "Pampa gaúcho").
 - Fica de fora o *A. nubium* ("das nuvens" em latim, de 2021), porque não confirmei onde ele vive. Se confirmar que é do RS, ele pode entrar como curiosidade extra.
 
+> **Selo só no final (pedido do usuário, 11/12):** a fala 9 ("E aí, Cusco? Tu aprova?") passou a ser a última, depois do "Conta aqui nos comentários!". Os arquivos em `audio/v18/` foram renumerados (a do Cusco é `16_L.mp3`).
+
 ## Falas
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
