@@ -37,7 +37,8 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
 const [F1, F2, F3, F4, F5, F6, F7, F8, F10, F11, F12, F13, F14, F15, F16, F9] = Array.from({ length: 16 }, (_, i) => Fa(i + 1));
 export const SELO_18 = F9.e + 0.35;
 // CTA de seguir só no final (pedido do usuário, 10/12/2026)
-export const POPUPS_18 = [F16.s + 0.5];
+// popup de seguir nos primeiros 10 s e no final (pedido do usuário, 11/12/2026)
+export const POPUPS_18 = [F2.s + 0.5, F16.s + 0.5];
 const SELO = SELO_18;
 const M = {
   cai: W('cai', 1), pois: W('Pois', 3), barro: W('barro', 4), peixes: W('peixes', F3.s), nuvens: W('peixe', F3.s + 3),

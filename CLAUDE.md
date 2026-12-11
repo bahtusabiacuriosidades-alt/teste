@@ -13,7 +13,7 @@ Vídeos curtos (Reels/TikTok/Shorts) e longos (YouTube) sobre **cultura, dança,
   3. **"Posso te dar um conselho?"** (ex.: "Posso te dar um conselho? Nunca desafia o Bento pra uma chula.")
   4. **"A melhor coisa que eu (X) que melhorou (Y) foi (Z)"** (ex.: "A melhor coisa que eu fiz, que melhorou meus ensaios, foi aprender o pezinho com a Guria.")
   5. **"Isso aqui parece (X), mas é (Y)"** (ex.: "Isso aqui parece uma lança velha, mas é a lança do avô do Piá.")
-- **CTA de seguir só no final (pedido do usuário, 10/12/2026):** o popup de seguir aparece **uma vez só, no fim**, durante a chamada final (fala final + 0,5 s). Não vai mais depois do gancho nem depois do selo.
+- **CTA de seguir (atualizado pelo usuário, 11/12/2026):** o popup de seguir aparece **duas vezes**: uma **nos primeiros 10 s** (durante a 2ª fala, logo depois do gancho, ex.: fala 2 + 0,5 s) e outra **no final**, durante a chamada de comentário (fala de comentário + 0,5 s). Sem pausar o vídeo e sem pedir em voz. (De 10/12 a 11/12 foi só no final.)
 - Curtos: **1:00 a 1:30**, vertical 1080×1920. Longos do YouTube: **cerca de 5 min**, horizontal 1920×1080, com capítulos.
 - Narração gerada pelo usuário no **ElevenLabs** (voz "Lauro", modelo v3/v4). O usuário manda o MP3 e eu monto o vídeo.
 - Tudo é feito em **Remotion** (pasta `remotion/`). O usuário autorizou o uso de keyframes e animação procedural.
