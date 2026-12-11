@@ -16,7 +16,7 @@ Não repete a estação de trem do #017 nem a noite do #015.
 - glossário nas palavras gaúchas;
 - nada de dado inventado.
 
-> **Gancho viral:** fórmula 5, "Isso aqui parece (X), mas é (Y)" (ainda não usada).
+> **Gancho (trocado pelo usuário, 11/12):** "Bah, tu sabia… que cai peixe do céu?" (o próprio "Bah, tu sabia" vira a pergunta-gancho), com a chuva de peixe na abertura. A 1ª versão (fórmula 5, "Isso aqui parece… mas é…") ficou em `audio/v18/antigo_gancho/01_L.mp3`.
 
 ## Fatos conferidos
 | Fato | Fonte |
@@ -36,7 +36,7 @@ Não repete a estação de trem do #017 nem a noite do #015.
 ## Falas
 | # | Quem | Tempo aprox. | Fala | Tela |
 |---|---|---|---|---|
-| 1 | Lauro | 0:00 | Bah, tu sabia…? Isso aqui parece uma poça de barro seca… mas é um berçário de peixe! | o Lauro bate a bota no barro rachado (toc) · "BAH, TU SABIA…?" · a Guria olha desconfiada |
+| 1 | Lauro | 0:00 | Bah, tu sabia… que cai peixe do céu? Pois olha essa poça de barro seca aqui… | "BAH, TU SABIA…?" · no "cai peixe" o céu fecha e chove peixinho junto com a chuva (chip `CAI PEIXE DO CÉU?! 🐟☁️`) · no "Pois olha" um scratch e volta o barro seco · o Lauro bate a bota no barro (toc) |
 | 2 | Guria | 0:05 | Peixe? Tio, aí não tem nem água! | a Guria se agacha e cutuca o barro com um graveto |
 | 3 | Lauro | 0:08 | Por enquanto. São os peixes-anuais do Pampa. O povo antigo chamava de peixe-das-nuvens. | card `🐟 PEIXES-ANUAIS DO PAMPA` com o desenho do peixinho |
 | 4 | Guria | 0:14 | Das nuvens? Por quê? | close na Guria, olhando pro céu |
@@ -76,7 +76,7 @@ Duração estimada: 1:15 a 1:25. Se passar de 1:30, acelero até 1,15.
 ## Texto para o ElevenLabs
 **CURTO · LAURO**
 ```
-[excited] Bah, tu sabia…? Isso aqui parece uma poça de barro seca… mas é um berçário de peixe!
+[excited] Bah, tu sabia… que cai peixe do céu? [mysterious] Pois olha essa poça de barro seca aqui…
 
 Por enquanto. São os peixes-anuais do Pampa. O povo antigo chamava de peixe-das-nuvens.
 

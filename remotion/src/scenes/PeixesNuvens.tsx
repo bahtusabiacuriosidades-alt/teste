@@ -45,8 +45,8 @@ const Mourao: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
 );
 
 /* ---------- cenário ---------- */
-export const BanhadoWorld: React.FC<{ t: number; chuva: number; agua: number; peixes: number; lavoura?: number; sobrio?: number; cava?: number; pulo?: number; w?: number; h?: number }> = ({
-  t, chuva, agua, peixes, lavoura = 0, sobrio = 0, cava = 0, pulo = -1, w = 1080, h = 1920,
+export const BanhadoWorld: React.FC<{ t: number; chuva: number; agua: number; peixes: number; lavoura?: number; sobrio?: number; cava?: number; pulo?: number; chovePeixe?: number; w?: number; h?: number }> = ({
+  t, chuva, agua, peixes, lavoura = 0, sobrio = 0, cava = 0, pulo = -1, chovePeixe = 0, w = 1080, h = 1920,
 }) => {
   const hz = h * 0.62;
   const CX = 560, CY = hz + 520, RX = 270, RY = 70; // charco
@@ -161,6 +161,14 @@ export const BanhadoWorld: React.FC<{ t: number; chuva: number; agua: number; pe
       {cava > 0 && Array.from({ length: 6 }).map((_, i) => {
         const l = (t * 2.2 + i / 6) % 1;
         return <circle key={i} cx={CX + 120 + l * (i % 2 ? 90 : 150)} cy={CY - 20 - Math.sin(Math.PI * l) * 110} r={8 + (i % 3) * 3} fill="#7A6142" opacity={cava * (1 - l)} />;
+      })}
+      {/* abertura: chuva de peixe (a "lenda" que dá o nome) */}
+      {chovePeixe > 0.02 && Array.from({ length: 16 }).map((_, i) => {
+        const x = ((i * 173.3) % (w + 100)) - 50;
+        const y0 = (i * 397.1) % (h + 400);
+        const y = ((y0 + t * 1300) % (h + 400)) - 300;
+        const rot = Math.sin(t * 6 + i) * 35 + 70;
+        return <g key={i} transform={`translate(${x},${y}) rotate(${rot}) scale(${0.85 + (i % 3) * 0.2})`} opacity={chovePeixe}><Peixe macho={i % 3 !== 1} /></g>;
       })}
       {/* pingos */}
       {chuva > 0.05 && Array.from({ length: 90 }).map((_, i) => {

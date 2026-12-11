@@ -15,7 +15,7 @@ import falas18 from './data/v18/falas.json';
 /* #018 (curto, vertical) — Segunda da curiosidade: o peixe que "cai das nuvens" (peixes-anuais do Pampa).
    Lauro, Guria e o Cusco num charco do Pampa de manhã (cenário novo BanhadoWorld). Gancho: fórmula 5.
    Falas 13 e 14 (espécies ameaçadas) em tom sério: cor mais fria, música a 50%. */
-export const DURATION_18 = 86.7;
+export const DURATION_18 = 86.6;
 const rms = makeVoice(rms18 as number[]);
 const FALAS = falas18 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -39,7 +39,7 @@ export const SELO_18 = F9.e + 0.35;
 export const POPUPS_18 = [F16.s + 0.5];
 const SELO = SELO_18;
 const M = {
-  barro: W('barro', 2.5), bercario: W('berçário', 3.5), peixes: W('peixes', F3.s), nuvens: W('peixe', F3.s + 3),
+  cai: W('cai', 1), pois: W('Pois', 3), barro: W('barro', 4), peixes: W('peixes', F3.s), nuvens: W('peixe', F3.s + 3),
   chuva: W('chuva', F5.s), peixinho: W('peixinho', F5.s), ceu: W('céu', F5.s),
   ovos: W('ovos', F7.s), seca: W('seca', F7.s), chuva2: W('chuva', F7.s), cavando: W('cavando', F8.s),
   medem: W('Medem', F11.s), tres: W('3', F11.s), quinze: W('15', F11.s), bagual: W('bagual!', F11.s),
@@ -53,9 +53,11 @@ const sob = (t: number) => clamp((t - SOB_A) / 0.6) * clamp((SOB_B + 0.6 - t) / 
 
 /* estado do charco */
 const PULO = F8.e + 0.25; // o peixinho pula na frente do Cusco
-const chuvaK = (t: number) => kf(t, [[0, 0], [M.chuva - 0.7, 0], [M.chuva + 0.5, 1], [F6.e, 1], [F7.s + 3, 0], [F8.e - 0.3, 0], [F8.e + 0.3, 0.45], [SELO + 2.5, 0.45], [F10.e + 1, 0]]);
+const chuvaK = (t: number) => kf(t, [[0, 0], [M.cai - 0.3, 0], [M.cai + 0.15, 0.8], [M.pois - 0.1, 0.8], [M.pois + 0.05, 0], [M.chuva - 0.7, 0], [M.chuva + 0.5, 1], [F6.e, 1], [F7.s + 3, 0], [F8.e - 0.3, 0], [F8.e + 0.3, 0.45], [SELO + 2.5, 0.45], [F10.e + 1, 0]]);
 const aguaK = (t: number) => kf(t, [[0, 0], [M.chuva, 0], [M.peixinho - 0.2, 1], [F7.s + 2, 1], [F7.e - 1, 0], [F8.e - 0.4, 0], [F8.e + 0.4, 1]]);
 const peixesK = (t: number) => (t < M.peixinho - 0.4 ? 0 : t < F8.e ? clamp((t - (M.peixinho - 0.4)) / 1) * aguaK(t) : aguaK(t));
+/* abertura: chove peixe do céu até o "Pois olha…" (scratch e volta o seco) */
+const chovePeixeK = (t: number) => kf(t, [[0, 0], [M.cai - 0.1, 0], [M.cai + 0.25, 1], [M.pois - 0.1, 1], [M.pois + 0.05, 0]]);
 const lavouraK = (t: number) => kf(t, [[0, 0], [M.drena - 0.2, 0], [M.drena + 1.2, 1], [F15.s - 0.1, 1], [M.poca, 0]]);
 
 const GROUND = 1868;
@@ -82,6 +84,7 @@ const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 330, y: 146
 const CHARCO = (at: number, ease?: number, z = 1.3, x = 600): Shot => ({ at, x, y: 1620, z, ease });
 const SHOTS: Shot[] = [
   { at: 0, x: 460, y: 1250, z: 1.08 },
+  { at: M.cai - 0.2, x: 540, y: 1000, z: 1.0, ease: 0.35 }, // abre pro céu: chove peixe
   LAU(M.barro - 0.4, 0.4, 1.2),
   GUR(F2.s - 0.1, 0.35),
   CARD(M.peixes - 0.5, 0.45),
@@ -104,15 +107,16 @@ const SHOTS: Shot[] = [
 const PUNCHES = [M.chuva, SELO, M.bagual];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = [[0, 'talk'], [M.bercario, 'delight'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'talk'], [M.ceu, 'laugh'], [F5.e, 'smile'], [F7.s, 'talk'], [F8.s, 'laugh'], [F9.s, 'wink'], [SELO, 'laugh'], [F11.s, 'laugh'], [F11.s + 1, 'talk'], [M.bagual, 'delight'], [F12.s, 'laugh'], [F13.s, 'stern'], [F15.s, 'smile'], [F16.s, 'talk'], [F16.e, 'wink']];
-const LARM: [number, ArmPose][] = [[0, 'down'], [F1.s + 1.6, 'pointDown'], [F1.e, 'down'], [M.peixes, 'pointSide'], [F3.e, 'down'], [M.chuva - 0.4, 'pointUp'], [F5.e, 'down'], [F7.s, 'pointDown'], [F7.e, 'down'], [F9.s, 'pointSide'], [SELO + 0.6, 'down'], [M.bagual, 'thumbsUp'], [F12.e, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [M.drena, 'pointDown'], [F14.e, 'down'], [M.conta, 'pointSide'], [F16.e, 'thumbsUp']];
-const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [M.barro, 'pout'], [F2.s, 'shock'], [F2.e, 'pout'], [F4.s, 'talk'], [F4.e, 'smile'], [M.chuva, 'shock'], [M.peixinho, 'laugh'], [F5.e, 'smile'], [F6.s, 'talk'], [F6.e, 'smile'], [F8.s, 'laugh'], [F8.e + 0.3, 'shock'], [F9.s, 'laugh'], [F10.s, 'talk'], [F10.e, 'smile'], [M.bagual, 'shock'], [F12.s, 'laugh'], [F13.s, 'sad'], [F15.s, 'smile'], [F16.e, 'laugh']];
+const LEXPR: [number, Expr][] = [[0, 'talk'], [M.cai, 'delight'], [M.pois, 'squint'], [F1.e, 'smile'], [F3.s, 'talk'], [F5.s, 'talk'], [M.ceu, 'laugh'], [F5.e, 'smile'], [F7.s, 'talk'], [F8.s, 'laugh'], [F9.s, 'wink'], [SELO, 'laugh'], [F11.s, 'laugh'], [F11.s + 1, 'talk'], [M.bagual, 'delight'], [F12.s, 'laugh'], [F13.s, 'stern'], [F15.s, 'smile'], [F16.s, 'talk'], [F16.e, 'wink']];
+const LARM: [number, ArmPose][] = [[0, 'down'], [M.cai, 'pointUp'], [M.pois, 'pointDown'], [F1.e, 'down'], [M.peixes, 'pointSide'], [F3.e, 'down'], [M.chuva - 0.4, 'pointUp'], [F5.e, 'down'], [F7.s, 'pointDown'], [F7.e, 'down'], [F9.s, 'pointSide'], [SELO + 0.6, 'down'], [M.bagual, 'thumbsUp'], [F12.e, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [M.drena, 'pointDown'], [F14.e, 'down'], [M.conta, 'pointSide'], [F16.e, 'thumbsUp']];
+const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [M.cai + 0.3, 'shock'], [M.pois, 'pout'], [F2.s, 'shock'], [F2.e, 'pout'], [F4.s, 'talk'], [F4.e, 'smile'], [M.chuva, 'shock'], [M.peixinho, 'laugh'], [F5.e, 'smile'], [F6.s, 'talk'], [F6.e, 'smile'], [F8.s, 'laugh'], [F8.e + 0.3, 'shock'], [F9.s, 'laugh'], [F10.s, 'talk'], [F10.e, 'smile'], [M.bagual, 'shock'], [F12.s, 'laugh'], [F13.s, 'sad'], [F15.s, 'smile'], [F16.e, 'laugh']];
 const GARMS: [number, GuriaArms][] = [[0, 'down'], [F2.s, 'shrug'], [F2.e, 'hips'], [F4.s, 'shrug'], [F4.e, 'down'], [M.peixinho, 'cheer'], [F5.e, 'down'], [F6.s, 'present'], [F6.e, 'down'], [F8.s, 'present'], [F8.e, 'down'], [F10.s, 'count'], [F10.e, 'down'], [F12.s, 'cheer'], [F12.e, 'down'], [F13.s, 'cross'], [F14.e, 'down'], [F15.s, 'present'], [F15.e, 'skirt'], [F16.e, 'cheer']];
 
 const SFX: [string, number, number][] = [
   ['vento', 0.0, 0.1],
   ...[0.3, 0.9, 1.5].map((p): [string, number, number] => ['passo', p, 0.18]),
-  ['passo', M.barro, 0.45], ['pop', M.bercario, 0.2],
+  ['whoosh', M.cai - 0.1, 0.18], ['chuva', M.cai, 0.15], ['plim', M.cai + 0.3, 0.18], ['plim', M.cai + 0.6, 0.18], ['plim', M.cai + 0.9, 0.18], ['scratch', M.pois - 0.1, 0.3],
+  ['passo', M.barro, 0.45],
   ['ding', F2.s + 0.2, 0.2],
   ['whoosh', M.peixes - 0.3, 0.15], ['plim', M.nuvens, 0.22],
   ['trovao', M.chuva - 0.6, 0.35], ['chuva', M.chuva - 0.2, 0.2], ['agua', M.chuva + 1.2, 0.18],
@@ -152,7 +156,7 @@ export const Video18: React.FC = () => {
         <GuriaDefs />
         <CuscoDefs />
         <Cam t={t} shots={SHOTS} punches={PUNCHES} breath={0.6}>
-          <BanhadoWorld t={t} chuva={chuvaK(t)} agua={aguaK(t)} peixes={peixesK(t)} lavoura={lavouraK(t)} sobrio={sb} cava={cava} pulo={pulo} />
+          <BanhadoWorld t={t} chuva={chuvaK(t)} agua={aguaK(t)} peixes={peixesK(t)} lavoura={lavouraK(t)} sobrio={sb} cava={cava} pulo={pulo} chovePeixe={chovePeixeK(t)} />
           <g transform={`translate(${LX(t)},${GROUND}) scale(${LS})`}>
             <Lauro t={t} talk={talkL(t)} expr={pick(t, LEXPR, 'talk')} arm={pick(t, LARM, 'down')} armWobble={Math.sin(t * 2.5) * 3} walk={lauroWalk(t)} hop={lHop / LS} />
           </g>
@@ -171,10 +175,10 @@ export const Video18: React.FC = () => {
         </Cam>
       </svg>
       <HUD num="#018" cat="🐟 CURIOSIDADE GAÚCHA" />
-      <BigText t={t} start={0} end={2.6} lines={['BAH, TU', 'SABIA…?']} y={330} size={120} />
-      {t > M.bercario - 0.1 && t < F2.e && (
+      <BigText t={t} start={0} end={M.cai + 0.1} lines={['BAH, TU', 'SABIA…?']} y={330} size={120} />
+      {t > M.cai + 0.1 && t < M.pois + 0.5 && (
         <div style={{ position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ transform: `scale(${pop(t, M.bercario - 0.1)}) rotate(-2deg)`, background: MUST, color: '#1E1B18', borderRadius: 30, padding: '16px 32px', fontFamily: FONT, fontWeight: 900, fontSize: 50, textAlign: 'center', lineHeight: 1.1, border: '6px solid #fff', boxShadow: '0 10px 26px rgba(0,0,0,.35)' }}>POÇA SECA? 🤔<br />BERÇÁRIO DE PEIXE! 🐟</div>
+          <div style={{ transform: `scale(${pop(t, M.cai + 0.1)}) rotate(-2deg)`, background: MUST, color: '#1E1B18', borderRadius: 30, padding: '16px 32px', fontFamily: FONT, fontWeight: 900, fontSize: 50, textAlign: 'center', lineHeight: 1.1, border: '6px solid #fff', boxShadow: '0 10px 26px rgba(0,0,0,.35)' }}>CAI PEIXE<br />DO CÉU?! 🐟☁️</div>
         </div>
       )}
       {t > F9.s && t < SELO - 0.1 && (
