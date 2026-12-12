@@ -23,6 +23,7 @@ import { StoryVenceuA, VENCEU_T1C2 } from './StoryVenceuA';
 import { StoryHojeHQ } from './StoryHojeHQ';
 import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
+import { StoryResultadoHQ } from './StoryResultadoHQ';
 import { CapaHQ, CAPA_T1C3 } from './CapaHQ';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude } from './Thumbs';
@@ -157,6 +158,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryHojeT1C3" component={StoryHojeHQ} width={1080} height={1920} />
     <Still id="CapaT1C3" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C3} />
     <Still id="StoryHojeT1C3Limpo" component={StoryHojeHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryResultadoT1C3" component={StoryResultadoHQ} width={1080} height={1920} />
     <Still id="StoryCanoas" component={StoryCanoas} width={1080} height={1920} />
     <Still id="StoryCanoasLimpo" component={StoryCanoas} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="Story02Limpo" component={Story02} width={1080} height={1920} defaultProps={{ placeholder: false }} />
