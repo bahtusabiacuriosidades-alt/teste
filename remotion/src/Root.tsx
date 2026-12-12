@@ -27,6 +27,7 @@ import { StoryResultadoHQ } from './StoryResultadoHQ';
 import { StoryCap4 } from './StoryCap4';
 import { CapaHQ, CAPA_T1C3, CAPA_T1C4B } from './CapaHQ';
 import { FigurinhaSegue, FIG_FPS, FIG_DUR } from './Figurinha';
+import { Figurinha5, F5_FPS, F5_DUR } from './Figurinhas5';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
@@ -167,6 +168,11 @@ export const RemotionRoot: React.FC = () => (
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
     <Composition id="FigurinhaSegueGif" component={FigurinhaSegue} width={1080} height={1080} fps={FIG_FPS} durationInFrames={FIG_DUR} defaultProps={{ anim: true }} />
     <Composition id="FigurinhaInscreveGif" component={FigurinhaSegue} width={1080} height={1080} fps={FIG_FPS} durationInFrames={FIG_DUR} defaultProps={{ anim: true, yt: true }} />
+    <Composition id="FigBah" component={Figurinha5} width={1080} height={1080} fps={F5_FPS} durationInFrames={F5_DUR} defaultProps={{ v: 'bah' as const }} />
+    <Composition id="FigVota" component={Figurinha5} width={1080} height={1080} fps={F5_FPS} durationInFrames={F5_DUR} defaultProps={{ v: 'vota' as const }} />
+    <Composition id="FigSininho" component={Figurinha5} width={1080} height={1080} fps={F5_FPS} durationInFrames={F5_DUR} defaultProps={{ v: 'sininho' as const }} />
+    <Composition id="FigValeu" component={Figurinha5} width={1080} height={1080} fps={F5_FPS} durationInFrames={F5_DUR} defaultProps={{ v: 'valeu' as const }} />
+    <Composition id="FigKkk" component={Figurinha5} width={1080} height={1080} fps={F5_FPS} durationInFrames={F5_DUR} defaultProps={{ v: 'kkk' as const }} />
     <Still id="StoryHojeT1C3Limpo" component={StoryHojeHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryResultadoT1C3" component={StoryResultadoHQ} width={1080} height={1920} />
     <Still id="StoryCap4T1" component={StoryCap4} width={1080} height={1920} />
