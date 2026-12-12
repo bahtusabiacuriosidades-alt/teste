@@ -29,13 +29,13 @@ type Pg = { n: number; ini: number; cams: Cam[]; bal: Bal[]; fx?: Fx[] };
 const ABERTA = (t: number, y = 730): Cam => ({ t, x: 540, y, z: 0.66 });
 
 const PAGS: Pg[] = [
-  { n: 1, ini: 0, cams: [{ t: 0, x: 540, y: 520, z: 0.66 }, { t: S(1) + 4.5, x: 560, y: 560, z: 0.72 }, { t: S(2) - 0.3, x: 800, y: 600, z: 1.15 }, { t: S(3) - 0.2, x: 450, y: 600, z: 1.1 }, { t: S(4) - 0.2, x: 250, y: 650, z: 1.1 }],
+  { n: 1, ini: 0, cams: [{ t: 0, x: 540, y: 520, z: 0.66 }, { t: S(1) + 1.2, x: 560, y: 560, z: 0.72 }, { t: S(2) - 0.3, x: 800, y: 600, z: 1.15 }, { t: S(3) - 0.2, x: 450, y: 600, z: 1.1 }, { t: S(4) - 0.2, x: 250, y: 650, z: 1.1 }],
     bal: [
       { id: 'q1a', t: S(2), cx: 870, cy: 255, rx: 160, ry: 58, tip: [860, 390], size: 24, txt: '…Tu assinou mesmo.' },
       { id: 'q1b', t: S(3), cx: 400, cy: 190, rx: 195, ry: 64, tip: [480, 370], size: 23, txt: 'Te vejo no tablado, guri do lenço.' },
       { id: 'q1c', t: S(4), cx: 150, cy: 330, rx: 135, ry: 55, tip: [80, 375], size: 22, txt: 'Essa eu quero ver.' },
     ],
-    fx: [{ t: S(1) + 5.6, text: 'RISC RISC', x: 560, y: 600, size: 40, rot: -8, fill: MUST }] },
+    fx: [{ t: S(1) + 1.6, text: 'RISC RISC', x: 560, y: 600, size: 40, rot: -8, fill: MUST }] },
   { n: 2, ini: S(5) - 0.5, cams: [ABERTA(0), { t: S(5) - 0.1, x: 380, y: 650, z: 1.1 }, { t: S(6) - 0.2, x: 760, y: 650, z: 1.1 }, { t: S(7) - 0.2, x: 330, y: 650, z: 1.1 }, { t: S(8) - 0.1, x: 800, y: 620, z: 1.25 }],
     bal: [
       { id: 'q2a', t: S(5), cx: 300, cy: 220, rx: 200, ry: 72, tip: [400, 380], size: 24, grito: true, txt: <>E o <span style={{ color: TERRA }}>NOSSO</span> pezinho? Tu prometeu!</> },
@@ -172,7 +172,7 @@ const Recordatorio: React.FC<{ tg: number }> = ({ tg }) => {
 
 const Capa: React.FC<{ tg: number }> = ({ tg }) => {
   const o = interpolate(tg, [0.1, 0.5, S(2) - 0.6, S(2) - 0.2], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const ban = interpolate(tg, [2.6, 2.95], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const ban = interpolate(tg, [0.35, 0.7], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: o }}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center' }}>
@@ -231,8 +231,8 @@ type Snd = { at: number; name: string; vol: number };
 const SONS: Snd[] = [
   ...PAGS.slice(1).map((p) => ({ at: p.ini - 0.05, name: 'whoosh', vol: 0.35 })),
   ...PAGS.flatMap((p) => p.bal.map((b) => ({ at: b.t - 0.05, name: 'pop', vol: 0.18 }))),
-  { at: 0.15, name: 'whoosh', vol: 0.5 }, { at: 2.6, name: 'plim', vol: 0.35 },
-  { at: S(1) + 5.6, name: 'scratch', vol: 0.25 },
+  { at: 0.15, name: 'whoosh', vol: 0.5 }, { at: 0.35, name: 'plim', vol: 0.35 },
+  { at: S(1) + 1.6, name: 'scratch', vol: 0.25 },
   { at: S(8), name: 'boing', vol: 0.5 },
   { at: S(9) - 0.3, name: 'sino', vol: 0.3 },
   { at: S(11) - 0.6, name: 'passo', vol: 0.6 }, { at: S(11) - 0.3, name: 'passo', vol: 0.6 },
