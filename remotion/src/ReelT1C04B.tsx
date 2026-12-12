@@ -43,9 +43,9 @@ const PAGS: Pg[] = [
       { id: 'q2c', t: S(7), cx: 190, cy: 420, rx: 160, ry: 78, tip: [320, 470], size: 20, txt: 'Então amanhã, sete da manhã, no galpão.' },
       { id: 'q2d', t: S(8), cx: 930, cy: 580, rx: 100, ry: 55, tip: [840, 500], size: 30, grito: true, txt: 'SETE?!' },
     ] },
-  { n: 3, ini: S(9) - 0.5, cams: [ABERTA(0, 760), { t: S(10) - 0.1, x: 330, y: 650, z: 1.1 }, { t: S(11) - 0.15, x: 560, y: 620, z: 1.15 }, { t: S(12) - 0.1, x: 540, y: 760, z: 0.72 }, { t: S(12) + 3.6, x: 820, y: 780, z: 1.25 }],
+  { n: 3, ini: S(9) - 0.5, cams: [ABERTA(0, 760), { t: S(10) + 1.5, x: 330, y: 650, z: 1.1 }, { t: S(10) + 5.2, x: 470, y: 880, z: 1.05 }, { t: S(11) - 0.15, x: 560, y: 620, z: 1.15 }, { t: S(12) - 0.1, x: 540, y: 760, z: 0.72 }, { t: S(12) + 3.6, x: 820, y: 780, z: 1.25 }],
     bal: [
-      { id: 'q3a', t: S(10), cx: 230, cy: 260, rx: 205, ry: 82, tip: [270, 400], size: 21, txt: '♪ Ai, bota aqui, ai, bota aqui o teu pezinho… ♪' },
+      { id: 'q3a', t: S(10) + 1.75, cx: 230, cy: 260, rx: 205, ry: 82, tip: [270, 400], size: 21, txt: '♪ Ai, bota aqui, ai, bota ali o teu pezinho… ♪' },
       { id: 'q3b', t: S(11), cx: 600, cy: 260, rx: 140, ry: 55, tip: [520, 380], size: 23, txt: 'Bah… acertei!' },
     ],
     fx: [{ t: S(12) + 3.9, text: 'ZZZ…', x: 730, y: 380, size: 46, rot: -10, fill: GELO }] },
@@ -235,7 +235,6 @@ const SONS: Snd[] = [
   { at: S(1) + 1.6, name: 'scratch', vol: 0.25 },
   { at: S(8), name: 'boing', vol: 0.5 },
   { at: S(9) - 0.3, name: 'sino', vol: 0.3 },
-  { at: S(11) - 0.6, name: 'passo', vol: 0.6 }, { at: S(11) - 0.3, name: 'passo', vol: 0.6 },
   { at: S(12) + 3.9, name: 'toin', vol: 0.35 },
   { at: S(15) + 0.3, name: 'patinhas', vol: 0.4 },
   { at: S(17) - 0.4, name: 'passo', vol: 0.7 }, { at: S(17) - 0.15, name: 'passo', vol: 0.7 },
@@ -269,7 +268,7 @@ export const ReelT1C04B: React.FC = () => {
         BAH, TU SABIA? · HQ
       </div>
       <Audio src={staticFile('audio/t1c04b_voz.wav')} />
-      <Audio src={staticFile('audio/t1c03_musica.mp3')} volume={0.13} loop />
+      <Audio src={staticFile('audio/t1c03_musica.mp3')} loop volume={(f) => { const t = f / FPS_R; return 0.13 * interpolate(t, [S(10) - 0.6, S(10), E(10) - 0.2, E(10) + 0.6], [1, 0, 0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }); }} />
       {SONS.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.at * FPS_R))} durationInFrames={Math.round((s.name === 'grilos' ? S(24) - PAGS[7].ini : 4) * FPS_R)} layout="none">
           <Audio src={staticFile(`sfx/${s.name}.wav`)} volume={s.vol} />

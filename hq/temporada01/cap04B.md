@@ -155,4 +155,4 @@ Comenta A ou B 👇 (vale até segunda, 20h)
 ```
 **Tags do YouTube:** `rumo ao rodeio, bah tu sabia, hq gaúcha, quadrinhos, pezinho, chula, dança gaúcha, ctg, prenda, vestido de prenda, rio grande do sul, gaúcho, cultura gaúcha, história em quadrinhos, cusco`
 
-**Reels pronto (12/12):** `videos/hq_t1c04b_o_vestido_reels.mp4` (composição `ReelT1C04B` em `remotion/src/ReelT1C04B.tsx`; vozes em `audio/t1c04b/`, flow ElevenLabs `QCmKaKLZB5fSVapodAmM`, cerca de 760 créditos).
+**Reels pronto (12/12):** `videos/hq_t1c04b_o_vestido_reels.mp4` (composição `ReelT1C04B` em `remotion/src/ReelT1C04B.tsx`; vozes em `audio/t1c04b/`, flow ElevenLabs `QCmKaKLZB5fSVapodAmM`, cerca de 760 créditos). Sem "Bah, tu sabia" na abertura (HQ não leva). Na fala 10, a Guria canta com a música do Pezinho enviada pelo usuário (`audio/t1c04b/musica/pezinho.mp3`, trecho 12,75–21,62 s em `10_M.wav`; o canto antigo em `antigo_canto/`).

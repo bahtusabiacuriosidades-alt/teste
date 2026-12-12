@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monta o diálogo do Reels da HQ (Temporada 1) com pausas por fala.
 Uso: python3 tools/montar_hq_reel.py --id t1c03 --pasta ../audio/t1c03
-Arquivos NN_X.(mp3|wav): X = L Lauro, P Piá (+3 semitons), G Guria, C Dona Cota, B Bento, E Bela.
+Arquivos NN_X.(mp3|wav): X = L Lauro, P Piá (+3 semitons), G Guria, C Dona Cota, B Bento, E Bela, M música (trecho já cortado: sem acelerar, sem tirar silêncio).
 Saída: public/audio/<id>_voz.wav e src/data/<id>/falas.json"""
 import argparse, glob, json, os, re, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +34,10 @@ for n, q, p in arqs:
     if q in AGUDO:
         r = 2 ** (AGUDO[q] / 12); tom += f'aresample=48000,asetrate={48000 * r:.0f},aresample=48000,atempo={1 / r:.5f},'
     o = os.path.join(tmp, f'f{n:02d}.wav')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af',
+    if q == 'M':
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af', 'loudnorm=I=-17:TP=-2,aresample=48000', '-ac', '1', '-ar', '48000', o], check=True)
+    else:
+      subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-af',
                     'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,' + tom + 'loudnorm=I=-16:TP=-2,aresample=48000',
                     '-ac', '1', '-ar', '48000', o], check=True)
     d = dur(o)
