@@ -16,7 +16,7 @@ const F = (n: number) => falas.find((f) => f.n === n)!;
 const S = (n: number) => F(n).s, E = (n: number) => F(n).e;
 export const DUR_T1C04B = E(29) + 1.6;
 
-const ALT: Record<number, number> = { 1: 1610, 2: 1620, 3: 1630, 4: 1615, 5: 1613, 6: 1611, 7: 1615, 8: 1614, 9: 1614, 10: 1617 };
+const ALT: Record<number, number> = { 1: 1610, 2: 1620, 3: 1626, 4: 1615, 5: 1613, 6: 1611, 7: 1615, 8: 1614, 9: 1614, 10: 1617 };
 const topo = (n: number) => CH - Math.round((ALT[n] * CW) / 1408);
 const AZUL = '#1F6FA8', VERM = '#C62828';
 
