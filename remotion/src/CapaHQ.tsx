@@ -10,10 +10,11 @@ const COMIC = 'ComicNeue, Montserrat, "Noto Color Emoji", sans-serif';
 const INK = '#1A1208';
 const contorno = (px: number) => ({ WebkitTextStroke: `${px}px ${INK}`, paintOrder: 'stroke fill' as const });
 
-type P = { img: string; imgPos?: string; cobrirTopo?: number; cap: number; titulo: string; tituloSize?: number; pergunta: string };
+type P = { img: string; imgPos?: string; cobrirTopo?: number; cap: number; titulo: string; tituloSize?: number; pergunta: string; marcaTop?: number };
 export const CAPA_T1C3: P = { img: 'img/stories/hoje_cap03.jpg', cobrirTopo: 560, cap: 3, titulo: 'PÉ ESQUERDO', tituloSize: 116, pergunta: 'O Piá vai aprender a CHULA?' };
+export const CAPA_T1C4B: P = { img: 'img/stories/capa_t1c04b.jpg', cobrirTopo: 700, cap: 4, titulo: 'O VESTIDO', tituloSize: 128, pergunta: 'O Cusco fez o quê?! 😱', marcaTop: 1840 };
 
-export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta }) => (
+export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540 }) => (
   <AbsoluteFill style={{ backgroundColor: '#0B1430', overflow: 'hidden' }}>
     <Img src={staticFile(img)} style={{ position: 'absolute', inset: 0, width: 1080, height: 1920, objectFit: 'cover', objectPosition: imgPos }} />
     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,10,24,.85) 0%, rgba(8,10,24,.55) 30%, rgba(8,10,24,0) 46%, rgba(8,10,24,0) 70%, rgba(8,10,24,.75) 88%, rgba(8,10,24,.9) 100%)' }} />
@@ -38,7 +39,7 @@ export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, ca
       </div>
     </div>
 
-    <div style={{ position: 'absolute', top: 1540, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, fontFamily: FONT }}>
+    <div style={{ position: 'absolute', top: marcaTop, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, fontFamily: FONT }}>
       <div style={{ fontWeight: 800, fontSize: 30, color: '#fff', ...contorno(7) }}>BAH, TU SABIA? · HQ 📚</div>
     </div>
   </AbsoluteFill>
