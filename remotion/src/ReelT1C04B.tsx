@@ -39,7 +39,7 @@ const PAGS: Pg[] = [
   { n: 2, ini: S(5) - 0.5, cams: [ABERTA(0), { t: S(5) - 0.1, x: 380, y: 650, z: 1.1 }, { t: S(6) - 0.2, x: 760, y: 650, z: 1.1 }, { t: S(7) - 0.2, x: 330, y: 650, z: 1.1 }, { t: S(8) - 0.1, x: 800, y: 620, z: 1.25 }],
     bal: [
       { id: 'q2a', t: S(5), cx: 300, cy: 220, rx: 200, ry: 72, tip: [400, 380], size: 24, grito: true, txt: <>E o <span style={{ color: TERRA }}>NOSSO</span> pezinho? Tu prometeu!</> },
-      { id: 'q2b', t: S(6), cx: 790, cy: 190, rx: 220, ry: 86, tip: [740, 290], size: 21, txt: <>E vou cumprir! Pezinho <span style={{ color: TERRA }}>E</span> chula. Palavra de honra!</> },
+      { id: 'q2b', t: S(6), cx: 790, cy: 190, rx: 220, ry: 86, tip: [740, 290], size: 21, txt: <>Vamos dançar, sim! Pezinho <span style={{ color: TERRA }}>E</span> chula. Eu prometo!</> },
       { id: 'q2c', t: S(7), cx: 190, cy: 420, rx: 160, ry: 78, tip: [320, 470], size: 20, txt: 'Então amanhã, sete da manhã, no galpão.' },
       { id: 'q2d', t: S(8), cx: 930, cy: 580, rx: 100, ry: 55, tip: [840, 500], size: 30, grito: true, txt: 'SETE?!' },
     ] },

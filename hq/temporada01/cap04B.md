@@ -10,7 +10,7 @@ Conferir ao receber: cuia na mão direita, orelhas do Cusco (direita em pé), 5 
 | Pág. | Função | Balões e textos |
 |---|---|---|
 | 1 | Alívio | Título: O VESTIDO · faixa "Vocês escolheram: 🅱️ a chula contra o Bento! (78%)" · onomatopeia "RISC RISC" · Bento: "…Tu assinou mesmo." · Piá: "Te vejo no tablado, guri do lenço." · Dona Cota (baixinho): "Essa eu quero ver." |
-| 2 | Coração | Guria: "E o NOSSO pezinho? Tu prometeu!" · Piá: "E vou cumprir! Pezinho E chula. Palavra de honra!" · Guria: "Então amanhã, sete da manhã, no galpão." · Piá: "SETE?!" |
+| 2 | Coração | Guria: "E o NOSSO pezinho? Tu prometeu!" · Piá: "Vamos dançar, sim! Pezinho E chula. Eu prometo!" · Guria: "Então amanhã, sete da manhã, no galpão." · Piá: "SETE?!" |
 | 3 | Coração | recordatório: "Sete da manhã." · Guria (cantando): "♪ Ai, bota aqui, ai, bota aqui o teu pezinho…" · Piá: "Bah… acertei!" · Lauro (dormindo): "Zzz…" · nota de rodapé: "O Pezinho é uma dança tradicional de pares, recolhida por Paixão Côrtes e Barbosa Lessa na pesquisa das danças gaúchas." |
 | 4 | Pequena virada | Guria: "Era da minha vó. A mãe ajustou pra mim. É pro ensaio com a invernada inteira, amanhã!" · Piá: "Bah… que lindo." · recordatório: "Alguém mais tinha gostado muito das fitas." |
 | 5 | Corte | recordatório: "Enquanto isso, no CTG Laço Firme…" · Bento: "Ele ASSINOU, Bela. Assinou!" · Bela: "Relaxa. Eles nem têm roupa pra dançar." · onomatopeia "TAC-TAC-TAC" |
