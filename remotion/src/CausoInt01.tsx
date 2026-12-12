@@ -11,7 +11,8 @@ import { CW, CH, INK, GELO, EMOJI, Caption, Sfx, Swipe, Balao } from './Causos01
  * Só a história, sem narração (pedido do usuário, 12/12). Coordenadas dos balões = slide 1080×1350. */
 const ALT: Record<number, number> = { 2: 1620, 3: 1620, 4: 1623, 5: 1615, 6: 1579, 7: 1620, 8: 1636, 9: 1620, 10: 1619 };
 const topo = (n: number) => CH - Math.round((ALT[n] * CW) / 1408);
-const TOTAL = 9;
+const TOTAL = 10;
+const AZUL = '#1F6FA8', VERM = '#C62828';
 const NOITE = '#2B2350';
 
 const Pagina: React.FC<{ n: number; children?: React.ReactNode; swipe?: boolean; tag?: boolean }> = ({ n, children, swipe = true, tag = true }) => (
@@ -110,12 +111,43 @@ const P9: React.FC = () => (
 
 /* 9 · a porta (corte no auge) */
 const P10: React.FC = () => (
-  <Pagina n={10} swipe={false}>
+  <Pagina n={10}>
     <Sfx text="BAM!" x={40} y={260} size={80} rot={-12} fill={MUST} />
     <Balao id="ci10a" cx={220} cy={600} rx={120} ry={58} tip={[350, 650]} size={28} grito>AAAH!</Balao>
     <Balao id="ci10b" cx={940} cy={590} rx={120} ry={56} tip={[790, 650]} size={23}>Q-quem é?!</Balao>
-    <Caption x={600} y={1235} w={430} size={26} bg={GELO}>Continua… <span style={{ fontFamily: EMOJI }}>👀</span></Caption>
   </Pagina>
 );
 
-export const SLIDES_CI01 = [P2, P3, P4, P5, P6, P7, P8, P9, P10];
+/* 10 · gancho e votação */
+const Opcao: React.FC<{ letra: string; cor: string; children: React.ReactNode }> = ({ letra, cor, children }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 22, background: GELO, border: `7px solid ${INK}`, borderRadius: 26, padding: '18px 26px', boxShadow: `8px 9px 0 ${INK}` }}>
+    <div style={{ flex: 'none', width: 104, height: 104, borderRadius: 60, background: cor, border: `6px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 66, color: '#fff', WebkitTextStroke: `4px ${INK}`, paintOrder: 'stroke fill' }}>{letra}</div>
+    <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 38, lineHeight: 1.1, color: INK }}>{children}</div>
+  </div>
+);
+const Card: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: INK }}>
+    <Img src={staticFile('img/hq/ci01/q10.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.32) saturate(0.9) blur(3px)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 60, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: MUST, border: `6px solid ${INK}`, padding: '6px 20px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 26, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
+        <span style={{ fontFamily: EMOJI }}>🔥</span> DOMINGO DE CAUSO · O CONVIDADO DO FANDANGO · 10/10
+      </div>
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center' }}>
+      <Titulo x={0} y={0} size={104} rot={-3}><span style={{ display: 'block', width: CW, textAlign: 'center' }}>E AGORA,<br /><span style={{ color: MUST }}>GURIA?</span></span></Titulo>
+    </div>
+    <div style={{ position: 'absolute', left: 70, right: 70, top: 500, display: 'flex', flexDirection: 'column', gap: 34 }}>
+      <Opcao letra="A" cor={AZUL}>A Guria aceita a dança com a sombra</Opcao>
+      <Opcao letra="B" cor={VERM}>Os três correm pela porta dos fundos</Opcao>
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 960, textAlign: 'center' }}>
+      <div style={{ display: 'inline-block', background: VERM, color: '#fff', border: `6px solid ${GELO}`, borderRadius: 40, padding: '16px 36px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 46, boxShadow: `0 10px 24px rgba(0,0,0,.5)` }}>
+        COMENTA A OU B <span style={{ fontFamily: EMOJI }}>👇</span>
+      </div>
+      <div style={{ marginTop: 22, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 36, color: MUST }}>vale até quarta, 20h</div>
+      <div style={{ marginTop: 14, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 30, color: GELO }}>Quem tava na porta? A parte 2 sai no domingo! <span style={{ fontFamily: EMOJI }}>👀</span></div>
+    </div>
+  </AbsoluteFill>
+);
+
+export const SLIDES_CI01 = [P2, P3, P4, P5, P6, P7, P8, P9, P10, Card];
