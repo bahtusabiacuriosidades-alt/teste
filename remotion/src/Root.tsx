@@ -1,0 +1,220 @@
+import React from 'react';
+import { Composition, Still } from 'remotion';
+import { Video01, DURATION_S } from './Video01';
+import { Video02, DURATION_02 } from './Video02';
+import { Video03, DURATION_03 } from './Video03';
+import { Video04, DURATION_04 } from './Video04';
+import { Video05, DURATION_05 } from './Video05';
+import { Video05L, DURATION_05L } from './Video05L';
+import { Video14L, DURATION_14L } from './Video14L';
+import { Video06, DURATION_06 } from './Video06';
+import { Video06L, DURATION_06L } from './Video06L';
+import { Video07, DURATION_07 } from './Video07';
+import { Video07L, DURATION_07L } from './Video07L';
+import { Video08, DURATION_08 } from './Video08';
+import { Video04L, DURATION_04L } from './Video04L';
+import { Teaser04, DURATION_T04 } from './Teaser04';
+import { FPS } from './lib';
+import { Story02 } from './Story02';
+import { StoryGrenal } from './StoryGrenal';
+import { StoryCidades, StoryCidadesChamativo } from './StoryCidades';
+import { StoryTemporada } from './StoryTemporada';
+import { StoryVenceuA, VENCEU_T1C2 } from './StoryVenceuA';
+import { StoryHojeHQ } from './StoryHojeHQ';
+import { StoryCanoas } from './StoryCanoas';
+import { Reel17 } from './Reel17';
+import { StoryResultadoHQ } from './StoryResultadoHQ';
+import { CapaHQ, CAPA_T1C3 } from './CapaHQ';
+import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
+import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude } from './Thumbs';
+import { Story500, DURATION_S500 } from './Story500';
+import { Post1000, Post1000b } from './Post1000';
+import { Story1000, DURATION_S1000 } from './Story1000';
+import { CapaDestaque, CapaDestaqueBrilho } from './CapaDestaque';
+import { PreviewGuria } from './PreviewGuria';
+import { Teste3D, DURATION_T3D } from './Teste3D';
+import { FundoCoxilha } from './FundoCoxilha';
+import { FundoDeserto } from './FundoDeserto';
+import { Video09, DURATION_09 } from './Video09';
+import { Video09_2D, DURATION_09_2D } from './Video09_2D';
+import { Video10, DURATION_10 } from './Video10';
+import { Video11, DURATION_11 } from './Video11';
+import { Video12, DURATION_12 } from './Video12';
+import { Video15, DURATION_15, POPUPS_15 } from './Video15';
+import { Video16, DURATION_16, POPUPS_16 } from './Video16';
+import { Video17, DURATION_17, POPUPS_17 } from './Video17';
+import { Video18, DURATION_18, POPUPS_18 } from './Video18';
+import { Video13, DURATION_13 } from './Video13';
+import { Video14, DURATION_14 } from './Video14';
+import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3, CW, CH } from './Causos01';
+import { SLIDES_T1C1 } from './Temporada01';
+import { SLIDES_T1C2A } from './Temporada01C2A';
+import { SLIDES_T1C3A } from './Temporada01C3A';
+import { SLIDES_CI01 } from './CausoInt01';
+import { CapaSerieFutebol } from './CapaSerieFutebol';
+import { CapaSerieCuriosidades } from './CapaSerieCuriosidades';
+import { CapaSerieContos } from './CapaSerieContos';
+import { CapaSerieCidades } from './CapaSerieCidades';
+import { StoryMisterio14 } from './StoryMisterio14';
+import { ReelT1C03, DUR_T1C03, FPS_R } from './ReelT1C03';
+import { ReelT1C04B, DUR_T1C04B } from './ReelT1C04B';
+
+import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
+import ch07 from './data/chamadas/v07_meio.json';
+import ch08 from './data/chamadas/v08.json';
+import ch09 from './data/chamadas/v09_meio.json';
+import ch10 from './data/chamadas/v10_meio.json';
+import ch11 from './data/chamadas/v11_meio.json';
+import ch12 from './data/chamadas/v12_meio.json';
+import ch13 from './data/chamadas/v13.json';
+import ch13yt from './data/chamadas/v13_yt.json';
+import ch07yt from './data/chamadas/v07_meio_yt.json';
+import ch09yt from './data/chamadas/v09_meio_yt.json';
+import ch10yt from './data/chamadas/v10_meio_yt.json';
+import ch11yt from './data/chamadas/v11_meio_yt.json';
+import ch12yt from './data/chamadas/v12_meio_yt.json';
+/* versão YouTube Shorts ("te inscreve", botão INSCREVER-SE): [id, componente, duração base, t0, dados, áudio da chamada, música, cusco] */
+const CHAMADAS_YT: [string, React.FC, number, number, ChamadaDados, string, string, boolean][] = [
+  ['Video07Y', Video07, DURATION_07, 56.5, ch07yt as ChamadaDados, 'audio/chamada_v07_meio_yt.wav', 'audio/v07_musica.mp3', true],
+  ['Video092DY', Video09_2D, DURATION_09_2D, 56.47, ch09yt as ChamadaDados, 'audio/chamada_v09_meio_yt.wav', 'audio/v09_musica.mp3', true],
+  ['Video10Y', Video10, DURATION_10, 37.2, ch10yt as ChamadaDados, 'audio/chamada_v10_meio_yt.wav', 'audio/v10_musica.mp3', true],
+  ['Video11Y', Video11, DURATION_11, 39.44, ch11yt as ChamadaDados, 'audio/chamada_v11_meio_yt.wav', 'audio/v11_musica.mp3', true],
+  ['Video12Y', Video12, DURATION_12, 48.43, ch12yt as ChamadaDados, 'audio/chamada_v12_meio_yt.wav', 'audio/v12_musica.mp3', true],
+  ['Video13Y', Video13, DURATION_13, 5.38, ch13yt as ChamadaDados, 'audio/chamada_v13_yt.wav', 'audio/v13_musica.mp3', true],
+];
+/* chamada pra seguir NO MEIO do vídeo (dez/2026; antes era logo depois do gancho e derrubava a retenção):
+   [id, componente, duração base, t0 (silêncio entre falas, depois do selo; nos causos, num gancho de suspense), dados, música, cusco].
+   Áudios cortados sem o "antes de eu te contar" por tools/chamada_meio.py. O #013 ficou na versão antiga (já postado). */
+const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean][] = [
+  ['Video07S', Video07, DURATION_07, 56.5, ch07 as ChamadaDados, 'audio/v07_musica.mp3', true],
+  ['Video092DS', Video09_2D, DURATION_09_2D, 56.47, ch09 as ChamadaDados, 'audio/v09_musica.mp3', true],
+  ['Video10S', Video10, DURATION_10, 37.2, ch10 as ChamadaDados, 'audio/v10_musica.mp3', true],
+  ['Video11S', Video11, DURATION_11, 39.44, ch11 as ChamadaDados, 'audio/v11_musica.mp3', true],
+  ['Video12S', Video12, DURATION_12, 48.43, ch12 as ChamadaDados, 'audio/v12_musica.mp3', true],
+  ['Video13S', Video13, DURATION_13, 5.38, ch13 as ChamadaDados, 'audio/v13_musica.mp3', true],
+];
+
+/* Popup de seguir no canto, SEM pausar e sem fala (pedido do usuário, 4/12/2026; substitui a chamada com congelamento).
+   [id, componente, duração, instantes do popup]: logo depois do gancho e, quando o tom permite, depois do selo do Cusco
+   (nos causos, num gancho de suspense). O #010 só tem o do começo (depois do selo vem o trecho sóbrio de 2024). */
+const POPUPS: [string, React.FC, number, number[]][] = [
+  ['Video07', Video07, DURATION_07, [3.8, 56.4]],
+  ['Video092D', Video09_2D, DURATION_09_2D, [3.3, 56.3]],
+  ['Video10', Video10, DURATION_10, [6.8]],
+  ['Video11', Video11, DURATION_11, [5.4, 39.4]],
+  ['Video12', Video12, DURATION_12, [5.6, 48.4]],
+  ['Video14', Video14, DURATION_14, [9.4, 62.2]],
+  ['Video15', Video15, DURATION_15, POPUPS_15],
+  ['Video16', Video16, DURATION_16, POPUPS_16],
+  ['Video17', Video17, DURATION_17, POPUPS_17],
+  ['Video18', Video18, DURATION_18, POPUPS_18],
+];
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Still id="Causos01-capa3d" component={Capa3D} width={CW} height={CH} />
+    <Still id="Causos01-capa-ia" component={() => <Capa3D img="img/hq/capa_ia.jpg" balloon={[560, 170, 400, 370]} titleTop={1040} />} width={CW} height={CH} />
+    {SLIDES_E2.map((C, i) => <Still key={'e2' + i} id={`Causos02-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_E2B.map((C, i) => <Still key={'e2b' + i} id={`Causos02b-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_C3.map((C, i) => <Still key={'c3' + i} id={`Causos03-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_T1C1.map((C, i) => <Still key={'t1c1' + i} id={`T1C1-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_T1C2A.map((C, i) => <Still key={'t1c2a' + i} id={`T1C2A-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_T1C3A.map((C, i) => <Still key={'t1c3a' + i} id={`T1C3A-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_CI01.map((C, i) => <Still key={'ci01' + i} id={`CI01-${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_H.map((C, i) => <Still key={'h' + i} id={`Causos01-h${i + 1}`} component={C} width={CW} height={CH} />)}
+    {SLIDES_G.map((C, i) => <Still key={i} id={`Causos01-g${i + 2}`} component={C} width={CW} height={CH} />)}
+    <Still id="Causos01-capa-ilustra" component={() => <Capa3D img="img/hq/capa_ilustra.png" />} width={CW} height={CH} />
+    {[1, 2, 3, 4, 5, 6, 7].map((n) => <Still key={n} id={`Causos01-${n}`} component={() => <Causos01 slide={n} />} width={CW} height={CH} />)}
+    <Composition id="Video01" component={Video01} durationInFrames={Math.round(DURATION_S * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video02" component={Video02} durationInFrames={Math.round(DURATION_02 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video03" component={Video03} durationInFrames={Math.round(DURATION_03 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video04" component={Video04} durationInFrames={Math.round(DURATION_04 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video04L" component={Video04L} durationInFrames={Math.round(DURATION_04L * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Video05" component={Video05} durationInFrames={Math.round(DURATION_05 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video05L" component={Video05L} durationInFrames={Math.round(DURATION_05L * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Video14L" component={Video14L} durationInFrames={Math.round(DURATION_14L * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Video06" component={Video06} durationInFrames={Math.round(DURATION_06 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video06L" component={Video06L} durationInFrames={Math.round(DURATION_06L * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Video07" component={Video07} durationInFrames={Math.round(DURATION_07 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video07L" component={Video07L} durationInFrames={Math.round(DURATION_07L * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="Video08" component={Video08} durationInFrames={Math.round(DURATION_08 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video09" component={Video09} durationInFrames={Math.round(DURATION_09 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video092D" component={Video09_2D} durationInFrames={Math.round(DURATION_09_2D * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video10" component={Video10} durationInFrames={Math.round(DURATION_10 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video15" component={Video15} durationInFrames={Math.round(DURATION_15 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video16" component={Video16} durationInFrames={Math.round(DURATION_16 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video17" component={Video17} durationInFrames={Math.round(DURATION_17 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video18" component={Video18} durationInFrames={Math.round(DURATION_18 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video14" component={Video14} durationInFrames={Math.round(DURATION_14 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video13" component={Video13} durationInFrames={Math.round(DURATION_13 * FPS)} fps={FPS} width={1080} height={1920} />
+    {POPUPS.map(([id, C, dur, ats]) => <Composition key={id + 'Y'} id={id + 'Y'} component={() => <ComPopup Comp={C} ats={ats} yt />} durationInFrames={Math.round(dur * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {POPUPS.map(([id, C, dur, ats]) => <Composition key={id + 'S'} id={id + 'S'} component={() => <ComPopup Comp={C} ats={ats} />} durationInFrames={Math.round(dur * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {CHAMADAS_YT.filter(([id]) => id === 'Video13Y').map(([id, C, dur, t0, d, voz, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={voz} musica={mus} cusco={cusco} yt />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
+    {CHAMADAS.filter(([id]) => id === 'Video13S').map(([id, C, dur, t0, d, mus, cusco]) => <Composition key={id} id={id} component={() => <ComChamada Comp={C} t0={t0} d={d} voz={`audio/chamada_v${id.slice(5, 7)}${id.slice(5, 7) === '13' ? '' : '_meio'}.wav`} musica={mus} cusco={cusco} />} durationInFrames={Math.round((dur + duracaoChamada(d)) * FPS)} fps={FPS} width={1080} height={1920} />)}
+    <Still id="FundoDeserto" component={FundoDeserto} width={1080} height={1920} />
+    <Still id="FundoCoxilha" component={FundoCoxilha} width={1080} height={1920} />
+    <Composition id="Teste3D" component={Teste3D} durationInFrames={Math.round(DURATION_T3D * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Teaser04" component={Teaser04} durationInFrames={Math.round(DURATION_T04 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Still id="Story02" component={Story02} width={1080} height={1920} />
+    <Still id="StoryHojeT1C3" component={StoryHojeHQ} width={1080} height={1920} />
+    <Still id="CapaT1C3" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C3} />
+    <Still id="StoryHojeT1C3Limpo" component={StoryHojeHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryResultadoT1C3" component={StoryResultadoHQ} width={1080} height={1920} />
+    <Still id="StoryCanoas" component={StoryCanoas} width={1080} height={1920} />
+    <Still id="StoryCanoasLimpo" component={StoryCanoas} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="Story02Limpo" component={Story02} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryGrenal" component={StoryGrenal} width={1080} height={1920} />
+    <Composition id="Story500" component={Story500} durationInFrames={Math.round(DURATION_S500 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Story1000" component={Story1000} durationInFrames={Math.round(DURATION_S1000 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Still id="Story1000Foto" component={Story1000} width={1080} height={1920} defaultProps={{ still: true }} />
+    <Still id="Post1000" component={Post1000} width={1080} height={1350} />
+    <Still id="Post1000b" component={Post1000b} width={1080} height={1350} />
+    <Still id="Story500Foto" component={Story500} width={1080} height={1920} defaultProps={{ still: true }} />
+    <Still id="DestaqueConquistas" component={CapaDestaque} width={1080} height={1920} defaultProps={{ emoji: '🏆' }} />
+    <Still id="DestaqueConquistasBrilho" component={CapaDestaqueBrilho} width={1080} height={1920} defaultProps={{ emoji: '🏆' }} />
+    <Still id="PreviewGuria" component={PreviewGuria} width={1920} height={1080} />
+    <Still id="ThumbGremio" component={ThumbGremio} width={1280} height={720} />
+    <Still id="ThumbFarroupilha" component={ThumbFarroupilha} width={1280} height={720} />
+    <Still id="ThumbCaxias" component={ThumbCaxias} width={1280} height={720} />
+    <Still id="ReelInter" component={ReelInter} width={1080} height={1920} />
+    <Still id="Reel08" component={Reel08} width={1080} height={1920} />
+    <Still id="Reel10" component={Reel10} width={1080} height={1920} />
+    <Still id="Reel12" component={Reel12} width={1080} height={1920} />
+    <Still id="Reel12b" component={Reel12b} width={1080} height={1920} />
+    <Still id="Reel09" component={Reel09} width={1080} height={1920} />
+    <Still id="Reel14" component={Reel14} width={1080} height={1920} />
+    <Still id="Reel17" component={Reel17} width={1080} height={1920} />
+    <Still id="Reel13" component={Reel13} width={1080} height={1920} />
+    <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
+    <Still id="ThumbJuventude" component={ThumbJuventude} width={1280} height={720} />
+    <Still id="StoryGrenalLimpo" component={StoryGrenal} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryCidades" component={StoryCidades} width={1080} height={1920} />
+    <Still id="StoryCidadesLimpo" component={StoryCidades} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryCidades2" component={StoryCidadesChamativo} width={1080} height={1920} />
+    <Still id="StoryVotoT1C1" component={StoryVotoHQ} width={1080} height={1920} />
+    <Still id="StoryVotoT1C1Limpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Composition id="ReelT1C03" component={ReelT1C03} durationInFrames={Math.ceil(DUR_T1C03 * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C04B" component={ReelT1C04B} durationInFrames={Math.ceil(DUR_T1C04B * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+    <Still id="CapaSerieFutebol" component={CapaSerieFutebol} width={1080} height={1920} />
+    <Still id="CapaSerieCidades" component={CapaSerieCidades} width={1080} height={1350} />
+    <Still id="CapaSerieCidadesReel" component={CapaSerieCidades} width={1080} height={1920} defaultProps={{ reel: true }} />
+    <Still id="CapaSerieContos" component={CapaSerieContos} width={1080} height={1350} />
+    <Still id="CapaSerieContosReel" component={CapaSerieContos} width={1080} height={1920} defaultProps={{ reel: true }} />
+    <Still id="CapaSerieCuriosidades" component={CapaSerieCuriosidades} width={1080} height={1350} />
+    <Still id="CapaSerieCuriosidadesReel" component={CapaSerieCuriosidades} width={1080} height={1920} defaultProps={{ reel: true }} />
+    <Still id="CapaSerieFutebolPost" component={CapaSerieFutebol} width={1080} height={1350} defaultProps={{ post: true }} />
+    <Still id="StoryMisterio14" component={StoryMisterio14} width={1080} height={1920} />
+    <Still id="StoryMisterio14Limpo" component={StoryMisterio14} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryVotoT1C2A" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A }} />
+    <Still id="StoryVotoT1C2ALimpo" component={StoryVotoHQ} width={1080} height={1920} defaultProps={{ v: VOTO_T1C2A, placeholder: false }} />
+    <Still id="StoryVenceuT1C1" component={StoryVenceuA} width={1080} height={1920} />
+    <Still id="StoryVenceuT1C1Limpo" component={StoryVenceuA} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryVenceuT1C2" component={StoryVenceuA} width={1080} height={1920} defaultProps={VENCEU_T1C2} />
+    <Still id="StoryVenceuT1C2Limpo" component={StoryVenceuA} width={1080} height={1920} defaultProps={{ ...VENCEU_T1C2, placeholder: false }} />
+    <Still id="StoryTemporada" component={StoryTemporada} width={1080} height={1920} />
+    <Still id="StoryTemporadaLimpo" component={StoryTemporada} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+    <Still id="StoryCidades2Limpo" component={StoryCidadesChamativo} width={1080} height={1920} defaultProps={{ placeholder: false }} />
+  </>
+);
