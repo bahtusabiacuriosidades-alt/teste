@@ -137,3 +137,22 @@ COMENTA A OU B 👇 (vale até segunda, 20h). O capítulo 5 sai na terça!
 #BahTuSabia #RumoAoRodeio #HQ #Gaucho #RioGrandeDoSul #Pezinho #Chula #CTG #Prenda #Quadrinhos #Reels
 ```
 **Comentário fixado:** `E agora? 🅰️ vestido emprestado da Bela ou 🅱️ costurar com a Dona Cota? Vota aqui 👇`
+
+**YouTube Shorts · título:** `O Cusco comeu o vestido da Guria?! 👗🐕 Rumo ao Rodeio · Cap. 4 #shorts`
+**YouTube Shorts · descrição:**
+```
+Capítulo 4 de RUMO AO RODEIO, a HQ gaúcha do Bah, tu sabia? 🤠
+O Piá assinou a chula contra o Bento, a Guria ganhou o vestido de prenda da vó pro ensaio… e o Cusco adora fitas. 🐕
+
+E AGORA, GURIA?
+🅰️ Pede um vestido emprestado pra Bela
+🅱️ Costura tudo de novo com a Dona Cota
+Comenta A ou B 👇 (vale até segunda, 20h)
+
+💡 O Pezinho é uma dança tradicional gaúcha de pares, recolhida por Paixão Côrtes e Barbosa Lessa.
+
+#shorts #BahTuSabia #RumoAoRodeio #Gaucho #RioGrandeDoSul
+```
+**Tags do YouTube:** `rumo ao rodeio, bah tu sabia, hq gaúcha, quadrinhos, pezinho, chula, dança gaúcha, ctg, prenda, vestido de prenda, rio grande do sul, gaúcho, cultura gaúcha, história em quadrinhos, cusco`
+
+**Reels pronto (12/12):** `videos/hq_t1c04b_o_vestido_reels.mp4` (composição `ReelT1C04B` em `remotion/src/ReelT1C04B.tsx`; vozes em `audio/t1c04b/`, flow ElevenLabs `QCmKaKLZB5fSVapodAmM`, cerca de 760 créditos).
