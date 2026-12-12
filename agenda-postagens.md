@@ -37,3 +37,4 @@ Estádio (#013) → HQ → Guaíba (#010) → campo com lua (#012) → areal (#0
 - **Sábado 12/12:** resultado da votação do cap. 3 pra fazer o cap. 4.
 - **Domingo 13/12:** depois de postar o #015, pôr nos stories a enquete M'Boitatá × Salamanca do Jarau × Lunar de Sepé.
 - **Segunda 14/12:** antes de postar o #016, conferir as fontes de "não tá morto quem peleia" e da versão com "assado".
+- **Depois do Rumo ao Rodeio (a partir de jan/2027):** HQ **Temporada 2 = "O Convidado do Fandango"** (suspense com votação A/B, lenda do Angoera). Slides do 1º capítulo prontos em `hq/causo_interativo/piloto01_final/`; faltam a página 1, refazer a página 6 e a narração.

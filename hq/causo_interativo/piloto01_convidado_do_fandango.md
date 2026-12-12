@@ -1,5 +1,7 @@
 # Domingo de Causo · Edição interativa (PILOTO) · "O Convidado do Fandango"
 
+> ⏸️ **Decisão do usuário (12/12/2026): vira a TEMPORADA 2 da HQ, depois que terminar o Rumo ao Rodeio (T1, até 31/12).** Não postar antes. Slides já montados em `piloto01_final/` (10 slides com o card A/B).
+
 > Ideia nascida da conversa com o Muse (12/12/2026): série de suspense paralela, com votação A/B, **sem zumbi** e **sem sangue**. Ajustes combinados: lenda gaúcha de verdade, dentro do Domingo de Causo (sem criar outro dia), o Cusco medroso que sente o perigo antes de todo mundo. É só um piloto: se for bem, vira formato fixo.
 > HQ: **sem "Bah, tu sabia…?" e sem gancho viral** (regra de 12/12). Abre direto na história.
 
