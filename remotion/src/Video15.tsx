@@ -36,8 +36,8 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
 };
 
 const [F1, F2, F3, F4, F7, F8, F9, F10, F11, F12, F13, F14, F15, F17, F18, F19, F20] = [1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20].map(Fa);
-// CTA de seguir só no final (pedido do usuário, 10/12/2026)
-export const POPUPS_15 = [F20.s + 0.5];
+// CTA de seguir: logo depois do gancho e no final (pedido do usuário, 11/12/2026)
+export const POPUPS_15 = [F2.s + 0.5, F20.s + 0.5];
 /* selo só no final: o Cusco aprova a história, com medo */
 const SELO = F19.e + 0.35;
 const M = {
