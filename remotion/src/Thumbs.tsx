@@ -680,11 +680,11 @@ export const Reel15: React.FC<{ raio?: number; ouro?: number }> = ({ raio = 0, o
           <circle cx={680} cy={900} r={60} fill="#FFE27A" opacity={0.6} filter="url(#r15Glow)" />
           {[[620, 1102], [730, 1102]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx={34} ry={20} fill="#FFC21A" opacity={0.8} filter="url(#r15Glow)" /><ellipse cx={x} cy={y} rx={20} ry={11} fill="#FFE98A" /></g>)}
         </g>
-        <g transform="translate(830,2480) scale(0.78)" filter="url(#r15Sh)">
+        <g transform="translate(250,2480) scale(0.78)" filter="url(#r15Sh)">
           <Lauro t={0.5} talk={0.9} expr="shock" arm="down" />
         </g>
         <rect x={0} y={1500} width={RW} height={420} fill="#1A0A02" opacity={0.25} />
-        <g transform="translate(210,1830) scale(0.62)"><CuscoSit t={0.3} chew={false} tiltHead={-20} /></g>
+        <g transform="translate(880,1830) scale(0.62)"><CuscoSit t={0.3} chew={false} tiltHead={-20} /></g>
         <rect width={RW} height={RH} fill="url(#r15Vin)" />
         <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
           <g transform="translate(540,330)" filter="url(#r15Sh)">
