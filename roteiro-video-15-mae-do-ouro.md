@@ -6,7 +6,7 @@
 **Cenário:** um novo, **"serra de pedra" em noite de temporal**: cerros escuros ao fundo, raios caindo no topo de um deles, fogo de chão na frente. O fogo fica igual aos outros domingos, mas o fundo muda, porque não pode repetir o campo com lua do #012. Prop nova `cenario: 'serros'` no `NoiteCauso`.
 **Tom:** suspense gostoso, sem violência. O "castigo do céu" é só contado. Na tela aparecem as pessoas virando pedra em silhueta.
 
-> **Gancho viral (10/12/2026):** fórmula 3 · "Posso te dar um conselho?", logo depois do "Bah, tu sabia…?" (fala 1 regravada; a antiga ficou em `audio/v15/antigo_gancho/`). Popup de seguir só no final.
+> **Gancho (13/12/2026):** o usuário achou ruim o "Posso te dar um conselho?" e pediu a abertura de curiosidade no estilo do Negrinho. Voltou a fala 1 original ("Bah, tu sabia que tem gente que diz que os raios caem sempre nos mesmos cerros… porque tem alguém lá dentro pedindo socorro?"; áudio em `audio/v15/antigo_gancho/01_L.mp3`, dados restaurados do commit 7f2a2e2). A versão do conselho ficou em `audio/v15/antigo_gancho/01_L_conselho.mp3`. Popup de seguir no começo (fala 2) e no fim.
 
 ## Fonte principal
 J. Simões Lopes Neto, *Lendas do Sul* (Pelotas, 1913), parte "Argumento de outras lendas missioneiras": **"A mãe do ouro"** e, logo depois, **"Serros Bravos"**. O texto é de domínio público, no [Projeto Gutenberg #2837](https://www.gutenberg.org/ebooks/2837).

@@ -41,7 +41,7 @@ export const POPUPS_15 = [F2.s + 0.5, F20.s + 0.5];
 /* selo só no final: o Cusco aprova a história, com medo */
 const SELO = F19.e + 0.35;
 const M = {
-  raios: W('raio', 0), mesmos: W('mesmo', 0), lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), castigo: W('castigo', F4.s), pedra: W('pedra', W('virou', F4.s)),
+  raios: W('raios', 0), mesmos: W('mesmos', 0), lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), castigo: W('castigo', F4.s), pedra: W('pedra', W('virou', F4.s)),
   rocha: W('rocha', F7.s), terra: W('terra', F7.s), mato: W('mato', F7.s), olhos: W('olhos', F7.s), ouro: W('ouro', F9.s),
   alma: W('alma', F11.s), perdao: W('Perdão', F11.s), troveja: W('troveja', F12.s), socorro: W('socorro', F12.s), chamando: W('chamando', F12.s),
   estoura: W('estoura', F13.s), mudando: W('mudando', F13.s), brabos: W('brabos', F15.s), temporal: W('temporal', F15.s), teima: W('teima', F15.s),
