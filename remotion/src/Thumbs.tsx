@@ -650,6 +650,62 @@ export const Reel12b: React.FC = () => {
   );
 };
 
+/* Capa do Reels #015 — A Mãe do Ouro (Domingo de Causo): curiosidade sem entregar a lenda */
+export const Reel15: React.FC<{ raio?: number; ouro?: number }> = ({ raio = 0, ouro = 1 }) => {
+  const titulo = (txt: string, y: number, size: number, fill = 'url(#r15T)') => (
+    <g key={txt}>
+      <text x={0} y={y} fontSize={size} fill="#FFB800" stroke="#FFB800" strokeWidth={14} filter="url(#r15Glow)" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#0B0B12" stroke="#0B0B12" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill={fill} stroke="#3A2400" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+        <LauroDefs />
+        <CuscoDefs />
+        <defs>
+          <filter id="r15Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.7" /></filter>
+          <filter id="r15Glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="18" /></filter>
+          <linearGradient id="r15T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#FFF1C2" /><stop offset="1" stopColor="#E8B640" /></linearGradient>
+          <radialGradient id="r15Vin" cx="50%" cy="55%" r="70%"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient>
+        </defs>
+        <NoiteCauso t={2.2} cenario="serros" raio={raio} ouro={ouro} fogoX={880} />
+        <rect width={RW} height={RH} fill="#05060F" opacity={0.35} />
+        {/* raio caindo no topo do cerro */}
+        <g>
+          <path d="M640,0 L600,260 L700,300 L620,620 L710,650 L680,900" stroke="#FFF6C8" strokeWidth={40} fill="none" opacity={0.35} filter="url(#r15Glow)" strokeLinejoin="round" />
+          <path d="M640,0 L600,260 L700,300 L620,620 L710,650 L680,900" stroke="#FFFBEA" strokeWidth={9} fill="none" strokeLinejoin="round" />
+          <path d="M600,260 L510,420 M620,620 L520,760" stroke="#FFFBEA" strokeWidth={4} fill="none" />
+          <circle cx={680} cy={900} r={60} fill="#FFE27A" opacity={0.6} filter="url(#r15Glow)" />
+          {[[620, 1102], [730, 1102]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx={34} ry={20} fill="#FFC21A" opacity={0.8} filter="url(#r15Glow)" /><ellipse cx={x} cy={y} rx={20} ry={11} fill="#FFE98A" /></g>)}
+        </g>
+        <g transform="translate(830,2480) scale(0.78)" filter="url(#r15Sh)">
+          <Lauro t={0.5} talk={0.9} expr="shock" arm="down" />
+        </g>
+        <rect x={0} y={1500} width={RW} height={420} fill="#1A0A02" opacity={0.25} />
+        <g transform="translate(210,1830) scale(0.62)"><CuscoSit t={0.3} chew={false} tiltHead={-20} /></g>
+        <rect width={RW} height={RH} fill="url(#r15Vin)" />
+        <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+          <g transform="translate(540,330)" filter="url(#r15Sh)">
+            <rect x={-310} y={-60} width={620} height={90} rx={45} fill="rgba(20,12,4,.92)" stroke="#FFB800" strokeWidth={5} />
+            <text x={0} y={2} fontSize={46} fill="#fff">🔥 DOMINGO DE CAUSO</text>
+          </g>
+          <g transform="translate(540,500) rotate(-2)">
+            {titulo('TEM ALGUÉM', 0, 128)}
+            {titulo('PRESO NESSE', 140, 118)}
+            {titulo('CERRO…', 290, 170)}
+          </g>
+          <g transform="translate(540,935)" filter="url(#r15Sh)">
+            <rect x={-400} y={-56} width={800} height={92} rx={46} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+            <text x={0} y={8} fontSize={40} fill="#1E1B18">⚡ E ELE PEDE SOCORRO NO RAIO</text>
+          </g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 /* Capa do Reels #009 — O RS tem um deserto? (areais do Pampa, Alegrete) */
 export const Reel09: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#000' }}>
