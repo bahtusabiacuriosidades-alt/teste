@@ -57,8 +57,8 @@ export const StoryResultadoHQ: React.FC = () => (
 
 /** Story com o resultado da votação do cap. 4 (14/12/2026): números reais do print (🅰️ 11% × 🅱️ 89%, 27 respostas),
  *  com 3 comentários recortados do print dos comentários (popups). */
-const Coment: React.FC<{ src: string; top: number; left: number; rot: number }> = ({ src, top, left, rot }) => (
-  <div style={{ position: 'absolute', top, left, width: 600, background: '#fff', borderRadius: 30, padding: '10px 14px', boxShadow: `8px 8px 0 ${INK}, 0 14px 30px rgba(0,0,0,.45)`, border: `5px solid ${INK}`, transform: `rotate(${rot}deg)` }}>
+const Coment: React.FC<{ src: string; top: number; left: number; rot: number; w?: number }> = ({ src, top, left, rot, w = 600 }) => (
+  <div style={{ position: 'absolute', top, left, width: w, background: '#fff', borderRadius: 30, padding: '10px 14px', boxShadow: `8px 8px 0 ${INK}, 0 14px 30px rgba(0,0,0,.45)`, border: `5px solid ${INK}`, transform: `rotate(${rot}deg)` }}>
     <Img src={staticFile(src)} style={{ width: '100%', display: 'block' }} />
   </div>
 );
@@ -88,9 +88,9 @@ export const StoryResultadoT1C4: React.FC = () => (
     </div>
 
     {/* comentários recortados */}
-    <Coment src="img/stories/coment_c4/kauany.png" top={980} left={20} rot={-4} />
-    <Coment src="img/stories/coment_c4/angel.png" top={1200} left={450} rot={3} />
-    <Coment src="img/stories/coment_c4/gabriel.png" top={1400} left={40} rot={-2} />
+    <Coment src="img/stories/coment_c4/titia.png" top={975} left={30} rot={-4} w={440} />
+    <Coment src="img/stories/coment_c4/manu.png" top={1170} left={360} rot={3} w={680} />
+    <Coment src="img/stories/coment_c4/ray.png" top={1400} left={50} rot={-3} w={330} />
 
     <div style={{ position: 'absolute', top: 1560, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: '#fff', border: `6px solid ${INK}`, borderRadius: 18, padding: '8px 26px', fontFamily: COMIC, fontWeight: 700, fontSize: 38, color: INK, transform: 'rotate(-1.5deg)', boxShadow: `7px 7px 0 ${INK}` }}>
