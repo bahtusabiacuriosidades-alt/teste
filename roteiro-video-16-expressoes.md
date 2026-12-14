@@ -11,7 +11,7 @@
 - popup de glossário nas palavras gaúchas;
 - nada de dado inventado.
 
-> **Gancho viral (10/12/2026):** fórmula 2 · "Ninguém fala, mas eu vou falar", logo depois do "Bah, tu sabia…?" (fala 1 regravada; a antiga ficou em `audio/v16/antigo_gancho/`). Popup de seguir só no final.
+> **Abertura (14/12/2026):** o gancho viral (fórmula 2) saiu a pedido do usuário; voltou a fala 1 original "Bah, tu sabia que tem muito gaúcho que acha que fala gaúcho… e não fala?". A versão "Ninguém fala, mas eu vou falar" ficou em `audio/v16/antigo_gancho/01_L_ninguem_fala.mp3`.
 
 ## Sentidos conferidos
 | Expressão | Sentido | Fonte |
