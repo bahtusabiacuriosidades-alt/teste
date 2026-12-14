@@ -15,7 +15,7 @@ import falas16 from './data/v16/falas.json';
 
 /* #016 (curto, vertical) — Segunda da curiosidade: Tu fala gaúcho mesmo? 5 expressões (parte 1).
    Lauro, Piá, Guria e o Cusco num pátio de galpão de manhã. Cada expressão: quadro ao pé da letra → vira o sentido de verdade. */
-export const DURATION_16 = 67.9;
+export const DURATION_16 = 71.95;
 const rms = makeVoice(rms16 as number[]);
 const FALAS = falas16 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -35,7 +35,8 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
 };
 
 /* selo do Cusco só no final, depois do pedido de comentário (pedido do usuário, 11/12/2026): a fala do Cusco (F11) é a última do áudio */
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F12, F13, F14, F15, F16, F17, F18, F11] = Array.from({ length: 18 }, (_, i) => Fa(i + 1));
+/* 14/12: fala nova FM (Lauro: "E manda esse vídeo pra aquele teu amigo que acha que fala gauchês!") antes do selo; o selo (F11) virou a fala 19 */
+const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F12, F13, F14, F15, F16, F17, F18, FM, F11] = Array.from({ length: 19 }, (_, i) => Fa(i + 1));
 // CTA de seguir só no final (pedido do usuário, 10/12/2026)
 // popup de seguir nos primeiros 10 s e no final (pedido do usuário, 11/12/2026)
 export const POPUPS_16 = [F2.s + 0.5, F18.s + 0.5];
@@ -91,8 +92,8 @@ const SHOTS: Shot[] = ([
 const PUNCHES = [M.caiu + 0.3, M.mas, SELO, M.deitar + 0.4];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = ([[0, 'talk'], [F1.e, 'smile'], [F3.s, 'talk'], [F4.s, 'shock'], [F4.e, 'smile'], [F5.s, 'laugh'], [F7.s, 'sad'], [F7.e, 'squint'], [F8.s, 'laugh'], [F9.s, 'smile'], [F11.s, 'delight'], [SELO, 'laugh'], [F12.s, 'squint'], [F13.s, 'laugh'], [F13.e, 'smile'], [F15.s, 'squint'], [F16.s, 'laugh'], [F17.s, 'laugh'], [F18.s, 'talk'], [F18.e, 'wink']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
-const LARM: [number, ArmPose][] = ([[0, 'wave'], [F1.e, 'down'], [M.cinco - 0.2, 'pointUp'], [F3.e, 'down'], [F4.s, 'pointDown'], [F4.e, 'down'], [F7.s, 'down'], [F11.s, 'pointDown'], [SELO + 0.6, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [F17.s, 'thumbsUp'], [F17.e, 'down'], [M.qual, 'pointSide'], [F18.e, 'thumbsUp']] as [number, ArmPose][]).sort((a, b) => a[0] - b[0]);
+const LEXPR: [number, Expr][] = ([[0, 'talk'], [F1.e, 'smile'], [F3.s, 'talk'], [F4.s, 'shock'], [F4.e, 'smile'], [F5.s, 'laugh'], [F7.s, 'sad'], [F7.e, 'squint'], [F8.s, 'laugh'], [F9.s, 'smile'], [F11.s, 'delight'], [SELO, 'laugh'], [F12.s, 'squint'], [F13.s, 'laugh'], [F13.e, 'smile'], [F15.s, 'squint'], [F16.s, 'laugh'], [F17.s, 'laugh'], [F18.s, 'talk'], [F18.e, 'wink'], [FM.s, 'laugh'], [FM.s + 0.5, 'talk'], [FM.e, 'wink']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
+const LARM: [number, ArmPose][] = ([[0, 'wave'], [F1.e, 'down'], [M.cinco - 0.2, 'pointUp'], [F3.e, 'down'], [F4.s, 'pointDown'], [F4.e, 'down'], [F7.s, 'down'], [F11.s, 'pointDown'], [SELO + 0.6, 'down'], [F13.s, 'wag'], [F13.e, 'down'], [F17.s, 'thumbsUp'], [F17.e, 'down'], [M.qual, 'pointSide'], [F18.e, 'thumbsUp'], [FM.s, 'pointSide'], [FM.e, 'down']] as [number, ArmPose][]).sort((a, b) => a[0] - b[0]);
 const PEXPR: [number, PiaExpr][] = [[0, 'smile'], [F2.s, 'smug'], [F2.e, 'smile'], [F5.s, 'smile'], [M.querB + 1.2, 'shock'], [F6.s, 'pout'], [F7.s, 'smile'], [F8.s, 'laugh'], [F8.e, 'smile'], [F9.s, 'pout'], [M.mas, 'talk'], [F10.e, 'smug'], [F12.s, 'talk'], [F12.e, 'smile'], [F13.s, 'shock'], [F14.s, 'pout'], [F15.s, 'shock'], [F16.s, 'smug'], [F17.s, 'laugh'], [F18.e, 'laugh']];
 const PARMS: [number, PiaArms][] = [[0, 'down'], [F2.s, 'present'], [F2.e, 'down'], [F6.s, 'cross'], [F7.s, 'down'], [M.mas, 'cheer'], [F10.e + 0.4, 'down'], [F12.s, 'present'], [F12.e, 'down'], [F16.s, 'cross'], [F16.e, 'down'], [F18.e, 'cheer']];
 const GEXPR: [number, GuriaExpr][] = [[0, 'smile'], [F5.s, 'laugh'], [F5.e, 'smile'], [F12.s, 'smug'], [F14.s, 'laugh'], [F14.e, 'smile'], [F15.s, 'smug'], [F16.s, 'pout'], [F17.s, 'laugh'], [F18.e, 'laugh']];
@@ -108,7 +109,7 @@ const SFX: [string, number, number][] = [
   ['toin', M.ingles, 0.18],
   ['whoosh', M.vai - 0.3, 0.15], ['boing', M.deitar + 0.3, 0.25], ['plim', VIR[3], 0.22],
   ['whoosh', F15.s - 0.1, 0.15], ['fogo', F15.s + 0.6, 0.25], ['whoosh', F15.s + 0.9, 0.2], ['plim', VIR[4], 0.22],
-  ['ding', F17.s + 0.2, 0.3], ['pop', M.qual, 0.22], ['aplauso', F18.e - 0.3, 0.12],
+  ['ding', F17.s + 0.2, 0.3], ['pop', M.qual, 0.22], ['aplauso', F18.e - 0.3, 0.12], ['whoosh', FM.s - 0.1, 0.2], ['pop', FM.s + 0.05, 0.25],
 ];
 
 export const Video16: React.FC = () => {
@@ -178,13 +179,22 @@ export const Video16: React.FC = () => {
           <div style={{ transform: `scale(${pop(t, M.cusco - 0.1)})`, background: MUST, color: '#1E1B18', borderRadius: 40, padding: '14px 30px', fontFamily: FONT, fontWeight: 900, fontSize: 44, border: '4px solid #fff' }}>🐕 TU APROVA, CUSCO?</div>
         </div>
       )}
-      {t >= M.qual && t < F11.s && (
+      {t >= M.qual && t < FM.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, M.qual, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 56, color: MUST }}>COMENTA 👇</div>
             <div style={{ fontSize: 56 }}>QUAL EXPRESSÃO</div>
             <div style={{ fontSize: 56 }}>FALTOU?</div>
             <div style={{ fontSize: 34, marginTop: 10, color: MUST }}>A MAIS PEDIDA VAI PRA PARTE 2</div>
+          </div>
+        </div>
+      )}
+      {t >= FM.s && t < F11.s && (
+        <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, FM.s, 0.25)}) rotate(2deg)` }}>
+          <div style={{ display: 'inline-block', background: MUST, borderRadius: 34, padding: '26px 40px', border: '6px solid #fff', fontFamily: FONT, fontWeight: 900, color: '#1E1B18', lineHeight: 1.15, boxShadow: '0 10px 26px rgba(0,0,0,.35)' }}>
+            <div style={{ fontSize: 56 }}>📲 MANDA PRO TEU AMIGO</div>
+            <div style={{ fontSize: 44, marginTop: 8 }}>QUE ACHA QUE FALA</div>
+            <div style={{ fontSize: 64 }}>GAUCHÊS! 😂</div>
           </div>
         </div>
       )}

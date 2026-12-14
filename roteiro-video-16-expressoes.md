@@ -48,6 +48,7 @@
 | 15 | Guria | 0:53 | Quem dança melhor no CTG? Eu voto em mim! | **literal:** a Guria, com a pinça, puxa as brasas da churrasqueira pro espeto dela; o espeto do Piá fica sem fogo |
 | 16 | Piá | 0:57 | Tá puxando a brasa pro teu assado! | **de verdade:** card `= PUXAR PRO PRÓPRIO LADO` |
 | 17 | Lauro | 1:01 | Ou seja: cada um puxando pro seu lado. Bem gaúcho. | os três rindo, contador chega a `5/5` com ding |
+| 18b | Lauro | 1:03 | E manda esse vídeo pra aquele teu amigo que acha que fala gauchês! (14/12, pedido do usuário) | card `📲 MANDA PRO TEU AMIGO QUE ACHA QUE FALA GAUCHÊS!` |
 | 18 | Lauro | 1:06 | E aí, quantas tu conhecia? E qual expressão faltou? Comenta aqui que a mais pedida vai pra parte dois! | card `COMENTA 👇 QUAL EXPRESSÃO FALTOU?` · popup de seguir no final |
 
 Duração estimada: cerca de 1:15 a 1:25. Se passar de 1:30, acelero até 1,12.
