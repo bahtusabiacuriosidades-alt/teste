@@ -163,6 +163,7 @@ Ficam de reserva. Se os comentários pedirem outras, entram as mais pedidas.
 **Conferir antes de usar:** as cinco são de uso corrente no RS, mas falta uma fonte escrita para cada uma. "Tirar o cavalo da chuva" e "de vereda" também se usam fora do RS, então no vídeo vão como "o gaúcho diz muito", nunca como "só o gaúcho diz".
 
 ## Conferir antes de postar
-- [ ] Fonte escrita para "não tá morto quem peleia" e para a versão com "assado" do "puxar a brasa".
+- [x] "Não tá morto quem peleia": citado como "ditado gaúcho" em artigo acadêmico da Unicamp (revista do IAR, V04 ED07 A05, "Identidade Juvenil"), no sentido de perseverança (14/12).
+- [~] "Puxar a brasa pro meu assado": não achei fonte escrita da versão com "assado" (14/12); só a original "puxar a brasa pra sua sardinha". Fica como variação falada; se alguém corrigir nos comentários, responder que a versão clássica é com sardinha.
 - [x] "Os butiá" fica sem "s": é assim que se fala, conforme a UFRGS e a Exame.
 - [x] Placar do Piá genérico, sem cores nem nome de clube (o Piá é gremista, mas aqui não precisa citar).
