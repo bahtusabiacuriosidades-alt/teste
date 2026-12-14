@@ -102,7 +102,7 @@ const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean
    [id, componente, duração, instantes do popup]: logo depois do gancho e, quando o tom permite, depois do selo do Cusco
    (nos causos, num gancho de suspense). O #010 só tem o do começo (depois do selo vem o trecho sóbrio de 2024). */
 const POPUPS: [string, React.FC, number, number[]][] = [
-  ['Video07', Video07, DURATION_07, [4.3, 87.1]], // 13/12: começo (fala 2 + 0,5) e chamada de comentário (fala 14 + 0,5)
+  ['Video07', Video07, DURATION_07, [4.3, 85.43]], // começo (fala 2 + 0,5) e chamada de comentário (fala 14 + 0,5; 14/12: −1,67 s do corte da piadinha do Piá)
   ['Video092D', Video09_2D, DURATION_09_2D, [3.3, 56.3]],
   ['Video10', Video10, DURATION_10, [6.8]],
   ['Video11', Video11, DURATION_11, [5.4, 39.4]],

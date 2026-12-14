@@ -14,7 +14,12 @@ import words07 from './data/v07/words.json';
 import falas07 from './data/v07/falas.json';
 
 /* #007 (curto, vertical) — Caxias do Sul já se chamou Campo dos Bugres?, com o Piá */
-export const DURATION_07 = 96.9;
+/* 14/12: cortada a piadinha do Piá "Ainda bem que trocaram!" (pedido do usuário: bugre era como chamavam os indígenas).
+   O áudio foi cortado de CUT_A a CUT_A+CUT_LEN; a linha do tempo do código continua a original e é remapeada aqui. */
+const CUT_A = 5.58, CUT_LEN = 1.67;
+const DUR_ORIG = 96.9;
+export const DURATION_07 = DUR_ORIG - CUT_LEN;
+const real = (at: number) => (at < CUT_A ? at : at - CUT_LEN);
 const rms = makeVoice(rms07 as number[]);
 const FALAS = falas07 as { n: number; quem: string; s: number; e: number }[];
 const quem = (t: number) => FALAS.find((f) => t >= f.s - 0.05 && t <= f.e + 0.05)?.quem;
@@ -124,7 +129,8 @@ const SFX: [string, number, number][] = [
 
 export const Video07: React.FC = () => {
   const frame = useCurrentFrame();
-  const t = frame / FPS;
+  const tv = frame / FPS;
+  const t = tv < CUT_A ? tv : tv + CUT_LEN;
   const card = CARDS.find((c) => t >= c.a && t < c.b);
   const lastCut = CUTS.filter((c) => c <= t).pop() ?? -1;
   const flash = lastCut > 0 && !sober(lastCut) && lastCut !== SOB_B && t - lastCut < 0.08 ? 1 - (t - lastCut) / 0.08 : 0;
@@ -185,14 +191,15 @@ export const Video07: React.FC = () => {
       <SeloCusco t={t} at={SELO} num="#007" tema="CAXIAS DO SUL" cy={860} />
       <Captions t={t} hidden={t < 0.05 || (t > SELO && t < SELO + 1.9)} words={WORDS} y={1545} />
       {flash > 0 && <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${flash * 0.8})` }} />}
-      {t > DURATION_07 - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - DURATION_07 + 0.6) / 0.5)})` }} />}
+      {t > DUR_ORIG - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - DUR_ORIG + 0.6) / 0.5)})` }} />}
       <Audio src={staticFile('audio/v07_voz.mp3')} />
       <Audio src={staticFile('audio/v07_musica.mp3')} volume={(f) => {
-        const tt = f / FPS;
+        const tv2 = f / FPS;
+        const tt = tv2 < CUT_A ? tv2 : tv2 + CUT_LEN;
         return kf(tt, [[SOB_A - 0.8, 1], [SOB_A, 0.25], [SOB_B, 0.25], [SOB_B + 0.8, 1]]);
       }} />
-      {SFX.map(([name, at, vol], i) => (
-        <Sequence key={i} from={Math.max(0, Math.round(at * FPS))} durationInFrames={Math.round(5 * FPS)} layout="none">
+      {SFX.filter(([, at]) => at < CUT_A || at >= CUT_A + CUT_LEN).map(([name, at, vol], i) => (
+        <Sequence key={i} from={Math.max(0, Math.round(real(at) * FPS))} durationInFrames={Math.round(5 * FPS)} layout="none">
           <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
         </Sequence>
       ))}

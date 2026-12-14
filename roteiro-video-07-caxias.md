@@ -42,7 +42,7 @@ Duas versões, com o **Lauro** narrando e o **Piá** perguntando e provocando (r
 | # | Quem | Fala | Tela |
 |---|---|---|---|
 | 1 | Lauro | **Bah, tu sabia** que Caxias do Sul já se chamou Campo dos Bugres? | Placa de estrada `CAXIAS DO SUL` gira e vira `CAMPO DOS BUGRES` (madeira velha). O Lauro caminhando na serra com neblina. |
-| 2 | Piá | Campo dos o quê? Ainda bem que trocaram! | O Piá rindo, de mão na barriga. |
+| 2 | Piá | Campo dos o quê? (14/12: "Ainda bem que trocaram!" cortado do vídeo a pedido do usuário; bugre era como chamavam os indígenas, a piada não cabe) | O Piá rindo, de mão na barriga. |
 | 3 | Lauro | Era uma clareira com fontes de água… expulsos com violência pelos chamados bugreiros. | Clareira com olho d'água e trilha de tropeiros. **Virada para paleta escura e música baixa**: silhuetas na mata, sem rosto. Sem Cusco. |
 | 4 | Piá | Bah… isso quase ninguém conta. | O Piá sério, tirando o boné. |
 | 5 | Lauro | Em 1875, chegaram os imigrantes italianos… subiram a serra. | A luz volta. Mapa Itália (Vêneto) → navio → serra. **Métrica:** régua de altitude subindo junto com a família até `≈ 800 m`. |
