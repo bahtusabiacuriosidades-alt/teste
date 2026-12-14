@@ -23,7 +23,7 @@ import { StoryVenceuA, VENCEU_T1C2 } from './StoryVenceuA';
 import { StoryHojeHQ } from './StoryHojeHQ';
 import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
-import { StoryResultadoHQ } from './StoryResultadoHQ';
+import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
 import { StoryResultadoTime } from './StoryResultadoTime';
 import { StoryCap4 } from './StoryCap4';
 import { CapaHQ, CAPA_T1C3, CAPA_T1C4B } from './CapaHQ';
@@ -176,6 +176,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="FigKkk" component={Figurinha5} width={1080} height={1080} fps={F5_FPS} durationInFrames={F5_DUR} defaultProps={{ v: 'kkk' as const }} />
     <Still id="StoryHojeT1C3Limpo" component={StoryHojeHQ} width={1080} height={1920} defaultProps={{ placeholder: false }} />
     <Still id="StoryResultadoT1C3" component={StoryResultadoHQ} width={1080} height={1920} />
+    <Still id="StoryResultadoT1C4" component={StoryResultadoT1C4} width={1080} height={1920} />
     <Still id="StoryResultadoTime" component={StoryResultadoTime} width={1080} height={1920} />
     <Still id="StoryCap4T1" component={StoryCap4} width={1080} height={1920} />
     <Still id="StoryCanoas" component={StoryCanoas} width={1080} height={1920} />

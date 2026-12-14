@@ -54,3 +54,48 @@ export const StoryResultadoHQ: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** Story com o resultado da votação do cap. 4 (14/12/2026): números reais do print (🅰️ 11% × 🅱️ 89%, 27 respostas),
+ *  com 3 comentários recortados do print dos comentários (popups). */
+const Coment: React.FC<{ src: string; top: number; left: number; rot: number }> = ({ src, top, left, rot }) => (
+  <div style={{ position: 'absolute', top, left, width: 600, background: '#fff', borderRadius: 30, padding: '10px 14px', boxShadow: `8px 8px 0 ${INK}, 0 14px 30px rgba(0,0,0,.45)`, border: `5px solid ${INK}`, transform: `rotate(${rot}deg)` }}>
+    <Img src={staticFile(src)} style={{ width: '100%', display: 'block' }} />
+  </div>
+);
+
+export const StoryResultadoT1C4: React.FC = () => (
+  <AbsoluteFill style={{ background: 'linear-gradient(180deg,#3A2418 0%,#2A180F 100%)', overflow: 'hidden' }}>
+    <Img src={staticFile('img/hq/t1c04b/q10.jpg')} style={{ position: 'absolute', inset: -60, width: 1200, height: 2040, objectFit: 'cover', filter: 'blur(28px) brightness(.45)' }} />
+
+    <div style={{ position: 'absolute', top: 262, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ background: INK, borderRadius: 40, padding: '10px 26px', fontFamily: FONT, fontWeight: 900, fontSize: 30, color: '#fff', border: '4px solid #fff', transform: 'rotate(-2deg)' }}>
+        <span style={{ color: MUST }}>RUMO AO RODEIO 🤠</span> · RESULTADO DO CAP. 4
+      </div>
+    </div>
+    <div style={{ position: 'absolute', top: 336, left: 0, right: 0, textAlign: 'center', transform: 'rotate(-2deg)', fontFamily: FONT, fontWeight: 900, lineHeight: 1.02 }}>
+      <div style={{ fontSize: 66, color: '#FFFFFF', ...contorno(13) }}>VOCÊS ESCOLHERAM:</div>
+      <div style={{ fontSize: 88, color: '#FFE27A', ...contorno(18) }}>COSTURAR COM</div>
+      <div style={{ fontSize: 88, color: '#FFE27A', ...contorno(18) }}>A DONA COTA! 🧵</div>
+    </div>
+
+    <Barra top={640} letra="A" texto="Pede um vestido emprestado pra Bela" pct={11} />
+    <Barra top={752} letra="B" texto="Costura tudo de novo com a Dona Cota" pct={89} win />
+    <div style={{ position: 'absolute', top: 858, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 30, color: '#fff', opacity: 0.9 }}>27 votos · valeu, gauchada! 💛</div>
+
+    {/* quadro da HQ */}
+    <div style={{ position: 'absolute', top: 930, left: 130, width: 820, height: 580, border: `8px solid ${INK}`, borderRadius: 10, overflow: 'hidden', boxShadow: `12px 12px 0 ${INK}, 0 0 0 6px #fff`, transform: 'rotate(1.5deg)', background: '#fff' }}>
+      <Img src={staticFile('img/hq/t1c04b/q10.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 40%' }} />
+    </div>
+
+    {/* comentários recortados */}
+    <Coment src="img/stories/coment_c4/kauany.png" top={980} left={20} rot={-4} />
+    <Coment src="img/stories/coment_c4/angel.png" top={1200} left={450} rot={3} />
+    <Coment src="img/stories/coment_c4/gabriel.png" top={1400} left={40} rot={-2} />
+
+    <div style={{ position: 'absolute', top: 1560, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ background: '#fff', border: `6px solid ${INK}`, borderRadius: 18, padding: '8px 26px', fontFamily: COMIC, fontWeight: 700, fontSize: 38, color: INK, transform: 'rotate(-1.5deg)', boxShadow: `7px 7px 0 ${INK}` }}>
+        Capítulo 5 vem aí: <b>agulha na mão!</b> 🪡
+      </div>
+    </div>
+  </AbsoluteFill>
+);
