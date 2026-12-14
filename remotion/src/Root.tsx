@@ -30,7 +30,7 @@ import { CapaHQ, CAPA_T1C3, CAPA_T1C4B } from './CapaHQ';
 import { FigurinhaSegue, FIG_FPS, FIG_DUR } from './Figurinha';
 import { Figurinha5, F5_FPS, F5_DUR } from './Figurinhas5';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
-import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude, Reel15 } from './Thumbs';
+import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude, Reel15, Reel16 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
 import { Post1000, Post1000b } from './Post1000';
 import { Story1000, DURATION_S1000 } from './Story1000';
@@ -203,6 +203,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel09" component={Reel09} width={1080} height={1920} />
     <Still id="Reel14" component={Reel14} width={1080} height={1920} />
     <Still id="Reel15" component={Reel15} width={1080} height={1920} />
+    <Still id="Reel16" component={Reel16} width={1080} height={1920} />
     <Still id="Reel17" component={Reel17} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />

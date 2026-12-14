@@ -13,6 +13,7 @@ import { NoiteCauso } from './scenes/Causo';
 import { DesertoWorld, AreiaVento } from './scenes/Deserto';
 import { EstadioWorld } from './scenes/Estadio';
 import { Passaro } from './scenes/Juventude';
+import { PatioWorld } from './scenes/Expressoes';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -869,3 +870,55 @@ export const ThumbJuventude: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+/* Capa do Reels #016 — Tu fala gaúcho mesmo? 5 expressões (pátio de galpão de manhã) */
+export const Reel16: React.FC = () => {
+  const titulo = (txt: string, y: number, size: number, fill = 'url(#r16T)') => (
+    <g key={txt}>
+      <text x={0} y={y} fontSize={size} fill="#1E1B18" stroke="#1E1B18" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill={fill} stroke="#5A3A00" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#BFE1F2' }}>
+      <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+        <LauroDefs />
+        <PiaDefs />
+        <GuriaDefs />
+        <CuscoDefs />
+        <defs>
+          <filter id="r16Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.55" /></filter>
+          <linearGradient id="r16T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#FFF1C2" /><stop offset="1" stopColor="#F2C14A" /></linearGradient>
+          <linearGradient id="r16Top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.55" /><stop offset="0.5" stopColor="#000" stopOpacity="0" /></linearGradient>
+        </defs>
+        <PatioWorld t={3} />
+        <rect width={RW} height={RH} fill="url(#r16Top)" />
+        <g transform="translate(290,2230) scale(0.66)" filter="url(#r16Sh)">
+          <Lauro t={0.5} talk={0.6} expr="squint" arm="pointSide" />
+        </g>
+        <g transform="translate(545,1905) scale(0.52)"><CuscoSit t={0.3} chew={false} tiltHead={-22} /></g>
+        <g transform="translate(735,2200) scale(-0.64,0.64)" filter="url(#r16Sh)">
+          <Pia t={0.4} talk={0.8} expr="laugh" arms="down" walk={0} hop={0} gaze={1} tilt={-6} />
+        </g>
+        <g transform="translate(955,2215) scale(-0.67,0.67)" filter="url(#r16Sh)">
+          <Guria t={0.6} talk={0.3} expr="smug" arms="hips" walk={0} hop={0} gaze={1} tilt={6} />
+        </g>
+        <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+          <g transform="translate(540,330)" filter="url(#r16Sh)">
+            <rect x={-330} y={-60} width={660} height={90} rx={45} fill="rgba(20,12,4,.92)" stroke="#D9A021" strokeWidth={5} />
+            <text x={0} y={2} fontSize={44} fill="#fff">🧉 CURIOSIDADE GAÚCHA</text>
+          </g>
+          <g transform="translate(540,510) rotate(-2)">
+            {titulo('TU FALA', 0, 150)}
+            {titulo('GAÚCHO', 160, 170)}
+            {titulo('MESMO? 🤔', 320, 150)}
+          </g>
+          <g transform="translate(540,960) rotate(2)" filter="url(#r16Sh)">
+            <rect x={-450} y={-58} width={900} height={96} rx={48} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+            <text x={0} y={6} fontSize={40} fill="#1E1B18">5 EXPRESSÕES · QUANTAS TU SABE?</text>
+          </g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
