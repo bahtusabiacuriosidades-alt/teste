@@ -15,6 +15,8 @@ const W = 1080, H = 1920;
 const F = (n: number) => falas.find((f) => f.n === n)!;
 const S = (n: number) => F(n).s, E = (n: number) => F(n).e;
 export const DUR_T1C05B = E(18) + 1.8;
+// versão YouTube Shorts: fala 18 nova ("E já te inscreve…", audio/t1c05b/yt/18_L_inscreve.mp3, 44 créditos) e botão vermelho
+export const DUR_T1C05B_YT = S(18) + 4.76 + 1.8;
 
 const ALT: Record<number, number> = { 1: 1619, 2: 1621, 3: 1607, 4: 1621, 5: 1611, 6: 1623, 7: 1610, 8: 1610, 9: 1612 };
 const topo = (n: number) => CH - Math.round((ALT[n] * CW) / 1408);
@@ -229,7 +231,7 @@ const Opcao: React.FC<{ letra: string; cor: string; children: React.ReactNode; o
   </div>
 );
 // chamada final pra seguir (pedido do usuário, 15/12): fala do Lauro + botão Seguir → Seguindo ✓
-const Seguir: React.FC<{ tg: number }> = ({ tg }) => {
+const Seguir: React.FC<{ tg: number; yt?: boolean }> = ({ tg, yt }) => {
   const a = S(18) - 0.15, clique = S(18) + 1.0;
   const o = interpolate(tg, [a, a + 0.25], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const feito = tg >= clique;
@@ -239,9 +241,9 @@ const Seguir: React.FC<{ tg: number }> = ({ tg }) => {
   return (
     <div style={{ position: 'absolute', left: 60, right: 60, top: 1420, opacity: o, transform: `translateY(${(1 - o) * 40}px)`, display: 'flex', justifyContent: 'center' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 22, background: GELO, border: `6px solid ${INK}`, borderRadius: 30, padding: '16px 22px', boxShadow: `8px 9px 0 ${INK}` }}>
-        <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 34, color: INK, lineHeight: 1.1 }}>SEGUE O<br />BAH, TU SABIA? <span style={{ fontFamily: EMOJI }}>🤠</span></div>
-        <div style={{ position: 'relative', background: feito ? '#E8E8E8' : '#1877F2', color: feito ? INK : '#fff', borderRadius: 18, padding: '16px 28px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 36, transform: `scale(${pulso})`, border: `4px solid ${INK}` }}>
-          {feito ? 'Seguindo ✓' : 'Seguir'}
+        <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 34, color: INK, lineHeight: 1.1 }}>{yt ? 'TE INSCREVE NO' : 'SEGUE O'}<br />BAH, TU SABIA? <span style={{ fontFamily: EMOJI }}>🤠</span></div>
+        <div style={{ position: 'relative', background: feito ? '#E8E8E8' : (yt ? '#FF0000' : '#1877F2'), color: feito ? INK : '#fff', borderRadius: 18, padding: '16px 28px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 36, transform: `scale(${pulso})`, border: `4px solid ${INK}` }}>
+          {yt ? (feito ? 'Inscrito ✓' : 'Inscrever-se') : (feito ? 'Seguindo ✓' : 'Seguir')}
           <span style={{ position: 'absolute', right: -16, bottom: -54, fontSize: 64, fontFamily: EMOJI, transform: `translateY(${toque}px)`, opacity: tg < clique + 0.8 ? 1 : 0 }}>👆</span>
         </div>
       </div>
@@ -249,7 +251,7 @@ const Seguir: React.FC<{ tg: number }> = ({ tg }) => {
   );
 };
 
-const CardFinal: React.FC<{ tg: number }> = ({ tg }) => {
+const CardFinal: React.FC<{ tg: number; yt?: boolean }> = ({ tg, yt }) => {
   const t = tg - CARD;
   const ap = (a: number) => interpolate(t, [a, a + 0.3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
@@ -274,7 +276,7 @@ const CardFinal: React.FC<{ tg: number }> = ({ tg }) => {
         <div style={{ marginTop: 24, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 42, color: MUST }}>vale até quarta, 20h</div>
         <div style={{ marginTop: 12, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 34, color: GELO }}>O capítulo 6 sai na quinta!</div>
       </div>
-      <Seguir tg={tg} />
+      <Seguir tg={tg} yt={yt} />
     </AbsoluteFill>
   );
 };
@@ -299,7 +301,7 @@ const SONS: Snd[] = [
   ...[0, 1, 2, 3].map((i) => ({ at: S(3) + 0.6 + i * 0.45, name: 'pop', vol: 0.3 })),
 ];
 
-export const ReelT1C05B: React.FC = () => {
+export const ReelT1C05B: React.FC<{ yt?: boolean }> = ({ yt }) => {
   const fr = useCurrentFrame();
   const tg = fr / FPS_R;
   const vis = PAGS.map((p, i) => ({ p, i })).filter(({ p, i }) => tg >= p.ini && tg < fimPag(i) + 0.35);
@@ -317,11 +319,11 @@ export const ReelT1C05B: React.FC = () => {
       {tg > S(2) - 0.3 && tg < E(2) + 0.3 && <Resumo tg={tg} />}
       {tg > S(3) - 0.3 && tg < E(3) + 0.3 && <Capa tg={tg} />}
       <Recordatorio tg={tg} />
-      {tg >= CARD && <CardFinal tg={tg} />}
+      {tg >= CARD && <CardFinal tg={tg} yt={yt} />}
       <div style={{ position: 'absolute', right: 40, top: 200, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 24, color: GELO, opacity: 0.85, textShadow: '0 2px 6px rgba(0,0,0,.8)' }}>
         BAH, TU SABIA? · HQ
       </div>
-      <Audio src={staticFile('audio/t1c05b_voz.wav')} />
+      <Audio src={staticFile(yt ? 'audio/t1c05b_voz_yt.wav' : 'audio/t1c05b_voz.wav')} />
       <Sequence from={Math.round((VOLTA + 0.35) * FPS_R)} durationInFrames={Math.ceil((E(1) - S(1) + 0.2) * FPS_R)} layout="none">
         <Audio src={staticFile('audio/t1c05b_voz.wav')} startFrom={Math.round(S(1) * FPS_R)} />
       </Sequence>
