@@ -6,7 +6,7 @@
 <title>Bah, tu sabia?</title>
 <meta name="description" content="Cultura, lendas, futebol e curiosidades do Rio Grande do Sul. HQ Rumo ao Rodeio, causos e os bastidores do canal.">
 <meta property="og:title" content="Bah, tu sabia?">
-<meta property="og:description" content="Curiosidades, causos e a HQ Rumo ao Rodeio. Entra no canal do WhatsApp e vê os bastidores!">
+<meta property="og:description" content="Curiosidades, causos e a HQ Rumo ao Rodeio. Entra no grupo do WhatsApp e vê os bastidores!">
 <meta property="og:image" content="img/hero_hq.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,7 +193,7 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
       <h1>Bah, tu <em>sabia?</em></h1>
       <p>Curiosidades, lendas, futebol e as cidades do RS contadas pelo Lauro, pelo Piá, pela Guria e pelo Cusco. E tem HQ nova toda semana, com a história que <b>tu escolhe</b>.</p>
       <div class="ctas">
-        <a class="btn btn-wpp" data-link="whatsapp" href="#">💬 Entrar no canal do WhatsApp</a>
+        <a class="btn btn-wpp" data-link="whatsapp" href="#">💬 Entrar no grupo do WhatsApp</a>
         <a class="btn btn-mos" href="#hq">📖 Começar a HQ</a>
       </div>
     </div>
@@ -211,18 +211,18 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 <section class="wpp" id="canal">
   <div class="wrap box">
     <div>
-      <span class="kicker" style="background:var(--wpp)">Canal no WhatsApp</span>
+      <span class="kicker" style="background:var(--wpp)">Grupo no WhatsApp</span>
       <h2>Os bastidores do Bah, tu sabia?</h2>
-      <p class="sub" style="color:#CFEBD8">De graça. Ninguém vê o teu número e tu sai quando quiser.</p>
+      <p class="sub" style="color:#CFEBD8">De graça, e tu sai quando quiser.</p>
       <ul class="lista">
         <li>🎬<div><b>Como o vídeo é feito</b><span>Rascunhos, desenhos dos personagens e o que ficou de fora.</span></div></li>
-        <li>⏰<div><b>O capítulo antes de todo mundo</b><span>A HQ chega no canal antes de ir pro perfil.</span></div></li>
+        <li>⏰<div><b>O capítulo antes de todo mundo</b><span>A HQ chega no grupo antes de ir pro perfil.</span></div></li>
         <li>🗳️<div><b>Tu ajuda a decidir</b><span>Enquete do próximo causo, da próxima cidade e do rumo da HQ.</span></div></li>
       </ul>
-      <a class="btn btn-wpp" data-link="whatsapp" href="#">💬 Quero entrar no canal</a>
+      <a class="btn btn-wpp" data-link="whatsapp" href="#">💬 Quero entrar no grupo</a>
     </div>
     <div class="fone" aria-hidden="true">
-      <div class="bar"><i>🧉</i><div><b>Bah, tu sabia?</b><small>Canal · bastidores</small></div></div>
+      <div class="bar"><i>🧉</i><div><b>Bah, tu sabia?</b><small>Grupo · bastidores</small></div></div>
       <div class="msgs">
         <div class="msg"><img src="img/hero_hq.jpg" alt="">Bah, olha a página nova do capítulo 5! O suporte da lança tá vazio… 👀<small>18:02</small></div>
         <div class="msg">Quem pegou a lança da chula?
@@ -356,7 +356,7 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 <script>
 /* ====== LINKS: troca os "#" pelos endereços de verdade ====== */
 const LINKS = {
-  whatsapp: '#',   // link do Canal do WhatsApp
+  whatsapp: 'https://chat.whatsapp.com/KYaQ2npe9aU34vpbufT95D',   // grupo do WhatsApp
   instagram: 'https://www.instagram.com/bahtu_sabia/',
   tiktok: 'https://www.tiktok.com/@bahtusabia1',
   youtube: 'https://www.youtube.com/@bahtusabia-s8f',
@@ -405,7 +405,7 @@ function sortear() {
 sortear();
 document.getElementById('maisCartas').addEventListener('click', sortear);
 
-/* conversa do canal aparecendo */
+/* conversa do grupo aparecendo */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.querySelectorAll('.msg').forEach((m, i) => setTimeout(() => {
