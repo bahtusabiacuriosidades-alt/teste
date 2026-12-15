@@ -14,7 +14,7 @@ const FPS_R = 30;
 const W = 1080, H = 1920;
 const F = (n: number) => falas.find((f) => f.n === n)!;
 const S = (n: number) => F(n).s, E = (n: number) => F(n).e;
-export const DUR_T1C05B = E(16) + 1.6;
+export const DUR_T1C05B = E(17) + 1.6;
 
 const ALT: Record<number, number> = { 1: 1619, 2: 1621, 3: 1607, 4: 1621, 5: 1611, 6: 1623, 7: 1610, 8: 1610, 9: 1612 };
 const topo = (n: number) => CH - Math.round((ALT[n] * CW) / 1408);
@@ -25,48 +25,48 @@ type Bal = { id: string; t: number; cx: number; cy: number; rx: number; ry: numb
 type Fx = { t: number; text: string; x: number; y: number; size: number; rot: number; fill: string };
 type Pg = { n: number; img: number; ini: number; cams: Cam[]; bal: Bal[]; fx?: Fx[] };
 
-const VOLTA = E(8) + 0.35;
+const VOLTA = E(9) + 0.35;
 const ABERTA = (t: number, y = 730): Cam => ({ t, x: 540, y, z: 0.66 });
 
 const PAGS: Pg[] = [
-  { n: 1, img: 5, ini: 0, cams: [{ t: 0, x: 420, y: 520, z: 0.85 }, { t: S(2) - 0.3, x: 540, y: 730, z: 0.66 }],
+  { n: 1, img: 5, ini: 0, cams: [{ t: 0, x: 420, y: 520, z: 0.85 }, { t: S(3) - 0.3, x: 540, y: 730, z: 0.66 }],
     bal: [{ id: 'q5a', t: S(1), cx: 270, cy: 215, rx: 235, ry: 82, tip: [330, 330], size: 23, grito: true, txt: <>A lança da chula <span style={{ color: TERRA }}>SUMIU!</span> E sem lança… não tem chula!</> }] },
-  { n: 2, img: 1, ini: S(3) - 0.6, cams: [ABERTA(0), { t: S(3) - 0.1, x: 330, y: 500, z: 1.1 }, { t: E(3) + 0.1, x: 560, y: 760, z: 0.9 }],
-    bal: [{ id: 'q1a', t: S(3), cx: 230, cy: 230, rx: 205, ry: 88, tip: [300, 440], size: 21, txt: <>Rasgou? Então a gente costura. <span style={{ color: TERRA }}>Agulha na mão</span>, guria!</> }],
-    fx: [{ t: S(3) - 0.4, text: 'CREEEC', x: 380, y: 900, size: 44, rot: -6, fill: MUST }] },
-  { n: 3, img: 2, ini: S(4) - 0.4, cams: [ABERTA(0), { t: S(4) - 0.1, x: 430, y: 450, z: 1.1 }, { t: S(4) + 2.0, x: 820, y: 700, z: 1.15 }],
-    bal: [{ id: 'q2a', t: S(4), cx: 560, cy: 235, rx: 210, ry: 72, tip: [380, 400], size: 22, txt: 'Ponto miúdo. Prenda costura com paciência.' }],
-    fx: [{ t: S(4) - 0.3, text: 'tic… tic…', x: 40, y: 330, size: 34, rot: -6, fill: GELO }, { t: S(4) + 2.4, text: 'ZZZ…', x: 830, y: 520, size: 44, rot: -10, fill: GELO }] },
-  { n: 4, img: 3, ini: S(5) - 0.5, cams: [ABERTA(0), { t: S(5) - 0.1, x: 420, y: 560, z: 1.05 }, { t: S(5) + 2.0, x: 510, y: 900, z: 1.5 }, { t: S(6) - 0.1, x: 800, y: 620, z: 1.1 }],
+  { n: 2, img: 1, ini: S(4) - 0.6, cams: [ABERTA(0), { t: S(4) - 0.1, x: 330, y: 500, z: 1.1 }, { t: E(4) + 0.1, x: 560, y: 760, z: 0.9 }],
+    bal: [{ id: 'q1a', t: S(4), cx: 230, cy: 230, rx: 205, ry: 88, tip: [300, 440], size: 21, txt: <>Rasgou? Então a gente costura. <span style={{ color: TERRA }}>Agulha na mão</span>, guria!</> }],
+    fx: [{ t: S(4) - 0.4, text: 'CREEEC', x: 380, y: 900, size: 44, rot: -6, fill: MUST }] },
+  { n: 3, img: 2, ini: S(5) - 0.4, cams: [ABERTA(0), { t: S(5) - 0.1, x: 430, y: 450, z: 1.1 }, { t: S(5) + 2.0, x: 820, y: 700, z: 1.15 }],
+    bal: [{ id: 'q2a', t: S(5), cx: 560, cy: 235, rx: 210, ry: 72, tip: [380, 400], size: 22, txt: 'Ponto miúdo. Prenda costura com paciência.' }],
+    fx: [{ t: S(5) - 0.3, text: 'tic… tic…', x: 40, y: 330, size: 34, rot: -6, fill: GELO }, { t: S(5) + 2.4, text: 'ZZZ…', x: 830, y: 520, size: 44, rot: -10, fill: GELO }] },
+  { n: 4, img: 3, ini: S(6) - 0.5, cams: [ABERTA(0), { t: S(6) - 0.1, x: 420, y: 560, z: 1.05 }, { t: S(6) + 2.0, x: 510, y: 900, z: 1.5 }, { t: S(7) - 0.1, x: 800, y: 620, z: 1.1 }],
     bal: [
-      { id: 'q3a', t: S(5), cx: 260, cy: 205, rx: 215, ry: 80, tip: [400, 320], size: 21, txt: <>Dona Cota… essa aqui é a senhora? Numa <span style={{ color: TERRA }}>final</span>?</> },
-      { id: 'q3b', t: S(6), cx: 870, cy: 760, rx: 185, ry: 74, tip: [810, 630], size: 21, txt: 'Coisa velha, guria. Fecha esse baú.' },
+      { id: 'q3a', t: S(6), cx: 260, cy: 205, rx: 215, ry: 80, tip: [400, 320], size: 21, txt: <>Dona Cota… essa aqui é a senhora? Numa <span style={{ color: TERRA }}>final</span>?</> },
+      { id: 'q3b', t: S(7), cx: 870, cy: 760, rx: 185, ry: 74, tip: [810, 630], size: 21, txt: 'Coisa velha, guria. Fecha esse baú.' },
     ],
-    fx: [{ t: E(6) - 0.15, text: 'TUM!', x: 820, y: 1010, size: 60, rot: -8, fill: MUST }] },
-  { n: 5, img: 4, ini: S(7) - 0.6, cams: [ABERTA(0), { t: S(7) - 0.1, x: 820, y: 520, z: 1.05 }, { t: S(8) - 0.1, x: 420, y: 440, z: 1.1 }],
+    fx: [{ t: E(7) - 0.15, text: 'TUM!', x: 820, y: 1010, size: 60, rot: -8, fill: MUST }] },
+  { n: 5, img: 4, ini: S(8) - 0.6, cams: [ABERTA(0), { t: S(8) - 0.1, x: 820, y: 520, z: 1.05 }, { t: S(9) - 0.1, x: 420, y: 440, z: 1.1 }],
     bal: [
-      { id: 'q4a', t: S(7), cx: 860, cy: 290, rx: 190, ry: 70, tip: [880, 430], size: 23, txt: 'Ficou mais lindo que antes!' },
-      { id: 'q4b', t: S(8), cx: 205, cy: 255, rx: 185, ry: 82, tip: [420, 330], size: 21, txt: 'Não é nada… caiu um cisco no olho.' },
+      { id: 'q4a', t: S(8), cx: 860, cy: 290, rx: 190, ry: 70, tip: [880, 430], size: 23, txt: 'Ficou mais lindo que antes!' },
+      { id: 'q4b', t: S(9), cx: 205, cy: 255, rx: 185, ry: 82, tip: [420, 330], size: 21, txt: 'Não é nada… caiu um cisco no olho.' },
     ] },
   // volta pro presente: a mesma página do começo, com o grito do Piá de novo (liga o gancho à chegada dos gêmeos)
   { n: 10, img: 5, ini: VOLTA, cams: [{ t: 0, x: 540, y: 730, z: 0.66 }, { t: VOLTA + 0.3, x: 420, y: 520, z: 0.85 }],
     bal: [{ id: 'q5r', t: VOLTA + 0.35, cx: 270, cy: 215, rx: 235, ry: 82, tip: [330, 330], size: 23, grito: true, txt: <>A lança da chula <span style={{ color: TERRA }}>SUMIU!</span> E sem lança… não tem chula!</> }] },
-  { n: 6, img: 6, ini: S(9) - 0.3, cams: [ABERTA(0), { t: S(9) - 0.1, x: 820, y: 420, z: 1.1 }, { t: S(10) - 0.05, x: 330, y: 560, z: 1.1 }, { t: S(11) - 0.05, x: 600, y: 480, z: 1.0 }],
+  { n: 6, img: 6, ini: S(10) - 0.3, cams: [ABERTA(0), { t: S(10) - 0.1, x: 820, y: 420, z: 1.1 }, { t: S(11) - 0.05, x: 330, y: 560, z: 1.1 }, { t: S(12) - 0.05, x: 600, y: 480, z: 1.0 }],
     bal: [
-      { id: 'q6a', t: S(9), cx: 870, cy: 180, rx: 195, ry: 66, tip: [890, 280], size: 21, txt: 'A gente só veio trazer um vestido pra…' },
-      { id: 'q6b', t: S(10), cx: 260, cy: 330, rx: 170, ry: 72, tip: [290, 470], size: 32, grito: true, txt: 'FORAM VOCÊS!' },
-      { id: 'q6c', t: S(11), cx: 560, cy: 172, rx: 125, ry: 55, tip: [620, 250], size: 25, grito: true, txt: 'Nós o QUÊ?!' },
+      { id: 'q6a', t: S(10), cx: 870, cy: 180, rx: 195, ry: 66, tip: [890, 280], size: 21, txt: 'A gente só veio trazer um vestido pra…' },
+      { id: 'q6b', t: S(11), cx: 260, cy: 330, rx: 170, ry: 72, tip: [290, 470], size: 32, grito: true, txt: 'FORAM VOCÊS!' },
+      { id: 'q6c', t: S(12), cx: 560, cy: 172, rx: 125, ry: 55, tip: [620, 250], size: 25, grito: true, txt: 'Nós o QUÊ?!' },
     ] },
-  { n: 7, img: 7, ini: S(12) - 0.35, cams: [ABERTA(0), { t: E(12) + 0.15, x: 640, y: 680, z: 1.1 }],
-    bal: [{ id: 'q7a', t: S(12), cx: 300, cy: 255, rx: 220, ry: 80, tip: [170, 440], size: 22, txt: 'Quem mais ia querer a nossa lança?' }] },
-  { n: 8, img: 8, ini: S(13) - 0.6, cams: [ABERTA(0), { t: S(13) - 0.1, x: 450, y: 520, z: 1.0 }, { t: S(13) + 1.4, x: 330, y: 1000, z: 1.5 }],
-    bal: [{ id: 'q8a', t: S(13), cx: 300, cy: 240, rx: 210, ry: 80, tip: [560, 320], size: 22, txt: <>Ué… isso aqui é pegada de <span style={{ color: TERRA }}>cachorro</span>?</> }] },
-  { n: 9, img: 9, ini: S(14) - 0.5, cams: [ABERTA(0), { t: S(14) - 0.1, x: 330, y: 480, z: 1.1 }, { t: S(15) - 0.05, x: 760, y: 480, z: 1.1 }, { t: E(15) + 0.1, x: 540, y: 620, z: 0.85 }],
+  { n: 7, img: 7, ini: S(13) - 0.35, cams: [ABERTA(0), { t: E(13) + 0.15, x: 640, y: 680, z: 1.1 }],
+    bal: [{ id: 'q7a', t: S(13), cx: 300, cy: 255, rx: 220, ry: 80, tip: [170, 440], size: 22, txt: 'Quem mais ia querer a nossa lança?' }] },
+  { n: 8, img: 8, ini: S(14) - 0.6, cams: [ABERTA(0), { t: S(14) - 0.1, x: 450, y: 520, z: 1.0 }, { t: S(14) + 1.4, x: 330, y: 1000, z: 1.5 }],
+    bal: [{ id: 'q8a', t: S(14), cx: 300, cy: 240, rx: 210, ry: 80, tip: [560, 320], size: 22, txt: <>Ué… isso aqui é pegada de <span style={{ color: TERRA }}>cachorro</span>?</> }] },
+  { n: 9, img: 9, ini: S(15) - 0.5, cams: [ABERTA(0), { t: S(15) - 0.1, x: 330, y: 480, z: 1.1 }, { t: S(16) - 0.05, x: 760, y: 480, z: 1.1 }, { t: E(16) + 0.1, x: 540, y: 620, z: 0.85 }],
     bal: [
-      { id: 'q9a', t: S(14), cx: 230, cy: 220, rx: 205, ry: 76, tip: [380, 330], size: 25, grito: true, txt: 'Devolve a lança, Bento!' },
-      { id: 'q9b', t: S(15), cx: 830, cy: 220, rx: 210, ry: 76, tip: [720, 340], size: 25, grito: true, txt: 'Eu não peguei nada!' },
+      { id: 'q9a', t: S(15), cx: 230, cy: 220, rx: 205, ry: 76, tip: [380, 330], size: 25, grito: true, txt: 'Devolve a lança, Bento!' },
+      { id: 'q9b', t: S(16), cx: 830, cy: 220, rx: 210, ry: 76, tip: [720, 340], size: 25, grito: true, txt: 'Eu não peguei nada!' },
     ],
-    fx: [{ t: E(15) + 0.1, text: 'TCHAN!', x: 420, y: 1150, size: 64, rot: -6, fill: MUST }] },
+    fx: [{ t: E(16) + 0.1, text: 'TCHAN!', x: 420, y: 1150, size: 64, rot: -6, fill: MUST }] },
 ];
 for (const p of PAGS) {
   const k0 = H / (CH - topo(p.img));
@@ -79,12 +79,12 @@ for (const p of PAGS) {
     c.y = Math.min(c.y, b.cy - b.ry * 1.25 - 10 + up);
   }
 }
-const CARD = S(16) - 0.5;
+const CARD = S(17) - 0.5;
 const fimPag = (i: number) => (i + 1 < PAGS.length ? PAGS[i + 1].ini : CARD);
 
 // recordatórios do narrador, embaixo (pra não brigar com os balões do alto)
 const NARR: { a: number; b: number; txt: string }[] = [
-  { a: S(3) - 0.5, b: S(3) + 1.6, txt: 'Na noite anterior…' },
+  { a: S(4) - 0.5, b: S(4) + 1.6, txt: 'Na noite anterior…' },
   { a: VOLTA + 0.2, b: VOLTA + 2.6, txt: 'De volta ao CTG. Agora.' },
 ];
 
@@ -152,12 +152,37 @@ const Recordatorio: React.FC<{ tg: number }> = ({ tg }) => {
   );
 };
 
+// resumo do capítulo anterior (fala 2 do Lauro), com as páginas do cap. 4
+const Resumo: React.FC<{ tg: number }> = ({ tg }) => {
+  const a = S(2) - 0.25, b = E(2) + 0.25, troca = S(2) + 4.1;
+  const o = interpolate(tg, [a, a + 0.25, b - 0.25, b], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const img = tg < troca ? 1 : 10;
+  const d = tg - (tg < troca ? a : troca);
+  const k = interpolate(tg, [troca - 0.15, troca, troca + 0.15], [1, 0.25, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <AbsoluteFill style={{ opacity: o, backgroundColor: INK }}>
+      <Img src={staticFile(`img/hq/t1c04b/q${img}.jpg`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: `sepia(0.45) brightness(${0.85 * k}) contrast(1.05)`, transform: `scale(${1.05 + d * 0.012})` }} />
+      <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 220px rgba(0,0,0,.85)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center' }}>
+        <span style={{ display: 'inline-block', background: MUST, color: INK, border: `6px solid ${INK}`, boxShadow: `7px 8px 0 ${INK}`, padding: '12px 26px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 44, transform: 'rotate(-2deg)' }}>
+          <span style={{ fontFamily: EMOJI }}>⏪</span> NO CAPÍTULO ANTERIOR…
+        </span>
+      </div>
+      <div style={{ position: 'absolute', left: 70, right: 70, top: 1400, textAlign: 'center' }}>
+        <span style={{ display: 'inline-block', background: 'rgba(20,14,10,.88)', color: GELO, border: `5px solid ${MUST}`, borderRadius: 18, padding: '14px 24px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 38, lineHeight: 1.2 }}>
+          {img === 1 ? <>O Piá topou a <span style={{ color: MUST }}>chula</span> contra o Bento…</> : <>…e o Cusco <span style={{ color: MUST }}>destruiu</span> o vestido da Guria!</>}
+        </span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 // título do capítulo, durante a fala do narrador ("Vocês escolheram…"), sobre a pág. 5 escurecida
 const Capa: React.FC<{ tg: number }> = ({ tg }) => {
-  const a = S(2) - 0.25, b = E(2) + 0.2;
+  const a = S(3) - 0.25, b = E(3) + 0.2;
   const o = interpolate(tg, [a, a + 0.3, b - 0.3, b], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const ban = interpolate(tg, [a + 0.2, a + 0.55], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const tag = S(2) + 3.9, tit = S(2) + 6.45;
+  const tag = S(3) + 3.9, tit = S(3) + 6.45;
   const tgi = interpolate(tg, [tag, tag + 0.3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const ti = interpolate(tg, [tit, tit + 0.3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
@@ -219,16 +244,16 @@ const SONS: Snd[] = [
   ...PAGS.slice(1).map((p) => ({ at: p.ini - 0.05, name: 'whoosh', vol: 0.35 })),
   ...PAGS.flatMap((p) => p.bal.map((b) => ({ at: b.t - 0.05, name: 'pop', vol: 0.18 }))),
   { at: 0.05, name: 'boom', vol: 0.4 }, { at: S(1) + 0.15, name: 'erro', vol: 0.3 },
-  { at: S(2) - 0.35, name: 'scratch', vol: 0.45 }, { at: S(2) + 3.9, name: 'plim', vol: 0.35 }, { at: S(2) + 6.45, name: 'boom', vol: 0.3 },
-  { at: S(3) - 0.4, name: 'toin', vol: 0.25 },
+  { at: S(2) - 0.35, name: 'scratch', vol: 0.45 }, { at: S(2) + 4.1, name: 'whoosh', vol: 0.35 }, { at: S(3) - 0.3, name: 'whoosh', vol: 0.35 }, { at: S(3) + 3.9, name: 'plim', vol: 0.35 }, { at: S(3) + 6.45, name: 'boom', vol: 0.3 },
+  { at: S(4) - 0.4, name: 'toin', vol: 0.25 },
   { at: PAGS[2].ini, name: 'tictac', vol: 0.3 }, { at: PAGS[2].ini, name: 'grilos', vol: 0.2 },
-  { at: E(6) - 0.15, name: 'carimbo', vol: 0.5 },
-  { at: S(7), name: 'plim', vol: 0.4 },
+  { at: E(7) - 0.15, name: 'carimbo', vol: 0.5 },
+  { at: S(8), name: 'plim', vol: 0.4 },
   { at: VOLTA, name: 'scratch', vol: 0.4 }, { at: VOLTA + 0.3, name: 'boom', vol: 0.35 },
-  { at: S(9) - 0.5, name: 'passo', vol: 0.6 }, { at: S(9) - 0.25, name: 'passo', vol: 0.6 },
-  { at: S(10), name: 'boing', vol: 0.35 },
-  { at: PAGS[7].ini, name: 'riser', vol: 0.25 }, { at: S(13) + 1.4, name: 'patinhas', vol: 0.4 },
-  { at: E(15) + 0.1, name: 'boom', vol: 0.5 },
+  { at: S(10) - 0.5, name: 'passo', vol: 0.6 }, { at: S(10) - 0.25, name: 'passo', vol: 0.6 },
+  { at: S(11), name: 'boing', vol: 0.35 },
+  { at: PAGS[7].ini, name: 'riser', vol: 0.25 }, { at: S(14) + 1.4, name: 'patinhas', vol: 0.4 },
+  { at: E(16) + 0.1, name: 'boom', vol: 0.5 },
   { at: CARD, name: 'whoosh', vol: 0.4 }, { at: CARD + 1.7, name: 'ding', vol: 0.4 }, { at: CARD + 3.8, name: 'ding', vol: 0.4 }, { at: CARD + 6.25, name: 'pop', vol: 0.5 },
 ];
 
@@ -247,7 +272,8 @@ export const ReelT1C05B: React.FC = () => {
           </AbsoluteFill>
         );
       })}
-      {tg > S(2) - 0.3 && tg < E(2) + 0.3 && <Capa tg={tg} />}
+      {tg > S(2) - 0.3 && tg < E(2) + 0.3 && <Resumo tg={tg} />}
+      {tg > S(3) - 0.3 && tg < E(3) + 0.3 && <Capa tg={tg} />}
       <Recordatorio tg={tg} />
       {tg >= CARD && <CardFinal tg={tg} />}
       <div style={{ position: 'absolute', right: 40, top: 200, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 24, color: GELO, opacity: 0.85, textShadow: '0 2px 6px rgba(0,0,0,.8)' }}>
