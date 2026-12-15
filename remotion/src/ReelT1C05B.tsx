@@ -25,6 +25,7 @@ type Bal = { id: string; t: number; cx: number; cy: number; rx: number; ry: numb
 type Fx = { t: number; text: string; x: number; y: number; size: number; rot: number; fill: string };
 type Pg = { n: number; img: number; ini: number; cams: Cam[]; bal: Bal[]; fx?: Fx[] };
 
+const VOLTA = E(8) + 0.35;
 const ABERTA = (t: number, y = 730): Cam => ({ t, x: 540, y, z: 0.66 });
 
 const PAGS: Pg[] = [
@@ -47,7 +48,10 @@ const PAGS: Pg[] = [
       { id: 'q4a', t: S(7), cx: 860, cy: 290, rx: 190, ry: 70, tip: [880, 430], size: 23, txt: 'Ficou mais lindo que antes!' },
       { id: 'q4b', t: S(8), cx: 205, cy: 255, rx: 185, ry: 82, tip: [420, 330], size: 21, txt: 'Não é nada… caiu um cisco no olho.' },
     ] },
-  { n: 6, img: 6, ini: S(9) - 0.6, cams: [ABERTA(0), { t: S(9) - 0.1, x: 820, y: 420, z: 1.1 }, { t: S(10) - 0.05, x: 330, y: 560, z: 1.1 }, { t: S(11) - 0.05, x: 600, y: 480, z: 1.0 }],
+  // volta pro presente: a mesma página do começo, com o grito do Piá de novo (liga o gancho à chegada dos gêmeos)
+  { n: 10, img: 5, ini: VOLTA, cams: [{ t: 0, x: 540, y: 730, z: 0.66 }, { t: VOLTA + 0.3, x: 420, y: 520, z: 0.85 }],
+    bal: [{ id: 'q5r', t: VOLTA + 0.35, cx: 270, cy: 215, rx: 235, ry: 82, tip: [330, 330], size: 23, grito: true, txt: <>A lança da chula <span style={{ color: TERRA }}>SUMIU!</span> E sem lança… não tem chula!</> }] },
+  { n: 6, img: 6, ini: S(9) - 0.3, cams: [ABERTA(0), { t: S(9) - 0.1, x: 820, y: 420, z: 1.1 }, { t: S(10) - 0.05, x: 330, y: 560, z: 1.1 }, { t: S(11) - 0.05, x: 600, y: 480, z: 1.0 }],
     bal: [
       { id: 'q6a', t: S(9), cx: 870, cy: 180, rx: 195, ry: 66, tip: [890, 280], size: 21, txt: 'A gente só veio trazer um vestido pra…' },
       { id: 'q6b', t: S(10), cx: 260, cy: 330, rx: 170, ry: 72, tip: [290, 470], size: 32, grito: true, txt: 'FORAM VOCÊS!' },
@@ -81,7 +85,7 @@ const fimPag = (i: number) => (i + 1 < PAGS.length ? PAGS[i + 1].ini : CARD);
 // recordatórios do narrador, embaixo (pra não brigar com os balões do alto)
 const NARR: { a: number; b: number; txt: string }[] = [
   { a: S(3) - 0.5, b: S(3) + 1.6, txt: 'Na noite anterior…' },
-  { a: S(9) - 0.5, b: S(9) + 1.6, txt: 'De volta ao CTG. Agora.' },
+  { a: VOLTA + 0.2, b: VOLTA + 2.6, txt: 'De volta ao CTG. Agora.' },
 ];
 
 const ease = Easing.bezier(0.45, 0, 0.2, 1);
@@ -220,6 +224,7 @@ const SONS: Snd[] = [
   { at: PAGS[2].ini, name: 'tictac', vol: 0.3 }, { at: PAGS[2].ini, name: 'grilos', vol: 0.2 },
   { at: E(6) - 0.15, name: 'carimbo', vol: 0.5 },
   { at: S(7), name: 'plim', vol: 0.4 },
+  { at: VOLTA, name: 'scratch', vol: 0.4 }, { at: VOLTA + 0.3, name: 'boom', vol: 0.35 },
   { at: S(9) - 0.5, name: 'passo', vol: 0.6 }, { at: S(9) - 0.25, name: 'passo', vol: 0.6 },
   { at: S(10), name: 'boing', vol: 0.35 },
   { at: PAGS[7].ini, name: 'riser', vol: 0.25 }, { at: S(13) + 1.4, name: 'patinhas', vol: 0.4 },
@@ -249,6 +254,9 @@ export const ReelT1C05B: React.FC = () => {
         BAH, TU SABIA? · HQ
       </div>
       <Audio src={staticFile('audio/t1c05b_voz.wav')} />
+      <Sequence from={Math.round((VOLTA + 0.35) * FPS_R)} durationInFrames={Math.ceil((E(1) - S(1) + 0.2) * FPS_R)} layout="none">
+        <Audio src={staticFile('audio/t1c05b_voz.wav')} startFrom={Math.round(S(1) * FPS_R)} />
+      </Sequence>
       <Audio src={staticFile('audio/t1c03_musica.mp3')} loop volume={0.12} />
       {SONS.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.at * FPS_R))} durationInFrames={Math.round((s.name === 'grilos' || s.name === 'tictac' ? 2.5 : 4) * FPS_R)} layout="none">
