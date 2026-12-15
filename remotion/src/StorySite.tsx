@@ -26,13 +26,14 @@ const PASSOS: { at: number; top: number; topV?: number; tap?: [number, number]; 
   { at: FALAS[6].s, top: 3715, topV: 3715, tap: [100, 320], emoji: '👆', t1: 'TOCA NO PERSONAGEM', t2: 'e descobre quem é quem na turma' },
   { at: FALAS[7].s, top: 4597, emoji: '📅', t1: 'VÊ A AGENDA', t2: 'o que sai em cada dia da semana' },
   { at: FALAS[7].s + 1.9, top: 5403, emoji: '🎬', t1: 'ACHA OS VÍDEOS', t2: 'filtra por tema: lendas, futebol, cidades…' },
-  { at: FALAS[8].s, top: 7076, topV: 7439, tap: [100, 262], emoji: '🃏', t1: 'VIRA AS CARTAS', t2: 'do dicionário gaúcho' },
-  { at: FALAS[9].s, top: 7994, emoji: '🏙️', t1: 'COMENTA A TUA CIDADE', t2: 'a mais curtida vira vídeo' },
+  { at: FALAS[8].s, top: 7376, topV: 7703, tap: [89, 328], emoji: '⚽', t1: 'MINI JOGOS', t2: 'pênalti contra o Piá, embaixadinha e quiz do futebol do Sul' },
+  { at: FALAS[9].s, top: 8172, topV: 8535, tap: [100, 262], emoji: '🃏', t1: 'VIRA AS CARTAS', t2: 'do dicionário gaúcho' },
+  { at: FALAS[10].s, top: 9090, emoji: '🏙️', t1: 'COMENTA A TUA CIDADE', t2: 'a mais curtida vira vídeo' },
 ];
-const FIM_AT = fr(FALAS[10].s) - 6;
+const FIM_AT = fr(FALAS[11].s) - 6;
 const CEL = FIM_AT - INTRO;
 const INI = PASSOS.map((p) => fr(p.at) - 6 - INTRO); // início de cada passo, relativo ao celular
-export const DUR_STORYSITE = fr(FALAS[10].e) + 50;
+export const DUR_STORYSITE = fr(FALAS[11].e) + 50;
 
 // celular
 const SW = 540; // largura da tela
@@ -219,6 +220,6 @@ export const StorySite: React.FC = () => (
       </React.Fragment>
     ))}
     <SFX at={FIM_AT} s="ding" v={0.4} />
-    <SFX at={fr(FALAS[10].e) + 4} s="latido_cusco2" v={0.5} />
+    <SFX at={fr(FALAS[11].e) + 4} s="latido_cusco2" v={0.5} />
   </AbsoluteFill>
 );
