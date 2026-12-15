@@ -204,9 +204,9 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
     <a class="logo" href="#">Bah, tu <span>sabia?</span></a>
     <nav>
       <a href="#hq">HQ</a>
+      <a href="#jogos">Jogos</a>
       <a href="#turma">A turma</a>
       <a href="#videos">Vídeos</a>
-      <a href="#jogos">Jogos</a>
       <a href="#dicionario">Dicionário</a>
       <a href="#canal" style="color:var(--wpp)">WhatsApp</a>
     </nav>
@@ -288,6 +288,27 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 </section>
 
 <!-- TURMA -->
+<section id="jogos">
+  <div class="wrap">
+    <span class="kicker">Mini jogos ⚽</span>
+    <h2>Bora jogar, tchê?</h2>
+    <p class="sub">Três joguinhos de futebol pra jogar no celular. Escolhe as cores do teu time e desafia os amigos no WhatsApp.</p>
+    <div class="jtabs">
+      <button type="button" data-j="pen" class="on">🥅 Pênaltis</button>
+      <button type="button" data-j="emb">🦶 Embaixadinha</button>
+      <button type="button" data-j="quiz">🧠 Quiz</button>
+    </div>
+    <label class="jtimes">Teu time: <select id="jtime" aria-label="Escolhe o teu time"></select></label>
+    <p class="jdica" id="jplacar"></p>
+    <div class="jogo">
+      <canvas id="jcanvas" width="360" height="480" aria-label="Área do jogo"></canvas>
+      <div id="quiz" class="quiz" hidden></div>
+      <div id="jover" class="jover" hidden></div>
+    </div>
+    <p class="jnota">Os times aparecem só com nome e cores. O quiz usa só fatos com fonte (sites dos clubes, CBF, Museu do Futebol e imprensa esportiva).</p>
+  </div>
+</section>
+
 <section id="turma">
   <div class="wrap">
     <span class="kicker">A turma</span>
@@ -347,27 +368,6 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 </section>
 
 <!-- DICIONARIO -->
-<section id="jogos">
-  <div class="wrap">
-    <span class="kicker">Mini jogos ⚽</span>
-    <h2>Bora jogar, tchê?</h2>
-    <p class="sub">Três joguinhos de futebol pra jogar no celular. Escolhe as cores do teu time e desafia os amigos no WhatsApp.</p>
-    <div class="jtabs">
-      <button type="button" data-j="pen" class="on">🥅 Pênaltis</button>
-      <button type="button" data-j="emb">🦶 Embaixadinha</button>
-      <button type="button" data-j="quiz">🧠 Quiz</button>
-    </div>
-    <label class="jtimes">Teu time: <select id="jtime" aria-label="Escolhe o teu time"></select></label>
-    <p class="jdica" id="jplacar"></p>
-    <div class="jogo">
-      <canvas id="jcanvas" width="360" height="480" aria-label="Área do jogo"></canvas>
-      <div id="quiz" class="quiz" hidden></div>
-      <div id="jover" class="jover" hidden></div>
-    </div>
-    <p class="jnota">Os times aparecem só com nome e cores. O quiz usa só fatos com fonte (sites dos clubes, CBF, Museu do Futebol e imprensa esportiva).</p>
-  </div>
-</section>
-
 <section id="dicionario">
   <div class="wrap">
     <span class="kicker">Dicionário gaúcho</span>
