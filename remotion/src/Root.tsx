@@ -62,6 +62,7 @@ import { CapaSerieCidades } from './CapaSerieCidades';
 import { StoryMisterio14 } from './StoryMisterio14';
 import { ReelT1C03, DUR_T1C03, FPS_R } from './ReelT1C03';
 import { ReelT1C04B, DUR_T1C04B } from './ReelT1C04B';
+import { SiteLauro, SitePia, SiteGuria, SiteCusco } from './SiteArte';
 import { ReelT1C05B, DUR_T1C05B } from './ReelT1C05B';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
@@ -204,6 +205,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel09" component={Reel09} width={1080} height={1920} />
     <Still id="Reel14" component={Reel14} width={1080} height={1920} />
     <Still id="Reel15" component={Reel15} width={1080} height={1920} />
+    <Still id="SiteLauro" component={SiteLauro} width={800} height={1000} />
+    <Still id="SitePia" component={SitePia} width={800} height={1000} />
+    <Still id="SiteGuria" component={SiteGuria} width={800} height={1000} />
+    <Still id="SiteCusco" component={SiteCusco} width={800} height={1000} />
     <Still id="Reel16" component={Reel16} width={1080} height={1920} />
     <Still id="Reel17" component={Reel17} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
