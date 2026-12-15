@@ -27,6 +27,7 @@
 | sex 11/12 | sexta | cidade | **#017 Canoas** (a mais votada nos comentários do #010), com o Piá | `videos/video17_canoas_curto.mp4` · `video17_canoas_shorts.mp4` · `legendas-video-17-canoas.md` | estação de trem antiga no fim da tarde (novo) | pronto |
 | dom 13/12 | domingo | Domingo de Causo | **#015 A Mãe do Ouro** (venceu a enquete do #012) | `videos/video15_mae_do_ouro_curto.mp4` · `_shorts.mp4` · `legendas-video-15-mae-do-ouro.md` | serra de pedra em noite de temporal | pronto · **pôr a enquete nos stories**: M'Boitatá × Salamanca do Jarau × Lunar de Sepé |
 | seg 14/12 | segunda | curiosidade | **#016 Tu fala gaúcho mesmo? 5 expressões (parte 1)** (Lauro, Piá e Guria) | `videos/video16_expressoes_curto.mp4` · `video16_expressoes_shorts.mp4` · `legendas-video-16-expressoes.md` | pátio de galpão de manhã (novo) | pronto |
+| qua 16/12 | quarta | futebol | **#019 Caxias: 3 a 0 no Grêmio do Ronaldinho** (com o Piá; abertura nova, fato escrito desde o 1º quadro) | `videos/video19_caxias_futebol_curto.mp4` · `video19_caxias_futebol_shorts.mp4` · `legendas-video-19-caxias-futebol.md` | estádio à noite, torcida grená | pronto |
 | seg 21/12 | segunda | curiosidade | **#018 O peixe que "cai das nuvens"** (peixes-anuais do Pampa; Lauro e Guria) | `roteiro-video-18-peixes-nuvens.md` | banhado do Pampa, seco → chuva (novo) | pronto, aguardando aprovação |
 
 ## Conferência dos cenários em sequência
