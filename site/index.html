@@ -357,14 +357,16 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 /* ====== LINKS: troca os "#" pelos endereços de verdade ====== */
 const LINKS = {
   whatsapp: '#',   // link do Canal do WhatsApp
-  instagram: '#',
-  tiktok: '#',
-  youtube: '#',
+  instagram: 'https://www.instagram.com/bahtu_sabia/',
+  tiktok: 'https://www.tiktok.com/@bahtusabia1',
+  youtube: 'https://www.youtube.com/@bahtusabia-s8f',
   hq1: '#', hq2: '#', hq3: '#', hq4: '#', hq5: '#',
   v16: '#', v15: '#', v14: '#', v17: '#', v12: '#', v08: '#', v10: '#', v09: '#',
 };
 document.querySelectorAll('[data-link]').forEach(a => {
-  const u = LINKS[a.dataset.link];
+  // capítulo ou vídeo sem link próprio ainda abre o perfil do Instagram
+  const u = (LINKS[a.dataset.link] && LINKS[a.dataset.link] !== '#') ? LINKS[a.dataset.link]
+          : (/^(hq|v)\d/.test(a.dataset.link) ? LINKS.instagram : '#');
   if (u && u !== '#') { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
 });
 
