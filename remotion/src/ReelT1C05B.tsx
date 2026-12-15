@@ -14,7 +14,7 @@ const FPS_R = 30;
 const W = 1080, H = 1920;
 const F = (n: number) => falas.find((f) => f.n === n)!;
 const S = (n: number) => F(n).s, E = (n: number) => F(n).e;
-export const DUR_T1C05B = E(17) + 1.6;
+export const DUR_T1C05B = E(18) + 1.8;
 
 const ALT: Record<number, number> = { 1: 1619, 2: 1621, 3: 1607, 4: 1621, 5: 1611, 6: 1623, 7: 1610, 8: 1610, 9: 1612 };
 const topo = (n: number) => CH - Math.round((ALT[n] * CW) / 1408);
@@ -177,6 +177,14 @@ const Resumo: React.FC<{ tg: number }> = ({ tg }) => {
   );
 };
 
+// comentários reais de quem votou 🅱️ no cap. 4 (recortes dos prints do usuário)
+const COMENTS = [
+  { src: 'titia', top: 600, left: 60, w: 420, rot: -4 },
+  { src: 'manu', top: 790, left: 300, w: 720, rot: 3 },
+  { src: 'kauany', top: 1060, left: 60, w: 580, rot: -2 },
+  { src: 'ray', top: 1230, left: 600, w: 320, rot: 4 },
+];
+
 // título do capítulo, durante a fala do narrador ("Vocês escolheram…"), sobre a pág. 5 escurecida
 const Capa: React.FC<{ tg: number }> = ({ tg }) => {
   const a = S(3) - 0.25, b = E(3) + 0.2;
@@ -192,6 +200,16 @@ const Capa: React.FC<{ tg: number }> = ({ tg }) => {
           VOCÊS ESCOLHERAM <span style={{ fontFamily: EMOJI }}>🅱️</span><br />COSTURAR COM A DONA COTA! (89%)
         </div>
       </div>
+      {COMENTS.map((c, i) => {
+        const at = S(3) + 0.6 + i * 0.45;
+        const ci = interpolate(tg, [at, at + 0.18, at + 0.28], [0, 1.08, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const sai = interpolate(tg, [tag - 0.3, tag], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        return (
+          <div key={c.src} style={{ position: 'absolute', top: c.top, left: c.left, width: c.w, opacity: Math.min(1, ci) * sai, transform: `scale(${ci}) rotate(${c.rot}deg)`, background: '#fff', borderRadius: 26, padding: '8px 12px', border: `5px solid ${INK}`, boxShadow: `7px 7px 0 ${INK}, 0 12px 26px rgba(0,0,0,.45)` }}>
+            <Img src={staticFile(`img/stories/coment_c4/${c.src}.png`)} style={{ width: '100%', display: 'block' }} />
+          </div>
+        );
+      })}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center', opacity: tgi }}>
         <span style={{ background: MUST, border: `5px solid ${INK}`, padding: '6px 18px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 32, color: INK, boxShadow: `5px 6px 0 ${INK}` }}>
           <span style={{ fontFamily: EMOJI }}>🤠</span> RUMO AO RODEIO · CAPÍTULO 5
@@ -210,6 +228,27 @@ const Opcao: React.FC<{ letra: string; cor: string; children: React.ReactNode; o
     <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 44, lineHeight: 1.1, color: INK }}>{children}</div>
   </div>
 );
+// chamada final pra seguir (pedido do usuário, 15/12): fala do Lauro + botão Seguir → Seguindo ✓
+const Seguir: React.FC<{ tg: number }> = ({ tg }) => {
+  const a = S(18) - 0.15, clique = S(18) + 1.0;
+  const o = interpolate(tg, [a, a + 0.25], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const feito = tg >= clique;
+  const toque = interpolate(tg, [clique - 0.5, clique - 0.1, clique, clique + 0.15], [60, 0, -8, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const pulso = 1 + 0.08 * Math.max(0, Math.sin(((tg - clique) / 0.3) * Math.PI)) * (tg >= clique && tg < clique + 0.3 ? 1 : 0);
+  if (o <= 0) return null;
+  return (
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 1420, opacity: o, transform: `translateY(${(1 - o) * 40}px)`, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 22, background: GELO, border: `6px solid ${INK}`, borderRadius: 30, padding: '16px 22px', boxShadow: `8px 9px 0 ${INK}` }}>
+        <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 34, color: INK, lineHeight: 1.1 }}>SEGUE O<br />BAH, TU SABIA? <span style={{ fontFamily: EMOJI }}>🤠</span></div>
+        <div style={{ position: 'relative', background: feito ? '#E8E8E8' : '#1877F2', color: feito ? INK : '#fff', borderRadius: 18, padding: '16px 28px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 36, transform: `scale(${pulso})`, border: `4px solid ${INK}` }}>
+          {feito ? 'Seguindo ✓' : 'Seguir'}
+          <span style={{ position: 'absolute', right: -16, bottom: -54, fontSize: 64, fontFamily: EMOJI, transform: `translateY(${toque}px)`, opacity: tg < clique + 0.8 ? 1 : 0 }}>👆</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const CardFinal: React.FC<{ tg: number }> = ({ tg }) => {
   const t = tg - CARD;
   const ap = (a: number) => interpolate(t, [a, a + 0.3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -235,6 +274,7 @@ const CardFinal: React.FC<{ tg: number }> = ({ tg }) => {
         <div style={{ marginTop: 24, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 42, color: MUST }}>vale até quarta, 20h</div>
         <div style={{ marginTop: 12, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 34, color: GELO }}>O capítulo 6 sai na quinta!</div>
       </div>
+      <Seguir tg={tg} />
     </AbsoluteFill>
   );
 };
@@ -255,6 +295,8 @@ const SONS: Snd[] = [
   { at: PAGS[7].ini, name: 'riser', vol: 0.25 }, { at: S(14) + 1.4, name: 'patinhas', vol: 0.4 },
   { at: E(16) + 0.1, name: 'boom', vol: 0.5 },
   { at: CARD, name: 'whoosh', vol: 0.4 }, { at: CARD + 1.7, name: 'ding', vol: 0.4 }, { at: CARD + 3.8, name: 'ding', vol: 0.4 }, { at: CARD + 6.25, name: 'pop', vol: 0.5 },
+  { at: S(18) - 0.15, name: 'whoosh', vol: 0.35 }, { at: S(18) + 1.0, name: 'pop', vol: 0.5 }, { at: S(18) + 1.05, name: 'plim', vol: 0.4 },
+  ...[0, 1, 2, 3].map((i) => ({ at: S(3) + 0.6 + i * 0.45, name: 'pop', vol: 0.3 })),
 ];
 
 export const ReelT1C05B: React.FC = () => {
