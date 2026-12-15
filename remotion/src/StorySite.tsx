@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import './fonts';
 import { MUST } from './lib';
+import FALAS from './data/vsite/falas.json';
 
 /** Story (15/12/2026): "o Bah, tu sabia? agora tem site" e como ele funciona.
  *  Capturas do site em 390 px de largura (2x) em public/img/storysite/ (site_full = normal,
@@ -11,21 +12,27 @@ const BG = '#1E140A';
 const INK = '#1A1208';
 const URL = 'bahtusabia.bahtusabiacuriosas.workers.dev';
 
-const INTRO = 126; // 4,2 s: gancho + revelação
-const BEAT = 78; // 2,6 s por seção
+// narração: Lauro, Guria e Piá (audio/storysite/, montada em public/audio/vsite_voz.mp3; tempos em src/data/vsite/falas.json)
+const fr = (t: number) => Math.round(t * 30);
+const HOOK = fr(FALAS[1].s) - 3; // gancho até a Guria dizer "agora tem site"
+const INTRO = fr(FALAS[2].s) - 6;
 // top = posição da seção (px CSS) na captura normal; topV = na captura virada; tap = toque que vira
-const PASSOS: { top: number; topV?: number; tap?: [number, number]; emoji: string; t1: string; t2: string }[] = [
-  { top: 0, emoji: '▶️', t1: 'ASSISTE O TEASER', t2: 'da turma toda, logo no começo' },
-  { top: 1194, emoji: '🔑', t1: 'ACESSO ANTECIPADO', t2: 'no grupo do WhatsApp: a HQ chega lá antes' },
-  { top: 2651, emoji: '📖', t1: 'TU DECIDE A HQ', t2: 'lê e vota no que acontece no próximo capítulo' },
-  { top: 3715, topV: 3715, tap: [100, 320], emoji: '👆', t1: 'TOCA NO PERSONAGEM', t2: 'e descobre quem é quem na turma' },
-  { top: 4597, emoji: '📅', t1: 'VÊ A AGENDA', t2: 'o que sai em cada dia da semana' },
-  { top: 5403, emoji: '🎬', t1: 'ACHA OS VÍDEOS', t2: 'filtra por tema: lendas, futebol, cidades…' },
-  { top: 7076, topV: 7439, tap: [100, 262], emoji: '🃏', t1: 'VIRA AS CARTAS', t2: 'do dicionário gaúcho' },
-  { top: 7994, emoji: '🏙️', t1: 'COMENTA A TUA CIDADE', t2: 'a mais curtida vira vídeo' },
+// at = segundo em que o passo começa (preso à fala)
+const PASSOS: { at: number; top: number; topV?: number; tap?: [number, number]; emoji: string; t1: string; t2: string }[] = [
+  { at: FALAS[2].s, top: 0, emoji: '▶️', t1: 'ASSISTE O TEASER', t2: 'da turma toda, logo no começo' },
+  { at: FALAS[3].s, top: 1194, emoji: '🔑', t1: 'ACESSO ANTECIPADO', t2: 'no grupo do WhatsApp: a HQ chega lá antes' },
+  { at: FALAS[4].s, top: 1380, emoji: '🎨', t1: 'CRIA JUNTO COM A GENTE', t2: 'no grupo tu ajuda a escolher causo, cidade e o rumo da HQ' },
+  { at: FALAS[5].s, top: 2651, emoji: '📖', t1: 'TU DECIDE A HQ', t2: 'lê e vota no que acontece no próximo capítulo' },
+  { at: FALAS[6].s, top: 3715, topV: 3715, tap: [100, 320], emoji: '👆', t1: 'TOCA NO PERSONAGEM', t2: 'e descobre quem é quem na turma' },
+  { at: FALAS[7].s, top: 4597, emoji: '📅', t1: 'VÊ A AGENDA', t2: 'o que sai em cada dia da semana' },
+  { at: FALAS[7].s + 1.9, top: 5403, emoji: '🎬', t1: 'ACHA OS VÍDEOS', t2: 'filtra por tema: lendas, futebol, cidades…' },
+  { at: FALAS[8].s, top: 7076, topV: 7439, tap: [100, 262], emoji: '🃏', t1: 'VIRA AS CARTAS', t2: 'do dicionário gaúcho' },
+  { at: FALAS[9].s, top: 7994, emoji: '🏙️', t1: 'COMENTA A TUA CIDADE', t2: 'a mais curtida vira vídeo' },
 ];
-const FIM = 150;
-export const DUR_STORYSITE = INTRO + PASSOS.length * BEAT + FIM;
+const FIM_AT = fr(FALAS[10].s) - 6;
+const CEL = FIM_AT - INTRO;
+const INI = PASSOS.map((p) => fr(p.at) - 6 - INTRO); // início de cada passo, relativo ao celular
+export const DUR_STORYSITE = fr(FALAS[10].e) + 50;
 
 // celular
 const SW = 540; // largura da tela
@@ -51,7 +58,7 @@ const Fundo: React.FC = () => {
 const Intro: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = (d: number) => spring({ frame: f - d - 42, fps, config: { damping: 11, stiffness: 140 } });
+  const s = (d: number) => spring({ frame: f - d - HOOK, fps, config: { damping: 11, stiffness: 140 } });
   const turma = [
     { n: 'pia', x: 90, h: 500, d: 14 },
     { n: 'lauro', x: 330, h: 660, d: 8 },
@@ -59,7 +66,7 @@ const Intro: React.FC = () => {
     { n: 'cusco', x: 830, h: 380, d: 22 },
   ];
   const sai = interpolate(f, [INTRO - 12, INTRO], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const G = 42; // gancho até aqui
+  const G = HOOK;
   const g = spring({ frame: f, fps, config: { damping: 10, stiffness: 180 } });
   const gSai = interpolate(f, [G - 6, G], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
@@ -70,13 +77,13 @@ const Intro: React.FC = () => {
           <div style={{ fontSize: 78, color: '#fff', lineHeight: 1.08, WebkitTextStroke: `12px ${INK}`, paintOrder: 'stroke fill' }}>TEM COISA QUE<br />SÓ QUEM ENTRA<br /><span style={{ color: MUST }}>VÊ ANTES…</span></div>
         </div>
       )}
-      <div style={{ position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, transform: `scale(${s(0)}) rotate(-2deg)`, opacity: f < 42 ? 0 : 1 }}>
+      <div style={{ position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontWeight: 900, transform: `scale(${s(0)}) rotate(-2deg)`, opacity: f < HOOK ? 0 : 1 }}>
         <div style={{ fontSize: 58, color: '#fff' }}>O <span style={{ color: MUST }}>BAH, TU SABIA?</span></div>
         <div style={{ fontSize: 120, color: '#fff', lineHeight: 1.05, WebkitTextStroke: `14px ${INK}`, paintOrder: 'stroke fill' }}>AGORA TEM</div>
         <div style={{ fontSize: 190, color: MUST, lineHeight: 0.95, WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill' }}>SITE! 🎉</div>
       </div>
       {turma.map((t) => (
-        <Img key={t.n} src={staticFile(`img/storysite/${t.n}.webp`)} style={{ position: 'absolute', left: t.x, bottom: 330, height: t.h, transform: `translateY(${(1 - s(t.d)) * 700}px)`, opacity: f < 42 ? 0 : 1, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.5))' }} />
+        <Img key={t.n} src={staticFile(`img/storysite/${t.n}.webp`)} style={{ position: 'absolute', left: t.x, bottom: 330, height: t.h, transform: `translateY(${(1 - s(t.d)) * 700}px)`, opacity: f < HOOK ? 0 : 1, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.5))' }} />
       ))}
     </AbsoluteFill>
   );
@@ -98,8 +105,9 @@ const Toque: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }) => {
 const Celular: React.FC = () => {
   const f = useCurrentFrame(); // relativo ao fim da abertura
   const { fps } = useVideoConfig();
-  const i = Math.min(PASSOS.length - 1, Math.floor(f / BEAT));
-  const lf = f - i * BEAT;
+  let i = 0;
+  while (i < PASSOS.length - 1 && f >= INI[i + 1]) i++;
+  const lf = f - INI[i];
   const prev = PASSOS[Math.max(0, i - 1)];
   const p = PASSOS[i];
   const SCROLL = 22;
@@ -111,7 +119,7 @@ const Celular: React.FC = () => {
   const topV = p.topV ?? topN;
   const entra = spring({ frame: f, fps, config: { damping: 14 } });
   const rotulo = spring({ frame: lf - 4, fps, config: { damping: 12, stiffness: 160 } });
-  const sai = interpolate(f, [PASSOS.length * BEAT - 10, PASSOS.length * BEAT], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const sai = interpolate(f, [CEL - 10, CEL], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const W = SW + 2 * 22;
   const left = (1080 - W) / 2;
   return (
@@ -133,6 +141,30 @@ const Celular: React.FC = () => {
         </div>
         <div style={{ position: 'absolute', left: W / 2 - 70, top: 30, width: 140, height: 30, borderRadius: 20, background: '#0C0C0C' }} />
       </div>
+    </AbsoluteFill>
+  );
+};
+
+/** quem está falando aparece no canto, balançando enquanto fala (Lauro à esquerda, crianças à direita) */
+const IMG: Record<string, string> = { L: 'lauro', P: 'pia', G: 'guria' };
+const Falante: React.FC = () => {
+  const f = useCurrentFrame() + INTRO; // tempo absoluto
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill>
+      {FALAS.map((x, k) => {
+        const a = fr(x.s), b = fr(x.e);
+        if (f < a - 8 || f > b + 12) return null;
+        const ent = spring({ frame: f - a + 8, fps, config: { damping: 13 } });
+        const sai = interpolate(f, [b, b + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const esq = x.quem === 'L';
+        const fala = f >= a && f <= b;
+        const bob = fala ? Math.abs(Math.sin(f / 3.2)) * -14 : 0;
+        const dx = (1 - ent + sai) * (esq ? -420 : 420);
+        return (
+          <Img key={k} src={staticFile(`img/storysite/${IMG[x.quem]}.webp`)} style={{ position: 'absolute', bottom: 300, [esq ? 'left' : 'right']: 10, height: x.quem === 'L' ? 470 : 400, transform: `translate(${dx}px, ${bob}px) rotate(${fala ? Math.sin(f / 6) * 2 : 0}deg)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.6))' }} />
+        );
+      })}
     </AbsoluteFill>
   );
 };
@@ -169,23 +201,24 @@ export const StorySite: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: BG }}>
     <Fundo />
     <Sequence durationInFrames={INTRO}><Intro /></Sequence>
-    <Sequence from={INTRO} durationInFrames={PASSOS.length * BEAT}><Celular /></Sequence>
-    <Sequence from={INTRO + PASSOS.length * BEAT}><Fim /></Sequence>
-    <Audio src={staticFile('audio/storysite_musica.mp3')} volume={(f) => interpolate(f, [0, 10, DUR_STORYSITE - 30, DUR_STORYSITE], [0, 0.3, 0.3, 0], { extrapolateRight: 'clamp' })} />
+    <Sequence from={INTRO} durationInFrames={CEL}><Celular /><Falante /></Sequence>
+    <Sequence from={FIM_AT}><Fim /></Sequence>
+    <Audio src={staticFile('audio/vsite_voz.mp3')} />
+    <Audio src={staticFile('audio/storysite_musica.mp3')} volume={(f) => interpolate(f, [0, 10, DUR_STORYSITE - 30, DUR_STORYSITE], [0, 0.13, 0.13, 0], { extrapolateRight: 'clamp' })} />
     <SFX at={0} s="toin" v={0.45} />
     <SFX at={14} s="riser" v={0.35} />
-    <SFX at={42} s="boom" v={0.35} />
-    <SFX at={50} s="pop" />
-    <SFX at={56} s="pop" />
-    <SFX at={60} s="pop" />
-    <SFX at={64} s="latido_cusco2" v={0.5} />
+    <SFX at={HOOK} s="boom" v={0.3} />
+    <SFX at={HOOK + 8} s="pop" v={0.35} />
+    <SFX at={HOOK + 14} s="pop" v={0.35} />
+    <SFX at={HOOK + 18} s="pop" v={0.35} />
     {PASSOS.map((p, i) => (
       <React.Fragment key={i}>
-        <SFX at={INTRO + i * BEAT} s="whoosh" v={0.35} />
-        {p.tap && <SFX at={INTRO + i * BEAT + 34} s="pop" v={0.6} />}
-        {p.tap && <SFX at={INTRO + i * BEAT + 40} s="plim" v={0.4} />}
+        <SFX at={INTRO + INI[i]} s="whoosh" v={0.25} />
+        {p.tap && <SFX at={INTRO + INI[i] + 34} s="pop" v={0.45} />}
+        {p.tap && <SFX at={INTRO + INI[i] + 40} s="plim" v={0.3} />}
       </React.Fragment>
     ))}
-    <SFX at={INTRO + PASSOS.length * BEAT} s="ding" v={0.5} />
+    <SFX at={FIM_AT} s="ding" v={0.4} />
+    <SFX at={fr(FALAS[10].e) + 4} s="latido_cusco2" v={0.5} />
   </AbsoluteFill>
 );
