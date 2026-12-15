@@ -12,6 +12,7 @@ const contorno = (px: number) => ({ WebkitTextStroke: `${px}px ${INK}`, paintOrd
 
 type P = { img: string; imgPos?: string; cobrirTopo?: number; cap: number; titulo: string; tituloSize?: number; pergunta: string; marcaTop?: number };
 export const CAPA_T1C3: P = { img: 'img/stories/hoje_cap03.jpg', cobrirTopo: 560, cap: 3, titulo: 'PÉ ESQUERDO', tituloSize: 116, pergunta: 'O Piá vai aprender a CHULA?' };
+export const CAPA_T1C5B: P = { img: 'img/stories/capa_t1c05b.jpg', cobrirTopo: 640, cap: 5, titulo: 'A LANÇA SUMIDA', tituloSize: 104, pergunta: 'Quem pegou a lança? 🔍', marcaTop: 1840 };
 export const CAPA_T1C4B: P = { img: 'img/stories/capa_t1c04b.jpg', cobrirTopo: 700, cap: 4, titulo: 'O VESTIDO', tituloSize: 128, pergunta: 'Será que o Cusco obedeceu? 👀', marcaTop: 1840 };
 
 export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540 }) => (
