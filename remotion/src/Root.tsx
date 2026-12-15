@@ -21,6 +21,7 @@ import { StoryCidades, StoryCidadesChamativo } from './StoryCidades';
 import { StoryTemporada } from './StoryTemporada';
 import { StoryVenceuA, VENCEU_T1C2 } from './StoryVenceuA';
 import { StoryHojeHQ } from './StoryHojeHQ';
+import { StorySite, DUR_STORYSITE } from './StorySite';
 import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
 import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
@@ -187,6 +188,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="StoryGrenal" component={StoryGrenal} width={1080} height={1920} />
     <Composition id="Story500" component={Story500} durationInFrames={Math.round(DURATION_S500 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Story1000" component={Story1000} durationInFrames={Math.round(DURATION_S1000 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="StorySite" component={StorySite} durationInFrames={DUR_STORYSITE} fps={FPS} width={1080} height={1920} />
     <Still id="Story1000Foto" component={Story1000} width={1080} height={1920} defaultProps={{ still: true }} />
     <Still id="Post1000" component={Post1000} width={1080} height={1350} />
     <Still id="Post1000b" component={Post1000b} width={1080} height={1350} />
