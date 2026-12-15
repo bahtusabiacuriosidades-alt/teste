@@ -220,4 +220,4 @@ Comenta A ou B 👇 (vale até quarta, 20h)
 ## Situação (15/12/2026)
 - Imagens do Muse aprovadas (9 páginas; a pág. 7 tem a Guria de vestido rosa liso, sem flor, usada assim mesmo).
 - Vozes geradas no ElevenLabs (flow `f2ZHPBEgCVfnNOoomsBX`, 438 créditos), em `audio/t1c05b/` (ordem do Reels: 01_P gancho … 16_L card).
-- Reels pronto: `videos/hq_t1c05b_a_lanca_sumida_reels.mp4` (composição `ReelT1C05B`).
+- Reels pronto: `videos/hq_t1c05b_a_lanca_sumida_reels.mp4` (composição `ReelT1C05B`, 72 s). Abre com o Piá (gancho), depois resumo do cap. 4 (fala nova do Lauro, `02_L`, 78 créditos; original em `audio/t1c05b/original/`) e "Vocês escolheram…"; a pág. 5 se repete na volta ao CTG, com o grito do Piá de novo.
