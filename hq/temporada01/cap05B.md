@@ -216,3 +216,8 @@ Comenta A ou B 👇 (vale até quarta, 20h)
 - [ ] O número final da enquete do cap. 4 (o print era de 14/12, com 27 respostas e ainda aberta).
 - [x] Chula: dança masculina de sapateio, com passos sobre e em volta de uma lança deitada no chão (já usado nos caps. 2 e 3).
 - [ ] A ortografia dos textos das imagens: "FINAL · 1976" e "LANÇA DA CHULA" (com Ç).
+
+## Situação (15/12/2026)
+- Imagens do Muse aprovadas (9 páginas; a pág. 7 tem a Guria de vestido rosa liso, sem flor, usada assim mesmo).
+- Vozes geradas no ElevenLabs (flow `f2ZHPBEgCVfnNOoomsBX`, 438 créditos), em `audio/t1c05b/` (ordem do Reels: 01_P gancho … 16_L card).
+- Reels pronto: `videos/hq_t1c05b_a_lanca_sumida_reels.mp4` (composição `ReelT1C05B`).
