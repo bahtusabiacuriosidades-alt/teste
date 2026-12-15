@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, static
 import './fonts';
 import { MUST } from './lib';
 import FALAS from './data/vsite/falas.json';
+import FALAS_R from './data/vsiteR/falas.json'; // versão Reels: só a última fala muda ("o link tá na bio")
 
 /** Story (15/12/2026): "o Bah, tu sabia? agora tem site" e como ele funciona.
  *  Capturas do site em 390 px de largura (2x) em public/img/storysite/ (site_full = normal,
@@ -34,6 +35,9 @@ const FIM_AT = fr(FALAS[11].s) - 6;
 const CEL = FIM_AT - INTRO;
 const INI = PASSOS.map((p) => fr(p.at) - 6 - INTRO); // início de cada passo, relativo ao celular
 export const DUR_STORYSITE = fr(FALAS[11].e) + 50;
+export const DUR_REELSITE = fr(FALAS_R[11].e) + 50;
+/** instantes do popup de seguir no Reels: logo depois do gancho e na chamada final */
+export const POPUP_REELSITE = [FALAS[1].s + 0.5, FALAS_R[11].s + 0.5];
 
 // celular
 const SW = 540; // largura da tela
@@ -56,7 +60,7 @@ const Fundo: React.FC = () => {
   );
 };
 
-const Intro: React.FC = () => {
+const Intro: React.FC<{ reels?: boolean }> = ({ reels = false }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = (d: number) => spring({ frame: f - d - HOOK, fps, config: { damping: 11, stiffness: 140 } });
@@ -84,7 +88,7 @@ const Intro: React.FC = () => {
         <div style={{ fontSize: 190, color: MUST, lineHeight: 0.95, WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill' }}>SITE! 🎉</div>
       </div>
       {turma.map((t) => (
-        <Img key={t.n} src={staticFile(`img/storysite/${t.n}.webp`)} style={{ position: 'absolute', left: t.x, bottom: 330, height: t.h, transform: `translateY(${(1 - s(t.d)) * 700}px)`, opacity: f < HOOK ? 0 : 1, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.5))' }} />
+        <Img key={t.n} src={staticFile(`img/storysite/${t.n}.webp`)} style={{ position: 'absolute', left: t.x, bottom: reels ? 400 : 330, height: t.h, transform: `translateY(${(1 - s(t.d)) * 700}px)`, opacity: f < HOOK ? 0 : 1, filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.5))' }} />
       ))}
     </AbsoluteFill>
   );
@@ -148,7 +152,7 @@ const Celular: React.FC = () => {
 
 /** quem está falando aparece no canto, balançando enquanto fala (Lauro à esquerda, crianças à direita) */
 const IMG: Record<string, string> = { L: 'lauro', P: 'pia', G: 'guria' };
-const Falante: React.FC = () => {
+const Falante: React.FC<{ reels?: boolean }> = ({ reels = false }) => {
   const f = useCurrentFrame() + INTRO; // tempo absoluto
   const { fps } = useVideoConfig();
   return (
@@ -158,19 +162,19 @@ const Falante: React.FC = () => {
         if (f < a - 8 || f > b + 12) return null;
         const ent = spring({ frame: f - a + 8, fps, config: { damping: 13 } });
         const sai = interpolate(f, [b, b + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-        const esq = x.quem === 'L';
+        const esq = reels || x.quem === 'L'; // no Reels todos à esquerda (a direita é dos botões)
         const fala = f >= a && f <= b;
         const bob = fala ? Math.abs(Math.sin(f / 3.2)) * -14 : 0;
         const dx = (1 - ent + sai) * (esq ? -420 : 420);
         return (
-          <Img key={k} src={staticFile(`img/storysite/${IMG[x.quem]}.webp`)} style={{ position: 'absolute', bottom: 300, [esq ? 'left' : 'right']: 10, height: x.quem === 'L' ? 470 : 400, transform: `translate(${dx}px, ${bob}px) rotate(${fala ? Math.sin(f / 6) * 2 : 0}deg)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.6))' }} />
+          <Img key={k} src={staticFile(`img/storysite/${IMG[x.quem]}.webp`)} style={{ position: 'absolute', bottom: reels ? 400 : 300, [esq ? 'left' : 'right']: 10, height: x.quem === 'L' ? 470 : 400, transform: `translate(${dx}px, ${bob}px) rotate(${fala ? Math.sin(f / 6) * 2 : 0}deg)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.6))' }} />
         );
       })}
     </AbsoluteFill>
   );
 };
 
-const Fim: React.FC = () => {
+const Fim: React.FC<{ reels?: boolean }> = ({ reels = false }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = (d: number) => spring({ frame: f - d, fps, config: { damping: 11, stiffness: 140 } });
@@ -181,15 +185,32 @@ const Fim: React.FC = () => {
         <div style={{ fontSize: 60, color: '#fff' }}>ENTRA ANTES DE</div>
         <div style={{ fontSize: 60, color: '#fff' }}>TODO MUNDO 🔑</div>
         <div style={{ fontSize: 34, color: '#FFE9B8', fontWeight: 700, margin: '6px 0 4px' }}>é de graça e funciona no celular</div>
-        <div style={{ fontSize: 116, color: MUST, lineHeight: 1.1, WebkitTextStroke: `14px ${INK}`, paintOrder: 'stroke fill', transform: `scale(${pulso})` }}>TOCA NO LINK</div>
-        <div style={{ fontSize: 90, transform: `translateY(${Math.sin(f / 4) * 10}px)` }}>👇</div>
+        <div style={{ fontSize: reels ? 90 : 116, color: MUST, lineHeight: 1.1, WebkitTextStroke: `14px ${INK}`, paintOrder: 'stroke fill', transform: `scale(${pulso})` }}>{reels ? 'O LINK TÁ NA BIO' : 'TOCA NO LINK'}</div>
+        {!reels && <div style={{ fontSize: 90, transform: `translateY(${Math.sin(f / 4) * 10}px)` }}>👇</div>}
       </div>
-      <div style={{ position: 'absolute', top: 850, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${s(10)})` }}>
+      <div style={{ position: 'absolute', top: reels ? 640 : 850, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${s(10)})` }}>
         <div style={{ background: '#fff', color: INK, borderRadius: 26, padding: '16px 26px', fontFamily: FONT, fontWeight: 800, fontSize: 34, border: `6px solid ${MUST}` }}>🌐 {URL}</div>
       </div>
-      {/* lugar do adesivo de link (o vídeo vai sem o tracejado: o adesivo cobre essa área) */}
-      <Img src={staticFile('img/storysite/lauro.webp')} style={{ position: 'absolute', left: 60, bottom: 300, height: 560, transform: `translateX(${(1 - s(16)) * -500}px)` }} />
-      <Img src={staticFile('img/storysite/cusco.webp')} style={{ position: 'absolute', right: 80, bottom: 300, height: 330, transform: `translateX(${(1 - s(22)) * 500}px)` }} />
+      {reels ? (
+        <>
+          {/* Reels: sem link clicável, então o perfil + a turma toda no lugar do adesivo */}
+          <div style={{ position: 'absolute', top: 800, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${s(14)})` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, background: MUST, color: INK, borderRadius: 60, padding: '12px 30px 12px 14px', fontFamily: FONT, fontWeight: 900, fontSize: 40, border: `6px solid ${INK}`, boxShadow: `0 8px 0 ${INK}` }}>
+              <div style={{ width: 64, height: 64, borderRadius: 40, background: INK, color: MUST, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34 }}>👆</div>
+              @bahtu_sabia · link na bio
+            </div>
+          </div>
+          {[{ n: 'pia', x: 300, h: 380, d: 20 }, { n: 'lauro', x: 60, h: 520, d: 16 }, { n: 'guria', x: 510, h: 380, d: 24 }, { n: 'cusco', x: 720, h: 290, d: 28 }].map((t) => (
+            <Img key={t.n} src={staticFile(`img/storysite/${t.n}.webp`)} style={{ position: 'absolute', left: t.x, bottom: 400, height: t.h, transform: `translateY(${(1 - s(t.d)) * 700}px)`, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,.6))' }} />
+          ))}
+        </>
+      ) : (
+        <>
+          {/* lugar do adesivo de link (o vídeo vai sem o tracejado: o adesivo cobre essa área) */}
+          <Img src={staticFile('img/storysite/lauro.webp')} style={{ position: 'absolute', left: 60, bottom: 300, height: 560, transform: `translateX(${(1 - s(16)) * -500}px)` }} />
+          <Img src={staticFile('img/storysite/cusco.webp')} style={{ position: 'absolute', right: 80, bottom: 300, height: 330, transform: `translateX(${(1 - s(22)) * 500}px)` }} />
+        </>
+      )}
     </AbsoluteFill>
   );
 };
@@ -198,14 +219,17 @@ const SFX: React.FC<{ at: number; s: string; v?: number }> = ({ at, s, v = 0.5 }
   <Sequence from={at} durationInFrames={60}><Audio src={staticFile(`sfx/${s}.wav`)} volume={v} /></Sequence>
 );
 
-export const StorySite: React.FC = () => (
+export const StorySite: React.FC<{ reels?: boolean }> = ({ reels = false }) => {
+  const DUR = reels ? DUR_REELSITE : DUR_STORYSITE;
+  const ULT = reels ? FALAS_R[11] : FALAS[11];
+  return (
   <AbsoluteFill style={{ backgroundColor: BG }}>
     <Fundo />
-    <Sequence durationInFrames={INTRO}><Intro /></Sequence>
-    <Sequence from={INTRO} durationInFrames={CEL}><Celular /><Falante /></Sequence>
-    <Sequence from={FIM_AT}><Fim /></Sequence>
-    <Audio src={staticFile('audio/vsite_voz.mp3')} />
-    <Audio src={staticFile('audio/storysite_musica.mp3')} volume={(f) => interpolate(f, [0, 10, DUR_STORYSITE - 30, DUR_STORYSITE], [0, 0.13, 0.13, 0], { extrapolateRight: 'clamp' })} />
+    <Sequence durationInFrames={INTRO}><Intro reels={reels} /></Sequence>
+    <Sequence from={INTRO} durationInFrames={CEL}><Celular /><Falante reels={reels} /></Sequence>
+    <Sequence from={FIM_AT}><Fim reels={reels} /></Sequence>
+    <Audio src={staticFile(reels ? 'audio/vsiteR_voz.mp3' : 'audio/vsite_voz.mp3')} />
+    <Audio src={staticFile('audio/storysite_musica.mp3')} volume={(f) => interpolate(f, [0, 10, DUR - 30, DUR], [0, 0.13, 0.13, 0], { extrapolateRight: 'clamp' })} />
     <SFX at={0} s="toin" v={0.45} />
     <SFX at={14} s="riser" v={0.35} />
     <SFX at={HOOK} s="boom" v={0.3} />
@@ -220,6 +244,7 @@ export const StorySite: React.FC = () => (
       </React.Fragment>
     ))}
     <SFX at={FIM_AT} s="ding" v={0.4} />
-    <SFX at={fr(FALAS[11].e) + 4} s="latido_cusco2" v={0.5} />
+    <SFX at={fr(ULT.e) + 4} s="latido_cusco2" v={0.5} />
   </AbsoluteFill>
-);
+  );
+};
