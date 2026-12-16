@@ -20,7 +20,7 @@ import falas22 from './data/v22/falas.json';
    (cards "CHORA, COLORADO" / "CHORA, GREMISTA"), sem o canal escolher lado (decisão do usuário).
    Piá gremista (esquerda), Guria colorada só neste vídeo (direita), Lauro de juiz no meio. Cusco não sabe pra quem latir.
    Clubes só por nome e cores. Rebaixamento do Inter fora do vídeo. Selo do Cusco só no final (fala 15). */
-export const DURATION_22 = 87.0;
+export const DURATION_22 = 87.3;
 const rms = makeVoice(rms22 as number[]);
 const FALAS = falas22 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;

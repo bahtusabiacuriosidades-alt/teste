@@ -16,13 +16,13 @@ Pedido do usuário (16/12): trocar o #019 Caxias por um vídeo que "dê um bum".
 | 2 | P | Fácil, tio! É o Grêmio, né? | Piá com bandeirinha azul |
 | 3 | G | Ah, tá! Óbvio que é o Inter! | Guria com bandeirinha vermelha |
 | 4 | L | Calma, calma! Vamos pelos títulos. Na Libertadores, o Grêmio tem três: 83, 95 e 2017. O Inter tem duas: 2006 e 2010. | taças · LIBERTADORES 3 × 2 |
-| 5 | P | Três a dois! Toma! | placar 1 × 0 |
+| 5 | P | Um a zero! Toma! | placar 1 × 0 (16/12: o usuário pediu que as crianças falem o placar geral, não o número de títulos) |
 | 6 | L | Mas no Mundial de Clubes, empate: o Grêmio ganhou em 83, do Hamburgo, e o Inter em 2006, do Barcelona. | MUNDIAL 1 × 1 |
 | 7 | G | Viu? Empatou! | |
 | 8 | L | No Brasileirão, o Inter tem três: 75, 76 e 79, esse sem perder nenhum jogo! O Grêmio tem dois: 81 e 96. | BRASILEIRÃO 2 × 3 |
-| 9 | G | Três a dois pro Inter! | placar 1 × 1 |
+| 9 | G | Um a um! Agora empatou! | placar 1 × 1 |
 | 10 | L | Só que na Copa do Brasil, o Grêmio tem cinco, e o Inter, uma só. | COPA DO BRASIL 5 × 1 |
-| 11 | P | Cinco a um! Acabou, tio! | placar 2 × 1 |
+| 11 | P | Dois a um! Acabou, tio! | placar 2 × 1 |
 | 12 | L | Acabou nada! No Gauchão, o Inter é o maior campeão: quarenta e seis títulos, contra quarenta e quatro do Grêmio. | GAUCHÃO 44 × 46 · placar 2 × 2 |
 | 13 | P | Tá, tio, mas e aí? Qual dos dois é melhor? | Piá e Guria se encarando |
 | 14 | L | Bah, isso quem decide é tu! Comenta aqui embaixo: Grêmio ou Inter? Vamos ver qual torcida é maior aqui no Bah, tu sabia! | card COMENTA 👇 GRÊMIO OU INTER? |
