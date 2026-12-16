@@ -39,7 +39,10 @@ const pick = <T,>(t: number, list: [number, T][], def: T): T => {
   return v;
 };
 
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15] = Array.from({ length: 15 }, (_, i) => Fa(i + 1));
+/* 16/12 (pedido do usuário): o Mundial foi pro fim, pra Guria só dizer "empatou" no final. Os nomes F6…F12 seguem o
+   sentido de antes (F6/F7 = Mundial, F8/F9 = Brasileirão…); ORDEM diz qual fala do áudio cada um é agora. */
+const ORDEM = [1, 2, 3, 4, 5, 11, 12, 6, 7, 8, 9, 10, 13, 14, 15];
+const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15] = ORDEM.map((n) => Fa(n));
 export const SELO_22 = F15.e + 0.35;
 // popup de seguir nos primeiros 10 s e no final
 export const POPUPS_22 = [F2.s + 0.5, F14.s + 0.5];
@@ -79,7 +82,7 @@ const CARDS: Card[] = [
 type Tag = { a: number; b: number; txt: string; cor: string; x: number; rot: number };
 const TAGS: Tag[] = [
   { a: F5.s, b: F5.e + 0.4, txt: 'TOMA, COLORADO! 😜', cor: AZUL_GR, x: 60, rot: -5 },
-  { a: F7.s, b: F7.e + 0.4, txt: 'EMPATOU, GREMISTA! 😏', cor: VERMELHO, x: -1, rot: 4 },
+  { a: F7.s, b: F7.e + 0.4, txt: 'EMPATOU! 😏', cor: VERMELHO, x: -1, rot: 4 },
   { a: F9.s, b: F9.e + 0.4, txt: 'CHORA, GREMISTA! 😭', cor: VERMELHO, x: -1, rot: 5 },
   { a: F11.s, b: F11.e + 0.4, txt: 'CHORA, COLORADO! 😭', cor: AZUL_GR, x: 60, rot: -5 },
   { a: M.nada - 0.3, b: M.gau - 0.35, txt: 'ACABOU NADA! 🔥', cor: MUST, x: 270, rot: -3 },
@@ -150,7 +153,7 @@ export const Video22: React.FC = () => {
   const cRun = t > S_GO && t < S_STOP;
   const cX = t <= S_GO ? CX : kf(t, [[S_GO, CX], [S_STOP, SELO_X]]);
   const olha = quem(t) === 'P' ? -1 : 1; // -1 = olha pro Piá (esquerda)
-  const confuso = (t > V_MUN && t < F7.e) || (t > V_GAU && t < F13.e);
+  const confuso = t > V_MUN && t < F13.e;
   const cHop = Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : 0;
   const tilt = confuso ? Math.sin(t * 7) * 22 : t >= S_STOP ? -18 : Math.sin(t * 1.5) * 6;
   const tag = TAGS.find((g) => t >= g.a && t <= g.b);
@@ -184,7 +187,7 @@ export const Video22: React.FC = () => {
             )}
           </g>
           {confuso && t < SELO && (
-            <g transform={`translate(${cX + 10},${GROUND - 240}) scale(${pop(t, confuso && t < F7.e ? V_MUN : V_GAU, 0.3)})`}>
+            <g transform={`translate(${cX + 10},${GROUND - 240}) scale(${pop(t, V_MUN, 0.3)})`}>
               <ellipse rx={56} ry={42} fill="#fff" stroke="#1E1B18" strokeWidth={4} />
               <text x={0} y={16} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill="#1E1B18">?!</text>
             </g>
@@ -212,9 +215,9 @@ export const Video22: React.FC = () => {
           <PlacarGeral t={t} g={gp} i={ip} gMudou={V_COPA > t ? V_LIB : V_COPA} iMudou={V_GAU > t ? V_BRA : V_GAU} brilho={t > V_GAU ? 1 : 0} />
         </div>
       )}
-      {t > V_GAU + 0.5 && t < F14.s && (
+      {t > F7.s && t < F14.s && (
         <div style={{ position: 'absolute', left: 0, right: 0, top: 420, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ transform: `rotate(-3deg) scale(${pop(t, V_GAU + 0.5, 0.3)})`, background: MUST, color: '#1E1B18', borderRadius: 20, padding: '8px 26px', fontFamily: FONT, fontWeight: 900, fontSize: 50, border: '4px solid #fff' }}>EMPATOU?! 🤯</div>
+          <div style={{ transform: `rotate(-3deg) scale(${pop(t, F7.s, 0.3)})`, background: MUST, color: '#1E1B18', borderRadius: 20, padding: '8px 26px', fontFamily: FONT, fontWeight: 900, fontSize: 50, border: '4px solid #fff' }}>EMPATOU?! 🤯</div>
         </div>
       )}
       {/* provocações */}

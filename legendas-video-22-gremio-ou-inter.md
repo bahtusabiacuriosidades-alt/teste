@@ -5,7 +5,7 @@ Postar: **quarta 16/12/2026** (quarta do futebol; entrou no lugar do #019 Caxias
 ## Instagram / TikTok
 Bah, tu sabia que, entre Grêmio e Inter, um dos dois é melhor que o outro? 😏💙❤️
 
-A gente botou os títulos lado a lado: Libertadores, Mundial, Brasileirão, Copa do Brasil e Gauchão. E o placar… bom, assiste até o fim 🤯
+A gente botou os títulos lado a lado: Libertadores, Brasileirão, Copa do Brasil, Gauchão e Mundial. E o placar… bom, assiste até o fim 🤯
 
 E aí, quem é melhor? Comenta 👇 💙 GRÊMIO ou INTER ❤️ Vamos ver qual torcida aparece mais!
 
@@ -14,7 +14,7 @@ E aí, quem é melhor? Comenta 👇 💙 GRÊMIO ou INTER ❤️ Vamos ver qual 
 ## YouTube Shorts
 **Título:** Grêmio ou Inter: quem é MELHOR? 😏🏆 #shorts
 **Descrição:**
-Bah, tu sabia? Títulos lado a lado: Libertadores (Grêmio 3, Inter 2), Mundial de Clubes (1 a 1), Brasileirão (Inter 3, Grêmio 2), Copa do Brasil (Grêmio 5, Inter 1) e Gauchão (Inter 46, Grêmio 44, contando o de 2026).
+Bah, tu sabia? Títulos lado a lado: Libertadores (Grêmio 3, Inter 2), Brasileirão (Inter 3, Grêmio 2), Copa do Brasil (Grêmio 5, Inter 1), Gauchão (Inter 46, Grêmio 44, contando o de 2026) e Mundial de Clubes (1 a 1).
 Quem é melhor? Comenta 👇 Grêmio ou Inter!
 Fontes: Goal, DCI, site oficial do Grêmio, Band, Flashscore.
 
