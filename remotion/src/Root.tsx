@@ -52,6 +52,7 @@ import { Video18, DURATION_18, POPUPS_18 } from './Video18';
 import { Video19, DURATION_19, POPUPS_19 } from './Video19';
 import { Video20, DURATION_20, POPUPS_20 } from './Video20';
 import { Video21, DURATION_21, POPUPS_21 } from './Video21';
+import { Video22, DURATION_22, POPUPS_22 } from './Video22';
 import { Video13, DURATION_13 } from './Video13';
 import { Video14, DURATION_14 } from './Video14';
 import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3, CW, CH } from './Causos01';
@@ -121,6 +122,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video19', Video19, DURATION_19, POPUPS_19],
   ['Video20', Video20, DURATION_20, POPUPS_20],
   ['Video21', Video21, DURATION_21, POPUPS_21],
+  ['Video22', Video22, DURATION_22, POPUPS_22],
 ];
 
 export const RemotionRoot: React.FC = () => (
@@ -163,6 +165,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video19" component={Video19} durationInFrames={Math.round(DURATION_19 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video20" component={Video20} durationInFrames={Math.round(DURATION_20 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video21" component={Video21} durationInFrames={Math.round(DURATION_21 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video22" component={Video22} durationInFrames={Math.round(DURATION_22 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video14" component={Video14} durationInFrames={Math.round(DURATION_14 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video13" component={Video13} durationInFrames={Math.round(DURATION_13 * FPS)} fps={FPS} width={1080} height={1920} />
     {POPUPS.map(([id, C, dur, ats]) => <Composition key={id + 'Y'} id={id + 'Y'} component={() => <ComPopup Comp={C} ats={ats} yt />} durationInFrames={Math.round(dur * FPS)} fps={FPS} width={1080} height={1920} />)}
