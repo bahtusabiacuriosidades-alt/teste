@@ -218,3 +218,9 @@ Comenta A ou B 👇 (vale até sexta, 20h)
 - [x] Invernada artística: grupo de dança do CTG, dividido por idade (na `biblia.md`).
 - [ ] Ortografia dos textos das imagens: "INVERNADA · 1976", "PRENDA CAI NO TABLADO", "FINAL DE 1976".
 - [ ] O jornal é fictício (Coxilha Bonita é cidade inventada): não citar nome de jornal real.
+
+## Situação (17/12/2026)
+- Imagens do Muse aprovadas (9 páginas + 2 versões da pág. 8: `q8.jpg` com raios abre o Reels, `q8b.jpg` calma na volta). A pág. 5 tem o Cusco de orelhas caídas (usada assim por enquanto).
+- Vozes geradas no ElevenLabs (flow `ZESp3W0JQfDkYOebs0oU`, 567 créditos), em `audio/t1c06b/` (ordem do Reels: 01_G gancho … 16_L card; 17_L = "segue" reaproveitado do cap. 5; `yt/17_L_inscreve.mp3` também do cap. 5).
+- Áudio: `python3 tools/montar_hq_reel.py --id t1c06b --pasta ../audio/t1c06b --fator 1.1` (o `t1c06b_yt` igual, com a fala 17 trocada).
+- Reels pronto: `videos/hq_t1c06b_o_segredo_da_dona_cota_reels.mp4` (77 s, −13,6 LUFS, composição `ReelT1C06B` em `src/ReelT1C06B.tsx`). Shorts: `videos/hq_t1c06b_o_segredo_da_dona_cota_shorts.mp4` (`ReelT1C06BY`). A tela do "Vocês escolheram" saiu sem prints de comentários (com patinhas 🐾 andando); se o usuário mandar prints, entram ali como no cap. 5.

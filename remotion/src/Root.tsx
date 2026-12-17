@@ -70,6 +70,7 @@ import { ReelT1C03, DUR_T1C03, FPS_R } from './ReelT1C03';
 import { ReelT1C04B, DUR_T1C04B } from './ReelT1C04B';
 import { SiteLauro, SitePia, SiteGuria, SiteCusco } from './SiteArte';
 import { ReelT1C05B, DUR_T1C05B, DUR_T1C05B_YT } from './ReelT1C05B';
+import { ReelT1C06B, DUR_T1C06B, DUR_T1C06B_YT } from './ReelT1C06B';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
 import ch07 from './data/chamadas/v07_meio.json';
@@ -243,6 +244,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ReelT1C04B" component={ReelT1C04B} durationInFrames={Math.ceil(DUR_T1C04B * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C05B" component={ReelT1C05B} durationInFrames={Math.ceil(DUR_T1C05B * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C05BY" component={() => <ReelT1C05B yt />} durationInFrames={Math.ceil(DUR_T1C05B_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C06B" component={ReelT1C06B} durationInFrames={Math.ceil(DUR_T1C06B * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C06BY" component={() => <ReelT1C06B yt />} durationInFrames={Math.ceil(DUR_T1C06B_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
     <Still id="CapaSerieFutebol" component={CapaSerieFutebol} width={1080} height={1920} />
     <Still id="CapaSerieCidades" component={CapaSerieCidades} width={1080} height={1350} />
     <Still id="CapaSerieCidadesReel" component={CapaSerieCidades} width={1080} height={1920} defaultProps={{ reel: true }} />
