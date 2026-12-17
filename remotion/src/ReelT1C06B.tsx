@@ -181,6 +181,13 @@ const Resumo: React.FC<{ tg: number }> = ({ tg }) => {
   );
 };
 
+// comentários reais de quem votou 🅱️ no cap. 5 (recortes dos prints do usuário: TikTok e Instagram)
+const COMENTS = [
+  { src: 'kauany', top: 610, left: 50, w: 600, rot: -3 },
+  { src: 'titia', top: 850, left: 400, w: 560, rot: 3 },
+  { src: 'carranderson', top: 1090, left: 110, w: 470, rot: -2 },
+];
+
 // "Vocês escolheram…" + título (resto da fala 2), sobre a pág. 1 escurecida
 const Capa: React.FC<{ tg: number }> = ({ tg }) => {
   const a = RESUMO_FIM - 0.1, b = E(2) + 0.2;
@@ -197,6 +204,16 @@ const Capa: React.FC<{ tg: number }> = ({ tg }) => {
           VOCÊS ESCOLHERAM <span style={{ fontFamily: EMOJI }}>🅱️</span><br />INVESTIGAR AS PEGADAS!
         </div>
       </div>
+      {COMENTS.map((c, i) => {
+        const at = a + 0.6 + i * 0.5;
+        const ci = interpolate(tg, [at, at + 0.18, at + 0.28], [0, 1.08, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const sai = interpolate(tg, [TAG - 0.3, TAG], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        return (
+          <div key={c.src} style={{ position: 'absolute', top: c.top, left: c.left, width: c.w, opacity: Math.min(1, ci) * sai, transform: `scale(${ci}) rotate(${c.rot}deg)`, background: '#fff', borderRadius: 26, padding: '8px 12px', border: `5px solid ${INK}`, boxShadow: `7px 7px 0 ${INK}, 0 12px 26px rgba(0,0,0,.45)` }}>
+            <Img src={staticFile(`img/stories/coment_c5/${c.src}.png`)} style={{ width: '100%', display: 'block' }} />
+          </div>
+        );
+      })}
       {[0, 1, 2, 3, 4].map((i) => (
         <div key={i} style={{ position: 'absolute', left: 140 + i * 180, top: 1500 - i * 60 - (i % 2) * 40, fontSize: 80, fontFamily: EMOJI, opacity: pata > i / 5 ? 1 - tgi : 0, transform: `rotate(${-20 + i * 8}deg)` }}>🐾</div>
       ))}
@@ -275,7 +292,7 @@ const SONS: Snd[] = [
   ...PAGS.flatMap((p) => p.bal.map((b) => ({ at: b.t - 0.05, name: 'pop', vol: 0.18 }))),
   { at: 0.05, name: 'boom', vol: 0.45 }, { at: S(1) + 0.2, name: 'riser', vol: 0.2 },
   { at: S(2) - 0.35, name: 'scratch', vol: 0.45 }, { at: R2(3.2), name: 'whoosh', vol: 0.35 }, { at: RESUMO_FIM - 0.1, name: 'whoosh', vol: 0.35 },
-  ...[0, 1, 2, 3, 4].map((i) => ({ at: RESUMO_FIM + 0.5 + i * 0.45, name: 'passo', vol: 0.3 })),
+  ...[0, 1, 2].map((i) => ({ at: RESUMO_FIM + 0.5 + i * 0.5, name: 'pop', vol: 0.3 })),
   { at: TAG, name: 'plim', vol: 0.35 }, { at: TIT, name: 'boom', vol: 0.3 },
   { at: S(5) - 0.3, name: 'patinhas', vol: 0.3 },
   { at: S(7) - 0.4, name: 'toin', vol: 0.15 }, { at: S(7) + 1.9, name: 'grilos', vol: 0.2 },

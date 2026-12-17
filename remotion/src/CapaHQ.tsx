@@ -10,12 +10,14 @@ const COMIC = 'ComicNeue, Montserrat, "Noto Color Emoji", sans-serif';
 const INK = '#1A1208';
 const contorno = (px: number) => ({ WebkitTextStroke: `${px}px ${INK}`, paintOrder: 'stroke fill' as const });
 
-type P = { img: string; imgPos?: string; cobrirTopo?: number; cap: number; titulo: string; tituloSize?: number; pergunta: string; marcaTop?: number };
+type P = { img: string; imgPos?: string; cobrirTopo?: number; cap: number; titulo: string; tituloSize?: number; pergunta: string; marcaTop?: number; perguntaTop?: number };
 export const CAPA_T1C3: P = { img: 'img/stories/hoje_cap03.jpg', cobrirTopo: 560, cap: 3, titulo: 'PÉ ESQUERDO', tituloSize: 116, pergunta: 'O Piá vai aprender a CHULA?' };
 export const CAPA_T1C5B: P = { img: 'img/stories/capa_t1c05b.jpg', cobrirTopo: 640, cap: 5, titulo: 'A LANÇA SUMIDA', tituloSize: 104, pergunta: 'Quem pegou a lança? 🔍', marcaTop: 1840 };
 export const CAPA_T1C4B: P = { img: 'img/stories/capa_t1c04b.jpg', cobrirTopo: 700, cap: 4, titulo: 'O VESTIDO', tituloSize: 128, pergunta: 'Será que o Cusco obedeceu? 👀', marcaTop: 1840 };
 
-export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540 }) => (
+export const CAPA_T1C6B: P = { img: 'img/stories/capa_t1c06b.jpg', cobrirTopo: 640, cap: 6, titulo: 'O SEGREDO DA\nDONA COTA', tituloSize: 92, pergunta: 'Por que ela nunca mais dançou? 💔', perguntaTop: 630, marcaTop: 1850 };
+
+export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540, perguntaTop = 560 }) => (
   <AbsoluteFill style={{ backgroundColor: '#0B1430', overflow: 'hidden' }}>
     <Img src={staticFile(img)} style={{ position: 'absolute', inset: 0, width: 1080, height: 1920, objectFit: 'cover', objectPosition: imgPos }} />
     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,10,24,.85) 0%, rgba(8,10,24,.55) 30%, rgba(8,10,24,0) 46%, rgba(8,10,24,0) 70%, rgba(8,10,24,.75) 88%, rgba(8,10,24,.9) 100%)' }} />
@@ -31,10 +33,10 @@ export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, ca
         <span style={{ color: MUST }}>RUMO AO RODEIO 🤠</span> · CAP. {cap}
       </div>
     </div>
-    <div style={{ position: 'absolute', top: 410, left: 0, right: 0, textAlign: 'center', transform: 'rotate(-2deg)', fontFamily: FONT, fontWeight: 900, fontSize: tituloSize, lineHeight: 1, color: '#FFE27A', ...contorno(22) }}>
+    <div style={{ position: 'absolute', top: 410, left: 0, right: 0, textAlign: 'center', transform: 'rotate(-2deg)', fontFamily: FONT, fontWeight: 900, fontSize: tituloSize, lineHeight: 1, whiteSpace: 'pre-line', color: '#FFE27A', ...contorno(22) }}>
       {titulo}
     </div>
-    <div style={{ position: 'absolute', top: 560, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
+    <div style={{ position: 'absolute', top: perguntaTop, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: '#fff', border: `6px solid ${INK}`, borderRadius: 18, padding: '6px 26px', fontFamily: COMIC, fontWeight: 700, fontSize: 44, color: INK, transform: 'rotate(1.5deg)', boxShadow: `7px 7px 0 ${INK}` }}>
         {pergunta}
       </div>
