@@ -315,7 +315,7 @@ export const ReelT1C06B: React.FC<{ yt?: boolean }> = ({ yt }) => {
       <Sequence from={Math.round(VOLTA * FPS_R)} durationInFrames={Math.ceil((E(1) - S(1) + 0.2) * FPS_R)} layout="none">
         <Audio src={staticFile('audio/t1c06b_voz.wav')} startFrom={Math.round(S(1) * FPS_R)} />
       </Sequence>
-      <Audio src={staticFile('audio/t1c03_musica.mp3')} loop volume={0.12} />
+      <Audio src={staticFile('audio/t1c03_musica.mp3')} loop volume={0.065} />
       {SONS.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.at * FPS_R))} durationInFrames={Math.round((s.name === 'grilos' ? 2.5 : 4) * FPS_R)} layout="none">
           <Audio src={staticFile(`sfx/${s.name}.wav`)} volume={s.vol} />
