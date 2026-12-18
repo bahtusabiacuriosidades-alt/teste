@@ -70,6 +70,7 @@ import { ReelT1C03, DUR_T1C03, FPS_R } from './ReelT1C03';
 import { ReelT1C04B, DUR_T1C04B } from './ReelT1C04B';
 import { SiteLauro, SitePia, SiteGuria, SiteCusco } from './SiteArte';
 import { ReelT1C05B, DUR_T1C05B, DUR_T1C05B_YT } from './ReelT1C05B';
+import { Capa21 } from './Capa21';
 import { ReelT1C06B, DUR_T1C06B, DUR_T1C06B_YT } from './ReelT1C06B';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
@@ -183,6 +184,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaT1C3" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C3} />
     <Still id="CapaT1C4B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C4B} />
     <Still id="CapaT1C5B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C5B} />
+    <Still id="Capa21" component={Capa21} width={1080} height={1920} />
     <Still id="CapaT1C6B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C6B} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
