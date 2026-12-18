@@ -154,7 +154,7 @@ export const Video21: React.FC = () => {
               </g>
             )}
           </g>
-          {card && <g transform={`translate(560,${(card.a < 0 ? 1010 : 780) + (1 - cIn) * 50}) scale(${0.82 * (0.92 + 0.08 * cIn)}) rotate(${(1 - cIn) * -4})`} opacity={cIn}>{card.draw(t)}</g>}
+          {card && <g transform={`translate(${card.a < 0 ? 700 : 560},${(card.a < 0 ? 1030 : 780) + (1 - cIn) * 50}) scale(${(card.a < 0 ? 0.6 : 0.82) * (0.92 + 0.08 * cIn)}) rotate(${(1 - cIn) * -4})`} opacity={cIn}>{card.draw(t)}</g>}
         </Cam>
       </svg>
       <HUD num="#021" cat="🏙️ CIDADES GAÚCHAS" />
