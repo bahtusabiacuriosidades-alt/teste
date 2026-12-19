@@ -31,7 +31,7 @@ import { CapaHQ, CAPA_T1C3, CAPA_T1C4B, CAPA_T1C5B, CAPA_T1C6B, CAPA_T1C7A } fro
 import { FigurinhaSegue, FIG_FPS, FIG_DUR } from './Figurinha';
 import { Figurinha5, F5_FPS, F5_DUR } from './Figurinhas5';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
-import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude, Reel15, Reel16 } from './Thumbs';
+import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude, Reel15, Reel16, Reel11 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
 import { Post1000, Post1000b } from './Post1000';
 import { Story1000, DURATION_S1000 } from './Story1000';
@@ -43,7 +43,7 @@ import { FundoDeserto } from './FundoDeserto';
 import { Video09, DURATION_09 } from './Video09';
 import { Video09_2D, DURATION_09_2D } from './Video09_2D';
 import { Video10, DURATION_10 } from './Video10';
-import { Video11, DURATION_11 } from './Video11';
+import { Video11, DURATION_11, POPUPS_11 } from './Video11';
 import { Video12, DURATION_12 } from './Video12';
 import { Video15, DURATION_15, POPUPS_15 } from './Video15';
 import { Video16, DURATION_16, POPUPS_16 } from './Video16';
@@ -116,7 +116,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video07', Video07, DURATION_07, [4.3, 85.43]], // começo (fala 2 + 0,5) e chamada de comentário (fala 14 + 0,5; 14/12: −1,67 s do corte da piadinha do Piá)
   ['Video092D', Video09_2D, DURATION_09_2D, [3.3, 56.3]],
   ['Video10', Video10, DURATION_10, [6.8]],
-  ['Video11', Video11, DURATION_11, [5.4, 39.4]],
+  ['Video11', Video11, DURATION_11, POPUPS_11],
   ['Video12', Video12, DURATION_12, [5.6, 48.4]],
   ['Video14', Video14, DURATION_14, [9.4, 62.2]],
   ['Video15', Video15, DURATION_15, POPUPS_15],
@@ -230,6 +230,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel09" component={Reel09} width={1080} height={1920} />
     <Still id="Reel14" component={Reel14} width={1080} height={1920} />
     <Still id="Reel15" component={Reel15} width={1080} height={1920} />
+    <Still id="Reel11" component={Reel11} width={1080} height={1920} />
     <Still id="SiteLauro" component={SiteLauro} width={800} height={1000} />
     <Still id="SitePia" component={SitePia} width={800} height={1000} />
     <Still id="SiteGuria" component={SiteGuria} width={800} height={1000} />

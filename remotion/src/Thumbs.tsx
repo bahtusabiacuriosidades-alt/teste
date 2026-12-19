@@ -922,3 +922,51 @@ export const Reel16: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* Capa do Reels #011 — A Salamanca do Jarau (Domingo de Causo; venceu a enquete do #015 em 19/12) */
+export const Reel11: React.FC = () => {
+  const titulo = (txt: string, y: number, size: number) => (
+    <g key={txt}>
+      <text x={0} y={y} fontSize={size} fill="#FF4A2A" stroke="#FF4A2A" strokeWidth={14} filter="url(#r11Glow)" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#0B0B12" stroke="#0B0B12" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="url(#r11T)" stroke="#3A0A00" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+        <LauroDefs />
+        <CuscoDefs />
+        <defs>
+          <filter id="r11Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.7" /></filter>
+          <filter id="r11Glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="18" /></filter>
+          <linearGradient id="r11T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#FFE2C2" /><stop offset="1" stopColor="#FF8A4A" /></linearGradient>
+          <radialGradient id="r11Vin" cx="50%" cy="55%" r="70%"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient>
+        </defs>
+        <NoiteCauso t={2.2} cenario="cerro" fogoX={880} />
+        <rect width={RW} height={RH} fill="#05060F" opacity={0.3} />
+        <g transform="translate(250,2480) scale(0.78)" filter="url(#r11Sh)">
+          <Lauro t={0.5} talk={0.9} expr="squint" arm="pointUp" />
+        </g>
+        <rect x={0} y={1500} width={RW} height={420} fill="#1A0A02" opacity={0.25} />
+        <g transform="translate(880,1830) scale(0.62)"><CuscoSit t={0.3} chew={false} tiltHead={-20} paw={1} /></g>
+        <rect width={RW} height={RH} fill="url(#r11Vin)" />
+        <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+          <g transform="translate(540,330)" filter="url(#r11Sh)">
+            <rect x={-310} y={-60} width={620} height={90} rx={45} fill="rgba(20,12,4,.92)" stroke="#FFB800" strokeWidth={5} />
+            <text x={0} y={2} fontSize={46} fill="#fff">🔥 DOMINGO DE CAUSO</text>
+          </g>
+          <g transform="translate(540,500) rotate(-2)">
+            {titulo('UMA PRINCESA', 0, 112)}
+            {titulo('MORA DENTRO', 140, 116)}
+            {titulo('DESSE CERRO?!', 285, 112)}
+          </g>
+          <g transform="translate(540,935)" filter="url(#r11Sh)">
+            <rect x={-400} y={-56} width={800} height={92} rx={46} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
+            <text x={0} y={8} fontSize={40} fill="#1E1B18">🦎 ENCANTADA NUMA LAGARTIXA</text>
+          </g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};

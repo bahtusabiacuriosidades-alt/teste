@@ -1,8 +1,12 @@
 # Legendas e primeiro comentário · #011 A Salamanca do Jarau (Domingo de Causo)
 
+> **19/12/2026:** a Salamanca venceu a enquete do #015 (50% · M'Boitatá 38% · Lunar de Sepé 12%, 8 respostas). Fecho trocado pra M'Boitatá, Lunar de Sepé ou Lobisomem (fala antiga em `audio/v11/antigo_fecho/`).
+
 ## Instagram (Reels)
 ```
 🔥 DOMINGO DE CAUSO 🔥
+Vocês escolheram: a Salamanca do Jarau venceu a enquete com 50%! 🗳️
+
 Bah, tu sabia que tem um cerro no RS onde, dizem, mora uma princesa encantada? 🌕
 
 O Lauro contou a lenda da Salamanca do Jarau na beira do fogo: a teiniaguá, a lagartixa com uma pedra vermelha na cabeça, o sacristão condenado, a caverna encantada no Cerro do Jarau e as sete provas do Blau Nunes. 🦎💎
@@ -11,14 +15,14 @@ O Piá e a Guria não piscaram… e o Cusco passou o causo inteiro tremendo 😅
 
 É lenda! Contada por João Simões Lopes Neto no livro "Lendas do Sul" (1913). 📖
 
-🔥 Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota nos stories! 👆
+🔥 Próximo causo: M'Boitatá, Lunar de Sepé ou Lobisomem? Vota nos stories! 👆
 
 #DomingoDeCauso #SalamancaDoJarau #Teiniaguá #LendasGaúchas #SimõesLopesNeto #Quaraí #RioGrandeDoSul #BahTuSabia
 ```
 
 ## TikTok
 ```
-🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota nos stories! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
+🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Próximo causo: M'Boitatá, Lunar de Sepé ou Lobisomem? Vota nos stories! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
 ```
 
 ## YouTube Shorts
@@ -37,7 +41,7 @@ Domingo de Causo: o Lauro conta a lenda da Salamanca do Jarau, a teiniaguá, o s
 ```
 🔥 Domingo de Causo! Bah, tu sabia que, dizem, uma princesa encantada mora dentro do Cerro do Jarau, lá perto de Quaraí? O Lauro contou a lenda na beira do fogo, e o Cusco morreu de medo 😅
 
-É lenda, registrada por João Simões Lopes Neto em "Lendas do Sul" (1913). Próximo causo: M'Boitatá, Negrinho do Pastoreio ou Mãe do Ouro? Vota nos stories! 👆
+É lenda, registrada por João Simões Lopes Neto em "Lendas do Sul" (1913). Próximo causo: M'Boitatá, Lunar de Sepé ou Lobisomem? Vota nos stories! 👆
 
 #LendasGaúchas #SalamancaDoJarau #RioGrandeDoSul #BahTuSabia
 ```
@@ -45,12 +49,12 @@ Domingo de Causo: o Lauro conta a lenda da Salamanca do Jarau, a teiniaguá, o s
 ## Primeiro comentário (fixar)
 ```
 🔥 PRÓXIMO DOMINGO DE CAUSO: qual lenda o Lauro conta?
-🐍 M'Boitatá · 🐎 Negrinho do Pastoreio · ✨ Mãe do Ouro
+🐍 M'Boitatá · 🌙 Lunar de Sepé · 🐺 Lobisomem
 Vota na enquete dos stories ou comenta aqui! (O Cusco já tá tremendo 🐕😅)
 ```
 
 ## Enquete dos stories
-Pergunta: `Qual o próximo causo? 🔥` · Opções: `🐍 M'Boitatá` · `🐎 Negrinho do Pastoreio` · `✨ Mãe do Ouro`
+Pergunta: `Qual o próximo causo? 🔥` · Opções: `🐍 M'Boitatá` · `🌙 Lunar de Sepé` · `🐺 Lobisomem`
 
 ## Tags do YouTube
 ```

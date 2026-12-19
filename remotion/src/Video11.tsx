@@ -14,7 +14,8 @@ import words11 from './data/v11/words.json';
 import falas11 from './data/v11/falas.json';
 
 /* #011 (curto, vertical) — Domingo de Causo: A Salamanca do Jarau. Os 4 personagens; o Cusco morre de medo. */
-export const DURATION_11 = 90.0;
+export const POPUPS_11 = [5.74, 83.7]; // começo (fala 2 + 0,5) e fecho (fala 18 + 0,5)
+export const DURATION_11 = 90.6; // 19/12: fecho novo (M'Boitatá, Lunar de Sepé ou Lobisomem), um pouco mais longo
 const rms = makeVoice(rms11 as number[]);
 const FALAS = falas11 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -198,8 +199,8 @@ export const Video11: React.FC = () => {
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 50, color: MUST }}>🔥 PRÓXIMO CAUSO?</div>
             <div style={{ fontSize: 50, marginTop: 6 }}>🐍 M'BOITATÁ</div>
-            <div style={{ fontSize: 50 }}>🐎 NEGRINHO DO PASTOREIO</div>
-            <div style={{ fontSize: 50 }}>✨ MÃE DO OURO</div>
+            <div style={{ fontSize: 50 }}>🌙 LUNAR DE SEPÉ</div>
+            <div style={{ fontSize: 50 }}>🐺 LOBISOMEM</div>
             <div style={{ fontSize: 36, marginTop: 10, color: MUST }}>VOTA NOS STORIES 👆</div>
           </div>
         </div>
