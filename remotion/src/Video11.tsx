@@ -14,8 +14,10 @@ import words11 from './data/v11/words.json';
 import falas11 from './data/v11/falas.json';
 
 /* #011 (curto, vertical) — Domingo de Causo: A Salamanca do Jarau. Os 4 personagens; o Cusco morre de medo. */
-export const POPUPS_11 = [5.74, 83.7]; // começo (fala 2 + 0,5) e fecho (fala 18 + 0,5)
-export const DURATION_11 = 90.6; // 19/12: fecho novo (M'Boitatá, Lunar de Sepé ou Lobisomem), um pouco mais longo
+export const POPUPS_11 = [5.74, 83.21]; // começo (fala 2 + 0,5) e fecho (fala 18 + 0,5)
+/* 20/12 (pedido do usuário): a história começa logo depois do gancho; a origem da lenda (fala 3) foi pro final,
+   entre "ainda brilha" (17) e "E aí, Cusco?" (19). Áudio antigo em audio/v11/voz_antes_reordem_20dez.mp3 */
+export const DURATION_11 = 90.1;
 const rms = makeVoice(rms11 as number[]);
 const FALAS = falas11 as { n: number; quem: string; s: number; e: number }[];
 const Fa = (n: number) => FALAS.find((f) => f.n === n)!;
@@ -29,17 +31,17 @@ const W = (word: string, after = 0) => WORDS.find((x) => x.s >= after - 0.3 && n
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 const jump = (t: number, at: number, dur: number, h: number) => (t > at && t < at + dur ? Math.sin((Math.PI * (t - at)) / dur) * h : 0);
 const pick = <T,>(t: number, list: [number, T][], def: T): T => {
-  let v = def;
-  for (const [a, x] of list) if (t >= a) v = x;
+  let v = def, best = -1e9;
+  for (const [a, x] of list) if (t >= a && a >= best) { v = x; best = a; }
   return v;
 };
 
-const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18] = Array.from({ length: 18 }).map((_, i) => Fa(i + 1));
+const [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19] = Array.from({ length: 19 }).map((_, i) => Fa(i + 1));
 /* selo só no final: o Cusco aprova a história, com medo (pedido do usuário) */
-const SELO = F17.e + 0.35;
+const SELO = F19.e + 0.35;
 const M = {
   lenda: W('lenda', F3.s), simoes: W('Simões', F3.s), lagartixa: W('lagartixa', F4.s), pedra: W('pedra', F4.s), guampa: W('guampa', F6.s), moca: W('moça', F6.s),
-  condenado: W('condenado', F7.s), cusco2: W('Cusco', F17.s), tremeu: W('tremeu', F10.s), cerro: W('Cerro', F10.s), salamanca: W('Salamanca', F10.s),
+  condenado: W('condenado', F7.s), cusco2: W('Cusco', F19.s), tremeu: W('tremeu', F10.s), cerro: W('Cerro', F10.s), salamanca: W('Salamanca', F10.s),
   sete: W('sete', F12.s), moeda: W('moeda', F13.s), devolveu: W('devolveu', F16.s), livres: W('livres', F16.s), brilha: W('brilha', F17.s), comenta: W('Próximo', F18.s),
 };
 const GLOSS_HITS = glossHits(WORDS, ['bah']);
@@ -68,7 +70,7 @@ const CARD = (at: number, ease?: number): Shot => ({ at, x: 560, y: 830, z: 1.05
 const WIDE = (at: number, ease?: number): Shot => ({ at, x: 540, y: 980, z: 1, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 300, y: 1460, z, ease });
 const KIDS = (at: number, ease?: number, z = 1.3): Shot => ({ at, x: 830, y: 1560, z, ease });
-const SHOTS: Shot[] = [
+const SHOTS: Shot[] = ([
   { at: 0, x: 520, y: 1300, z: 1.12 },
   LAU(F1.s + 1.2, 3.5, 1.38), // aproximação lenta no suspense
   KIDS(F2.s, 0.4),
@@ -89,7 +91,7 @@ const SHOTS: Shot[] = [
   WIDE(F17.s, 1.2),
   { at: M.cusco2 - 0.2, x: 560, y: 1480, z: 1.32, ease: 0.6 }, // pertinho do Cusco tremendo no selo
   WIDE(F18.s, 0.6),
-];
+] as Shot[]).sort((a, b) => a.at - b.at);
 const PUNCHES = [PUF, M.tremeu, SELO];
 
 /* ---------- expressões e poses ---------- */
@@ -143,7 +145,7 @@ export const Video11: React.FC = () => {
   const cDir = (t > C_GO && t < C_STOP) || (t > F11.e + 0.4 && t < F11.e + 1.0) ? -1 : 1;
   const feliz = t > F14.s && t < F15.e;
   const tremor = feliz ? 0 : Math.sin(t * 55) * (t > C_STOP && t < C_BACK ? 5 : 3.5); // no selo treme mais ainda
-  const olhos = (t > F7.s && t < F8.e) || (t > M.tremeu + 0.4 && t < M.tremeu + 2.5) || (t > M.brilha - 0.6 && t < C_GO) || (t > SELO + 0.5 && t < C_BACK);
+  const olhos = (t > F7.s && t < F8.e) || (t > M.tremeu + 0.4 && t < M.tremeu + 2.5) || (t > M.brilha - 0.6 && t < F3.s + 0.3) || (t > F19.s && t < C_GO) || (t > SELO + 0.5 && t < C_BACK);
   const cHop = startle(PUF, 70) + startle(M.tremeu, 80) + (Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : 0) + (feliz ? Math.abs(Math.sin(t * 9)) * 14 : 0);
   const cShow = t < C_FUGA + 1.6;
   const lightCx = FOGO_X;
@@ -193,7 +195,7 @@ export const Video11: React.FC = () => {
       <Chip t={t} a={M.lenda - 0.1} b={M.simoes - 0.4} text="📖 É LENDA!" kind="warn" />
       <Chip t={t} a={M.cusco2 - 0.1} b={SELO - 0.1} text="🐕 TU APROVA A HISTÓRIA, CUSCO?" kind="warn" />
       <Chip t={t} a={F14.s} b={F15.e} text="🪙 RICO PRA SEMPRE?" kind="warn" />
-      <Chip t={t} a={M.brilha - 0.4} b={M.cusco2 - 0.2} text="🌕 DIZEM QUE AINDA BRILHA…" />
+      <Chip t={t} a={M.brilha - 0.4} b={F3.s - 0.1} text="🌕 DIZEM QUE AINDA BRILHA…" />
       {t >= M.comenta + 0.2 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', transform: `scale(${pop(t, M.comenta + 0.2, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
