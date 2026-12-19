@@ -16,6 +16,7 @@ export const CAPA_T1C5B: P = { img: 'img/stories/capa_t1c05b.jpg', cobrirTopo: 6
 export const CAPA_T1C4B: P = { img: 'img/stories/capa_t1c04b.jpg', cobrirTopo: 700, cap: 4, titulo: 'O VESTIDO', tituloSize: 128, pergunta: 'Será que o Cusco obedeceu? 👀', marcaTop: 1840 };
 
 export const CAPA_T1C6B: P = { img: 'img/stories/capa_t1c06b.jpg', cobrirTopo: 640, cap: 6, titulo: 'O SEGREDO DA\nDONA COTA', tituloSize: 92, pergunta: 'Por que ela nunca mais dançou? 💔', perguntaTop: 630, marcaTop: 1850 };
+export const CAPA_T1C7A: P = { img: 'img/stories/capa_t1c07a.jpg', cobrirTopo: 640, cap: 7, titulo: 'O ENSAIO\nGERAL', tituloSize: 100, pergunta: 'O Piá vai desistir da chula? 😢', perguntaTop: 630, marcaTop: 1850 };
 
 export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540, perguntaTop = 560 }) => (
   <AbsoluteFill style={{ backgroundColor: '#0B1430', overflow: 'hidden' }}>

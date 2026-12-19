@@ -25,7 +25,7 @@ const topo = (n: number | string) => (n === 5 ? Math.round(CH - (1608 * CW) / 14
 const AZUL = '#1F6FA8', VERM = '#C62828';
 
 type Cam = { t: number; x: number; y: number; z: number };
-type Bal = { id: string; t: number; cx: number; cy: number; rx: number; ry: number; tip: [number, number]; size: number; grito?: boolean; txt: React.ReactNode };
+type Bal = { id: string; t: number; ate?: number; cx: number; cy: number; rx: number; ry: number; tip: [number, number]; size: number; grito?: boolean; txt: React.ReactNode };
 type Fx = { t: number; text: string; x: number; y: number; size: number; rot: number; fill: string };
 type Pg = { n: number; img: number | string; ini: number; cams: Cam[]; bal: Bal[]; fx?: Fx[] };
 
@@ -37,9 +37,9 @@ const R14 = (o: number) => o / 1.1 + 0.5; // tempo dentro da fala 14, contado do
 
 const PIA1 = <>EU <span style={{ color: TERRA }}>DESISTO!</span> Dança não é pra mim!</>;
 const PAGS: Pg[] = [
-  { n: 1, img: 9, ini: 0, cams: [{ t: 0, x: 540, y: 600, z: 0.92 }, { t: S(1) + 1.6, x: 560, y: 700, z: 1.2 }],
-    bal: [{ id: 'q9a', t: S(1), cx: 540, cy: 100, rx: 330, ry: 74, tip: [600, 230], size: 27, grito: true, txt: PIA1 }],
-    fx: [{ t: S(1) + 1.1, text: 'PLAFT!', x: 600, y: 1150, size: 58, rot: -8, fill: MUST }] },
+  { n: 1, img: 9, ini: 0, cams: [{ t: 0, x: 600, y: 560, z: 0.95 }, { t: S(1) + 1.6, x: 420, y: 760, z: 1.15 }],
+    bal: [{ id: 'q9a', t: S(1), cx: 640, cy: 120, rx: 330, ry: 74, tip: [770, 285], size: 27, grito: true, txt: PIA1 }],
+    fx: [{ t: S(1) + 1.1, text: 'PLAFT!', x: 230, y: 1150, size: 62, rot: -8, fill: MUST }] },
   { n: 2, img: 1, ini: RESUMO_FIM + 0.1, cams: [ABERTA(0), { t: S(3) - 0.1, x: 330, y: 420, z: 1.05 }, { t: S(3) + 3.2, x: 380, y: 600, z: 0.95 }],
     bal: [{ id: 'q1a', t: S(3), cx: 195, cy: 150, rx: 185, ry: 128, tip: [300, 440], size: 20, txt: <>Eu tinha <span style={{ color: TERRA }}>vinte e cinco</span> anos. Escorreguei na última volta… e nunca mais dancei.</> }] },
   { n: 3, img: 2, ini: S(4) - 0.45, cams: [ABERTA(0), { t: S(4) - 0.1, x: 330, y: 320, z: 1.05 }, { t: S(5) - 0.05, x: 700, y: 760, z: 0.9 }],
@@ -66,10 +66,10 @@ const PAGS: Pg[] = [
   { n: 9, img: 8, ini: S(12) - 0.9, cams: [ABERTA(0), { t: S(12) - 0.7, x: 300, y: 450, z: 1.1 }, { t: S(12) - 0.05, x: 800, y: 320, z: 1.05 }, { t: E(12) + 0.05, x: 560, y: 900, z: 1.1 }],
     bal: [{ id: 'q8a', t: S(12), cx: 860, cy: 80, rx: 205, ry: 62, tip: [960, 170], size: 24, grito: true, txt: 'Bento! Para de rir!' }],
     fx: [{ t: S(12) - 0.8, text: 'HA HA HA!', x: 40, y: 140, size: 50, rot: -8, fill: MUST }] },
-  { n: 10, img: 9, ini: VOLTA - 0.35, cams: [ABERTA(0), { t: VOLTA, x: 540, y: 560, z: 0.9 }, { t: S(13) - 0.05, x: 540, y: 700, z: 1.05 }],
+  { n: 10, img: 9, ini: VOLTA - 0.35, cams: [ABERTA(0), { t: VOLTA, x: 620, y: 560, z: 0.95 }, { t: S(13) - 0.05, x: 330, y: 560, z: 1.05 }],
     bal: [
-      { id: 'q9r', t: VOLTA, cx: 540, cy: 100, rx: 330, ry: 74, tip: [600, 230], size: 27, grito: true, txt: PIA1 },
-      { id: 'q9b', t: S(13), cx: 300, cy: 1180, rx: 230, ry: 72, tip: [380, 1000], size: 26, grito: true, txt: 'Piá! Volta aqui!' },
+      { id: 'q9r', t: VOLTA, ate: S(13) - 0.1, cx: 640, cy: 120, rx: 330, ry: 74, tip: [770, 285], size: 27, grito: true, txt: PIA1 },
+      { id: 'q9b', t: S(13), cx: 300, cy: 150, rx: 250, ry: 70, tip: [400, 370], size: 27, grito: true, txt: 'Piá! Volta aqui!' },
     ] },
 ];
 for (const p of PAGS) {
@@ -122,7 +122,7 @@ const Pagina: React.FC<{ p: Pg; tg: number }> = ({ p, tg }) => {
       <Img src={staticFile(`img/hq/t1c07a/q${p.img}.jpg`)} style={{ position: 'absolute', left: -150, top: -150, width: W + 300, height: H + 300, objectFit: 'cover', filter: 'blur(30px) brightness(0.55) saturate(1.1)' }} />
       <div style={{ position: 'absolute', left: 0, top: 0, width: CW, height: CH, transformOrigin: '0 0', transform: `translate(${tx + shake}px, ${ty}px) scale(${s})` }}>
         <Img src={staticFile(`img/hq/t1c07a/q${p.img}.jpg`)} style={{ position: 'absolute', left: 0, top: top, width: CW, height: hImg, boxShadow: '0 0 60px rgba(0,0,0,.6)' }} />
-        {p.bal.filter((b) => tg >= b.t - 0.05).map((b) => {
+        {p.bal.filter((b) => tg >= b.t - 0.05 && tg < (b.ate ?? 1e9)).map((b) => {
           const d = tg - (b.t - 0.05);
           const sc = interpolate(d, [0, 0.12, 0.22], [0.2, 1.08, 1], { extrapolateRight: 'clamp' });
           return (
