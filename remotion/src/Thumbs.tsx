@@ -14,6 +14,7 @@ import { DesertoWorld, AreiaVento } from './scenes/Deserto';
 import { EstadioWorld } from './scenes/Estadio';
 import { Passaro } from './scenes/Juventude';
 import { PatioWorld } from './scenes/Expressoes';
+import { Princesa, PrincesaDefs } from './chars/Princesa';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -923,47 +924,58 @@ export const Reel16: React.FC = () => {
   );
 };
 
-/* Capa do Reels #011 — A Salamanca do Jarau (Domingo de Causo; venceu a enquete do #015 em 19/12) */
+/* Capa do Reels #011 — A Salamanca do Jarau (Domingo de Causo; venceu a enquete do #015 em 19/12).
+   v2 (pedido do usuário): a princesa moura APAVORADA em close, com a pedra da teiniaguá e a lagartixa no ombro */
 export const Reel11: React.FC = () => {
   const titulo = (txt: string, y: number, size: number) => (
     <g key={txt}>
-      <text x={0} y={y} fontSize={size} fill="#FF4A2A" stroke="#FF4A2A" strokeWidth={14} filter="url(#r11Glow)" letterSpacing={-2}>{txt}</text>
-      <text x={0} y={y} fontSize={size} fill="#0B0B12" stroke="#0B0B12" strokeWidth={26} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#FF3A1A" stroke="#FF3A1A" strokeWidth={16} filter="url(#r11Glow)" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#0B0B12" stroke="#0B0B12" strokeWidth={28} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
       <text x={0} y={y} fontSize={size} fill="url(#r11T)" stroke="#3A0A00" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
     </g>
   );
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
-        <LauroDefs />
         <CuscoDefs />
+        <PrincesaDefs />
         <defs>
           <filter id="r11Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.7" /></filter>
           <filter id="r11Glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="18" /></filter>
+          <filter id="r11Big" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60" /></filter>
           <linearGradient id="r11T" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="0.6" stopColor="#FFE2C2" /><stop offset="1" stopColor="#FF8A4A" /></linearGradient>
-          <radialGradient id="r11Vin" cx="50%" cy="55%" r="70%"><stop offset="0.45" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient>
+          <radialGradient id="r11Vin" cx="50%" cy="55%" r="72%"><stop offset="0.5" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.85" /></radialGradient>
+          <radialGradient id="r11Furna" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FF6A2A" stopOpacity="0.95" /><stop offset="0.5" stopColor="#C0141E" stopOpacity="0.55" /><stop offset="1" stopColor="#3A0006" stopOpacity="0" /></radialGradient>
         </defs>
-        <NoiteCauso t={2.2} cenario="cerro" fogoX={880} />
-        <rect width={RW} height={RH} fill="#05060F" opacity={0.3} />
-        <g transform="translate(250,2480) scale(0.78)" filter="url(#r11Sh)">
-          <Lauro t={0.5} talk={0.9} expr="squint" arm="pointUp" />
-        </g>
-        <rect x={0} y={1500} width={RW} height={420} fill="#1A0A02" opacity={0.25} />
-        <g transform="translate(880,1830) scale(0.62)"><CuscoSit t={0.3} chew={false} tiltHead={-20} paw={1} /></g>
+        <NoiteCauso t={2.2} cenario="cerro" fogoX={2000} />
+        <rect width={RW} height={RH} fill="#05060F" opacity={0.35} />
+        {/* clarão vermelho da furna atrás dela */}
+        <ellipse cx={540} cy={1250} rx={620} ry={560} fill="url(#r11Furna)" />
+        {[...Array(14)].map((_, i) => {
+          const a = (i / 14) * Math.PI * 2;
+          return <path key={i} d={`M540,1180 L${540 + Math.cos(a - 0.06) * 900},${1180 + Math.sin(a - 0.06) * 900} L${540 + Math.cos(a + 0.06) * 900},${1180 + Math.sin(a + 0.06) * 900} Z`} fill="#FF7A3A" opacity={0.08} />;
+        })}
+        <g transform="translate(540,1290) scale(1.22)" filter="url(#r11Sh)"><Princesa t={0.3} /></g>
+        {/* o Cusco espiando, tapando os olhos */}
+        <g transform="translate(930,1900) scale(0.55)"><CuscoSit t={0.3} chew={false} tiltHead={-18} paw={1} /></g>
         <rect width={RW} height={RH} fill="url(#r11Vin)" />
+        {/* balão do grito */}
+        <g transform="translate(830,880) rotate(6)" filter="url(#r11Sh)">
+          <path d="M-190,-70 L-150,-100 L-100,-80 L-40,-118 L10,-86 L70,-120 L110,-84 L170,-104 L190,-50 L222,-10 L186,30 L200,82 L140,84 L110,120 L60,92 L0,124 L-50,90 L-120,112 L-140,70 L-210,60 L-186,10 L-220,-30 Z" fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-120,96 L-210,180 L-60,100 Z" fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-118,94 L-62,98" stroke="#FFF8E6" strokeWidth={12} />
+          <text x={0} y={-12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill="#B0101E">ME TIRA</text>
+          <text x={0} y={46} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill="#B0101E">DAQUI!</text>
+        </g>
         <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
-          <g transform="translate(540,330)" filter="url(#r11Sh)">
+          <g transform="translate(540,300)" filter="url(#r11Sh)">
             <rect x={-310} y={-60} width={620} height={90} rx={45} fill="rgba(20,12,4,.92)" stroke="#FFB800" strokeWidth={5} />
             <text x={0} y={2} fontSize={46} fill="#fff">🔥 DOMINGO DE CAUSO</text>
           </g>
-          <g transform="translate(540,500) rotate(-2)">
-            {titulo('UMA PRINCESA', 0, 112)}
-            {titulo('MORA DENTRO', 140, 116)}
-            {titulo('DESSE CERRO?!', 285, 112)}
-          </g>
-          <g transform="translate(540,935)" filter="url(#r11Sh)">
-            <rect x={-400} y={-56} width={800} height={92} rx={46} fill="#D9A021" stroke="#1A1208" strokeWidth={6} />
-            <text x={0} y={8} fontSize={40} fill="#1E1B18">🦎 ENCANTADA NUMA LAGARTIXA</text>
+          <g transform="translate(540,470) rotate(-2)">
+            {titulo('UMA PRINCESA', 0, 116)}
+            {titulo('PRESA NUM', 138, 128)}
+            {titulo('CERRO?!', 290, 172)}
           </g>
         </g>
       </svg>
