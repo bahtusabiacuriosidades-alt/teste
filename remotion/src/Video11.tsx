@@ -10,6 +10,7 @@ import { NoiteCauso, StageLivro, StageTeiniagua, StageGuampa, StageCondenado, St
 import { Cam, Shot } from './camera';
 import { HUD, BigText, Captions, SeloCusco, Glossario } from './ui/Overlays';
 import { ritmoShots, Stickers, Sticker, flash } from './ritmo';
+import { Princesa, PrincesaDefs } from './chars/Princesa';
 import rms11 from './data/v11/rms.json';
 import words11 from './data/v11/words.json';
 import falas11 from './data/v11/falas.json';
@@ -59,7 +60,7 @@ const CARDS: Card[] = [
   { a: M.simoes - 0.3, b: F3.e + 0.1, draw: (t) => <StageLivro t={t} a={M.simoes - 0.3} /> },
   { a: F4.s + 0.3, b: F4.e + 0.2, draw: (t) => <StageTeiniagua t={t} a={F4.s + 0.3} lagartixaT={M.lagartixa} pedraT={M.pedra} /> },
   { a: F6.s + 0.2, b: F6.e + 0.1, draw: (t) => <StageGuampa t={t} a={F6.s + 0.2} guampaT={M.guampa} mocaT={M.moca} /> },
-  { a: F7.s + 0.1, b: F8.e + 0.1, draw: (t) => <StageCondenado t={t} a={F7.s + 0.1} condT={M.condenado} /> },
+  { a: F7.s + 0.1, b: F8.s + 0.15, draw: (t) => <StageCondenado t={t} a={F7.s + 0.1} condT={M.condenado} /> },
   { a: M.cerro - 0.5, b: F10.e + 0.2, draw: (t) => <StageCerro t={t} a={M.cerro - 0.5} salT={M.salamanca} /> },
   { a: M.sete - 0.4, b: F12.e + 0.2, draw: (t) => <MetricProvas t={t} a={M.sete - 0.4} /> },
   { a: M.moeda - 0.3, b: F13.e + 0.2, draw: (t) => <StageMoeda t={t} a={M.moeda - 0.3} /> },
@@ -110,14 +111,20 @@ const SHOTS = ritmoShots(BASE_SHOTS, WORDS, {
 });
 const SX = [880, 200];
 const ST: [string, string][] = [
-  ['princesa', '👸'], ['encantada?', '✨'], ['verdade?', '🤔'], ['longe', '🌍'], ['Aguá', '🦎'], ['princesa?', '😳'], ['lagoa', '💧'], ['vinho', '🍷'],
-  ['descobriram', '😬'], ['aconteceu', '😨'], ['feia', '😱'], ['tremeu', '💥'], ['Quaraí', '📍'], ['caverna', '🕳️'], ['alguém', '👀'], ['pobre', '🪙'],
+  ['verdade?', '🤔'], ['longe', '🌍'], ['Aguá', '🦎'], ['princesa?', '😳'], ['lagoa', '💧'], ['vinho', '🍷'],
+  ['descobriram', '😬'], ['aconteceu', '😨'], ['feia', '😱'], ['tremeu', '💥'], ['Quaraí', '📍'], ['alguém', '👀'], ['pobre', '🪙'],
   ['pior', '🔥'], ['riqueza', '💰'], ['poder', '👑'], ['recusou', '🙅'], ['rico', '🤑'], ['fácil', '🤔'], ['azar', '😬'], ['quebrou', '💫'],
   ['livres', '🕊️'], ['lua', '🌕'], ['antigas', '📜'], ['1913', '📖'], ['Vota', '🗳️'],
 ];
 const WX = (raw: string) => WORDS.find((x) => x.w === raw)!.s; // palavra exata ("princesa" ≠ "princesa?")
 const STICKERS: Sticker[] = ST.map(([w, e], i) => ({ at: WX(w) - 0.05, emoji: e, x: SX[i % 2], y: 1180 }));
-const FLASHES = [M.tremeu, M.salamanca, PUF];
+/* close da princesa (20/12, técnica do ÓRBITA: uma imagem por frase e imagem forte no 1º quadro) */
+const INSERTS: { a: number; b: number; abre?: boolean }[] = [
+  { a: 0, b: 1.9, abre: true },
+  { a: W('princesa', 3.5) - 0.05, b: F1.e + 0.05 },
+  { a: W('presos', F10.s) - 0.05, b: W('Salamanca', F10.s) - 0.15 },
+];
+const FLASHES = [M.tremeu, M.salamanca, PUF, INSERTS[1].a, INSERTS[2].a];
 const PUNCHES = [PUF, M.tremeu, SELO];
 
 /* ---------- expressões e poses ---------- */
@@ -138,6 +145,33 @@ const Chip: React.FC<{ t: number; a: number; b: number; text: string; kind?: 'ba
   );
 };
 
+const ClosePrincesa: React.FC<{ t: number; a: number; b: number; abre?: boolean }> = ({ t, a, b, abre }) => {
+  const p = t - a, k = clamp(p / (b - a));
+  return (
+    <AbsoluteFill>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+        <PrincesaDefs />
+        <defs>
+          <radialGradient id="v11ins" cx="50%" cy="58%" r="70%"><stop offset="0" stopColor="#FF6A2A" /><stop offset="0.45" stopColor="#8E0F1E" /><stop offset="1" stopColor="#12030A" /></radialGradient>
+        </defs>
+        <rect width={1080} height={1920} fill="url(#v11ins)" />
+        {Array.from({ length: 14 }).map((_, i) => {
+          const g = (i / 14) * Math.PI * 2 + p * 0.25;
+          return <path key={i} d={`M540,1120 L${540 + Math.cos(g - 0.06) * 1300},${1120 + Math.sin(g - 0.06) * 1300} L${540 + Math.cos(g + 0.06) * 1300},${1120 + Math.sin(g + 0.06) * 1300} Z`} fill="#FFB070" opacity={0.08} />;
+        })}
+        <g transform={`translate(${540 + Math.sin(t * 50) * 3},${(abre ? 1290 : 1180) - k * 30}) scale(${(abre ? 1.22 : 1.45) + k * 0.08})`}><Princesa t={t} /></g>
+      </svg>
+      {abre && (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', fontFamily: FONT, fontWeight: 900, lineHeight: 1.02, transform: `scale(${pop(t, 0.05, 0.3)}) rotate(-2deg)` }}>
+          <div style={{ fontSize: 112, color: '#fff', WebkitTextStroke: '10px #1A0604', paintOrder: 'stroke', textShadow: '0 0 30px #FF3A1A' }}>UMA PRINCESA</div>
+          <div style={{ fontSize: 124, color: '#fff', WebkitTextStroke: '10px #1A0604', paintOrder: 'stroke', textShadow: '0 0 30px #FF3A1A' }}>PRESA NUM</div>
+          <div style={{ fontSize: 168, color: '#FFD27A', WebkitTextStroke: '12px #1A0604', paintOrder: 'stroke', textShadow: '0 0 36px #FF3A1A' }}>CERRO?!</div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
 const SFX: [string, number, number][] = [
   ['fogo_puf', PUF, 0.45], ['ganido', PUF + 0.15, 0.25], ['boing', PUF + 0.05, 0.12],
   ['whoosh', M.simoes - 0.45, 0.15], ['plim', M.pedra, 0.25], ['agua', M.guampa - 0.3, 0.15], ['sino', M.moca, 0.18],
@@ -147,6 +181,7 @@ const SFX: [string, number, number][] = [
   ...Array.from({ length: 7 }).map((_, i) => ['pop', M.sete - 0.1 + i * (2.6 / 7), 0.14] as [string, number, number]),
   ['sino', M.moeda + 0.2, 0.2], ['boing', F14.s, 0.18], ['whoosh', M.devolveu, 0.2], ['acerto', M.livres - 0.3, 0.25],
   ['riser', M.brilha - 0.8, 0.12],
+  ['boom', INSERTS[1].a, 0.18], ['riser', INSERTS[2].a - 0.6, 0.12], ['boom', INSERTS[2].a, 0.2],
   ...STICKERS.map((s) => ['pop', s.at, 0.1] as [string, number, number]),
   // final: o Cusco aprova a história, morrendo de medo
   ['patinhas', M.cusco2, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['ganido', SELO + 0.6, 0.25], ['patinhas', SELO + 1.3, 0.25], ['plim', M.comenta, 0.22],
@@ -217,8 +252,16 @@ export const Video11: React.FC = () => {
           {card && <g transform={`translate(560,${780 + (1 - cIn) * 50}) scale(${0.82 * (0.92 + 0.08 * cIn)})`} opacity={cIn}>{card.draw(t)}</g>}
         </Cam>
       </svg>
+      {(() => {
+        const perigo = clamp((t - F7.s) / 0.8) * clamp((F10.e + 0.6 - t) / 0.8);
+        const alivio = clamp((t - M.livres + 0.3) / 0.6) * clamp((F17.e + 0.5 - t) / 1.0);
+        return <>
+          {perigo > 0 && <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 60%, rgba(120,0,30,0) 30%, rgba(80,0,40,.55) 100%)', mixBlendMode: 'multiply', opacity: perigo }} />}
+          {alivio > 0 && <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, rgba(255,190,70,.55), rgba(255,150,40,.15) 75%)', mixBlendMode: 'soft-light', opacity: alivio }} />}
+        </>;
+      })()}
+      {INSERTS.map((x, i) => t >= x.a && t < x.b ? <ClosePrincesa key={i} t={t} a={x.a} b={x.b} abre={x.abre} /> : null)}
       <HUD num="#011" cat="🔥 DOMINGO DE CAUSO" />
-      <BigText t={t} start={0} end={2.6} lines={['BAH, TU', 'SABIA…?']} y={330} size={120} />
       <Chip t={t} a={M.lenda - 0.1} b={M.simoes - 0.4} text="📖 É LENDA!" kind="warn" />
       <Chip t={t} a={M.cusco2 - 0.1} b={SELO - 0.1} text="🐕 TU APROVA A HISTÓRIA, CUSCO?" kind="warn" />
       <Chip t={t} a={F14.s} b={F15.e} text="🪙 RICO PRA SEMPRE?" kind="warn" />

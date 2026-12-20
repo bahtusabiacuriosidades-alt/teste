@@ -1,6 +1,6 @@
 import React from 'react';
 import { Shot } from './camera';
-import { staticFile } from 'remotion';
+import { Img, staticFile } from 'remotion';
 import { clamp, pop } from './lib';
 
 /** emoji como imagem (public/img/emoji/<códigos>.png, gerados do Noto Color Emoji): o texto emoji deixava fantasma no render */
@@ -45,22 +45,22 @@ export type Sticker = { at: number; emoji: string; x: number; y: number; r?: num
 
 export const Stickers: React.FC<{ t: number; list: Sticker[]; hidden?: boolean }> = ({ t, list, hidden }) => {
   const on = hidden ? [] : list.filter((s) => t >= s.at && t < s.at + 1.15);
-  // desenhado em SVG (no HTML o emoji deixava um "fantasma" no render paralelo)
+  // <Img> do Remotion espera a imagem carregar (no <image> do SVG ela podia sair em branco)
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', left: 0, top: 0 }}>
+    <>
       {on.map((s, i) => {
         const p = t - s.at;
         const sc = pop(t, s.at, 0.2) * clamp((1.15 - p) / 0.2);
         const rot = (s.r ?? (i % 2 ? 8 : -8)) + Math.sin(p * 14) * 6 * clamp(1 - p);
         return (
-          <g key={`${s.at}-${s.emoji}`} transform={`translate(${s.x},${s.y - p * 45}) scale(${sc}) rotate(${rot})`}>
-            <circle r={95} cy={10} fill="rgba(0,0,0,.35)" />
-            <circle r={92} fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} />
-            <image href={emojiSrc(s.emoji)} x={-58} y={-58} width={116} height={116} preserveAspectRatio="xMidYMid meet" />
-          </g>
+          <div key={`${s.at}-${s.emoji}`} style={{ position: 'absolute', left: s.x - 95, top: s.y - 95 - p * 45, width: 190, height: 190, transform: `scale(${sc}) rotate(${rot}deg)` }}>
+            <div style={{ width: 190, height: 190, borderRadius: 95, background: '#FFF8E6', border: '7px solid #1A0A04', boxShadow: '0 12px 30px rgba(0,0,0,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Img src={emojiSrc(s.emoji)} style={{ width: 116, height: 116, objectFit: 'contain' }} />
+            </div>
+          </div>
         );
       })}
-    </svg>
+    </>
   );
 };
 
