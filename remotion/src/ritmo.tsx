@@ -1,0 +1,68 @@
+import React from 'react';
+import { Shot } from './camera';
+import { staticFile } from 'remotion';
+import { clamp, pop } from './lib';
+
+/** emoji como imagem (public/img/emoji/<códigos>.png, gerados do Noto Color Emoji): o texto emoji deixava fantasma no render */
+export const emojiSrc = (e: string) => staticFile(`img/emoji/${[...e].filter((c) => c !== '\ufe0f').map((c) => c.codePointAt(0)!.toString(16)).join('-')}.png`);
+
+/*
+ * Ritmo visual (pedido do usuário, 20/12/2026): algo muda na tela a cada 1 a 1,5 s.
+ * - ritmoShots: põe cortes curtos de câmera DENTRO das falas, nas palavras, sempre que a câmera
+ *   ficaria parada mais que `gap` segundos. Quem decide o enquadramento é o vídeo (`variant`).
+ * - Figurinhas: emoji que pula na palavra-chave e some em ~1,1 s.
+ * Conferir com tools/medir_ritmo.py (meta: intervalo médio < 1,2 s, nada parado > 2 s).
+ */
+export type WordT = { w: string; s: number; e: number };
+
+export const ritmoShots = (
+  base: Shot[],
+  words: WordT[],
+  opts: { gap?: number; ease?: number; skip?: [number, number][]; variant: (t: number, cur: Shot, k: number) => Shot | null },
+): Shot[] => {
+  const gap = opts.gap ?? 1.1, ease = opts.ease ?? 0.25;
+  const b = [...base].sort((x, y) => x.at - y.at);
+  const starts = b.map((s) => s.at - (s.ease ?? 0.9));
+  const out: Shot[] = [...b];
+  let last = 0, curIdx = -1, k = 0;
+  for (const w of words) {
+    const t = w.s;
+    // plano-base em vigor e quando a câmera mexeu por último
+    while (curIdx + 1 < b.length && starts[curIdx + 1] <= t) { curIdx++; k = 0; last = Math.max(last, starts[curIdx]); }
+    if (curIdx < 0) continue;
+    const next = starts[curIdx + 1] ?? 1e9;
+    if (t - last < gap || next - t < 0.7) continue;
+    if (opts.skip?.some(([a, z]) => t >= a && t <= z)) continue;
+    const v = opts.variant(t, b[curIdx], k++);
+    if (!v) continue;
+    out.push({ ...v, at: t + ease, ease });
+    last = t;
+  }
+  return out.sort((x, y) => x.at - y.at);
+};
+
+export type Sticker = { at: number; emoji: string; x: number; y: number; r?: number };
+
+export const Stickers: React.FC<{ t: number; list: Sticker[]; hidden?: boolean }> = ({ t, list, hidden }) => {
+  const on = hidden ? [] : list.filter((s) => t >= s.at && t < s.at + 1.15);
+  // desenhado em SVG (no HTML o emoji deixava um "fantasma" no render paralelo)
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', left: 0, top: 0 }}>
+      {on.map((s, i) => {
+        const p = t - s.at;
+        const sc = pop(t, s.at, 0.2) * clamp((1.15 - p) / 0.2);
+        const rot = (s.r ?? (i % 2 ? 8 : -8)) + Math.sin(p * 14) * 6 * clamp(1 - p);
+        return (
+          <g key={`${s.at}-${s.emoji}`} transform={`translate(${s.x},${s.y - p * 45}) scale(${sc}) rotate(${rot})`}>
+            <circle r={95} cy={10} fill="rgba(0,0,0,.35)" />
+            <circle r={92} fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} />
+            <image href={emojiSrc(s.emoji)} x={-58} y={-58} width={116} height={116} preserveAspectRatio="xMidYMid meet" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+/** clarão branco rápido numa virada (0,15 s) */
+export const flash = (t: number, at: number, amt = 0.55) => (t >= at && t < at + 0.18 ? amt * (1 - (t - at) / 0.18) : 0);

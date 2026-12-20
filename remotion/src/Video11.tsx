@@ -9,6 +9,7 @@ import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
 import { NoiteCauso, StageLivro, StageTeiniagua, StageGuampa, StageCondenado, StageCerro, MetricProvas, StageMoeda } from './scenes/Causo';
 import { Cam, Shot } from './camera';
 import { HUD, BigText, Captions, SeloCusco, Glossario } from './ui/Overlays';
+import { ritmoShots, Stickers, Sticker, flash } from './ritmo';
 import rms11 from './data/v11/rms.json';
 import words11 from './data/v11/words.json';
 import falas11 from './data/v11/falas.json';
@@ -70,7 +71,7 @@ const CARD = (at: number, ease?: number): Shot => ({ at, x: 560, y: 830, z: 1.05
 const WIDE = (at: number, ease?: number): Shot => ({ at, x: 540, y: 980, z: 1, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 300, y: 1460, z, ease });
 const KIDS = (at: number, ease?: number, z = 1.3): Shot => ({ at, x: 830, y: 1560, z, ease });
-const SHOTS: Shot[] = ([
+const BASE_SHOTS: Shot[] = ([
   { at: 0, x: 520, y: 1300, z: 1.12 },
   LAU(F1.s + 1.2, 3.5, 1.38), // aproximação lenta no suspense
   KIDS(F2.s, 0.4),
@@ -92,6 +93,31 @@ const SHOTS: Shot[] = ([
   { at: M.cusco2 - 0.2, x: 560, y: 1480, z: 1.32, ease: 0.6 }, // pertinho do Cusco tremendo no selo
   WIDE(F18.s, 0.6),
 ] as Shot[]).sort((a, b) => a.at - b.at);
+/* ritmo (20/12): cortes curtos dentro das falas, a cada ~1,1 s */
+const cardAt = (t: number) => CARDS.some((c) => t >= c.a + 0.2 && t <= c.b - 0.2);
+const CARD_V: Omit<Shot, 'at'>[] = [{ x: 560, y: 800, z: 1.2 }, { x: 530, y: 770, z: 1.12, r: -1.2 }, { x: 590, y: 830, z: 1.17, r: 1.2 }, { x: 560, y: 840, z: 1.06 }];
+const L_V: Omit<Shot, 'at'>[] = [{ x: 290, y: 1400, z: 1.45 }, { x: 830, y: 1540, z: 1.38 }, { x: 380, y: 1380, z: 1.22, r: -1 }, { x: 560, y: 1300, z: 1.12, r: 1 }];
+const SHOTS = ritmoShots(BASE_SHOTS, WORDS, {
+  gap: 1.1,
+  skip: [[0, 1.3], [M.cusco2 - 0.7, SELO + 1.7]],
+  variant: (t, _cur, k) => {
+    if (cardAt(t)) return { at: 0, ...CARD_V[k % CARD_V.length] };
+    const q = quem(t);
+    if (q === 'P') return { at: 0, ...[{ x: 700, y: 1500, z: 1.45 }, { x: 300, y: 1420, z: 1.35 }, { x: 800, y: 1560, z: 1.3, r: 1 }][k % 3] };
+    if (q === 'G') return { at: 0, ...[{ x: 930, y: 1500, z: 1.45 }, { x: 300, y: 1420, z: 1.35 }, { x: 820, y: 1560, z: 1.3, r: -1 }][k % 3] };
+    return { at: 0, ...L_V[k % L_V.length] };
+  },
+});
+const SX = [880, 200];
+const ST: [string, string][] = [
+  ['princesa', '👸'], ['encantada?', '✨'], ['verdade?', '🤔'], ['longe', '🌍'], ['Aguá', '🦎'], ['princesa?', '😳'], ['lagoa', '💧'], ['vinho', '🍷'],
+  ['descobriram', '😬'], ['aconteceu', '😨'], ['feia', '😱'], ['tremeu', '💥'], ['Quaraí', '📍'], ['caverna', '🕳️'], ['alguém', '👀'], ['pobre', '🪙'],
+  ['pior', '🔥'], ['riqueza', '💰'], ['poder', '👑'], ['recusou', '🙅'], ['rico', '🤑'], ['fácil', '🤔'], ['azar', '😬'], ['quebrou', '💫'],
+  ['livres', '🕊️'], ['lua', '🌕'], ['antigas', '📜'], ['1913', '📖'], ['Vota', '🗳️'],
+];
+const WX = (raw: string) => WORDS.find((x) => x.w === raw)!.s; // palavra exata ("princesa" ≠ "princesa?")
+const STICKERS: Sticker[] = ST.map(([w, e], i) => ({ at: WX(w) - 0.05, emoji: e, x: SX[i % 2], y: 1180 }));
+const FLASHES = [M.tremeu, M.salamanca, PUF];
 const PUNCHES = [PUF, M.tremeu, SELO];
 
 /* ---------- expressões e poses ---------- */
@@ -121,6 +147,7 @@ const SFX: [string, number, number][] = [
   ...Array.from({ length: 7 }).map((_, i) => ['pop', M.sete - 0.1 + i * (2.6 / 7), 0.14] as [string, number, number]),
   ['sino', M.moeda + 0.2, 0.2], ['boing', F14.s, 0.18], ['whoosh', M.devolveu, 0.2], ['acerto', M.livres - 0.3, 0.25],
   ['riser', M.brilha - 0.8, 0.12],
+  ...STICKERS.map((s) => ['pop', s.at, 0.1] as [string, number, number]),
   // final: o Cusco aprova a história, morrendo de medo
   ['patinhas', M.cusco2, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5], ['ganido', SELO + 0.6, 0.25], ['patinhas', SELO + 1.3, 0.25], ['plim', M.comenta, 0.22],
 ];
@@ -200,13 +227,15 @@ export const Video11: React.FC = () => {
         <div style={{ position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', transform: `scale(${pop(t, M.comenta + 0.2, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 50, color: MUST }}>🔥 PRÓXIMO CAUSO?</div>
-            <div style={{ fontSize: 50, marginTop: 6 }}>🐍 M'BOITATÁ</div>
-            <div style={{ fontSize: 50 }}>🌙 LUNAR DE SEPÉ</div>
-            <div style={{ fontSize: 50 }}>🐺 LOBISOMEM</div>
+            <div style={{ fontSize: 50, marginTop: 6, opacity: t > W("M'Boitatá,", F18.s) - 0.1 ? 1 : 0.15, transform: `scale(${t > W("M'Boitatá,", F18.s) - 0.1 ? pop(t, W("M'Boitatá,", F18.s) - 0.1) : 1})` }}>🐍 M'BOITATÁ</div>
+            <div style={{ fontSize: 50, opacity: t > W('Lunar', F18.s) - 0.1 ? 1 : 0.15, transform: `scale(${t > W('Lunar', F18.s) - 0.1 ? pop(t, W('Lunar', F18.s) - 0.1) : 1})` }}>🌙 LUNAR DE SEPÉ</div>
+            <div style={{ fontSize: 50, opacity: t > W('Lobisomem?', F18.s) - 0.1 ? 1 : 0.15, transform: `scale(${t > W('Lobisomem?', F18.s) - 0.1 ? pop(t, W('Lobisomem?', F18.s) - 0.1) : 1})` }}>🐺 LOBISOMEM</div>
             <div style={{ fontSize: 36, marginTop: 10, color: MUST }}>VOTA NOS STORIES 👆</div>
           </div>
         </div>
       )}
+      <Stickers t={t} list={STICKERS} hidden={t > SELO - 0.3 && t < SELO + 1.9} />
+      {FLASHES.some((f) => flash(t, f) > 0) && <AbsoluteFill style={{ backgroundColor: '#fff', opacity: Math.max(...FLASHES.map((f) => flash(t, f))) }} />}
       <SeloCusco t={t} at={SELO} num="#011" tema="SALAMANCA DO JARAU" cy={860} />
       <Captions t={t} hidden={t < 0.05 || (t > SELO && t < F18.s - 0.05)} words={WORDS} y={1545} />
       <Glossario t={t} hits={GLOSS_HITS} hidden={t > SELO - 0.2 && t < SELO + 1.9} />
