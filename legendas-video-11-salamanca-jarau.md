@@ -7,9 +7,10 @@
 🔥 DOMINGO DE CAUSO 🔥
 Vocês escolheram: a Salamanca do Jarau venceu a enquete com 50%! 🗳️
 
+Uma princesa presa dentro de um cerro?! 👸🔥
 Bah, tu sabia que tem um cerro no RS onde, dizem, mora uma princesa encantada? 🌕
 
-O Lauro contou a lenda da Salamanca do Jarau na beira do fogo: a teiniaguá, a lagartixa com uma pedra vermelha na cabeça, o sacristão condenado, a caverna encantada no Cerro do Jarau e as sete provas do Blau Nunes. 🦎💎
+O Lauro contou a lenda da Salamanca do Jarau na beira do fogo: a princesa que virou lagartixa com uma pedra vermelha na cabeça, o sacristão condenado, a caverna encantada no Cerro do Jarau e as sete provas do Blau Nunes. 🦎💎
 
 O Piá e a Guria não piscaram… e o Cusco passou o causo inteiro tremendo 😅🐕
 
@@ -22,13 +23,13 @@ O Piá e a Guria não piscaram… e o Cusco passou o causo inteiro tremendo 😅
 
 ## TikTok
 ```
-🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Próximo causo: M'Boitatá, Lunar de Sepé ou Lobisomem? Vota nos stories! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
+👸 Uma princesa presa num cerro?! 🔥 Domingo de Causo: a lenda da Salamanca do Jarau, a princesa encantada numa lagartixa com uma pedra vermelha na cabeça 🦎💎 O Cusco aprovou… tremendo 😅 Próximo causo: M'Boitatá, Lunar de Sepé ou Lobisomem? Vota nos stories! 🔥 #lenda #SalamancaDoJarau #lendasgaúchas #RioGrandeDoSul #BahTuSabia
 ```
 
 ## YouTube Shorts
 Título:
 ```
-A princesa encantada do Cerro do Jarau 🦎🔥 (lenda gaúcha)
+Uma princesa presa num cerro?! 👸🔥 (lenda gaúcha)
 ```
 Descrição:
 ```
