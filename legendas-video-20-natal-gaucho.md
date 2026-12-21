@@ -9,7 +9,7 @@ Enquanto na Europa o Natal é de neve, aqui é de ventilador ligado, melancia ge
 
 O Piá queria neve… o Papai Noel gaúcho só queria uma bombacha e um chinelo 😂
 
-🎄 Como é o Natal aí na tua casa? Comenta 👇 E manda pra quem vai passar o Natal contigo!
+📲 Manda pra quem vai passar o Natal contigo! E como é o Natal aí na tua casa? Comenta 👇
 
 #bahtusabia #natal #natalgaucho #natalluz #gramado #verao #riograndedosul #gaucho #churrasco #papainoel #curiosidades #especialdenatal
 
@@ -17,7 +17,7 @@ O Piá queria neve… o Papai Noel gaúcho só queria uma bombacha e um chinelo 
 **Título:** O Natal gaúcho é no VERÃO?! 🎅🌞 #shorts
 **Descrição:**
 Bah, tu sabia? No Rio Grande do Sul o verão começa no dia 21 de dezembro, poucos dias antes do Natal. Por isso o Natal daqui é de calorão, melancia e churrasco! E o Natal Luz de Gramado, que começou em 1986, é hoje o maior evento de Natal do Brasil.
-Como é o Natal aí na tua casa? Comenta 👇
+Manda pra quem vai passar o Natal contigo! E como é o Natal aí na tua casa? Comenta 👇
 Fontes: Observatório Nacional (solstício), Correio Braziliense, Canal Rural, Wikipédia (Natal Luz).
 
 **Tags do YouTube:**
