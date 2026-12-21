@@ -15,6 +15,7 @@ import { EstadioWorld } from './scenes/Estadio';
 import { Passaro } from './scenes/Juventude';
 import { PatioWorld } from './scenes/Expressoes';
 import { Princesa, PrincesaDefs } from './chars/Princesa';
+import { NatalWorld, Noel, GorroCusco } from './scenes/Natal';
 
 /* Thumbnails do YouTube (1280×720, renderizar com --scale=1.5 → 1920×1080).
  * Estilo chamativo: texto gigante com contorno e degradê, personagem em close com cara de choque,
@@ -976,6 +977,73 @@ export const Reel11: React.FC = () => {
             {titulo('UMA PRINCESA', 0, 116)}
             {titulo('PRESA NUM', 138, 128)}
             {titulo('CERRO?!', 290, 172)}
+          </g>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* Capa do #020 (Natal gaúcho no verão): Papai Noel de bombacha suando no centro, turma em volta */
+export const Reel20: React.FC = () => {
+  const titulo = (txt: string, y: number, size: number, grad: string) => (
+    <g key={txt}>
+      <text x={0} y={y} fontSize={size} fill="#FFB020" stroke="#FFB020" strokeWidth={16} filter="url(#r20Glow)" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill="#1A0E05" stroke="#1A0E05" strokeWidth={28} strokeLinejoin="round" paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+      <text x={0} y={y} fontSize={size} fill={`url(#${grad})`} stroke="#3A1A00" strokeWidth={4} paintOrder="stroke" letterSpacing={-2}>{txt}</text>
+    </g>
+  );
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <svg width={RW} height={RH} viewBox={`0 0 ${RW} ${RH}`}>
+        <LauroDefs />
+        <PiaDefs />
+        <GuriaDefs />
+        <CuscoDefs />
+        <defs>
+          <filter id="r20Sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="12" floodColor="#000" floodOpacity="0.6" /></filter>
+          <filter id="r20Glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="18" /></filter>
+          <linearGradient id="r20W" x1="0" y1="0" x2="0" y2="1"><stop offset="0.05" stopColor="#FFFFFF" /><stop offset="1" stopColor="#FFE7C2" /></linearGradient>
+          <linearGradient id="r20Y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF3A0" /><stop offset="0.55" stopColor="#FFC22E" /><stop offset="1" stopColor="#FF7A1A" /></linearGradient>
+          <radialGradient id="r20Sol" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFE58A" stopOpacity="0.95" /><stop offset="0.45" stopColor="#FF9A2A" stopOpacity="0.55" /><stop offset="1" stopColor="#FF5A1A" stopOpacity="0" /></radialGradient>
+          <radialGradient id="r20Vin" cx="50%" cy="58%" r="75%"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.7" /></radialGradient>
+        </defs>
+        <NatalWorld t={1.3} />
+        {/* calorão atrás do Noel */}
+        <ellipse cx={560} cy={1260} rx={640} ry={600} fill="url(#r20Sol)" />
+        {[...Array(16)].map((_, i) => {
+          const a = (i / 16) * Math.PI * 2;
+          return <path key={i} d={`M560,1180 L${560 + Math.cos(a - 0.05) * 950},${1180 + Math.sin(a - 0.05) * 950} L${560 + Math.cos(a + 0.05) * 950},${1180 + Math.sin(a + 0.05) * 950} Z`} fill="#FFD36A" opacity={0.1} />;
+        })}
+        <g transform="translate(170,1915) scale(0.4)">
+          <Lauro t={0.5} talk={0.5} expr="laugh" arm="thumbsUp" />
+        </g>
+        <g transform="translate(580,1710) scale(1.1)" filter="url(#r20Sh)"><Noel t={0.12} roupa={1} suor={1} /></g>
+        <g transform="translate(395,1905) scale(0.42)"><CuscoSit t={0.3} chew={false} tiltHead={-16} paw={0} /><GorroCusco tilt={-16} /></g>
+        <g transform="translate(830,1915) scale(-0.42,0.42)">
+          <Pia t={0.4} talk={0.8} expr="laugh" arms="down" walk={0} hop={0} gaze={1} tilt={-6} />
+        </g>
+        <g transform="translate(1000,1925) scale(-0.42,0.42)">
+          <Guria t={0.6} talk={0.4} expr="shock" arms="down" walk={0} hop={0} gaze={1} tilt={6} />
+        </g>
+        <rect width={RW} height={RH} fill="url(#r20Vin)" />
+        {/* balão do Noel */}
+        <g transform="translate(820,880) rotate(5)" filter="url(#r20Sh)">
+          <rect x={-200} y={-90} width={400} height={170} rx={60} fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} />
+          <path d="M-90,74 L-170,170 L-20,78 Z" fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} strokeLinejoin="round" />
+          <path d="M-88,72 L-24,76" stroke="#FFF8E6" strokeWidth={12} />
+          <text x={0} y={-12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={50} fill="#C62828">BAH, QUE</text>
+          <text x={0} y={46} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={50} fill="#C62828">CALORÃO!</text>
+        </g>
+        <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
+          <g transform="translate(540,300)" filter="url(#r20Sh)">
+            <rect x={-290} y={-60} width={580} height={90} rx={45} fill="#C62828" stroke="#fff" strokeWidth={5} />
+            <text x={0} y={2} fontSize={46} fill="#fff">ESPECIAL DE NATAL</text>
+          </g>
+          <g transform="translate(540,470) rotate(-2)">
+            {titulo('PAPAI NOEL', 0, 118, 'r20W')}
+            {titulo('DE BOMBACHA', 130, 104, 'r20W')}
+            {titulo('NO VERÃO?!', 280, 140, 'r20Y')}
           </g>
         </g>
       </svg>
