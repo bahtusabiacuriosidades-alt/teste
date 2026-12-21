@@ -125,7 +125,7 @@ const FLASHES = [M.verao, WX('Aqui,', F4.s + 4) - 0.05, M.bomb2];
 const PUNCHES = [M.verao, M.coitado, SELO];
 
 /* ---------- expressões e poses ---------- */
-const LEXPR: [number, Expr][] = ([[0, 'delight'], [F1.e, 'smile'], [F2.s, 'smile'], [F3.s, 'laugh'], [F4.s, 'laugh'], [F4.s + 1, 'talk'], [F5.s, 'smile'], [F6.s, 'talk'], [M.churrasco, 'delight'], [F7.s, 'smile'], [F8.s, 'delight'], [F8.s + 1.2, 'talk'], [F9.s, 'smile'], [F10.s, 'laugh'], [F10.s + 1, 'talk'], [M.coitado, 'squint'], [M.bomb2, 'laugh'], [F11.s, 'laugh'], [F13.s, 'talk'], [F14.s, 'smile'], [F14.s + 0.3, 'talk'], [F15.s, 'delight'], [SELO, 'laugh']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
+const LEXPR: [number, Expr][] = ([[0, 'delight'], [F1.e, 'smile'], [F2.s, 'smile'], [F3.s, 'laugh'], [F4.s, 'laugh'], [F4.s + 1, 'talk'], [F5.s, 'smile'], [F6.s, 'talk'], [M.churrasco, 'delight'], [F7.s, 'smile'], [F8.s, 'delight'], [F8.s + 1.2, 'talk'], [F9.s, 'smile'], [F10.s, 'laugh'], [F10.s + 1, 'talk'], [M.coitado, 'squint'], [M.bomb2, 'laugh'], [F11.s, 'laugh'], [F14.s, 'smile'], [F14.s + 0.3, 'talk'], [F13.s, 'talk'], [F15.s, 'delight'], [SELO, 'laugh']] as [number, Expr][]).sort((a, b) => a[0] - b[0]);
 const LARM: [number, ArmPose][] = ([[0, 'wave'], [2.2, 'pointUp'], [F1.e, 'down'], [F4.s, 'pointUp'], [M.aqui, 'thumbsUp'], [F4.e, 'down'], [M.vent - 0.2, 'pointSide'], [M.churrasco, 'thumbsUp'], [F6.e, 'down'], [M.luz - 0.2, 'pointUp'], [F8.e, 'down'], [M.casacao - 0.2, 'wag'], [M.bomb2, 'thumbsUp'], [F10.e, 'down'], [M.comenta, 'pointDown'], [F13.e, 'down'], [M.manda, 'wave'], [F14.e, 'down'], [F15.s, 'pointSide'], [SELO + 0.6, 'thumbsUp']] as [number, ArmPose][]).sort((a, b) => a[0] - b[0]);
 const PEXPR: [number, PiaExpr][] = ([[0, 'smile'], [M.verao, 'shock'], [F2.s, 'pout'], [F3.s, 'pout'], [F4.s, 'pout'], [F5.s, 'pout'], [F5.e, 'smile'], [M.melancia, 'laugh'], [F7.s, 'smile'], [F9.s, 'smug'], [F10.s, 'smile'], [M.coitado, 'laugh'], [F12.s, 'laugh'], [F13.s, 'smile'], [SELO, 'laugh']] as [number, PiaExpr][]).sort((a, b) => a[0] - b[0]);
 const PARMS: [number, PiaArms][] = ([[0, 'down'], [F2.s, 'shrug'], [F2.e, 'cross'], [F3.e, 'cross'], [F4.e, 'down'], [F5.s, 'shrug'], [F5.e, 'down'], [M.churrasco, 'cheer'], [F6.e, 'down'], [F9.s, 'present'], [F9.e, 'down'], [F12.s, 'cheer'], [F12.e, 'down'], [SELO, 'cheer']] as [number, PiaArms][]).sort((a, b) => a[0] - b[0]);
@@ -206,7 +206,7 @@ export const Video20: React.FC = () => {
           </div>
         </div>
       )}
-      {t >= F13.s && t < F14.s && (
+      {t >= F13.s && t < F15.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, F13.s, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: '6px solid #C62828', fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 48 }}>COMO É O NATAL<br />AÍ NA TUA CASA?</div>
@@ -214,7 +214,7 @@ export const Video20: React.FC = () => {
           </div>
         </div>
       )}
-      {t >= F14.s && t < F15.s && (
+      {t >= F14.s && t < F13.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, F14.s, 0.25)}) rotate(2deg)` }}>
           <div style={{ display: 'inline-block', background: MUST, borderRadius: 34, padding: '22px 36px', border: '6px solid #fff', fontFamily: FONT, fontWeight: 900, color: '#1E1B18', lineHeight: 1.15 }}>
             <div style={{ fontSize: 54 }}>MANDA PRA QUEM</div>
@@ -227,7 +227,7 @@ export const Video20: React.FC = () => {
           <div style={{ transform: `scale(${pop(t, F15.s)})`, background: MUST, color: '#1E1B18', borderRadius: 40, padding: '14px 30px', fontFamily: FONT, fontWeight: 900, fontSize: 44, border: '4px solid #fff' }}>TU APROVA, CUSCO?</div>
         </div>
       )}
-      <Tags t={t} list={TAGS} hidden={t > F13.s - 0.1} />
+      <Tags t={t} list={TAGS} hidden={t > F14.s - 0.1} />
       <SeloCusco t={t} at={SELO} num="#020" tema="NATAL GAÚCHO" cy={860} />
       <Captions t={t} hidden={t < 0.05 || t > SELO} words={WORDS} y={1545} />
       <Glossario t={t} hits={GLOSS_HITS} hidden={t > SELO - 0.2} />
