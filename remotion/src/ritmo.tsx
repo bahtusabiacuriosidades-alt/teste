@@ -1,6 +1,6 @@
 import React from 'react';
 import { Shot } from './camera';
-import { Img, staticFile } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { clamp, pop } from './lib';
 
 /** emoji como imagem (public/img/emoji/<códigos>.png, gerados do Noto Color Emoji): o texto emoji deixava fantasma no render */
@@ -66,3 +66,34 @@ export const Stickers: React.FC<{ t: number; list: Sticker[]; hidden?: boolean }
 
 /** clarão branco rápido numa virada (0,15 s) */
 export const flash = (t: number, at: number, amt = 0.55) => (t >= at && t < at + 0.18 ? amt * (1 - (t - at) / 0.18) : 0);
+
+/* Tarja de palavra-chave (versão "adulta", sem emoji): faixa escura, filete mostarda, entra de lado. */
+export type Tag = { at: number; txt: string; sub?: string; side?: 'L' | 'R'; y?: number; dur?: number };
+export const Tags: React.FC<{ t: number; list: Tag[]; hidden?: boolean }> = ({ t, list, hidden }) => {
+  if (hidden) return null;
+  return (
+    <>
+      {list.filter((g) => t >= g.at && t < g.at + (g.dur ?? 1.4)).map((g) => {
+        const d = g.dur ?? 1.4, p = t - g.at;
+        const inK = clamp(p / 0.18), outK = clamp((d - p) / 0.2);
+        const L = (g.side ?? 'L') === 'L';
+        const dx = (1 - inK) * (L ? -80 : 80) + (1 - outK) * (L ? -40 : 40);
+        return (
+          <div key={`${g.at}-${g.txt}`} style={{ position: 'absolute', top: g.y ?? 1250, [L ? 'left' : 'right']: 48, transform: `translateX(${dx}px) rotate(${L ? -1.5 : 1.5}deg)`, opacity: Math.min(inK, outK), clipPath: `inset(0 ${L ? (1 - inK) * 100 : 0}% 0 ${L ? 0 : (1 - inK) * 100}%)` } as React.CSSProperties}>
+            <div style={{ background: 'rgba(10,12,26,.9)', borderLeft: L ? `12px solid ${'#D9A021'}` : undefined, borderRight: L ? undefined : `12px solid #D9A021`, padding: '14px 28px 16px', boxShadow: '0 14px 30px rgba(0,0,0,.45)', textAlign: L ? 'left' : 'right', fontFamily: 'Montserrat, sans-serif' }}>
+              <div style={{ color: '#fff', fontWeight: 900, fontSize: 58, letterSpacing: 1, lineHeight: 1.0, whiteSpace: 'nowrap' }}>{g.txt}</div>
+              {g.sub && <div style={{ color: '#D9A021', fontWeight: 800, fontSize: 30, letterSpacing: 3, marginTop: 6, whiteSpace: 'nowrap' }}>{g.sub}</div>}
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+/** tinta de clima: cor sobre a cena num intervalo, com entrada e saída suaves */
+export const Clima: React.FC<{ t: number; a: number; b: number; cor: string; blend?: React.CSSProperties['mixBlendMode']; max?: number }> = ({ t, a, b, cor, blend = 'soft-light', max = 1 }) => {
+  const k = clamp((t - a) / 0.4) * clamp((b - t) / 0.4) * max;
+  if (k <= 0) return null;
+  return <AbsoluteFill style={{ background: cor, mixBlendMode: blend, opacity: k }} />;
+};

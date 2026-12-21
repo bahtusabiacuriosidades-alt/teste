@@ -9,6 +9,7 @@ import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
 import { NatalWorld, StageCalorao, StageHemisferios, StageAquiEmCasa, MetricNatalLuz, StagePapaiGaucho, GorroCusco } from './scenes/Natal';
 import { Cam, Shot } from './camera';
 import { HUD, Captions, SeloCusco, Glossario } from './ui/Overlays';
+import { ritmoShots, Tags, Tag, Clima, flash } from './ritmo';
 import rms20 from './data/v20/rms.json';
 import words20 from './data/v20/words.json';
 import falas20 from './data/v20/falas.json';
@@ -30,8 +31,8 @@ const W = (word: string, after = 0) => WORDS.find((x) => x.s >= after - 0.3 && n
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 const jump = (t: number, at: number, dur: number, h: number) => (t > at && t < at + dur ? Math.sin((Math.PI * (t - at)) / dur) * h : 0);
 const pick = <T,>(t: number, list: [number, T][], def: T): T => {
-  let v = def;
-  for (const [a, x] of list) if (t >= a) v = x;
+  let v = def, best = -1e9;
+  for (const [a, x] of list) if (t >= a && a >= best) { v = x; best = a; }
   return v;
 };
 
@@ -74,7 +75,7 @@ const PIA = (at: number, ease?: number, z = 1.4): Shot => ({ at, x: 680, y: 1530
 const GUR = (at: number, ease?: number, z = 1.4): Shot => ({ at, x: 880, y: 1530, z, ease });
 const KIDS = (at: number, ease?: number): Shot => ({ at, x: 790, y: 1480, z: 1.25, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 330, y: 1460, z, ease });
-const SHOTS: Shot[] = ([
+const BASE_SHOTS: Shot[] = ([
   { at: 0, x: 540, y: 900, z: 1.02 },
   PIA(F2.s - 0.1, 0.3),
   GUR(F3.s, 0.3),
@@ -91,6 +92,36 @@ const SHOTS: Shot[] = ([
   LAU(F14.s, 0.45, 1.2),
   { at: F15.s, x: 520, y: 1500, z: 1.2, ease: 0.4 }, // o Cusco pro selo final
 ] as Shot[]).sort((a, b) => a.at - b.at);
+/* ritmo (21/12, pedido do usuário): cortes curtos nas falas + tarjas de palavra-chave (sem emoji) + cor de clima */
+const cardAt = (t: number) => CARDS.find((c) => t >= c.a + 0.2 && t <= c.b - 0.2);
+const CARD_V: Omit<Shot, 'at'>[] = [{ x: 560, y: 800, z: 1.2 }, { x: 530, y: 770, z: 1.12, r: -1 }, { x: 590, y: 830, z: 1.17, r: 1 }, { x: 560, y: 840, z: 1.06 }];
+const L_V: Omit<Shot, 'at'>[] = [{ x: 330, y: 1400, z: 1.42 }, { x: 790, y: 1500, z: 1.32 }, { x: 420, y: 1380, z: 1.2, r: -1 }, { x: 560, y: 1250, z: 1.1, r: 1 }];
+const SHOTS = ritmoShots(BASE_SHOTS, WORDS, {
+  gap: 1.1,
+  skip: [[F15.s - 0.3, 99]],
+  variant: (t, _cur, k) => {
+    const c = cardAt(t);
+    if (c && c.a < 0) return { at: 0, ...[{ x: 540, y: 980, z: 1.12 }, { x: 520, y: 940, z: 1.06, r: -1 }, { x: 560, y: 1000, z: 1.16, r: 1 }][k % 3] };
+    if (c) return { at: 0, ...CARD_V[k % CARD_V.length] };
+    const q = quem(t);
+    if (q === 'P') return { at: 0, ...[{ x: 690, y: 1500, z: 1.45 }, { x: 330, y: 1420, z: 1.3 }, { x: 800, y: 1520, z: 1.28, r: 1 }][k % 3] };
+    if (q === 'G') return { at: 0, ...[{ x: 910, y: 1500, z: 1.45 }, { x: 330, y: 1420, z: 1.3 }, { x: 800, y: 1520, z: 1.28, r: -1 }][k % 3] };
+    return { at: 0, ...L_V[k % L_V.length] };
+  },
+});
+const WX = (raw: string, after = 0) => WORDS.find((x) => x.w === raw && x.s >= after - 0.3)!.s;
+const TAGS: Tag[] = [
+  { at: WX('neve', F2.s) - 0.05, txt: 'NEVE?', sub: 'NO NATAL GAÚCHO', side: 'L' },
+  { at: WX('congelador,') - 0.05, txt: 'SÓ NO CONGELADOR', side: 'R' },
+  { at: WX('boneco') - 0.05, txt: 'BONECO DE NEVE', sub: 'NEM PENSAR', side: 'R' },
+  { at: WX('Serra') - 0.05, txt: 'SERRA GAÚCHA', side: 'L' },
+  { at: WX('inteiro?') - 0.05, txt: 'FAMOSO NO BRASIL', side: 'R', dur: 1.0 },
+  { at: WX('lá,', F9.s) - 0.05, txt: 'E O PAPAI NOEL?', side: 'L', dur: 1.0 },
+  { at: WX('calor?') - 0.05, txt: 'PASSA CALOR?', side: 'R', dur: 0.8 },
+];
+const FRIO: [number, number][] = [[F2.s, F3.e + 0.2], [WX('Europa,') - 0.1, WX('Aqui,', F4.s + 4) - 0.1], [F5.s, F5.e + 0.2]];
+const QUENTE: [number, number][] = [[WX('Aqui,', F4.s + 4) - 0.1, F4.e + 0.3], [WX('churrasco,') - 0.2, F6.e + 0.4], [M.casacao - 0.1, F10.e + 0.2]];
+const FLASHES = [M.verao, WX('Aqui,', F4.s + 4) - 0.05, M.bomb2];
 const PUNCHES = [M.verao, M.coitado, SELO];
 
 /* ---------- expressões e poses ---------- */
@@ -161,38 +192,42 @@ export const Video20: React.FC = () => {
           {card && <g transform={`translate(560,${(card.a < 0 ? 1010 : 780) + (1 - cIn) * 50}) scale(${0.82 * (0.92 + 0.08 * cIn)}) rotate(${(1 - cIn) * -4})`} opacity={cIn}>{card.draw(t)}</g>}
         </Cam>
       </svg>
-      <HUD num="#020" cat="🎄 ESPECIAL DE NATAL" />
+      {FRIO.map(([a, b], i) => <Clima key={'f' + i} t={t} a={a} b={b} cor="radial-gradient(circle at 50% 45%, rgba(120,190,255,.55), rgba(40,90,200,.6))" />)}
+      {QUENTE.map(([a, b], i) => <Clima key={'q' + i} t={t} a={a} b={b} cor="radial-gradient(circle at 50% 45%, rgba(255,190,80,.6), rgba(255,110,30,.45))" />)}
+      {FLASHES.some((f) => flash(t, f) > 0) && <AbsoluteFill style={{ backgroundColor: '#fff', opacity: Math.max(...FLASHES.map((f) => flash(t, f, 0.45))) }} />}
+      <HUD num="#020" cat="ESPECIAL DE NATAL" />
       {/* gancho escrito desde o 1º quadro */}
       {t < F1.e + 0.25 && (
         <div style={{ position: 'absolute', left: 40, right: 40, top: 270, textAlign: 'center', opacity: clamp((F1.e + 0.25 - t) / 0.25) }}>
           <div style={{ display: 'inline-block', background: MUST, color: '#1E1B18', borderRadius: 18, padding: '6px 20px', fontFamily: FONT, fontWeight: 900, fontSize: 34, transform: 'rotate(-2deg)' }}>BAH, TU SABIA?</div>
           <div style={{ marginTop: 12, fontFamily: FONT, fontWeight: 900, fontSize: 76, lineHeight: 1.04, color: '#fff', WebkitTextStroke: '12px #2A1A0A', paintOrder: 'stroke fill', transform: 'rotate(-2deg)' }}>
-            🎅 NATAL GAÚCHO
-            <div style={{ color: MUST, fontSize: 92, transform: `scale(${t < M.verao - 0.15 ? 1 : 1 + 0.15 * (1 - pop(t, M.verao - 0.15, 0.25))})` }}>= 🌞 VERÃO!</div>
+            NATAL GAÚCHO
+            <div style={{ color: MUST, fontSize: 92, transform: `scale(${t < M.verao - 0.15 ? 1 : 1 + 0.15 * (1 - pop(t, M.verao - 0.15, 0.25))})` }}>= VERÃO!</div>
           </div>
         </div>
       )}
       {t >= F13.s && t < F14.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, F13.s, 0.25)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(20,16,12,.9)', borderRadius: 34, padding: '26px 40px', border: '6px solid #C62828', fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
-            <div style={{ fontSize: 48 }}>🎄 COMO É O NATAL<br />AÍ NA TUA CASA?</div>
-            <div style={{ fontSize: 64, color: MUST }}>COMENTA 👇</div>
+            <div style={{ fontSize: 48 }}>COMO É O NATAL<br />AÍ NA TUA CASA?</div>
+            <div style={{ fontSize: 64, color: MUST }}>COMENTA AQUI</div>
           </div>
         </div>
       )}
       {t >= F14.s && t < F15.s && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 360, textAlign: 'center', transform: `scale(${pop(t, F14.s, 0.25)}) rotate(2deg)` }}>
           <div style={{ display: 'inline-block', background: MUST, borderRadius: 34, padding: '22px 36px', border: '6px solid #fff', fontFamily: FONT, fontWeight: 900, color: '#1E1B18', lineHeight: 1.15 }}>
-            <div style={{ fontSize: 54 }}>📲 MANDA PRA QUEM</div>
+            <div style={{ fontSize: 54 }}>MANDA PRA QUEM</div>
             <div style={{ fontSize: 44 }}>VAI PASSAR O NATAL CONTIGO</div>
           </div>
         </div>
       )}
       {t > F15.s && t < SELO - 0.1 && (
         <div style={{ position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ transform: `scale(${pop(t, F15.s)})`, background: MUST, color: '#1E1B18', borderRadius: 40, padding: '14px 30px', fontFamily: FONT, fontWeight: 900, fontSize: 44, border: '4px solid #fff' }}>🐕 TU APROVA, CUSCO?</div>
+          <div style={{ transform: `scale(${pop(t, F15.s)})`, background: MUST, color: '#1E1B18', borderRadius: 40, padding: '14px 30px', fontFamily: FONT, fontWeight: 900, fontSize: 44, border: '4px solid #fff' }}>TU APROVA, CUSCO?</div>
         </div>
       )}
+      <Tags t={t} list={TAGS} hidden={t > F13.s - 0.1} />
       <SeloCusco t={t} at={SELO} num="#020" tema="NATAL GAÚCHO" cy={860} />
       <Captions t={t} hidden={t < 0.05 || t > SELO} words={WORDS} y={1545} />
       <Glossario t={t} hits={GLOSS_HITS} hidden={t > SELO - 0.2} />
