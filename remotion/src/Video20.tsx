@@ -76,7 +76,7 @@ const GUR = (at: number, ease?: number, z = 1.4): Shot => ({ at, x: 880, y: 1530
 const KIDS = (at: number, ease?: number): Shot => ({ at, x: 790, y: 1480, z: 1.25, ease });
 const LAU = (at: number, ease?: number, z = 1.32): Shot => ({ at, x: 330, y: 1460, z, ease });
 const BASE_SHOTS: Shot[] = ([
-  { at: 0, x: 540, y: 900, z: 1.02 },
+  { at: 0, x: 540, y: 1080, z: 1.02 },
   PIA(F2.s - 0.1, 0.3),
   GUR(F3.s, 0.3),
   CARD(F4.s, 0.45),
@@ -101,7 +101,7 @@ const SHOTS = ritmoShots(BASE_SHOTS, WORDS, {
   skip: [[F15.s - 0.3, 99]],
   variant: (t, _cur, k) => {
     const c = cardAt(t);
-    if (c && c.a < 0) return { at: 0, ...[{ x: 540, y: 980, z: 1.12 }, { x: 520, y: 940, z: 1.06, r: -1 }, { x: 560, y: 1000, z: 1.16, r: 1 }][k % 3] };
+    if (c && c.a < 0) return { at: 0, ...[{ x: 480, y: 1180, z: 1.12 }, { x: 560, y: 1100, z: 1.04, r: -1 }, { x: 440, y: 1220, z: 1.18, r: 1 }][k % 3] };
     if (c) return { at: 0, ...CARD_V[k % CARD_V.length] };
     const q = quem(t);
     if (q === 'P') return { at: 0, ...[{ x: 690, y: 1500, z: 1.45 }, { x: 330, y: 1420, z: 1.3 }, { x: 800, y: 1520, z: 1.28, r: 1 }][k % 3] };
@@ -189,7 +189,7 @@ export const Video20: React.FC = () => {
             <Guria t={t} talk={talkG(t)} expr={pick(t, GEXPR, 'smile')} arms={pick(t, GARMS, 'down')} walk={0} hop={gHop / GS}
               gaze={quem(t) === 'L' ? 1 : 0.4} tilt={quem(t) === 'G' ? Math.sin(t * 3) * 5 : -4} />
           </g>
-          {card && <g transform={`translate(560,${(card.a < 0 ? 1010 : 780) + (1 - cIn) * 50}) scale(${0.82 * (0.92 + 0.08 * cIn)}) rotate(${(1 - cIn) * -4})`} opacity={cIn}>{card.draw(t)}</g>}
+          {card && <g transform={`translate(${card.a < 0 ? 690 : 560},${(card.a < 0 ? 1050 : 780) + (1 - cIn) * 50}) scale(${(card.a < 0 ? 0.52 : 0.82) * (0.92 + 0.08 * cIn)}) rotate(${(1 - cIn) * -4 + (card.a < 0 ? 3 : 0)})`} opacity={cIn}>{card.draw(t)}</g>}
         </Cam>
       </svg>
       {FRIO.map(([a, b], i) => <Clima key={'f' + i} t={t} a={a} b={b} cor="radial-gradient(circle at 50% 45%, rgba(120,190,255,.55), rgba(40,90,200,.6))" />)}
