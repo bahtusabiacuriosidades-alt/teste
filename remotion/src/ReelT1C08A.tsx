@@ -278,7 +278,24 @@ const CardFinal: React.FC<{ tg: number; yt?: boolean }> = ({ tg, yt }) => {
   const ap = (a: number) => interpolate(t, [a, a + 0.3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ backgroundColor: INK, opacity: ap(0) }}>
-      <Img src={staticFile('img/hq/t1c08a/q10.jpg')} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.32) blur(4px)', transform: `scale(${1.1 + t * 0.01})` }} />
+      {(() => {
+        // zoom na fazenda lá no alto: base = imagem na altura da tela (1536×1920, centrada); casa em (207, 393) da base
+        const z = interpolate(tg, [OPA - 0.2, OPA + 1.6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
+        const k = 1 + 2.0 * z + 0.25 * interpolate(tg, [OPA + 1.6, OPA + 9], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const hx = 207, hy = 393, alvoX = 540, alvoY = 1640;
+        const tx = interpolate(z, [0, 1], [-228, alvoX - hx * k]);
+        const ty = interpolate(z, [0, 1], [0, alvoY - hy * k]);
+        const luz = 0.55 + 0.45 * Math.sin(tg * 5) ** 2;
+        return (
+          <>
+            <div style={{ position: 'absolute', left: 0, top: 0, width: 1536, height: 1920, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${k})` }}>
+            <Img src={staticFile('img/hq/t1c08a/q10.jpg')} style={{ width: 1536, height: 1920, filter: `brightness(${0.32 + 0.33 * z}) blur(${4 - 3.5 * z}px)` }} />
+            <div style={{ position: 'absolute', left: hx - 70, top: hy - 50, width: 140, height: 100, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,196,90,.75), rgba(255,170,60,0))', opacity: z * luz, mixBlendMode: 'screen' }} />
+            </div>
+            {ty > 0 && <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: ty + 260, background: `linear-gradient(180deg, ${INK} 0%, ${INK} ${Math.round(ty / (ty + 260) * 100)}%, rgba(20,20,30,0) 100%)` }} />}
+          </>
+        );
+      })()}
       <div style={{ position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center' }}>
         <span style={{ background: MUST, border: `6px solid ${INK}`, padding: '6px 20px', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 30, color: INK, boxShadow: `6px 7px 0 ${INK}` }}>
           <span style={{ fontFamily: EMOJI }}>🤠</span> RUMO AO RODEIO · CAP. 8
@@ -303,7 +320,7 @@ const CardFinal: React.FC<{ tg: number; yt?: boolean }> = ({ tg, yt }) => {
   );
 };
 
-type Snd = { at: number; name: string; vol: number };
+type Snd = { at: number; name: string; vol: number; dur?: number };
 const SONS: Snd[] = [
   ...PAGS.slice(1).map((p) => ({ at: p.ini - 0.05, name: 'whoosh', vol: 0.35 })),
   ...PAGS.flatMap((p) => p.bal.map((b) => ({ at: b.t - 0.05, name: 'pop', vol: 0.18 }))),
@@ -315,7 +332,7 @@ const SONS: Snd[] = [
   { at: S(6) - 0.4, name: 'riser', vol: 0.15 }, { at: S(6) + 3.0, name: 'aplauso', vol: 0.15 }, { at: S(6) + 2.2, name: 'boom', vol: 0.25 },
   { at: E(9) + 0.1, name: 'latido_cusco2', vol: 0.5 },
   { at: S(10) - 1.1, name: 'grilos', vol: 0.25 }, { at: S(11) + 2.0, name: 'tictac', vol: 0.15 },
-  { at: E(13) + 0.1, name: 'buzina', vol: 0.3 }, { at: E(13) + 0.5, name: 'caminhao', vol: 0.3 }, { at: E(13) + 2.6, name: 'trovao', vol: 0.25 },
+  { at: E(13) + 0.1, name: 'buzina', vol: 0.3 }, { at: E(13) + 0.4, name: 'carro_estrada', vol: 0.55, dur: S(15) - 0.45 - (E(13) + 0.4) }, { at: E(13) + 2.6, name: 'trovao', vol: 0.25 },
   { at: S(15) - 0.5, name: 'chuva', vol: 0.3 }, ...[0, 1, 2].map((i) => ({ at: S(15) + 1.0 + i * 0.22, name: 'passo', vol: 0.5 })),
   { at: S(17) - 0.5, name: 'chuva', vol: 0.35 }, { at: S(17) + 0.2, name: 'caminhao', vol: 0.45 }, { at: S(17) + 1.6, name: 'agua', vol: 0.5 },
   { at: VOLTA - 0.35, name: 'scratch', vol: 0.4 }, { at: VOLTA, name: 'chuva', vol: 0.3 }, { at: E(18) + 0.6, name: 'latido_cusco2', vol: 0.45 }, { at: E(18) + 0.2, name: 'riser', vol: 0.25 },
@@ -351,8 +368,8 @@ export const ReelT1C08A: React.FC<{ yt?: boolean }> = ({ yt }) => {
       </Sequence>
       <Audio src={staticFile('audio/t1c03_musica.mp3')} loop volume={0.065} />
       {SONS.map((s, i) => (
-        <Sequence key={i} from={Math.max(0, Math.round(s.at * FPS_R))} durationInFrames={Math.round((s.name === 'grilos' || s.name === 'tictac' ? 2.5 : s.name === 'chuva' ? 3.5 : 4) * FPS_R)} layout="none">
-          <Audio src={staticFile(`sfx/${s.name}.wav`)} volume={s.vol} />
+        <Sequence key={i} from={Math.max(0, Math.round(s.at * FPS_R))} durationInFrames={Math.round((s.dur ?? (s.name === 'grilos' || s.name === 'tictac' ? 2.5 : s.name === 'chuva' ? 3.5 : 4)) * FPS_R)} layout="none">
+          <Audio src={staticFile(`sfx/${s.name}.wav`)} volume={s.dur ? (f: number) => s.vol * interpolate(f, [s.dur! * FPS_R - 9, s.dur! * FPS_R], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : s.vol} />
         </Sequence>
       ))}
     </AbsoluteFill>
