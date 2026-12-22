@@ -27,7 +27,7 @@ import { Reel17 } from './Reel17';
 import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
 import { StoryResultadoTime } from './StoryResultadoTime';
 import { StoryCap4 } from './StoryCap4';
-import { CapaHQ, CAPA_T1C3, CAPA_T1C4B, CAPA_T1C5B, CAPA_T1C6B, CAPA_T1C7A } from './CapaHQ';
+import { CapaHQ, CAPA_T1C3, CAPA_T1C4B, CAPA_T1C5B, CAPA_T1C6B, CAPA_T1C7A, CAPA_T1C8A } from './CapaHQ';
 import { FigurinhaSegue, FIG_FPS, FIG_DUR } from './Figurinha';
 import { Figurinha5, F5_FPS, F5_DUR } from './Figurinhas5';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
@@ -73,6 +73,7 @@ import { ReelT1C05B, DUR_T1C05B, DUR_T1C05B_YT } from './ReelT1C05B';
 import { Capa21 } from './Capa21';
 import { ReelT1C06B, DUR_T1C06B, DUR_T1C06B_YT } from './ReelT1C06B';
 import { ReelT1C07A, DUR_T1C07A, DUR_T1C07A_YT } from './ReelT1C07A';
+import { ReelT1C08A, DUR_T1C08A, DUR_T1C08A_YT } from './ReelT1C08A';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
 import ch07 from './data/chamadas/v07_meio.json';
@@ -188,6 +189,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Capa21" component={Capa21} width={1080} height={1920} />
     <Still id="CapaT1C6B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C6B} />
     <Still id="CapaT1C7A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C7A} />
+    <Still id="CapaT1C8A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C8A} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
     <Composition id="FigurinhaSegueGif" component={FigurinhaSegue} width={1080} height={1080} fps={FIG_FPS} durationInFrames={FIG_DUR} defaultProps={{ anim: true }} />
@@ -255,6 +257,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ReelT1C06BY" component={() => <ReelT1C06B yt />} durationInFrames={Math.ceil(DUR_T1C06B_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C07A" component={ReelT1C07A} durationInFrames={Math.ceil(DUR_T1C07A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C07AY" component={() => <ReelT1C07A yt />} durationInFrames={Math.ceil(DUR_T1C07A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C08A" component={ReelT1C08A} durationInFrames={Math.ceil(DUR_T1C08A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C08AY" component={() => <ReelT1C08A yt />} durationInFrames={Math.ceil(DUR_T1C08A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
     <Still id="CapaSerieFutebol" component={CapaSerieFutebol} width={1080} height={1920} />
     <Still id="CapaSerieCidades" component={CapaSerieCidades} width={1080} height={1350} />
     <Still id="CapaSerieCidadesReel" component={CapaSerieCidades} width={1080} height={1920} defaultProps={{ reel: true }} />
