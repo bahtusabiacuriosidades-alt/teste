@@ -24,6 +24,7 @@ import { StoryHojeHQ } from './StoryHojeHQ';
 import { StorySite, DUR_STORYSITE, DUR_REELSITE, POPUP_REELSITE } from './StorySite';
 import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
+import { Reel19B } from './Reel19B';
 import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
 import { StoryResultadoTime } from './StoryResultadoTime';
 import { StoryCap4 } from './StoryCap4';
@@ -248,6 +249,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SiteCusco" component={SiteCusco} width={800} height={1000} />
     <Still id="Reel16" component={Reel16} width={1080} height={1920} />
     <Still id="Reel17" component={Reel17} width={1080} height={1920} />
+    <Still id="Reel19B" component={Reel19B} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
     <Still id="ThumbJuventude" component={ThumbJuventude} width={1280} height={720} />
