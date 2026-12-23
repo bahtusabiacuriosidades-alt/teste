@@ -27,6 +27,7 @@ import { Reel17 } from './Reel17';
 import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
 import { StoryResultadoTime } from './StoryResultadoTime';
 import { StoryCap4 } from './StoryCap4';
+import { WhatsHQ, WHATS_T1C8A } from './WhatsHQ';
 import { CapaHQ, CAPA_T1C3, CAPA_T1C4B, CAPA_T1C5B, CAPA_T1C6B, CAPA_T1C7A, CAPA_T1C8A } from './CapaHQ';
 import { FigurinhaSegue, FIG_FPS, FIG_DUR } from './Figurinha';
 import { Figurinha5, F5_FPS, F5_DUR } from './Figurinhas5';
@@ -189,6 +190,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Capa21" component={Capa21} width={1080} height={1920} />
     <Still id="CapaT1C6B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C6B} />
     <Still id="CapaT1C7A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C7A} />
+    <Still id="WhatsT1C8A" component={WhatsHQ} width={1280} height={720} defaultProps={WHATS_T1C8A} />
     <Still id="CapaT1C8A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C8A} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
