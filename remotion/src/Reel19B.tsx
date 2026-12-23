@@ -38,28 +38,33 @@ export const Reel19B: React.FC = () => {
         })}
         <rect width={W} height={H} fill="url(#c19Vin)" />
         {/* personagens */}
-        <g transform="translate(250,1905) scale(0.46)"><Lauro t={0.5} talk={0.6} expr="laugh" arm="thumbsUp" /></g>
+        <g transform="translate(250,2010) scale(0.46)"><Lauro t={0.5} talk={0.6} expr="laugh" arm="thumbsUp" /></g>
         <g transform="translate(600,1890) scale(0.4)"><CuscoSit t={0.3} chew={false} tiltHead={-16} paw={0} /></g>
         <g transform="translate(860,1915) scale(-0.48,0.48)"><Pia t={0.4} talk={1} expr="shock" arms="shrug" walk={0} hop={0} gaze={1} tilt={-6} /></g>
         {/* balão do Piá */}
-        <g transform="translate(800,1270) rotate(6)" filter="url(#c19Sh)">
+        <g transform="translate(800,1290) rotate(6)" filter="url(#c19Sh)">
           <rect x={-170} y={-70} width={340} height={130} rx={50} fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} />
           <path d="M20,56 L60,150 L-40,60 Z" fill="#FFF8E6" stroke="#1A0A04" strokeWidth={7} strokeLinejoin="round" />
           <path d="M18,54 L-36,58" stroke="#FFF8E6" strokeWidth={12} />
           <text x={0} y={16} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={GRENA}>MENTIRA!</text>
         </g>
         <g textAnchor="middle" fontFamily="Montserrat" fontWeight={900}>
-          <g transform="translate(540,290)" filter="url(#c19Sh)">
-            <rect x={-300} y={-58} width={600} height={86} rx={43} fill={GRENA} stroke="#fff" strokeWidth={5} />
-            <text x={0} y={0} fontSize={42} fill="#fff">FINAL DO GAUCHÃO 2000</text>
+          <g transform="translate(540,250)" filter="url(#c19Sh)">
+            <rect x={-250} y={-44} width={500} height={66} rx={33} fill="#1A0A04" stroke="#FFC22E" strokeWidth={4} />
+            <text x={0} y={2} fontSize={34} fill="#FFC22E">FINAL DO GAUCHÃO 2000</text>
           </g>
-          <g transform="translate(540,450) rotate(-2)">
-            {tit('O TITE METEU', 0, 100, 'url(#c19W)')}
-            {tit('3 A 0', 250, 280, 'url(#c19Y)')}
-            {tit('NO GRÊMIO DO', 370, 88, 'url(#c19W)')}
-            {tit('RONALDINHO', 470, 104, 'url(#c19W)')}
+          <g transform="translate(540,410) rotate(-3)" filter="url(#c19Sh)">
+            <rect x={-420} y={-110} width={840} height={190} rx={34} fill={GRENA} stroke="#fff" strokeWidth={10} />
+            <rect x={-420} y={36} width={840} height={16} fill="#fff" opacity={0.9} />
+            <text x={0} y={30} fontSize={170} fill="#fff" letterSpacing={4} stroke="#3A0A10" strokeWidth={6} paintOrder="stroke">CAXIAS</text>
           </g>
-          <g transform="translate(540,1050) rotate(-4)" filter="url(#c19Sh)">
+          <g transform="translate(540,600) rotate(-2)">
+            {tit('DO TITE METEU', 0, 84, 'url(#c19W)')}
+            {tit('3 A 0', 225, 250, 'url(#c19Y)')}
+            {tit('NO GRÊMIO DO', 330, 80, 'url(#c19W)')}
+            {tit('RONALDINHO', 420, 96, 'url(#c19W)')}
+          </g>
+          <g transform="translate(540,1150) rotate(-4)" filter="url(#c19Sh)">
             <rect x={-330} y={-78} width={660} height={120} rx={28} fill="#FFC22E" stroke="#1A0A04" strokeWidth={7} />
             <text x={0} y={14} fontSize={78} fill="#1A0A04">NUMA FINAL?!</text>
           </g>
