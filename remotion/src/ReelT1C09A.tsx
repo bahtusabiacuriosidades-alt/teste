@@ -86,10 +86,10 @@ const PAGS: Pg[] = [
     fx: [{ t: E(16) - 0.6, text: 'GRRR…', x: 70, y: 1060, size: 48, rot: -6, fill: MUST }] },
   { n: 10, img: 9, ini: S(17) - 0.45, cams: [ABERTA(0), { t: S(17) - 0.1, x: 340, y: 420, z: 1.05 }, { t: S(17) + 2.2, x: 760, y: 360, z: 1.05 }],
     bal: [{ id: 'l17', t: S(17), cx: 360, cy: 115, rx: 330, ry: 98, tip: [250, 240], size: 21, txt: <>Laço é a prova de pegar o boi com a corda… e eu <span style={{ color: TERRA }}>já fui bom nisso</span>, sabia?</> }] },
-  { n: 11, img: 10, ini: VOLTA - 0.35, cams: [ABERTA(0), { t: VOLTA, x: 620, y: 760, z: 1.0 }, { t: S(18) - 0.05, x: 680, y: 520, z: 1.05 }, { t: E(18) + 0.05, x: 560, y: 900, z: 1.35 }],
+  { n: 11, img: 10, ini: VOLTA - 0.35, cams: [ABERTA(0), { t: VOLTA, x: 540, y: 620, z: 0.95 }, { t: S(18) - 0.05, x: 760, y: 560, z: 1.05 }, { t: E(18) + 0.05, x: 470, y: 900, z: 1.35 }],
     bal: [
-      { id: 'c1r', t: VOLTA, ate: S(18) - 0.1, cx: 560, cy: 110, rx: 330, ry: 88, tip: [1060, 30], size: 23, grito: true, txt: C1 },
-      { id: 'p18', t: S(18), cx: 640, cy: 110, rx: 260, ry: 74, tip: [700, 520], size: 24, grito: true, txt: <>Vai, tio! …<span style={{ color: TERRA }}>Ou não vai?</span></> },
+      { id: 'c1r', t: VOLTA, ate: S(18) - 0.1, cx: 540, cy: 125, rx: 340, ry: 88, tip: [330, -40], size: 23, grito: true, txt: C1 },
+      { id: 'p18', t: S(18), cx: 875, cy: 420, rx: 190, ry: 80, tip: [745, 610], size: 24, grito: true, txt: <>Vai, tio! …<span style={{ color: TERRA }}>Ou não vai?</span></> },
     ] },
 ];
 for (const p of PAGS) {
