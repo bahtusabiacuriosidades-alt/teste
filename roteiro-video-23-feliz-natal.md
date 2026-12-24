@@ -30,12 +30,11 @@ Lauro, Piá, Guria, Cusco de gorrinho e o **Papai Noel de bombacha** do #020 (`N
 | 14 | P | [excited] Tio! Uma camisa azul! E um bilhete! | camisa azul, preta e branca (sem escudo) |
 | 15 | G | [softly] "Desculpa o atraso. Ass.: Papai Noel." | bilhete escrito à mão na tela |
 | 16 | P | [laughs] Eu sabia! Ele é gremista! | a Guria revira os olhos e ri |
-| 17 | L | [warmly] Feliz Natal! E manda esse vídeo pra quem sempre lava a louça da ceia aí na tua casa… essa pessoa também merece um presente. | **card final de envio:** "📲 MANDA PRA QUEM LAVA A LOUÇA AÍ NA TUA CASA" com a seta do botão de enviar · popup de seguir |
+| 17 | L | [warmly] Feliz Natal! Manda esse vídeo pra quem tu ama. | todos juntos no pinheirinho, o Cusco no meio; card simples "❤️ MANDA PRA QUEM TU AMA" · popup de seguir |
 | 18 | L | E aí, Cusco? Tu aprova? | (reaproveitada do #020) o Cusco late, selo |
 
-## Por que esse final gera envio
-- O que mais se compartilha nos Reels dos concorrentes e no nosso perfil é o vídeo que **a pessoa manda pra alguém específico**: o "manda pro teu amigo que acha que fala gauchês" (#016) e o "manda pra quem vai passar o Natal contigo" (#020) seguem essa lógica. Aqui o pedido tem **um alvo que toda família tem** (quem lava a louça) e um **motivo de carinho** (agradecer), então mandar o vídeo vira um presente, não uma propaganda.
-- A **mágica** (louça se lavando sozinha, o bilhete do Noel) dá o momento "aaah" que faz rever e mandar; o "Eu sabia! Ele é gremista!" dá a risada logo antes do pedido.
+## Final (pedido do usuário: simples e sentimental)
+Só o desejo e o pedido de envio, sem explicação: "Feliz Natal! Manda esse vídeo pra quem tu ama." Mandar o vídeo vira o próprio cartão de Natal.
 
 **Clubes:** só nome e cores (camisa vermelha e branca, sem escudo). A Guria continua neutra (pregou uma peça, não virou colorada).
 
