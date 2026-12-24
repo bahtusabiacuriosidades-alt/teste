@@ -20,6 +20,8 @@ export const CAPA_T1C7A: P = { img: 'img/stories/capa_t1c07a.jpg', cobrirTopo: 6
 
 export const CAPA_T1C8A: P = { img: 'img/hq/t1c08a/q10.jpg', imgPos: '45% center', cap: 8, titulo: 'PÉ NA\nESTRADA', tituloSize: 116, pergunta: 'Atolou! E o rodeio é amanhã! 😱', perguntaTop: 1660, marcaTop: 1850 };
 
+export const CAPA_T1C9A: P = { img: 'img/hq/t1c09a/capa_1080x1920.jpg', cap: 9, titulo: 'O PARQUE\nDO RODEIO', tituloSize: 112, pergunta: 'Será que o tio Lauro assina? 😱', perguntaTop: 1640, marcaTop: 1850 };
+
 export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540, perguntaTop = 560 }) => (
   <AbsoluteFill style={{ backgroundColor: '#0B1430', overflow: 'hidden' }}>
     <Img src={staticFile(img)} style={{ position: 'absolute', inset: 0, width: 1080, height: 1920, objectFit: 'cover', objectPosition: imgPos }} />
