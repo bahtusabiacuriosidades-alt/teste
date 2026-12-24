@@ -25,6 +25,7 @@ import { StorySite, DUR_STORYSITE, DUR_REELSITE, POPUP_REELSITE } from './StoryS
 import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
 import { Reel19B } from './Reel19B';
+import { Reel23 } from './Reel23';
 import { Previa23 } from './Previa23';
 import { Video23, DURATION_23, POPUPS_23 } from './Video23';
 import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
@@ -254,6 +255,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel16" component={Reel16} width={1080} height={1920} />
     <Still id="Reel17" component={Reel17} width={1080} height={1920} />
     <Still id="Previa23" component={Previa23} width={1080} height={1920} />
+    <Still id="Reel23" component={Reel23} width={1080} height={1920} />
     <Still id="Reel19B" component={Reel19B} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
