@@ -14,7 +14,7 @@ const LUZES = ['#FF5252', '#FFD54F', '#69F0AE', '#40C4FF', '#FF80AB'];
 const pisca = (t: number, i: number) => 0.35 + 0.65 * (Math.sin(t * 4 + i * 1.7) > -0.2 ? 1 : 0.2);
 
 /* ---------- pinheirinho de Natal com luzes piscando ---------- */
-const Pinheirinho: React.FC<{ t: number; x: number; y: number; s?: number }> = ({ t, x, y, s = 1 }) => (
+export const Pinheirinho: React.FC<{ t: number; x: number; y: number; s?: number }> = ({ t, x, y, s = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <ellipse cx={0} cy={4} rx={150} ry={22} fill="rgba(0,0,0,.3)" />
     <rect x={-60} y={-70} width={120} height={70} rx={10} fill="#8B3A22" />

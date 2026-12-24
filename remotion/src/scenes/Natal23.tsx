@@ -1,5 +1,6 @@
 import React from 'react';
 import { clamp, pop, easeOut, lerp } from '../lib';
+import { Pinheirinho, Ventilador } from './Natal';
 
 /* #023 especial de Natal: louça, presentes, fogos, mágica. Clubes só por cores (camisas sem escudo). */
 const FONT = 'Montserrat, sans-serif';
@@ -11,7 +12,7 @@ const PRATO: React.FC<{ s?: number; r?: number; sujo?: boolean }> = ({ s = 1, r 
   </g>
 );
 /* pilha de louça suja (k: 0..1 entrada) ou arrumada e brilhando (limpa) */
-export const PilhaLouca: React.FC<{ t: number; k: number; limpa?: number }> = ({ t, k, limpa = 0 }) => {
+export const PilhaLouca: React.FC<{ t: number; k: number; limpa?: number; sujaOnly?: boolean }> = ({ t, k, limpa = 0, sujaOnly }) => {
   if (k <= 0) return null;
   const n = 16;
   return (
@@ -27,7 +28,7 @@ export const PilhaLouca: React.FC<{ t: number; k: number; limpa?: number }> = ({
           {[[-60, -560], [40, -600], [0, -640]].map(([x, y], i) => <path key={i} d={`M${x},${y} q${10 + i * 4},-30 0,-60`} stroke="rgba(90,120,60,.6)" strokeWidth={6} fill="none" opacity={0.6 + 0.4 * Math.sin(t * 5 + i)} />)}
         </g>
       )}
-      {limpa > 0 && (
+      {limpa > 0 && !sujaOnly && (
         <g opacity={limpa}>
           {Array.from({ length: 12 }).map((_, i) => <g key={i} transform={`translate(0,${-16 - i * 14})`}><PRATO s={0.95} /></g>)}
           {Array.from({ length: 6 }).map((_, i) => {
@@ -125,3 +126,97 @@ export const Coracao: React.FC<{ s?: number }> = ({ s = 1 }) => (
   <path transform={`scale(${s})`} d="M0,30 C-60,-10 -50,-60 -20,-60 C-6,-60 0,-48 0,-40 C0,-48 6,-60 20,-60 C50,-60 60,-10 0,30 Z" fill="#E53935" stroke="#fff" strokeWidth={5} />
 );
 export { pop };
+
+/* ---------- cenário: sala da casa do Lauro na noite de Natal (ceia + pia com louça) ---------- */
+const LUZ = ['#FF5252', '#FFD54F', '#69F0AE', '#40C4FF', '#FF80AB'];
+export const JANELA = { x: 300, y: 560, w: 330, h: 380 };
+export const PIA = { x: 940, y: 1300 }; // centro da cuba
+export const ESCORREDOR = { x: 1035, y: 1290 };
+export const CeiaWorld: React.FC<{ t: number; manha?: number; fogos?: number[] }> = ({ t, manha = 0, fogos = [] }) => {
+  const J = JANELA;
+  const ceuTop = manha > 0 ? `rgb(${lerp(11, 120, manha)},${lerp(18, 170, manha)},${lerp(53, 230, manha)})` : '#0B1235';
+  const ceuBot = manha > 0 ? `rgb(${lerp(42, 255, manha)},${lerp(30, 190, manha)},${lerp(90, 150, manha)})` : '#2A1E5A';
+  return (
+    <g>
+      <defs>
+        <linearGradient id="cwParede" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5A2E22" /><stop offset="1" stopColor="#8A4A32" /></linearGradient>
+        <linearGradient id="cwPiso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7A5232" /><stop offset="1" stopColor="#4E321E" /></linearGradient>
+        <linearGradient id="cwCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={ceuTop} /><stop offset="1" stopColor={ceuBot} /></linearGradient>
+        <radialGradient id="cwLuz" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#FFD99A" stopOpacity="0.45" /><stop offset="1" stopColor="#FFD99A" stopOpacity="0" /></radialGradient>
+        <clipPath id="cwJan"><rect x={J.x} y={J.y} width={J.w} height={J.h} /></clipPath>
+        <pattern id="cwPapel" width={80} height={80} patternUnits="userSpaceOnUse"><path d="M40,10 l6,14 l14,0 l-11,9 l4,14 l-13,-8 l-13,8 l4,-14 l-11,-9 l14,0 Z" fill="rgba(255,210,140,.07)" /></pattern>
+      </defs>
+      {/* parede e piso */}
+      <rect x={-500} y={-400} width={2100} height={1780} fill="url(#cwParede)" />
+      <rect x={-500} y={-400} width={2100} height={1780} fill="url(#cwPapel)" />
+      <rect x={-500} y={1180} width={2100} height={200} fill="#6A3A24" />
+      {Array.from({ length: 30 }).map((_, i) => <rect key={i} x={-500 + i * 75} y={1180} width={4} height={200} fill="rgba(0,0,0,.15)" />)}
+      <rect x={-500} y={1176} width={2100} height={10} fill="#3E2416" />
+      <rect x={-500} y={1380} width={2100} height={900} fill="url(#cwPiso)" />
+      {Array.from({ length: 12 }).map((_, i) => <line key={i} x1={540 + (i - 6) * 60} y1={1380} x2={540 + (i - 6) * 260} y2={2300} stroke="rgba(0,0,0,.18)" strokeWidth={3} />)}
+      {/* janela com a noite (e os fogos) */}
+      <rect x={J.x - 22} y={J.y - 22} width={J.w + 44} height={J.h + 44} rx={8} fill="#E8D8B8" />
+      <rect x={J.x} y={J.y} width={J.w} height={J.h} fill="url(#cwCeu)" />
+      <g clipPath="url(#cwJan)">
+        {manha < 0.5 && Array.from({ length: 22 }).map((_, i) => <circle key={i} cx={J.x + ((i * 97) % J.w)} cy={J.y + ((i * 53) % (J.h * 0.6))} r={2 + (i % 3)} fill="#fff" opacity={0.4 + 0.5 * Math.abs(Math.sin(t * 2 + i))} />)}
+        <circle cx={J.x + J.w * 0.72} cy={J.y + 80} r={42} fill={manha > 0.5 ? '#FFF3C4' : '#FFF6D8'} opacity={1 - manha * 0.5} />
+        <g transform={`translate(${J.x - 150},${J.y - 160}) scale(0.5)`}><Fogos t={t} ats={fogos} /></g>
+        <path d={`M${J.x},${J.y + J.h} L${J.x},${J.y + J.h - 80} Q${J.x + 90},${J.y + J.h - 140} ${J.x + 170},${J.y + J.h - 90} Q${J.x + 260},${J.y + J.h - 150} ${J.x + J.w},${J.y + J.h - 100} L${J.x + J.w},${J.y + J.h} Z`} fill="#123018" />
+      </g>
+      <rect x={J.x + J.w / 2 - 6} y={J.y} width={12} height={J.h} fill="#E8D8B8" />
+      <rect x={J.x} y={J.y + J.h / 2 - 6} width={J.w} height={12} fill="#E8D8B8" />
+      {/* cortinas */}
+      <path d={`M${J.x - 60},${J.y - 50} Q${J.x + 10},${J.y + 150} ${J.x - 30},${J.y + J.h + 60} L${J.x - 90},${J.y + J.h + 60} L${J.x - 90},${J.y - 50} Z`} fill="#B71C1C" />
+      <path d={`M${J.x + J.w + 60},${J.y - 50} Q${J.x + J.w - 10},${J.y + 150} ${J.x + J.w + 30},${J.y + J.h + 60} L${J.x + J.w + 90},${J.y + J.h + 60} L${J.x + J.w + 90},${J.y - 50} Z`} fill="#B71C1C" />
+      {/* guirlanda e quadro da coxilha */}
+      <g transform="translate(780,700)">
+        <circle r={74} fill="none" stroke="#1F6B3A" strokeWidth={30} />
+        {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={Math.cos(i * 0.63) * 74} cy={Math.sin(i * 0.63) * 74} r={9} fill={LUZ[i % 5]} opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}
+        <path d="M-20,66 l20,20 l20,-20 l-6,40 l-14,-14 l-14,14 Z" fill="#C62828" />
+      </g>
+      {/* varal de luzes no alto */}
+      <path d="M-100,470 Q270,560 540,480 Q810,560 1180,470" stroke="#2A2A2A" strokeWidth={4} fill="none" />
+      {Array.from({ length: 18 }).map((_, i) => {
+        const x = -60 + i * 70, y = 488 + Math.sin((i / 17) * Math.PI * 2) * 34 + 18;
+        const c = LUZ[i % 5], o = 0.45 + 0.55 * Math.abs(Math.sin(t * 2.4 + i * 1.3));
+        return <g key={i} opacity={o}><circle cx={x} cy={y} r={24} fill={c} opacity={0.3} /><circle cx={x} cy={y} r={10} fill={c} /></g>;
+      })}
+      <ellipse cx={540} cy={1000} rx={700} ry={500} fill="url(#cwLuz)" />
+      {/* pinheirinho no canto */}
+      <Pinheirinho t={t} x={95} y={1395} s={0.95} />
+      {/* mesa da ceia */}
+      <g transform="translate(470,1330)">
+        <rect x={-330} y={0} width={660} height={22} fill="#5A3A22" />
+        <path d="M-345,-6 L345,-6 L360,60 L-360,60 Z" fill="#F4F1EA" />
+        <path d="M-360,60 L360,60 L360,74 L-360,74 Z" fill="#C62828" />
+        {[-300, 300].map((x) => <rect key={x} x={x - 10} y={74} width={20} height={70} fill="#4A2E1A" />)}
+        {/* peru */}
+        <ellipse cx={-20} cy={-10} rx={120} ry={18} fill="#ECEFF1" stroke="#B0BEC5" strokeWidth={3} />
+        <ellipse cx={-20} cy={-52} rx={88} ry={52} fill="#B5651D" />
+        <ellipse cx={-40} cy={-72} rx={40} ry={18} fill="#D2873A" opacity={0.7} />
+        {[-70, 30].map((x) => <g key={x}><path d={`M${x},-40 l${x < 0 ? -40 : 40},-30`} stroke="#B5651D" strokeWidth={22} strokeLinecap="round" /><circle cx={x + (x < 0 ? -44 : 44)} cy={-74} r={10} fill="#FFF8E1" /></g>)}
+        {/* arroz, farofa, salada, panetone, cuia e térmica */}
+        <g transform="translate(-200,-14)"><ellipse rx={62} ry={16} fill="#90A4AE" /><ellipse cy={-12} rx={54} ry={22} fill="#FFF8E1" />{[-20, 0, 18].map((x) => <circle key={x} cx={x} cy={-16} r={4} fill="#6D4C41" />)}</g>
+        <g transform="translate(150,-14)"><ellipse rx={56} ry={15} fill="#90A4AE" /><ellipse cy={-10} rx={48} ry={18} fill="#E0B060" /></g>
+        <g transform="translate(260,-14)"><ellipse rx={50} ry={14} fill="#90A4AE" /><ellipse cy={-12} rx={42} ry={18} fill="#4CAF50" /><circle cx={-12} cy={-18} r={7} fill="#E53935" /><circle cx={10} cy={-14} r={6} fill="#E53935" /></g>
+        <g transform="translate(100,-30)"><path d="M-34,20 L-30,-30 Q0,-56 30,-30 L34,20 Z" fill="#D9A55A" /><path d="M-30,-30 Q0,-56 30,-30" stroke="#8D5A2B" strokeWidth={8} fill="none" /></g>
+        <g transform="translate(-290,-20)"><path d="M-18,14 C-24,-10 -20,-30 0,-34 C20,-30 24,-10 18,14 Z" fill="#6D4C41" /><ellipse cy={-32} rx={14} ry={5} fill="#7CB342" /><path d="M4,-34 L14,-60" stroke="#BDBDBD" strokeWidth={5} /></g>
+        <g transform="translate(-250,-40)"><rect x={-14} y={-24} width={28} height={60} rx={8} fill="#B0BEC5" /><rect x={-10} y={-34} width={20} height={12} rx={4} fill="#455A64" /></g>
+        {[[-120, '#FFD54F'], [210, '#FFD54F']].map(([x], i) => <g key={i} transform={`translate(${x},-10)`}><rect x={-6} y={-40} width={12} height={40} fill="#FFF8E1" /><ellipse cx={0} cy={-50 - Math.sin(t * 9 + i) * 2} rx={6} ry={12} fill="#FFB300" /><circle cy={-50} r={26} fill="#FFD54F" opacity={0.18} /></g>)}
+      </g>
+      {/* pia (balcão, cuba, torneira) */}
+      <g>
+        <rect x={830} y={PIA.y - 10} width={360} height={140} fill="#ECEFF1" />
+        <rect x={830} y={PIA.y + 18} width={360} height={110} fill="#8D6E63" />
+        {[880, 990, 1100].map((x) => <rect key={x} x={x - 48} y={PIA.y + 30} width={96} height={86} rx={6} fill="#795548" stroke="#5D4037" strokeWidth={3} />)}
+        <rect x={826} y={PIA.y - 18} width={368} height={18} rx={4} fill="#CFD8DC" />
+        <path d={`M${PIA.x - 80},${PIA.y - 14} L${PIA.x + 80},${PIA.y - 14} L${PIA.x + 66},${PIA.y + 10} L${PIA.x - 66},${PIA.y + 10} Z`} fill="#90A4AE" />
+        <path d={`M${PIA.x + 60},${PIA.y - 18} L${PIA.x + 60},${PIA.y - 120} Q${PIA.x + 60},${PIA.y - 150} ${PIA.x + 30},${PIA.y - 150} L${PIA.x + 10},${PIA.y - 150} L${PIA.x + 10},${PIA.y - 128}`} stroke="#B0BEC5" strokeWidth={14} fill="none" strokeLinecap="round" />
+        {/* escorredor */}
+        <g transform={`translate(${ESCORREDOR.x},${ESCORREDOR.y - 18})`}><rect x={-60} y={-14} width={120} height={14} rx={4} fill="#B0BEC5" />{[-40, -20, 0, 20, 40].map((x) => <rect key={x} x={x - 2} y={-60} width={4} height={50} fill="#B0BEC5" />)}</g>
+      </g>
+      {/* ventilador (calorão) */}
+      <Ventilador t={t} x={760} y={1400} s={0.72} />
+    </g>
+  );
+};

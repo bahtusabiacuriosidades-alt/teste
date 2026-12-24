@@ -6,8 +6,8 @@ import { Lauro, LauroDefs, Expr, ArmPose } from './chars/Lauro';
 import { Pia, PiaDefs, PiaExpr, PiaArms } from './chars/Pia';
 import { Guria, GuriaDefs, GuriaExpr, GuriaArms } from './chars/Guria';
 import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
-import { NatalWorld, Noel, GorroCusco } from './scenes/Natal';
-import { PilhaLouca, PratosVoando, Fogos, Presente, Camisa, Painel, T, Coracao } from './scenes/Natal23';
+import { Noel, GorroCusco } from './scenes/Natal';
+import { PilhaLouca, PratosVoando, Fogos, Presente, Camisa, Painel, T, Coracao, CeiaWorld, PIA as PIA_POS, ESCORREDOR } from './scenes/Natal23';
 import { Cam, Shot } from './camera';
 import { HUD, Captions, SeloCusco, Glossario } from './ui/Overlays';
 import { ritmoShots, Tags, Tag, Clima, flash } from './ritmo';
@@ -60,7 +60,6 @@ const LS = 0.38, PS = 0.4, GS = 0.4, NS = 0.92;
 const PX = 600, GX = 790, CX0 = 410;
 const LX = (t: number) => kf(t, [[0, -140], [1.8, 210]]);
 const NX = (t: number) => kf(t, [[M.chegou + 0.1, 1350], [M.chegou + 1.8, 1010], [M.manga + 0.2, 1010], [M.manga + 1.4, 1600], [MAG_A + 0.9, 1600], [MAG_A + 1.0, 900], [MAG_B - 0.8, 900], [MAG_B - 0.7, 1800]]);
-const PILHA_X = 900;
 
 /* ---------- quadros ---------- */
 type Card = { a: number; b: number; draw: (t: number) => React.ReactNode };
@@ -183,7 +182,6 @@ export const Video23: React.FC = () => {
   const cX = t > S_GO ? kf(t, [[S_GO, CX0], [S_STOP, SELO_X]]) : CX0;
   const cHop = Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : jump(t, M.inter + 0.1, 0.4, 40) + jump(t, MAG_A + 0.8, 0.4, 40);
   const tilt = mag(t) ? (t > MAG_A + 0.7 ? -20 + Math.sin(t * 3) * 6 : 10) : t >= S_STOP ? -18 : Math.sin(t * 1.5) * 6;
-  const pilhaK = t < M.atrasado2 ? 0 : Math.min(1, pop(t, M.atrasado2, 0.35));
   const limpa = clamp((t - (MAG_A + 1.2)) / (MAG_B - MAG_A - 2.2));
   const noelOn = (t > M.chegou && t < M.manga + 1.5) || (t > MAG_A + 0.95 && t < MAG_B - 0.7);
   const brilho = t > MAG_A + 0.95 && t < MAG_B - 0.7;
@@ -195,15 +193,15 @@ export const Video23: React.FC = () => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
         <LauroDefs /><PiaDefs /><GuriaDefs /><CuscoDefs />
         <Cam t={t} shots={SHOTS} punches={PUNCHES} breath={0.6}>
-          <NatalWorld t={t} />
-          {manha > 0 && <rect x={-400} y={-400} width={1900} height={1500} fill="#FFB07A" opacity={0.35 * manha} />}
-          <Fogos t={t} ats={FOGOS} />
+          <CeiaWorld t={t} manha={manha} fogos={FOGOS} />
           {/* presentes novos embaixo do pinheirinho (depois da mágica) */}
-          {t > MAG_B - 1.4 && [[880, '#1565C0'], [990, '#C62828']].map(([x, c], i) => (
-            <g key={i} transform={`translate(${x},1395) scale(${0.55 * pop(t, MAG_B - 1.4 + i * 0.2, 0.3)})`}><Presente t={t} abre={999} cor={c as string} /></g>
+          {t > MAG_B - 1.4 && [[60, '#1565C0'], [190, '#C62828']].map(([x, c], i) => (
+            <g key={i} transform={`translate(${x},1400) scale(${0.5 * pop(t, MAG_B - 1.4 + i * 0.2, 0.3)})`}><Presente t={t} abre={999} cor={c as string} /></g>
           ))}
-          <g transform={`translate(${PILHA_X},${GROUND})`}><PilhaLouca t={t} k={pilhaK} limpa={limpa} /></g>
-          <PratosVoando t={t} a={MAG_A + 1.2} b={MAG_B - 1.5} de={[PILHA_X, GROUND]} para={[PILHA_X, GROUND]} />
+          {/* louça suja na pia (cresce na virada) e, depois da mágica, limpinha no escorredor */}
+          <g transform={`translate(${PIA_POS.x},${PIA_POS.y + 4}) scale(0.42)`}><PilhaLouca t={t} k={t < M.atrasado2 ? 0.75 : 0.75 + 0.75 * pop(t, M.atrasado2, 0.35)} limpa={limpa} sujaOnly /></g>
+          {limpa > 0 && <g transform={`translate(${ESCORREDOR.x},${ESCORREDOR.y - 20}) scale(0.42)`}><PilhaLouca t={t} k={1} limpa={1} /></g>}
+          <PratosVoando t={t} a={MAG_A + 1.2} b={MAG_B - 1.5} de={[PIA_POS.x, PIA_POS.y + 200]} para={[ESCORREDOR.x, ESCORREDOR.y + 150]} />
           {gente > 0 && (
             <g transform={`translate(${LX(t)},${GROUND}) scale(${LS})`}>
               <Lauro t={t} talk={talkL(t)} expr={pick(t, LEXPR, 'talk')} arm={pick(t, LARM, 'down')} armWobble={Math.sin(t * 2.5) * 3} walk={t < 1.8 ? 1 : 0} hop={lHop / LS} gorro />
