@@ -7,7 +7,7 @@ import falas from './data/t1c09a/falas.json';
 import falasYt from './data/t1c09a_yt/falas.json';
 
 /* ======================= HQ em Reels · T1 "RUMO AO RODEIO" · Cap. 9 🅰️ "O Parque do Rodeio" (especial de Natal) =======================
- * Abre na inscrição do laço (pág. 9) com a Dona Cota dando o dilema nos 3 primeiros segundos; resumo do cap. 8, "Vocês escolheram…" e título
+ * Abre no Lauro com a caneta (pág. 10, imagem da capa) com a Dona Cota dando o dilema nos 3 primeiros segundos; resumo do cap. 8, "Vocês escolheram…" e título
  * (fala 2); volta em ordem: a porta da fazenda do Seu Tonico, a ceia de Natal, o trator e a placa virada (80 → 3 KM), os gêmeos, a chegada ao
  * parque com luzinhas, a manhã de Natal, a provocação, a placa do laço e a caneta (pág. 10, com a fala 1 repetida).
  * Molde: ReelT1C08A.tsx. Imagens do Muse em public/img/hq/t1c09a/qN.jpg (1408×1760). Coordenadas do "mundo" = slide 1080×1350. */
@@ -45,8 +45,8 @@ const Placa = (tg: number) => {
   );
 };
 const PAGS: Pg[] = [
-  { n: 1, img: 9, ini: 0, cams: [{ t: 0, x: 520, y: 600, z: 0.92 }, { t: S(1) + 1.4, x: 420, y: 520, z: 1.05 }],
-    bal: [{ id: 'c1', t: S(1), cx: 330, cy: 120, rx: 300, ry: 92, tip: [470, 470], size: 23, grito: true, txt: C1 }] },
+  { n: 1, img: 10, ini: 0, cams: [{ t: 0, x: 560, y: 640, z: 0.9 }, { t: S(1) + 1.6, x: 540, y: 690, z: 0.98 }],
+    bal: [{ id: 'c1', t: S(1), cx: 540, cy: 125, rx: 340, ry: 88, tip: [330, -40], size: 23, grito: true, txt: C1 }] },
   { n: 2, img: 1, ini: E(2) + 0.2, cams: [ABERTA(0), { t: S(3) - 0.1, x: 760, y: 380, z: 1.05 }, { t: S(4) - 0.1, x: 330, y: 380, z: 1.05 }, { t: E(4) + 0.05, x: 540, y: 700, z: 0.8 }],
     bal: [
       { id: 't3', t: S(3), ate: S(4) - 0.05, cx: 740, cy: 105, rx: 310, ry: 92, tip: [860, 240], size: 21, txt: <>Quem é que bate na minha porta em <span style={{ color: TERRA }}>noite de Natal</span>, com um temporal desses?</> },
