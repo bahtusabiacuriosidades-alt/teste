@@ -1,3 +1,4 @@
+import { GorroNoel } from './Gorro';
 import React from 'react';
 
 /**
@@ -89,7 +90,9 @@ export const Pia: React.FC<{
   /** olhar para a esquerda (-1) / direita (1) */
   gaze?: number;
   shadow?: boolean;
-}> = ({ t, talk, expr = 'talk', arms = 'down', walk = 0, hop = 0, lean = 0, tilt = 0, gaze = -0.4, shadow = true }) => {
+  /** gorro do Papai Noel no lugar do boné (#023) */
+  gorro?: boolean;
+}> = ({ t, talk, expr = 'talk', arms = 'down', walk = 0, hop = 0, lean = 0, tilt = 0, gaze = -0.4, shadow = true, gorro = false }) => {
   const m = Math.max(0, Math.min(1, talk));
   const ph = t * 8;
   const bob = -Math.abs(Math.sin(ph)) * 18 * walk;
@@ -214,12 +217,14 @@ export const Pia: React.FC<{
           {/* cabelo aparecendo do boné */}
           <path d={`M-118,${hy - 30} Q-122,${hy - 90} -90,${hy - 108} L-70,${hy - 60} Q-100,${hy - 50} -112,${hy + 4} Z`} fill="#4A2E1A" />
           <path d={`M118,${hy - 30} Q122,${hy - 90} 90,${hy - 108} L70,${hy - 60} Q100,${hy - 50} 112,${hy + 4} Z`} fill="#4A2E1A" />
+          {gorro ? <GorroNoel by={hy - 70} w={262} side={1} /> : (<>
           {/* boné azul virado para trás: domo + aba aparecendo atrás, à direita */}
           <path d={`M66,${hy - 112} Q160,${hy - 150} 196,${hy - 104} Q150,${hy - 92} 90,${hy - 84} Z`} fill="#08507A" />
           <path d={`M-124,${hy - 52} C-120,${hy - 170} 120,${hy - 170} 124,${hy - 52} Q0,${hy - 84} -124,${hy - 52} Z`} fill="url(#pCap)" />
           <path d={`M-40,${hy - 58} Q0,${hy - 70} 40,${hy - 58} L34,${hy - 84} Q0,${hy - 92} -34,${hy - 84} Z`} fill="#F4EBDD" opacity={0.85} />
           <circle cx={0} cy={hy - 150} r={9} fill="#0A5E8F" />
           <path d={`M0,${hy - 148} L0,${hy - 66}`} stroke="rgba(0,0,0,.18)" strokeWidth={3} />
+          </>)}
           {/* bochechas + sardas */}
           <ellipse cx={-70} cy={hy + 46} rx={24} ry={14} fill="rgba(230,120,110,.28)" />
           <ellipse cx={70} cy={hy + 46} rx={24} ry={14} fill="rgba(230,120,110,.28)" />

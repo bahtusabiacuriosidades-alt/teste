@@ -25,6 +25,8 @@ import { StorySite, DUR_STORYSITE, DUR_REELSITE, POPUP_REELSITE } from './StoryS
 import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
 import { Reel19B } from './Reel19B';
+import { Previa23 } from './Previa23';
+import { Video23, DURATION_23, POPUPS_23 } from './Video23';
 import { StoryResultadoHQ, StoryResultadoT1C4 } from './StoryResultadoHQ';
 import { StoryResultadoTime } from './StoryResultadoTime';
 import { StoryCap4 } from './StoryCap4';
@@ -130,6 +132,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video18', Video18, DURATION_18, POPUPS_18],
   ['Video19', Video19, DURATION_19, POPUPS_19],
   ['Video19B', Video19B, DURATION_19B, POPUPS_19B],
+  ['Video23', Video23, DURATION_23, POPUPS_23],
   ['Video20', Video20, DURATION_20, POPUPS_20],
   ['Video21', Video21, DURATION_21, POPUPS_21],
   ['Video22', Video22, DURATION_22, POPUPS_22],
@@ -172,6 +175,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video16" component={Video16} durationInFrames={Math.round(DURATION_16 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video17" component={Video17} durationInFrames={Math.round(DURATION_17 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video18" component={Video18} durationInFrames={Math.round(DURATION_18 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video23" component={Video23} durationInFrames={Math.round(DURATION_23 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video19B" component={Video19B} durationInFrames={Math.round(DURATION_19B * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video19" component={Video19} durationInFrames={Math.round(DURATION_19 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video20" component={Video20} durationInFrames={Math.round(DURATION_20 * FPS)} fps={FPS} width={1080} height={1920} />
@@ -249,6 +253,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SiteCusco" component={SiteCusco} width={800} height={1000} />
     <Still id="Reel16" component={Reel16} width={1080} height={1920} />
     <Still id="Reel17" component={Reel17} width={1080} height={1920} />
+    <Still id="Previa23" component={Previa23} width={1080} height={1920} />
     <Still id="Reel19B" component={Reel19B} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />

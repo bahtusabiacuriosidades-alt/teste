@@ -1,3 +1,4 @@
+import { GorroNoel } from './Gorro';
 import React from 'react';
 
 /**
@@ -193,13 +194,15 @@ export const Lauro: React.FC<{
   shadow?: boolean;
   /** 0..1 — walking cycle on/off */
   walk?: number;
+  /** gorro do Papai Noel no lugar do chapéu (#023) */
+  gorro?: boolean;
   /** body lean in degrees (pivot at the feet) */
   lean?: number;
   /** vertical jump in local units */
   hop?: number;
   /** fan scarf (episode-specific accessory): true/'gremio' = tricolor, 'inter' = vermelho e branco */
   scarf?: boolean | 'gremio' | 'inter';
-}> = ({ t, talk, expr = 'talk', arm = 'down', armWobble = 0, obj = 'none', objLift = 0, cuiaRaise = 0, tilt = 0, browBoost = 0, shadow = true, walk = 0, lean = 0, hop = 0, scarf = false }) => {
+}> = ({ t, talk, expr = 'talk', arm = 'down', armWobble = 0, obj = 'none', objLift = 0, cuiaRaise = 0, tilt = 0, browBoost = 0, shadow = true, walk = 0, lean = 0, hop = 0, scarf = false, gorro = false }) => {
   const sc = scarf === 'inter' ? 'url(#scarfI)' : 'url(#scarfH)';
   const m = Math.max(0, Math.min(1, talk));
   const blink = t % 3.9 > 3.78;
@@ -413,6 +416,13 @@ export const Lauro: React.FC<{
         {[-58, -44, -30, -16, 16, 30, 44, 58].map((x) => (
           <path key={x} d={`M${x},-1484 l${x < 0 ? -6 : 6},14`} stroke="#6A4A32" strokeWidth={2} />
         ))}
+        {gorro ? (
+          <>
+            <path d="M-104,-1600 C-112,-1640 -80,-1668 0,-1668 C80,-1668 112,-1640 104,-1600 C80,-1622 -80,-1622 -104,-1600 Z" fill="#3B2414" />
+            <GorroNoel by={-1625} w={240} side={1} />
+          </>
+        ) : (
+          <>
         {/* barbicacho */}
         <path d="M-142,-1642 C-126,-1520 -92,-1420 0,-1394 C92,-1420 126,-1520 142,-1642" stroke="#6B4226" strokeWidth={5} fill="none" />
         {/* hat */}
@@ -421,6 +431,8 @@ export const Lauro: React.FC<{
         <rect x={-123} y={-1684} width={246} height={26} fill="#3a332c" />
         <ellipse cx={0} cy={-1646} rx={238} ry={36} fill="#1A1714" />
         <ellipse cx={0} cy={-1653} rx={226} ry={24} fill="#2C2824" />
+          </>
+        )}
       </g>
       {rightArm}
       </g>

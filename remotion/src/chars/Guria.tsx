@@ -1,3 +1,4 @@
+import { GorroNoel } from './Gorro';
 import React from 'react';
 
 /**
@@ -97,7 +98,9 @@ export const Guria: React.FC<{
   tilt?: number;
   gaze?: number;
   shadow?: boolean;
-}> = ({ t, talk, expr = 'talk', arms = 'down', walk = 0, hop = 0, lean = 0, tilt = 0, gaze = -0.4, shadow = true }) => {
+  /** gorro do Papai Noel por cima da franja (#023) */
+  gorro?: boolean;
+}> = ({ t, talk, expr = 'talk', arms = 'down', walk = 0, hop = 0, lean = 0, tilt = 0, gaze = -0.4, shadow = true, gorro = false }) => {
   const m = Math.max(0, Math.min(1, talk));
   const ph = t * 8;
   const bob = -Math.abs(Math.sin(ph)) * 16 * walk;
@@ -249,8 +252,9 @@ export const Guria: React.FC<{
           {/* franja com risca no meio */}
           <path d={`M-114,${hy - 10} C-120,${hy - 120} -40,${hy - 150} 0,${hy - 118} C40,${hy - 150} 120,${hy - 120} 114,${hy - 10} C100,${hy - 70} 50,${hy - 96} 0,${hy - 96} C-50,${hy - 96} -100,${hy - 70} -114,${hy - 10} Z`} fill="url(#gHair)" />
           <path d={`M0,${hy - 118} L0,${hy - 96}`} stroke="rgba(255,220,200,.6)" strokeWidth={3} />
+          {gorro && <GorroNoel by={hy - 88} w={250} side={-1} />}
           {/* flor no cabelo */}
-          <g transform={`translate(78,${hy - 104})`}>
+          <g transform={`translate(${gorro ? 96 : 78},${hy - (gorro ? 84 : 104)})`}>
             {[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={0} cy={-18} rx={13} ry={20} fill="#E8506E" transform={`rotate(${a})`} />)}
             <circle r={11} fill="#F6C945" />
             <path d="M-10,22 q-26,6 -36,-6 M6,24 q20,10 32,0" stroke="#4E7A3A" strokeWidth={7} fill="none" strokeLinecap="round" />
