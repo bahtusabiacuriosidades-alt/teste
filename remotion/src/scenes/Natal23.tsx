@@ -130,9 +130,10 @@ export { pop };
 /* ---------- cenário: sala da casa do Lauro na noite de Natal (ceia + pia com louça) ---------- */
 const LUZ = ['#FF5252', '#FFD54F', '#69F0AE', '#40C4FF', '#FF80AB'];
 export const JANELA = { x: 300, y: 560, w: 330, h: 380 };
-export const PIA = { x: 940, y: 1300 }; // centro da cuba
-export const ESCORREDOR = { x: 1035, y: 1290 };
-export const CeiaWorld: React.FC<{ t: number; manha?: number; fogos?: number[] }> = ({ t, manha = 0, fogos = [] }) => {
+export const PIA = { x: 730, y: 1300 }; // centro da cuba
+export const ESCORREDOR = { x: 822, y: 1290 };
+export const LAREIRA = { x: 985, y: 1390 }; // centro da boca, no chão
+export const CeiaWorld: React.FC<{ t: number; manha?: number; fogos?: number[]; fogo?: number }> = ({ t, manha = 0, fogos = [], fogo = 1 }) => {
   const J = JANELA;
   const ceuTop = manha > 0 ? `rgb(${lerp(11, 120, manha)},${lerp(18, 170, manha)},${lerp(53, 230, manha)})` : '#0B1235';
   const ceuBot = manha > 0 ? `rgb(${lerp(42, 255, manha)},${lerp(30, 190, manha)},${lerp(90, 150, manha)})` : '#2A1E5A';
@@ -169,7 +170,7 @@ export const CeiaWorld: React.FC<{ t: number; manha?: number; fogos?: number[] }
       <path d={`M${J.x - 60},${J.y - 50} Q${J.x + 10},${J.y + 150} ${J.x - 30},${J.y + J.h + 60} L${J.x - 90},${J.y + J.h + 60} L${J.x - 90},${J.y - 50} Z`} fill="#B71C1C" />
       <path d={`M${J.x + J.w + 60},${J.y - 50} Q${J.x + J.w - 10},${J.y + 150} ${J.x + J.w + 30},${J.y + J.h + 60} L${J.x + J.w + 90},${J.y + J.h + 60} L${J.x + J.w + 90},${J.y - 50} Z`} fill="#B71C1C" />
       {/* guirlanda e quadro da coxilha */}
-      <g transform="translate(780,700)">
+      <g transform="translate(985,560) scale(0.8)">
         <circle r={74} fill="none" stroke="#1F6B3A" strokeWidth={30} />
         {Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={Math.cos(i * 0.63) * 74} cy={Math.sin(i * 0.63) * 74} r={9} fill={LUZ[i % 5]} opacity={0.5 + 0.5 * Math.abs(Math.sin(t * 3 + i))} />)}
         <path d="M-20,66 l20,20 l20,-20 l-6,40 l-14,-14 l-14,14 Z" fill="#C62828" />
@@ -185,7 +186,7 @@ export const CeiaWorld: React.FC<{ t: number; manha?: number; fogos?: number[] }
       {/* pinheirinho no canto */}
       <Pinheirinho t={t} x={95} y={1395} s={0.95} />
       {/* mesa da ceia */}
-      <g transform="translate(470,1330)">
+      <g transform="translate(390,1330) scale(0.74,0.85)">
         <rect x={-330} y={0} width={660} height={22} fill="#5A3A22" />
         <path d="M-345,-6 L345,-6 L360,60 L-360,60 Z" fill="#F4F1EA" />
         <path d="M-360,60 L360,60 L360,74 L-360,74 Z" fill="#C62828" />
@@ -206,17 +207,42 @@ export const CeiaWorld: React.FC<{ t: number; manha?: number; fogos?: number[] }
       </g>
       {/* pia (balcão, cuba, torneira) */}
       <g>
-        <rect x={830} y={PIA.y - 10} width={360} height={140} fill="#ECEFF1" />
-        <rect x={830} y={PIA.y + 18} width={360} height={110} fill="#8D6E63" />
-        {[880, 990, 1100].map((x) => <rect key={x} x={x - 48} y={PIA.y + 30} width={96} height={86} rx={6} fill="#795548" stroke="#5D4037" strokeWidth={3} />)}
-        <rect x={826} y={PIA.y - 18} width={368} height={18} rx={4} fill="#CFD8DC" />
+        <rect x={640} y={PIA.y - 10} width={240} height={140} fill="#ECEFF1" />
+        <rect x={640} y={PIA.y + 18} width={240} height={110} fill="#8D6E63" />
+        {[700, 820].map((x) => <rect key={x} x={x - 48} y={PIA.y + 30} width={96} height={86} rx={6} fill="#795548" stroke="#5D4037" strokeWidth={3} />)}
+        <rect x={636} y={PIA.y - 18} width={248} height={18} rx={4} fill="#CFD8DC" />
         <path d={`M${PIA.x - 80},${PIA.y - 14} L${PIA.x + 80},${PIA.y - 14} L${PIA.x + 66},${PIA.y + 10} L${PIA.x - 66},${PIA.y + 10} Z`} fill="#90A4AE" />
         <path d={`M${PIA.x + 60},${PIA.y - 18} L${PIA.x + 60},${PIA.y - 120} Q${PIA.x + 60},${PIA.y - 150} ${PIA.x + 30},${PIA.y - 150} L${PIA.x + 10},${PIA.y - 150} L${PIA.x + 10},${PIA.y - 128}`} stroke="#B0BEC5" strokeWidth={14} fill="none" strokeLinecap="round" />
         {/* escorredor */}
         <g transform={`translate(${ESCORREDOR.x},${ESCORREDOR.y - 18})`}><rect x={-60} y={-14} width={120} height={14} rx={4} fill="#B0BEC5" />{[-40, -20, 0, 20, 40].map((x) => <rect key={x} x={x - 2} y={-60} width={4} height={50} fill="#B0BEC5" />)}</g>
       </g>
-      {/* ventilador (calorão) */}
-      <Ventilador t={t} x={760} y={1400} s={0.72} />
+      {/* lareira de pedra com meias penduradas */}
+      <g transform={`translate(${LAREIRA.x},${LAREIRA.y})`}>
+        <rect x={-95} y={-1500} width={190} height={1210} fill="#7D6E63" />
+        {Array.from({ length: 22 }).map((_, i) => <rect key={i} x={-95 + (i % 2) * 40 + ((i * 37) % 60)} y={-1480 + i * 54} width={70} height={30} rx={8} fill="rgba(0,0,0,.12)" />)}
+        <rect x={-150} y={-300} width={300} height={300} fill="#8D7B6E" stroke="#5D4E44" strokeWidth={6} />
+        {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={-145 + (i % 4) * 74} y={-292 + Math.floor(i / 4) * 96} width={64} height={86} rx={10} fill="rgba(255,255,255,.06)" stroke="rgba(0,0,0,.2)" strokeWidth={3} />)}
+        <rect x={-180} y={-322} width={360} height={30} rx={6} fill="#5D4037" />
+        <path d="M-90,0 L-90,-170 Q0,-230 90,-170 L90,0 Z" fill="#1A0F0A" />
+        {fogo > 0 && (
+          <g opacity={fogo}>
+            <circle cx={0} cy={-40} r={110} fill="#FF9800" opacity={0.18 + 0.05 * Math.sin(t * 11)} />
+            {[-40, 0, 40].map((x, i) => (
+              <path key={i} d={`M${x - 30},-14 C${x - 34},${-70 - 14 * Math.sin(t * 9 + i)} ${x - 6},${-90 - 20 * Math.sin(t * 7 + i)} ${x},${-120 - 24 * Math.abs(Math.sin(t * 8 + i))} C${x + 8},${-80} ${x + 34},${-60} ${x + 30},-14 Z`} fill={i === 1 ? '#FFC107' : '#FF7043'} />
+            ))}
+            <rect x={-70} y={-22} width={140} height={16} rx={8} fill="#5D4037" />
+          </g>
+        )}
+        {/* meias */}
+        {[[-120, '#C62828'], [-40, '#2E7D32'], [40, '#1565C0'], [120, '#C62828']].map(([x, c], i) => (
+          <g key={i} transform={`translate(${x},-292) rotate(${Math.sin(t * 1.5 + i) * 3})`}>
+            <path d="M-16,0 L16,0 L16,70 Q16,92 -8,92 L-34,92 Q-44,80 -30,70 L-16,62 Z" fill={c as string} />
+            <rect x={-20} y={-4} width={40} height={18} rx={6} fill="#FAFAFA" />
+          </g>
+        ))}
+        <g transform="translate(-110,-352)"><rect x={-8} y={-30} width={16} height={30} fill="#FFF8E1" /><ellipse cy={-38} rx={6} ry={11} fill="#FFB300" /></g>
+        <g transform="translate(110,-352)"><rect x={-8} y={-30} width={16} height={30} fill="#FFF8E1" /><ellipse cy={-38} rx={6} ry={11} fill="#FFB300" /></g>
+      </g>
     </g>
   );
 };

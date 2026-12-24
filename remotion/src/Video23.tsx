@@ -7,7 +7,7 @@ import { Pia, PiaDefs, PiaExpr, PiaArms } from './chars/Pia';
 import { Guria, GuriaDefs, GuriaExpr, GuriaArms } from './chars/Guria';
 import { CuscoSit, CuscoRun, CuscoDefs } from './chars/Others';
 import { Noel, GorroCusco } from './scenes/Natal';
-import { PilhaLouca, PratosVoando, Fogos, Presente, Camisa, Painel, T, Coracao, CeiaWorld, PIA as PIA_POS, ESCORREDOR } from './scenes/Natal23';
+import { PilhaLouca, PratosVoando, Fogos, Presente, Camisa, Painel, T, Coracao, CeiaWorld, PIA as PIA_POS, ESCORREDOR, LAREIRA } from './scenes/Natal23';
 import { Cam, Shot } from './camera';
 import { HUD, Captions, SeloCusco, Glossario } from './ui/Overlays';
 import { ritmoShots, Tags, Tag, Clima, flash } from './ritmo';
@@ -59,7 +59,19 @@ const GROUND = 1868;
 const LS = 0.38, PS = 0.4, GS = 0.4, NS = 0.92;
 const PX = 600, GX = 790, CX0 = 410;
 const LX = (t: number) => kf(t, [[0, -140], [1.8, 210]]);
-const NX = (t: number) => kf(t, [[M.chegou + 0.1, 1350], [M.chegou + 1.8, 1010], [M.manga + 0.2, 1010], [M.manga + 1.4, 1600], [MAG_A + 0.9, 1600], [MAG_A + 1.0, 900], [MAG_B - 0.8, 900], [MAG_B - 0.7, 1800]]);
+/* Papai Noel desce pela lareira, volta por ela fugindo da louça e desce de novo na mágica */
+const CH = F4.s - 0.7; // chega pela lareira (antes do "Chegou!")
+const SAI = M.manga + 0.25, VOLTA = MAG_A + 1.0, SOBE = MAG_B - 1.0;
+const SAIDAS: [number, number][] = [[CH, 1], [SAI, -1], [VOLTA, 1], [SOBE, -1]]; // 1 = sai da lareira, -1 = entra
+const noelPos = (t: number) => {
+  const dentro = (t < CH) || (t > SAI + 0.8 && t < VOLTA) || (t > SOBE + 0.8);
+  if (dentro) return null;
+  let p = 1;
+  for (const [a, d] of SAIDAS) if (t >= a && t < a + 0.8) p = d > 0 ? clamp((t - a) / 0.8) : 1 - clamp((t - a) / 0.8);
+  const e = 1 - (1 - p) * (1 - p);
+  return { x: lerp(LAREIRA.x, 1005, e), y: lerp(LAREIRA.y - 10, GROUND, e), s: lerp(0.3, NS, e), hop: Math.sin(p * Math.PI) * 60 };
+};
+const PUFFS = [CH, SAI + 0.6, VOLTA, SOBE + 0.6];
 
 /* ---------- quadros ---------- */
 type Card = { a: number; b: number; draw: (t: number) => React.ReactNode };
@@ -103,13 +115,15 @@ const BASE_SHOTS: Shot[] = ([
   { at: 0, x: 540, y: 1120, z: 1.0 },
   { at: F2.s, x: 580, y: 1480, z: 1.4, ease: 0.3 },
   { at: F3.s, x: 300, y: 1400, z: 1.3, ease: 0.3 },
-  { at: F4.s, x: 760, y: 1350, z: 1.12, ease: 0.4 },
+  { at: CH - 0.4, x: 860, y: 1330, z: 1.15, ease: 0.35 },
+  { at: F4.s + 0.6, x: 760, y: 1350, z: 1.08, ease: 0.4 },
   { at: F5.s, x: 760, y: 1450, z: 1.25, ease: 0.3 },
   CARD(F6.s, 0.3), { at: F7.s, x: 600, y: 1420, z: 1.45, ease: 0.25 }, CARD(F8.s, 0.3),
   { at: F9.s, x: 600, y: 1460, z: 1.5, ease: 0.2 },
   WIDE(F10.s, 0.5), { at: M.natal, x: 540, y: 900, z: 1.0, ease: 0.6 },
   { at: F11.s, x: 600, y: 1350, z: 1.12, ease: 0.4 }, { at: M.atrasado2, x: 800, y: 1300, z: 1.08, ease: 0.3 },
   { at: F12.s, x: 700, y: 1350, z: 1.0, ease: 0.4 },
+  { at: SAI - 0.1, x: 880, y: 1350, z: 1.12, ease: 0.3 },
   { at: MAG_A + 0.2, x: 700, y: 1300, z: 1.05, ease: 0.5 }, { at: MAG_A + 1.2, x: 800, y: 1250, z: 1.18, ease: 2.5 },
   { at: MAG_B - 1.0, x: 430, y: 1560, z: 1.7, ease: 0.5 },
   { at: F13.s, x: 620, y: 1300, z: 1.05, ease: 0.4 },
@@ -119,7 +133,7 @@ const BASE_SHOTS: Shot[] = ([
 const cardAt = (t: number) => CARDS.find((c) => t >= c.a + 0.2 && t <= c.b - 0.2);
 const SHOTS = ritmoShots(BASE_SHOTS, WORDS, {
   gap: 1.1,
-  skip: [[MAG_A - 0.2, MAG_B + 0.2], [M.natal - 0.2, M.natal + 1.4], [F18.s - 0.3, 99]],
+  skip: [[CH - 0.6, CH + 1.4], [SAI - 0.2, SAI + 1.4], [MAG_A - 0.2, MAG_B + 0.2], [M.natal - 0.2, M.natal + 1.4], [F18.s - 0.3, 99]],
   variant: (t, _cur, k) => {
     const c = cardAt(t);
     if (c) return { at: 0, ...[{ x: 560, y: 880, z: 1.1 }, { x: 530, y: 860, z: 1.06, r: -1 }, { x: 590, y: 910, z: 1.08, r: 1 }][k % 3] };
@@ -152,12 +166,12 @@ const GARMS: [number, GuriaArms][] = [[0, 'down'], [F4.s, 'cheer'], [F4.e, 'down
 const SFX: [string, number, number][] = [
   ['sino', 0.0, 0.12], ['tictac', 0.2, 0.12], ['pop', M.louca, 0.22], ['tictac', F2.s, 0.18], ['carimbo', M.regra + 0.3, 0.3],
   ...[0.3, 0.9, 1.5].map((p): [string, number, number] => ['passo', p, 0.16]),
-  ['campainha', F4.s - 0.25, 0.5], ...[0.3, 0.8, 1.3].map((p): [string, number, number] => ['passo', M.chegou + p, 0.2]), ['boing', M.bombacha, 0.22],
+  ['fogo_puf', CH, 0.5], ['boing', CH + 0.1, 0.3], ['passo', CH + 0.8, 0.2], ['boing', M.bombacha, 0.22],
   ['whoosh', F6.s - 0.1, 0.18], ['pop', M.camisa - 0.1, 0.3], ['erro', M.inter, 0.3], ['toin', M.colorado, 0.24],
   ['scratch', F8.s, 0.2], ['plim', M.cartinha, 0.24], ['boing', F9.s, 0.24],
   ['fogos', M.natal - 0.9, 0.4], ['fogos', M.natal + 0.6, 0.3], ['aplauso', M.natal, 0.12],
-  ['pratos', M.atrasado2, 0.5], ['boom', M.atrasado2, 0.22], ['whoosh', M.manga + 0.2, 0.3], ['patinhas', M.manga + 0.3, 0.3],
-  ['sino', MAG_A + 0.3, 0.35], ['magia', MAG_A + 0.6, 0.55], ['pratos', MAG_A + 1.8, 0.18], ['pratos', MAG_A + 3.0, 0.15], ['plim', MAG_B - 0.7, 0.3],
+  ['pratos', M.atrasado2, 0.5], ['boom', M.atrasado2, 0.22], ['whoosh', SAI, 0.3], ['fogo_puf', SAI + 0.6, 0.4], ['latido_cusco2', SAI + 0.9, 0.3],
+  ['sino', MAG_A + 0.3, 0.35], ['fogo_puf', VOLTA, 0.3], ['whoosh', SOBE, 0.25], ['magia', MAG_A + 0.6, 0.55], ['pratos', MAG_A + 1.8, 0.18], ['pratos', MAG_A + 3.0, 0.15], ['plim', MAG_B - 0.7, 0.3],
   ['ding', F13.s + 0.4, 0.22], ['pop', F14.s, 0.24], ['plim', M.bilhete, 0.22], ['ding', M.gremista, 0.2],
   ['fogos', M.feliz - 0.8, 0.35], ['fogos', M.feliz + 1.0, 0.28], ['pop', M.ama, 0.24],
   ['patinhas', F18.s + 0.1, 0.3], ['latido_cusco2', SELO - 0.2, 0.45], ['carimbo', SELO, 0.5],
@@ -175,17 +189,17 @@ export const Video23: React.FC = () => {
   const gHop = jump(t, M.chegou, 0.35, 50) + jump(t, F17.s + 0.1, 0.4, 50) + jump(t, SELO + 0.1, 0.4, 70);
   const lHop = jump(t, M.natal, 0.3, 30) + jump(t, F13.s, 0.3, 26);
   // Cusco: sentado; foge puxando o trenó atrás do Noel; volta pra dormir; no fim corre pro meio e late
-  const tren = t > M.manga + 0.35 && t < MAG_A + 0.4;
-  const trenX = kf(t, [[M.manga + 0.35, CX0], [MAG_A + 0.4, 1700]]);
+  const tren = false;
+  const trenX = 0;
   const S_GO = F18.s, S_STOP = S_GO + 0.5, SELO_X = 520;
   const cRun = t > S_GO && t < S_STOP;
   const cX = t > S_GO ? kf(t, [[S_GO, CX0], [S_STOP, SELO_X]]) : CX0;
-  const cHop = Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : jump(t, M.inter + 0.1, 0.4, 40) + jump(t, MAG_A + 0.8, 0.4, 40);
+  const cHop = Math.abs(t - SELO) < 0.4 ? Math.abs(Math.sin(t * 22)) * 10 : jump(t, M.inter + 0.1, 0.4, 40) + jump(t, SAI + 0.9, 0.4, 60) + jump(t, MAG_A + 0.8, 0.4, 40);
   const tilt = mag(t) ? (t > MAG_A + 0.7 ? -20 + Math.sin(t * 3) * 6 : 10) : t >= S_STOP ? -18 : Math.sin(t * 1.5) * 6;
   const limpa = clamp((t - (MAG_A + 1.2)) / (MAG_B - MAG_A - 2.2));
-  const noelOn = (t > M.chegou && t < M.manga + 1.5) || (t > MAG_A + 0.95 && t < MAG_B - 0.7);
-  const brilho = t > MAG_A + 0.95 && t < MAG_B - 0.7;
-  const noelVai = t > M.manga + 0.2 && t < M.manga + 1.5;
+  const np = noelPos(t);
+  const brilho = t > VOLTA && t < SOBE + 0.8;
+  const fogo = 1 - clamp((t - (CH - 0.2)) / 0.2) * clamp((CH + 4 - t) / 1.0);
   const fl = Math.max(0, ...FLASHES.map((f) => flash(t, f, 0.4)));
   const manha = clamp((t - MANHA) / 0.6);
   return (
@@ -193,7 +207,7 @@ export const Video23: React.FC = () => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
         <LauroDefs /><PiaDefs /><GuriaDefs /><CuscoDefs />
         <Cam t={t} shots={SHOTS} punches={PUNCHES} breath={0.6}>
-          <CeiaWorld t={t} manha={manha} fogos={FOGOS} />
+          <CeiaWorld t={t} manha={manha} fogos={FOGOS} fogo={fogo} />
           {/* presentes novos embaixo do pinheirinho (depois da mágica) */}
           {t > MAG_B - 1.4 && [[60, '#1565C0'], [190, '#C62828']].map(([x, c], i) => (
             <g key={i} transform={`translate(${x},1400) scale(${0.5 * pop(t, MAG_B - 1.4 + i * 0.2, 0.3)})`}><Presente t={t} abre={999} cor={c as string} /></g>
@@ -238,12 +252,26 @@ export const Video23: React.FC = () => {
             </>
           )}
           {/* Papai Noel de bombacha */}
-          {noelOn && (
-            <g transform={`translate(${NX(t)},${GROUND - Math.abs(Math.sin(t * 9)) * (noelVai || (t > M.chegou && t < M.chegou + 1.8) ? 20 : 0)}) scale(${noelVai ? -NS : NS},${NS})`} opacity={brilho ? clamp((t - (MAG_A + 0.95)) / 0.3) * clamp((MAG_B - 0.7 - t) / 0.3) : 1}>
+          {np && (
+            <g transform={`translate(${np.x},${np.y - np.hop}) scale(${np.s})`}>
               {brilho && <circle cx={0} cy={-330} r={360} fill="#FFE27A" opacity={0.22 + 0.08 * Math.sin(t * 6)} />}
               <Noel t={t} roupa={1} suor={brilho ? 0 : 1} leque={false} />
             </g>
           )}
+          {/* nuvem de fuligem (ou brilho dourado na mágica) na boca da lareira */}
+          {PUFFS.map((a, i) => {
+            const p = (t - a) / 1.1;
+            if (p < 0 || p > 1) return null;
+            const ouro = a >= VOLTA;
+            return (
+              <g key={i} opacity={1 - p}>
+                {Array.from({ length: 9 }).map((_, k) => {
+                  const ang = (k / 9) * Math.PI * 2;
+                  return <circle key={k} cx={LAREIRA.x + Math.cos(ang) * 160 * p} cy={LAREIRA.y - 90 + Math.sin(ang) * 90 * p - 60 * p} r={50 + 60 * p} fill={ouro ? '#FFE27A' : '#5D5552'} />;
+                })}
+              </g>
+            );
+          })}
           {card && <g transform={`translate(560,${860 + (1 - cIn) * 50}) scale(${0.72 * (0.92 + 0.08 * cIn)}) rotate(${(1 - cIn) * -4})`} opacity={cIn}>{card.draw(t)}</g>}
         </Cam>
       </svg>
