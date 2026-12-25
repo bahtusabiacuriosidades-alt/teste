@@ -11,6 +11,7 @@ import { Video06, DURATION_06 } from './Video06';
 import { Video06L, DURATION_06L } from './Video06L';
 import { Video07, DURATION_07 } from './Video07';
 import { Video07L, DURATION_07L } from './Video07L';
+import { Video07D, DURATION_07D } from './Video07D';
 import { Video08, DURATION_08 } from './Video08';
 import { Video04L, DURATION_04L } from './Video04L';
 import { Teaser04, DURATION_T04 } from './Teaser04';
@@ -122,6 +123,7 @@ const CHAMADAS: [string, React.FC, number, number, ChamadaDados, string, boolean
    [id, componente, duração, instantes do popup]: logo depois do gancho e, quando o tom permite, depois do selo do Cusco
    (nos causos, num gancho de suspense). O #010 só tem o do começo (depois do selo vem o trecho sóbrio de 2024). */
 const POPUPS: [string, React.FC, number, number[]][] = [
+  ['Video07D', Video07D, DURATION_07D, [4.3, 85.43]], // #007 remasterizado no formato dinâmico (25/12)
   ['Video07', Video07, DURATION_07, [4.3, 85.43]], // começo (fala 2 + 0,5) e chamada de comentário (fala 14 + 0,5; 14/12: −1,67 s do corte da piadinha do Piá)
   ['Video092D', Video09_2D, DURATION_09_2D, [3.3, 56.3]],
   ['Video10', Video10, DURATION_10, [6.8]],
@@ -166,6 +168,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video06" component={Video06} durationInFrames={Math.round(DURATION_06 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video06L" component={Video06L} durationInFrames={Math.round(DURATION_06L * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Video07" component={Video07} durationInFrames={Math.round(DURATION_07 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video07D" component={Video07D} durationInFrames={Math.round(DURATION_07D * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video07L" component={Video07L} durationInFrames={Math.round(DURATION_07L * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="Video08" component={Video08} durationInFrames={Math.round(DURATION_08 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video09" component={Video09} durationInFrames={Math.round(DURATION_09 * FPS)} fps={FPS} width={1080} height={1920} />
