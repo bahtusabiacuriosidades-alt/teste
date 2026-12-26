@@ -84,6 +84,7 @@ import { ReelT1C06B, DUR_T1C06B, DUR_T1C06B_YT } from './ReelT1C06B';
 import { ReelT1C07A, DUR_T1C07A, DUR_T1C07A_YT } from './ReelT1C07A';
 import { ReelT1C08A, DUR_T1C08A, DUR_T1C08A_YT } from './ReelT1C08A';
 import { ReelT1C09A, DUR_T1C09A, DUR_T1C09A_YT } from './ReelT1C09A';
+import { ReelT1C10A, DUR_T1C10A, DUR_T1C10A_YT } from './ReelT1C10A';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
 import ch07 from './data/chamadas/v07_meio.json';
@@ -282,6 +283,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ReelT1C07A" component={ReelT1C07A} durationInFrames={Math.ceil(DUR_T1C07A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C07AY" component={() => <ReelT1C07A yt />} durationInFrames={Math.ceil(DUR_T1C07A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C08A" component={ReelT1C08A} durationInFrames={Math.ceil(DUR_T1C08A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C10A" component={ReelT1C10A} durationInFrames={Math.ceil(DUR_T1C10A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C10AY" component={() => <ReelT1C10A yt />} durationInFrames={Math.ceil(DUR_T1C10A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C09A" component={ReelT1C09A} durationInFrames={Math.ceil(DUR_T1C09A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C09AY" component={() => <ReelT1C09A yt />} durationInFrames={Math.ceil(DUR_T1C09A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C08AY" component={() => <ReelT1C08A yt />} durationInFrames={Math.ceil(DUR_T1C08A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />

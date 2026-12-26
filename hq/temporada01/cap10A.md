@@ -22,7 +22,7 @@ Prompts das imagens: `cap10A_prompts_muse.md`.
 | 7 | 3 | Piá | Tio… ele tá ficando vermelho. | o Piá com as mãos na cabeça |
 | 8 | 3 → 4 | Piá (gritando) | Tio! O vô dizia: quem cai… LEVANTA! | close no Lauro de olhos fechados, respirando |
 | 9 | 4 | Locutor | Última armada… LAÇOU! Pelos chifres! | **virada:** corda esticada, brilho dourado, arquibancada explode · aplauso |
-| 10 | 5 | Bento | Bela… e se amanhã quem errar for eu? | recordatório: "Atrás da arquibancada…" · música baixa |
+| 10 | 5 | Bento | Bela… e se no tablado quem errar for eu? | recordatório: "Atrás da arquibancada…" · música baixa |
 | 11 | 5 | Bela | Tu nunca erra, Bento. …Né? | |
 | 12 | 6 | Lauro | Não ganhei… mas lacei o boi e o meu chapéu! | risada · a Dona Cota devolve a cuia |
 | 13 | 6 | Dona Cota | Vinte anos e ainda tem pulso. Mas não te acostuma! | |
@@ -95,7 +95,7 @@ Vozes: Lauro `S1mGcMJVmL8CL3VZAVos` · Piá `9EeK37hO7iJiXi8aJfRG` (+3 semitons)
 ```
 [mocking, laughing] Laçou o chapéu! Esse aí só toma mate mesmo!
 
-[scared, quiet] Bela… e se amanhã quem errar for eu?
+[scared, quiet] Bela… e se no tablado quem errar for eu?
 ```
 
 **BELA**
