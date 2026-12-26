@@ -22,6 +22,8 @@ export const CAPA_T1C8A: P = { img: 'img/hq/t1c08a/q10.jpg', imgPos: '45% center
 
 export const CAPA_T1C9A: P = { img: 'img/hq/t1c09a/capa_1080x1920.jpg', cap: 9, titulo: 'O PARQUE\nDO RODEIO', tituloSize: 112, pergunta: 'Será que o tio Lauro assina? 😱', perguntaTop: 1640, marcaTop: 1850 };
 
+export const CAPA_T1C10A: P = { img: 'img/hq/t1c10a/q10.jpg', imgPos: '70% center', cap: 10, titulo: 'NO\nTABLADO', tituloSize: 128, pergunta: 'A gaita PAROU no meio da dança! 😱', perguntaTop: 1640, marcaTop: 1850 };
+
 export const CapaHQ: React.FC<P> = ({ img, imgPos = 'center', cobrirTopo = 0, cap, titulo, tituloSize = 128, pergunta, marcaTop = 1540, perguntaTop = 560 }) => (
   <AbsoluteFill style={{ backgroundColor: '#0B1430', overflow: 'hidden' }}>
     <Img src={staticFile(img)} style={{ position: 'absolute', inset: 0, width: 1080, height: 1920, objectFit: 'cover', objectPosition: imgPos }} />
