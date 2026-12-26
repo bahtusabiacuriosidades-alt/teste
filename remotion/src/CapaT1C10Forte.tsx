@@ -47,17 +47,10 @@ export const CapaT1C10Forte: React.FC = () => {
             {titulo('TABLADO', 150, 170, 'cY')}
           </g>
         </g>
-        {/* explosão vermelha */}
-        <g transform="translate(330,1440) rotate(-8)" filter="url(#cSh)">
-          <polygon points={estrela(14, 250, 190)} fill="#FFC22E" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-          <polygon points={estrela(14, 215, 165)} fill="#D7261E" />
-          <g textAnchor="middle" fontFamily={F} fontWeight={900} fill="#fff" stroke={INK} strokeWidth={10} paintOrder="stroke">
-            <text x={0} y={-30} fontSize={62}>A GAITA</text>
-            <text x={0} y={52} fontSize={88}>PAROU!</text>
-          </g>
-        </g>
-        <g transform="translate(600,1770) rotate(-6)" fontFamily={F} fontWeight={900} filter="url(#cSh)">
-          <text x={0} y={0} fontSize={64} fill="#FFC22E" stroke={INK} strokeWidth={12} paintOrder="stroke">E AGORA?!</text>
+        {/* frase do gancho no chão do tablado, no mesmo estilo do título */}
+        <g textAnchor="middle" fontFamily={F} fontWeight={900} transform="translate(540,1640) rotate(-3)">
+          {titulo('A GAITA PAROU!', 0, 104, 'cW')}
+          <text x={0} y={96} fontSize={60} fill="#FFC22E" stroke={INK} strokeWidth={12} paintOrder="stroke">E AGORA?!</text>
         </g>
         <text x={540} y={1875} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill="#fff" stroke={INK} strokeWidth={6} paintOrder="stroke">BAH, TU SABIA? · HQ</text>
       </svg>
