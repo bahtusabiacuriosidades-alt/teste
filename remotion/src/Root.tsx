@@ -27,6 +27,7 @@ import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
 import { Reel19B } from './Reel19B';
 import { Reel07D } from './Reel07D';
+import { CapaT1C10Forte } from './CapaT1C10Forte';
 import { Reel23 } from './Reel23';
 import { Previa23 } from './Previa23';
 import { Video23, DURATION_23, POPUPS_23 } from './Video23';
@@ -212,6 +213,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaT1C8A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C8A} />
     <Still id="CapaT1C9A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C9A} />
     <Still id="CapaT1C10A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C10A} />
+    <Still id="CapaT1C10Forte" component={CapaT1C10Forte} width={1080} height={1920} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
     <Composition id="FigurinhaSegueGif" component={FigurinhaSegue} width={1080} height={1080} fps={FIG_FPS} durationInFrames={FIG_DUR} defaultProps={{ anim: true }} />
