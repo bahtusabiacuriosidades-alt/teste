@@ -27,6 +27,7 @@ import { StoryCanoas } from './StoryCanoas';
 import { Reel17 } from './Reel17';
 import { Reel19B } from './Reel19B';
 import { Reel07D } from './Reel07D';
+import { Reel24 } from './Reel24';
 import { CapaT1C10Forte } from './CapaT1C10Forte';
 import { Reel23 } from './Reel23';
 import { Previa23 } from './Previa23';
@@ -271,6 +272,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel23" component={Reel23} width={1080} height={1920} />
     <Still id="Reel19B" component={Reel19B} width={1080} height={1920} />
     <Still id="Reel07D" component={Reel07D} width={1080} height={1920} />
+    <Still id="Reel24" component={Reel24} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
     <Still id="ThumbJuventude" component={ThumbJuventude} width={1280} height={720} />
