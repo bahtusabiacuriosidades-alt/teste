@@ -55,6 +55,7 @@ import { Video10, DURATION_10 } from './Video10';
 import { Video11, DURATION_11, POPUPS_11 } from './Video11';
 import { Video12, DURATION_12 } from './Video12';
 import { Video15, DURATION_15, POPUPS_15 } from './Video15';
+import { Video24, DURATION_24, POPUPS_24 } from './Video24';
 import { Video16, DURATION_16, POPUPS_16 } from './Video16';
 import { Video17, DURATION_17, POPUPS_17 } from './Video17';
 import { Video18, DURATION_18, POPUPS_18 } from './Video18';
@@ -134,6 +135,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video12', Video12, DURATION_12, [5.6, 48.4]],
   ['Video14', Video14, DURATION_14, [9.4, 62.2]],
   ['Video15', Video15, DURATION_15, POPUPS_15],
+  ['Video24', Video24, DURATION_24, POPUPS_24],
   ['Video16', Video16, DURATION_16, POPUPS_16],
   ['Video17', Video17, DURATION_17, POPUPS_17],
   ['Video18', Video18, DURATION_18, POPUPS_18],
@@ -179,6 +181,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video10" component={Video10} durationInFrames={Math.round(DURATION_10 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Video24" component={Video24} durationInFrames={Math.round(DURATION_24 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video15" component={Video15} durationInFrames={Math.round(DURATION_15 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video16" component={Video16} durationInFrames={Math.round(DURATION_16 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video17" component={Video17} durationInFrames={Math.round(DURATION_17 * FPS)} fps={FPS} width={1080} height={1920} />

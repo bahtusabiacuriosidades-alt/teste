@@ -12,7 +12,8 @@ const RUBI = '#E0262E';
 /* ---------- cenário: noite, lua, Cerro do Jarau, galpão e fogo de chão ---------- */
 /* cenario: 'galpao' (original: lua pequena, cerro ao fundo e galpão) · 'campo' (#012: campo aberto, lua cheia
    enorme no horizonte, umbu e tropilha) · 'cerro' (#011: ao pé do Cerro do Jarau, grande e perto, com a furna) */
-export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: number; fogoX?: number; w?: number; h?: number; cenario?: 'galpao' | 'campo' | 'cerro' | 'serros'; raio?: number; ouro?: number }> = ({ t, fogo = 1, cerroBrilho = 0, fogoX = 540, w = 1080, h = 1920, cenario = 'galpao', raio = 0, ouro = 0 }) => {
+export const NoiteCauso: React.FC<{ t: number; fogo?: number; cerroBrilho?: number; fogoX?: number; w?: number; h?: number; cenario?: 'galpao' | 'campo' | 'cerro' | 'serros' | 'missoes'; raio?: number; ouro?: number; cruzeiro?: number }> = ({ t, fogo = 1, cerroBrilho = 0, fogoX = 540, w = 1080, h = 1920, cenario = 'galpao', raio = 0, ouro = 0, cruzeiro = 0 }) => {
+  if (cenario === 'missoes') return <RuinasMissoes t={t} fogo={fogo} fogoX={fogoX} w={w} h={h} cruzeiro={cruzeiro} />;
   if (cenario === 'serros') return <SerraTemporal t={t} fogo={fogo} fogoX={fogoX} w={w} h={h} raio={raio} ouro={ouro} />;
   if (cenario === 'campo') return <CampoLua t={t} fogo={fogo} fogoX={fogoX} w={w} h={h} />;
   if (cenario === 'cerro') return <PeDoCerro t={t} fogo={fogo} cerroBrilho={cerroBrilho} fogoX={fogoX} w={w} h={h} />;
@@ -427,6 +428,71 @@ const SerraTemporal: React.FC<{ t: number; fogo: number; fogoX: number; w: numbe
       <path d={`M-700,${h * 0.84} Q${w * 0.4},${h * 0.81} ${w + 700},${h * 0.84} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#1D1710" />
       <FogoChao t={t} fogo={fogo} fogoX={fogoX} h={h} />
       {raio > 0 && <rect x={-700} y={-700} width={w + 1400} height={h + 1400} fill="#DDE4FF" opacity={raio * 0.18} />}
+    </g>
+  );
+};
+
+/* #024 · ruínas de pedra de uma igreja missioneira (genérica) numa noite limpa, com o Cruzeiro do Sul bem visível.
+   cruzeiro = 0..1: as estrelas do Cruzeiro acendem em dourado (a lua do Sepé no céu). */
+export const CRUZEIRO: [number, number, number][] = [[770, 300, 19], [745, 640, 22], [640, 480, 17], [890, 450, 15], [820, 540, 9]];
+const RuinasMissoes: React.FC<{ t: number; fogo: number; fogoX: number; w: number; h: number; cruzeiro: number }> = ({ t, fogo, fogoX, w, h, cruzeiro }) => {
+  const horizon = h * 0.68;
+  const pedra = '#3A2622', pedraLuz = '#5A3A30', junta = '#24160F';
+  const arco = (x: number, y: number, lw: number, lh: number) => <path d={`M${x - lw / 2},${y} L${x - lw / 2},${y - lh + lw / 2} A${lw / 2},${lw / 2} 0 0 1 ${x + lw / 2},${y - lh + lw / 2} L${x + lw / 2},${y} Z`} fill="#0A0D1C" />;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="rmSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#03061A" />
+          <stop offset="0.6" stopColor="#14204A" />
+          <stop offset="0.9" stopColor="#3A3560" />
+          <stop offset="1" stopColor="#6A4E5A" />
+        </linearGradient>
+        <radialGradient id="rmStar"><stop offset="0" stopColor="#FFE9A8" stopOpacity="0.9" /><stop offset="0.4" stopColor="#FFC94A" stopOpacity="0.3" /><stop offset="1" stopColor="#FFC94A" stopOpacity="0" /></radialGradient>
+        <linearGradient id="rmVia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8E9CD8" stopOpacity="0" /><stop offset="0.5" stopColor="#8E9CD8" stopOpacity="0.16" /><stop offset="1" stopColor="#8E9CD8" stopOpacity="0" /></linearGradient>
+      </defs>
+      <rect x={-700} y={-700} width={w + 1400} height={horizon + 700} fill="url(#rmSky)" />
+      {/* via láctea suave */}
+      <path d={`M-200,-300 Q${w * 0.5},${horizon * 0.35} ${w + 300},${horizon * 0.55} L${w + 300},${horizon * 0.75} Q${w * 0.5},${horizon * 0.55} -200,-100 Z`} fill="url(#rmVia)" />
+      <Estrelas t={t} w={w} top={horizon - 300} n={170} />
+      {/* Cruzeiro do Sul: sempre visível; na virada, acende em dourado */}
+      {CRUZEIRO.map(([x, y, r], i) => {
+        const k = clamp(cruzeiro * 5 - i);
+        const tw = 0.85 + 0.15 * Math.sin(t * 3 + i);
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r={r * (6 + 10 * k)} fill="url(#rmStar)" opacity={(0.25 + 0.75 * k) * tw} />
+            <circle cx={x} cy={y} r={r * (0.6 + 0.3 * k)} fill={k > 0.5 ? '#FFE7A0' : '#F4F6FF'} />
+            <path d={`M${x - r * 2.2},${y} L${x + r * 2.2},${y} M${x},${y - r * 2.2} L${x},${y + r * 2.2}`} stroke="#fff" strokeWidth={2} opacity={0.5 + 0.5 * k} />
+          </g>
+        );
+      })}
+      {/* coxilhas escuras */}
+      <path d={`M-700,${horizon} Q${w * 0.25},${horizon - 50} ${w * 0.6},${horizon - 15} T${w + 700},${horizon - 30} L${w + 700},${horizon + 80} L-700,${horizon + 80} Z`} fill="#0A0E1C" />
+      {/* ruínas: fachada de pedra com arcos e uma torre quebrada à esquerda */}
+      <g transform={`translate(${w * 0.5},${horizon + 40})`}>
+        <path d="M-470,0 L-470,-430 L-400,-430 L-400,-520 L-330,-520 L-330,-430 L-250,-440 L-250,-560 Q-160,-680 -40,-640 L60,-700 L120,-620 L250,-640 L250,-470 L330,-470 L330,-380 L470,-360 L470,0 Z" fill={pedra} />
+        {/* luz da lua batendo de cima */}
+        <path d="M-470,-430 L-400,-430 L-400,-520 L-330,-520 L-330,-430 L-250,-440 L-250,-560 Q-160,-680 -40,-640 L60,-700 L120,-620 L250,-640 L250,-610 L120,-590 L60,-670 L-40,-610 Q-160,-650 -230,-540 L-230,-420 L-330,-410 L-470,-410 Z" fill={pedraLuz} opacity={0.7} />
+        {arco(-130, 0, 150, 330)}
+        {arco(80, 0, 110, 250)}
+        {arco(-360, -150, 70, 150)}
+        {arco(370, -120, 70, 140)}
+        {arco(-130, -420, 60, 110)}
+        {/* juntas das pedras */}
+        {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M-470,${-45 * (i + 1)} L470,${-45 * (i + 1) + 6}`} stroke={junta} strokeWidth={3} opacity={0.5} />)}
+        {Array.from({ length: 40 }).map((_, i) => <rect key={i} x={-460 + ((i * 97) % 900)} y={-30 - ((i * 53) % 380)} width={4} height={40} fill={junta} opacity={0.4} />)}
+        {/* capim e mato crescendo nas pedras */}
+        {Array.from({ length: 16 }).map((_, i) => <circle key={i} cx={-470 + i * 62} cy={-6 - (i % 3) * 8} r={26 + (i % 4) * 6} fill="#0E140E" />)}
+      </g>
+      <path d={`M-700,${horizon + 40} Q${w * 0.4},${horizon + 20} ${w + 700},${horizon + 50} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#151A14" />
+      {Array.from({ length: 60 }).map((_, i) => {
+        const x = -500 + i * 36, y = h * 0.8 + ((i * 53) % 90);
+        const sw = Math.sin(t * 1.8 + i * 0.6) * 10;
+        return <path key={i} d={`M${x},${y} q${sw * 0.5},-30 ${sw},-56 M${x + 8},${y} q${sw * 0.4},-22 ${sw + 10},-40`} stroke="#2E3B2A" strokeWidth={4} fill="none" strokeLinecap="round" />;
+      })}
+      <path d={`M-700,${h * 0.84} Q${w * 0.4},${h * 0.81} ${w + 700},${h * 0.84} L${w + 700},${h + 700} L-700,${h + 700} Z`} fill="#1D1710" />
+      <FogoChao t={t} fogo={fogo} fogoX={fogoX} h={h} />
     </g>
   );
 };
