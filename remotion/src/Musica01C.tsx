@@ -10,30 +10,30 @@ import { Boneco, CuscoC, QueroQueroC, LAURO_C, PIA_C, GURIA_C, OL } from './char
    com caminhada de verdade, câmera deslizando com paralaxe e a letra embaixo. */
 export const DURATION_M01C = 19.9;
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
-const S1 = 6.75, S2 = 13.05;
-const BPM_F = (112 / 60) * Math.PI; // um passo por batida
+export const S1 = 6.75, S2 = 13.05;
+export const BPM_F = (112 / 60) * Math.PI; // um passo por batida
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const GY = 1520; // linha do chão
+export const GY = 1520; // linha do chão
 
 /* ---------- peças do cenário (chapado) ---------- */
-const Nuvem: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = '#FFFFFF' }) => (
+export const Nuvem: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = '#FFFFFF' }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <path d="M-90,20 C-110,20 -110,-10 -86,-14 C-84,-44 -44,-52 -28,-30 C-16,-62 34,-62 44,-28 C70,-40 100,-20 90,6 C108,10 104,20 90,20 Z" fill={c} stroke="#C9D3DE" strokeWidth={5} strokeLinejoin="round" />
   </g>
 );
-const Morros: React.FC<{ y: number; c: string; amp: number; per: number; ph: number; w?: number; line?: string }> = ({ y, c, amp, per, ph, w = 4000, line }) => {
+export const Morros: React.FC<{ y: number; c: string; amp: number; per: number; ph: number; w?: number; line?: string }> = ({ y, c, amp, per, ph, w = 4000, line }) => {
   let d = `M-400,${y + 600} L-400,${y}`;
   for (let x = -400; x <= w; x += 40) d += ` L${x},${y - amp * (0.6 + 0.4 * Math.sin((x / per) * Math.PI * 2 + ph)) * (0.7 + 0.3 * Math.sin(x / (per * 0.37) + ph * 2))}`;
   d += ` L${w},${y + 600} Z`;
   return <path d={d} fill={c} stroke={line} strokeWidth={line ? 5 : 0} />;
 };
-const Araucaria: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = '#2E6B3E' }) => (
+export const Araucaria: React.FC<{ x: number; y: number; s?: number; c?: string }> = ({ x, y, s = 1, c = '#2E6B3E' }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <rect x={-7} y={-230} width={14} height={230} fill="#5A3A22" />
     {[0, 1, 2].map((i) => <path key={i} d={`M${-110 + i * 18},${-200 - i * 40} Q0,${-250 - i * 40} ${110 - i * 18},${-200 - i * 40} Q0,${-226 - i * 40} ${-110 + i * 18},${-200 - i * 40} Z`} fill={c} />)}
   </g>
 );
-const Umbu: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
+export const Umbu: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <path d="M-40,0 C-30,-80 -50,-160 -20,-240 L20,-240 C40,-160 30,-80 44,0 Z" fill="#7A5232" stroke={OL} strokeWidth={7} strokeLinejoin="round" />
     <g transform={`rotate(${Math.sin(t * 1.2) * 1.2} 0 -240)`}>
@@ -42,7 +42,7 @@ const Umbu: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y,
     </g>
   </g>
 );
-const Cerca: React.FC<{ x0: number; x1: number; y: number }> = ({ x0, x1, y }) => {
+export const Cerca: React.FC<{ x0: number; x1: number; y: number }> = ({ x0, x1, y }) => {
   const posts = []; for (let x = x0; x <= x1; x += 150) posts.push(x);
   return (
     <g>
@@ -51,7 +51,7 @@ const Cerca: React.FC<{ x0: number; x1: number; y: number }> = ({ x0, x1, y }) =
     </g>
   );
 };
-const Tufo: React.FC<{ x: number; y: number; t: number; s?: number; c?: string; alto?: number }> = ({ x, y, t, s = 1, c = '#4E9A3A', alto = 1 }) => {
+export const Tufo: React.FC<{ x: number; y: number; t: number; s?: number; c?: string; alto?: number }> = ({ x, y, t, s = 1, c = '#4E9A3A', alto = 1 }) => {
   const sw = Math.sin(t * 2.3 + x * 0.01) * 10;
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
@@ -59,10 +59,10 @@ const Tufo: React.FC<{ x: number; y: number; t: number; s?: number; c?: string; 
     </g>
   );
 };
-const Flor: React.FC<{ x: number; y: number; c: string }> = ({ x, y, c }) => (
+export const Flor: React.FC<{ x: number; y: number; c: string }> = ({ x, y, c }) => (
   <g transform={`translate(${x},${y})`}><line x1={0} y1={0} x2={0} y2={-30} stroke="#3E7A2E" strokeWidth={4} />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={9 * Math.cos((a * Math.PI) / 180)} cy={-30 + 9 * Math.sin((a * Math.PI) / 180)} r={7} fill={c} stroke={OL} strokeWidth={2.5} />)}<circle cx={0} cy={-30} r={5} fill="#FFD54F" /></g>
 );
-const Vaca: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
+export const Vaca: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     {[-50, -30, 30, 50].map((lx) => <rect key={lx} x={lx - 7} y={-50} width={14} height={50} fill="#F4EFE6" stroke={OL} strokeWidth={4} />)}
     <rect x={-70} y={-110} width={140} height={70} rx={30} fill="#F4EFE6" stroke={OL} strokeWidth={5} />
@@ -70,10 +70,10 @@ const Vaca: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y,
     <g transform={`translate(78,${-96 + Math.sin(t * 1.5) * 4})`}><rect x={-20} y={-22} width={46} height={40} rx={14} fill="#F4EFE6" stroke={OL} strokeWidth={5} /><rect x={6} y={2} width={24} height={18} rx={8} fill="#F2A7B4" stroke={OL} strokeWidth={4} /></g>
   </g>
 );
-const Roseta: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Roseta: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x},${y})`}>{Array.from({ length: 10 }).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <line key={i} x1={0} y1={-6} x2={16 * Math.cos(a)} y2={-6 + 16 * Math.sin(a)} stroke="#7A6A2A" strokeWidth={4} strokeLinecap="round" />; })}<circle cx={0} cy={-6} r={9} fill="#B8A040" stroke={OL} strokeWidth={3} /></g>
 );
-const Sol: React.FC<{ x: number; y: number; r: number; t: number; raios?: boolean; c?: string }> = ({ x, y, r, t, raios, c = '#FFD23F' }) => (
+export const Sol: React.FC<{ x: number; y: number; r: number; t: number; raios?: boolean; c?: string }> = ({ x, y, r, t, raios, c = '#FFD23F' }) => (
   <g transform={`translate(${x},${y})`}>
     <circle r={r * 1.9} fill={c} opacity={0.18} /><circle r={r * 1.45} fill={c} opacity={0.28} />
     {raios && <g transform={`rotate(${t * 20})`}>{Array.from({ length: 12 }).map((_, i) => <path key={i} d={`M${-r * 0.16},${-r * 1.15} L0,${-r * 1.7} L${r * 0.16},${-r * 1.15} Z`} fill={c} stroke={OL} strokeWidth={5} strokeLinejoin="round" transform={`rotate(${i * 30})`} />)}</g>}
@@ -83,14 +83,14 @@ const Sol: React.FC<{ x: number; y: number; r: number; t: number; raios?: boolea
 );
 
 /* cartela de onomatopeia */
-const Onom: React.FC<{ t: number; at: number; dur: number; x: number; y: number; txt: string; c: string; size?: number }> = ({ t, at, dur, x, y, txt, c, size = 120 }) => {
+export const Onom: React.FC<{ t: number; at: number; dur: number; x: number; y: number; txt: string; c: string; size?: number }> = ({ t, at, dur, x, y, txt, c, size = 120 }) => {
   if (t < at || t > at + dur) return null;
   const k = clamp((t - at) / 0.18); const s = k < 1 ? 0.4 + 0.8 * easeOut(k) - 0.2 * Math.sin(k * Math.PI) : 1;
   return <div style={{ position: 'absolute', left: x - 400, width: 800, top: y, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: size, color: c, WebkitTextStroke: '14px #2B1D14', paintOrder: 'stroke fill', transform: `scale(${s}) rotate(-6deg)` }}>{txt}</div>;
 };
 
 /* ---------- cena 1: amanhecer, o Lauro chega pela trilha ---------- */
-const Cena1: React.FC<{ t: number }> = ({ t }) => {
+export const Cena1: React.FC<{ t: number }> = ({ t }) => {
   const lx = lerp(-160, 1640, t / S1);
   const cam = clamp(lx - 470, 0, 1500);
   const f = t * BPM_F;
@@ -124,7 +124,7 @@ const Cena1: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------- cena 2: andar nas coxilhas, sentindo as flexilhas; os quero-queros levantam voo ---------- */
-const Cena2: React.FC<{ t: number }> = ({ t }) => {
+export const Cena2: React.FC<{ t: number }> = ({ t }) => {
   const lt = t - S1, D = S2 - S1;
   const lx = lerp(240, 1900, lt / D);
   const cam = clamp(lx - 420, 0, 1700);
@@ -156,8 +156,8 @@ const Cena2: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------- cena 3: pés roseteados; o Piá pisa na roseta; sol de verão ---------- */
-const AI_T = 15.3;
-const Cena3: React.FC<{ t: number }> = ({ t }) => {
+export const AI_T = 15.3;
+export const Cena3: React.FC<{ t: number }> = ({ t }) => {
   const lt = t - S2;
   const run = (x0: number, v: number, stop?: number) => (stop !== undefined && t > stop ? x0 + v * (stop - S2) : x0 + v * lt);
   const px = run(-60, 210, AI_T), gx = run(-330, 190);

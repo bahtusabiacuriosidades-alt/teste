@@ -62,6 +62,7 @@ import { Video24, DURATION_24, POPUPS_24 } from './Video24';
 import { Musica01, DURATION_M01, POPUPS_M01 } from './Musica01';
 import { Musica01B, DURATION_M01B, POPUPS_M01B } from './Musica01B';
 import { Musica01C, DURATION_M01C } from './Musica01C';
+import { Musica01D, DURATION_M01D, POPUPS_M01D } from './Musica01D';
 import { Video16, DURATION_16, POPUPS_16 } from './Video16';
 import { Video17, DURATION_17, POPUPS_17 } from './Video17';
 import { Video18, DURATION_18, POPUPS_18 } from './Video18';
@@ -145,6 +146,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video24', Video24, DURATION_24, POPUPS_24],
   ['Musica01', Musica01, DURATION_M01, POPUPS_M01],
   ['Musica01B', Musica01B, DURATION_M01B, POPUPS_M01B],
+  ['Musica01D', Musica01D, DURATION_M01D, POPUPS_M01D],
   ['Video16', Video16, DURATION_16, POPUPS_16],
   ['Video17', Video17, DURATION_17, POPUPS_17],
   ['Video18', Video18, DURATION_18, POPUPS_18],
@@ -191,6 +193,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video10" component={Video10} durationInFrames={Math.round(DURATION_10 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Musica01D" component={Musica01D} durationInFrames={Math.round(DURATION_M01D * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Musica01Chapado" component={Musica01C} durationInFrames={Math.round(DURATION_M01C * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Musica01Teste25D" component={Musica01B} defaultProps={{ base25d: { src: 'video/m01_25d_teste.mp4', ate: 19.9 } }} durationInFrames={597} fps={FPS} width={1080} height={1920} />
     <Composition id="Musica01B" component={Musica01B} durationInFrames={Math.round(DURATION_M01B * FPS)} fps={FPS} width={1080} height={1920} />
