@@ -18,6 +18,8 @@ import { Fogos } from './scenes/Natal23';
 import { Cam, Shot } from './camera';
 import { HUD, SeloCusco } from './ui/Overlays';
 import TL from './data/m01/timeline.json';
+import { Letra } from './Musica01B';
+import { Pessoa, Cavalo, Vaca, Ovelha, QueroQuero, Galinha, Borboleta, Gaita, TURISTA_H, TURISTA_M, PEAO, PRENDA, PEAO2, PRENDA2, GAITEIRO } from './chars/Gente';
 
 /* "Bah, que música!" #01 · Céu, Sol, Sul, Terra e Cor (Leonardo). Clipe animado no formato do @musicasgauchasanimadas
    (engenharia-reversa-musicas-animadas.md): gravação original do artista (opção A do usuário, 28/12/2026), corte de 2:35
@@ -72,7 +74,7 @@ const SHOTS: Shot[] = (() => {
     out.push({ at: a, ease: 0.01, ...base });
     if (!vs.length) continue;
     let k = 0;
-    for (let i = 0; i < BEATS.length; i += 2) {
+    for (let i = 0; i < BEATS.length; i += 8) {
       const bt = BEATS[i];
       if (bt < a + 1.0 || bt > b - 0.6) continue;
       out.push({ at: bt + 0.12, ease: 0.12, ...(k % 3 === 2 ? base : vs[k % vs.length]) });
@@ -118,6 +120,26 @@ const Turma: React.FC<{ t: number; p: Pos }> = ({ t, p }) => {
     </g>
   );
 };
+
+/* ---------- gente e bichos (escala parecida com a do Lauro) ---------- */
+const PS = 0.36, AS = 0.42;
+const P_: React.FC<{ x: number; y?: number; t: number; v: Parameters<typeof Pessoa>[0]['v']; walk?: number; bracos?: Parameters<typeof Pessoa>[0]['bracos']; cara?: Parameters<typeof Pessoa>[0]['cara']; flip?: boolean; hop?: number; fase?: number; s?: number }> = ({ x, y = GROUND, s = PS, ...p }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`}><Pessoa {...p} /></g>
+);
+const A_: React.FC<{ x: number; y?: number; s?: number; flip?: boolean; children: React.ReactNode }> = ({ x, y = GROUND, s = AS, flip, children }) => (
+  <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>{children}</g>
+);
+const Capim: React.FC<{ t: number; y?: number }> = ({ t, y = GROUND + 30 }) => (
+  <g>{Array.from({ length: 70 }).map((_, i) => { const x = -60 + i * 17; const sw = Math.sin(t * 2.2 + i * 0.5) * 18; return <path key={i} d={`M${x},${y} q${sw * 0.4},-60 ${sw},-${110 + (i % 4) * 25}`} stroke={i % 3 ? '#4E8A2E' : '#6DB04A'} strokeWidth={9} fill="none" strokeLinecap="round" />; })}</g>
+);
+const Bolha: React.FC<{ x: number; y: number; txt: string; t: number; at: number; dur?: number }> = ({ x, y, txt, t, at, dur = 1.4 }) => {
+  if (t < at || t > at + dur) return null;
+  const k = pop(t, at, 0.2);
+  return <g transform={`translate(${x},${y}) scale(${k})`}><ellipse rx={110} ry={62} fill="#fff" stroke="#1A1A1A" strokeWidth={6} /><path d="M-20,55 L-50,100 L10,58 Z" fill="#fff" stroke="#1A1A1A" strokeWidth={6} /><text y={16} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={48} fill="#C62828">{txt}</text></g>;
+};
+const Coracoes: React.FC<{ t: number; x: number; y: number; at: number }> = ({ t, x, y, at }) => (
+  <g>{t > at && Array.from({ length: 6 }).map((_, i) => { const p = ((t - at) * 0.5 + i / 6) % 1; return <text key={i} x={x + Math.sin(i * 2 + t * 2) * 50} y={y - p * 360} fontSize={50} opacity={Math.sin(p * Math.PI)} fontFamily={FONT}>❤️</text>; })}</g>
+);
 
 /* ---------- quadros especiais do refrão ---------- */
 const Palavra: React.FC<{ t: number; at: number; txt: string; y: number; cor: string; size?: number }> = ({ t, at, txt, y, cor, size = 190 }) => {
@@ -313,32 +335,62 @@ export const Musica01: React.FC = () => {
             {(sc === 's0' || sc === 's1') && <>
               <BanhadoWorld t={t} chuva={0} agua={0} peixes={0} />
               <rect x={-600} y={-600} width={2280} height={3120} fill="#FF8A3D" opacity={0.28 * dawn} style={{ mixBlendMode: 'multiply' }} />
+              <A_ x={880} y={1500} s={0.26}><Cavalo t={t} pasta={1} cor="#7A4A26" /></A_>
+              <A_ x={160} y={1520} s={0.22} flip><Vaca t={t} /></A_>
+              <A_ x={kf(t, [[0, 700], [S.s1 + 2, 700], [S.s1 + 2.6, 1300]])} y={kf(t, [[S.s1 + 2, 1800], [S.s1 + 2.6, 1300]])} s={0.5}><QueroQuero t={t} voa={t > S.s1 + 2 ? 1 : 0} bica={1} /></A_>
               <Turma t={t} p={{ lx: lauroIn, lw: t < S.s2 ? 1 : 0, cx: lauroIn - 230, cRun: true, danca: 0.3, braco: 'hold' }} />
+              <Capim t={t} />
+              <Bolha x={760} y={1580} txt="QUERO-QUERO!" t={t} at={S.s1 + 1.8} />
             </>}
             {sc === 's2' && <>
               <BanhadoWorld t={t} chuva={0} agua={0} peixes={0} />
-              <circle cx={860} cy={420} r={160} fill="#FFE27A" opacity={0.55} />
-              <Turma t={t} p={{ lx: 560, px: kids + 120, pw: 1, gx: kids, gw: 1, cx: kids - 160, cRun: true, danca: 0.6 }} />
+              <circle cx={860} cy={420} r={180 + 30 * clamp((t - S.s2) / 4)} fill="#FFE27A" opacity={0.6} />
+              <Turma t={t} p={{ lx: 220, px: kids + 120, pw: t < 15.4 || t > 16.6 ? 1 : 0, gx: kids, gw: 1, cx: kids - 160, cRun: true, danca: 0.6, braco: 'wave' }} />
+              {/* o Piá pisa no carrapicho: ai! */}
+              <Bolha x={kids + 240} y={1320} txt="AI!" t={t} at={15.4} dur={1.2} />
+              {/* o Lauro suando no sol de verão */}
+              {[0, 1, 2].map((i) => { const p = ((t - S.s2) * 1.2 + i / 3) % 1; return <ellipse key={i} cx={300 + i * 30} cy={1180 + p * 120} rx={8} ry={14} fill="#7CC7FF" opacity={1 - p} />; })}
+              <A_ x={960} y={1540} s={0.3} flip><Ovelha t={t} walk={0.3} /></A_>
             </>}
             {sc === 's3' && <>
               <PatioWorld t={t} />
-              <Turma t={t} p={{ lx: 480, px: 220, gx: 820, cx: 980 }} />
+              <P_ x={170} t={t} v={GAITEIRO} bracos="hold" cara="sing" />
+              <g transform={`translate(205,${GROUND - 470}) scale(0.5)`}><Gaita t={t} /></g>
+              <Turma t={t} p={{ lx: 470, px: 760, gx: 920, cx: 640 }} />
+              <A_ x={1000} y={1830} s={0.5}><Galinha t={t} /></A_>
+              <A_ x={60} y={1840} s={0.5} flip><Galinha t={t + 1} /></A_>
+              {[0, 1].map((i) => <text key={i} x={((t - S.s3) * 90 + i * 500) % 1200 - 60} y={900 + Math.sin(t * 2 + i) * 80} fontSize={70} fontFamily={FONT} transform={`rotate(${Math.sin(t * 9 + i) * 15} ${((t - S.s3) * 90 + i * 500) % 1200 - 60} 900)`}>🦋</text>)}
             </>}
             {sc === 's4' && <>
               <SerraWorld t={t} />
-              <Turma t={t} p={{ lx: 300, px: 560, gx: 760, cx: 900, danca: 0.7 }} />
+              <Turma t={t} p={{ lx: 260, cx: 420, braco: 'pointSide', danca: 0.3 }} />
+              <P_ x={kf(t, [[S.s4, 1250], [S.s4 + 3, 720]])} t={t} v={TURISTA_H} walk={t < S.s4 + 3 ? 1 : 0} bracos={t > S.s4 + 3.4 ? 'photo' : 'down'} cara={t > S.s4 + 3 ? 'shock' : 'smile'} flip />
+              <P_ x={kf(t, [[S.s4, 1450], [S.s4 + 3.2, 900]])} t={t} v={TURISTA_M} walk={t < S.s4 + 3.2 ? 1 : 0} bracos={t > S.s4 + 3.4 ? 'up' : 'down'} cara={t > S.s4 + 3 ? 'love' : 'smile'} flip fase={0.4} />
+              {t > S.s4 + 3.8 && t < S.s4 + 4.0 && <rect x={-600} y={-600} width={2280} height={3120} fill="#fff" opacity={0.7} />}
             </>}
             {sc === 's5' && <>
               <GramadoWorld t={t} />
-              <Turma t={t} p={{ lx: 280, px: 600, gx: 820, cx: 960, braco: 'wave' }} />
+              <Turma t={t} p={{ lx: 240, px: 470, gx: 620, cx: 760, braco: 'wave' }} />
+              <P_ x={830} t={t} v={TURISTA_H} bracos="dance" cara="laugh" flip />
+              <P_ x={980} t={t} v={TURISTA_M} bracos="hug" cara="love" flip fase={0.3} />
+              <Coracoes t={t} x={900} y={1180} at={S.s5 + 1} />
             </>}
             {sc === 'r1c' && <>
               <PatioWorld t={t} />
-              <Turma t={t} p={{ lx: 340, px: 600, gx: 820, cx: 980 }} />
+              <P_ x={140} t={t} v={GAITEIRO} bracos="hold" cara="sing" />
+              <g transform={`translate(175,${GROUND - 470}) scale(0.5)`}><Gaita t={t} /></g>
+              <P_ x={360} t={t} v={PEAO} bracos="dance" cara="laugh" hop={bounce(t, 30)} />
+              <P_ x={480} t={t} v={PRENDA} bracos="dance" cara="love" hop={bounce(t + 0.2, 30)} flip />
+              <P_ x={700} t={t} v={PEAO2} bracos="dance" cara="laugh" hop={bounce(t + 0.1, 30)} />
+              <P_ x={820} t={t} v={PRENDA2} bracos="dance" cara="laugh" hop={bounce(t + 0.3, 30)} flip />
+              <Coracoes t={t} x={420} y={1150} at={S.r1c + 7} />
+              <Turma t={t} p={{ px: 600, gx: 980, cx: 260, s: 0.32 }} />
             </>}
             {sc === 'b1' && <>
               <BanhadoWorld t={t} chuva={0} agua={1} peixes={0.6} />
-              <Turma t={t} p={{ lx: 240, px: 620, gx: 860, cx: 1000, danca: 1.2 }} />
+              <Turma t={t} p={{ px: 560, gx: 760, cx: 960, danca: 1.4 }} />
+              {[0, 1, 2, 3, 4].map((i) => { const p = ((t - S.b1) * 1.5 + i / 5) % 1; return <circle key={i} cx={620 + i * 50 + Math.sin(i * 3) * 40} cy={1740 - Math.sin(p * Math.PI) * 160} r={10} fill="#BFE6FF" opacity={1 - p} />; })}
+              <Bolha x={300} y={1400} txt="TCHIBUM!" t={t} at={S.b1 + 0.4} dur={1.6} />
             </>}
             {sc === 'b1m' && <>
               <NoiteCauso t={t} cenario="missoes" cruzeiro={clamp((t - S.b1m) / 1.5)} fogo={0.6} fogoX={520} />
@@ -346,17 +398,25 @@ export const Musica01: React.FC = () => {
             </>}
             {sc === 'b2' && <>
               <NoiteCauso t={t} cenario="galpao" fogoX={480} />
-              <Turma t={t} p={{ lx: 230, px: 700, gx: 930, cx: 840, danca: 0.4 }} />
+              <Turma t={t} p={{ lx: 230, px: 700, gx: 930, cx: 840, danca: 0.15 }} />
+              {[0, 1, 2].map((i) => { const p = ((t - S.b2) * 0.4 + i / 3) % 1; return <text key={i} x={880 + p * 80} y={1500 - p * 200} fontFamily="Montserrat" fontWeight={900} fontSize={40 + p * 30} fill="#fff" opacity={Math.sin(p * Math.PI)}>z</text>; })}
             </>}
             {sc === 'b3' && <>
               <BanhadoWorld t={t} chuva={0} agua={0} peixes={0} />
               <Flores t={t} a={S.b3} />
-              <Turma t={t} p={{ lx: 260, px: kf(t, [[S.b3, 500], [S.b4, 820]]), pw: 1, gx: kf(t, [[S.b3, 700], [S.b4, 1000]]), gw: 1, cx: kf(t, [[S.b3, 380], [S.b4, 680]]), cRun: true }} />
+              <A_ x={160} y={1560} s={0.3}><Ovelha t={t} walk={0.4} /></A_>
+              <A_ x={980} y={1520} s={0.26} flip><Cavalo t={t} walk={0.4} cor="#C9B28A" crina="#6B4A2E" /></A_>
+              <Turma t={t} p={{ lx: 220, px: kf(t, [[S.b3, 500], [S.b4, 820]]), pw: 1, gx: kf(t, [[S.b3, 700], [S.b4, 1000]]), gw: 1, cx: kf(t, [[S.b3, 380], [S.b4, 680]]), cRun: true }} />
+              {[0, 1, 2].map((i) => <text key={i} x={((t - S.b3) * 110 + i * 380) % 1200 - 60} y={1000 + Math.sin(t * 2 + i) * 90} fontSize={70} fontFamily={FONT} transform={`rotate(${Math.sin(t * 9 + i) * 15} ${((t - S.b3) * 110 + i * 380) % 1200 - 60} 1000)`}>🦋</text>)}
             </>}
             {(sc === 'b5' || sc === 'c') && <>
               <GuaibaWorld t={t} flags="rs" />
               <Fogos t={t} ats={FOGOS} />
-              <Turma t={t} p={{ lx: 300 + arrive, lw: sc === 'b5' ? 1 : 0, px: 620 + arrive, pw: sc === 'b5' ? 1 : 0, gx: 830 + arrive, gw: sc === 'b5' ? 1 : 0, cx: 980 + arrive, cRun: sc === 'b5' }} />
+              <P_ x={80 + arrive} t={t} v={GAITEIRO} bracos="hold" cara="sing" walk={sc === 'b5' ? 1 : 0} s={0.3} />
+              <P_ x={190 + arrive} t={t} v={PEAO} bracos={sc === 'c' ? 'dance' : 'down'} walk={sc === 'b5' ? 1 : 0} s={0.3} hop={sc === 'c' ? bounce(t, 30) : 0} />
+              <P_ x={880 + arrive} t={t} v={PRENDA} bracos={sc === 'c' ? 'dance' : 'down'} walk={sc === 'b5' ? 1 : 0} s={0.3} flip hop={sc === 'c' ? bounce(t + 0.2, 30) : 0} />
+              <P_ x={1000 + arrive} t={t} v={TURISTA_H} bracos={sc === 'c' ? 'wave' : 'down'} walk={sc === 'b5' ? 1 : 0} s={0.3} flip />
+              <Turma t={t} p={{ lx: 300 + arrive, lw: sc === 'b5' ? 1 : 0, px: 620 + arrive, pw: sc === 'b5' ? 1 : 0, gx: 790 + arrive, gw: sc === 'b5' ? 1 : 0, cx: 470 + arrive, cRun: sc === 'b5' }} />
               {sc === 'c' && [0, 1].map((i) => (
                 <g key={i} transform={`translate(${i ? 900 : 560},${1500 - bounce(t + i * 0.2, 30)}) rotate(${Math.sin(t * 4 + i) * 12})`}>
                   <rect x={-5} y={0} width={10} height={260} fill="#5A4030" /><g transform="translate(5,0)"><RSFlag t={t + i} w={150} h={100} /></g>
@@ -385,7 +445,7 @@ export const Musica01: React.FC = () => {
           </div>
         </div>
       )}
-      <Karaoke t={t} />
+      <Letra t={t} />
       {t >= S.card && (
         <div style={{ position: 'absolute', left: 50, right: 50, top: 360, textAlign: 'center', transform: `scale(${pop(t, S.card, 0.3)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(11,20,48,.92)', borderRadius: 34, padding: '26px 36px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.12 }}>
