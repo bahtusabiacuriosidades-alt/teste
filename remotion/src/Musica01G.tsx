@@ -11,7 +11,8 @@ import { Letra, CENAS, CARD, SELO, DURATION_M01B } from './Musica01B';
 const VID = 6.0, XF = 0.35;
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 // o fim (133,2 s em diante) tem 22 s: dois trechos pra o vídeo não ficar lento demais; o card final passa sobre o pôr do sol (c05)
-const ROT: [number, number][] = [...CENAS.filter((c) => c[0] < 133).map((c) => [c[0], c[1]] as [number, number]), [133.2, 15], [144.2, 5]];
+// a abertura (0 a 6,75 s) é o vídeo do Grok com o título em letras de balão (abertura.mp4), no lugar da c00
+const ROT: [number, number][] = [[0, -1], ...CENAS.filter((c) => c[0] > 0 && c[0] < 133).map((c) => [c[0], c[1]] as [number, number]), [133.2, 15], [144.2, 5]];
 const CAM: [number, number, number, number][] = [[1.0, 1.08, 0, 20], [1.08, 1.0, 0, 0], [1.03, 1.1, 20, -20], [1.1, 1.03, -20, 20]];
 
 const Cena: React.FC<{ k: number; a: number; dur: number }> = ({ k, a, dur }) => {
@@ -22,7 +23,7 @@ const Cena: React.FC<{ k: number; a: number; dur: number }> = ({ k, a, dur }) =>
   return (
     <AbsoluteFill style={{ opacity: k === 0 ? 1 : clamp(lt / XF), overflow: 'hidden' }}>
       <AbsoluteFill style={{ transform: `translate(${x0 + (x1 - x0) * e}px,0) scale(${z0 + (z1 - z0) * e})` }}>
-        <OffthreadVideo src={staticFile(`video/grok01/c${String(ROT[k][1]).padStart(2, '0')}.mp4`)} muted playbackRate={rate} style={{ width: 1080, height: 1920, objectFit: 'cover' }} />
+        <OffthreadVideo src={staticFile(ROT[k][1] < 0 ? 'video/grok01/abertura.mp4' : `video/grok01/c${String(ROT[k][1]).padStart(2, '0')}.mp4`)} muted playbackRate={rate} style={{ width: 1080, height: 1920, objectFit: 'cover' }} />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -32,7 +33,7 @@ const Cena: React.FC<{ k: number; a: number; dur: number }> = ({ k, a, dur }) =>
 /* título de abertura letra por letra: cada letra cai girando com quique, uma depois da outra; brilho passa por cima;
    no fim as letras sobem e somem em sequência */
 const LINHAS: [string, string][] = [['CÉU, SOL, SUL,', '#FFFFFF'], ['TERRA E COR', MUST]];
-const Titulo: React.FC<{ t: number }> = ({ t }) => {
+export const Titulo: React.FC<{ t: number }> = ({ t }) => {
   if (t > 5.2) return null;
   let n = 0;
   const total = LINHAS.reduce((s2, l) => s2 + l[0].length, 0);
@@ -72,9 +73,8 @@ export const Musica01G: React.FC = () => {
         return <Sequence key={k} from={Math.round(a * FPS)} durationInFrames={Math.max(1, Math.round(dur * FPS))}><Cena k={k} a={a} dur={dur} /></Sequence>;
       })}
       <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />
-      <Titulo t={t} />
-      {t > 5.0 && t < 8.6 && (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', opacity: Math.min(clamp((t - 5.0) / 0.3), clamp((8.6 - t) / 0.3)), fontFamily: FONT }}>
+      {t > 6.9 && t < 10.2 && (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', opacity: Math.min(clamp((t - 6.9) / 0.3), clamp((10.2 - t) / 0.3)), fontFamily: FONT }}>
           <div style={{ display: 'inline-block', background: 'rgba(11,20,48,.85)', border: `4px solid ${MUST}`, borderRadius: 24, padding: '14px 30px' }}>
             <div style={{ fontWeight: 900, fontSize: 48, color: '#fff' }}>🎵 Leonardo</div>
             <div style={{ fontWeight: 700, fontSize: 28, color: MUST }}>Céu, Sol, Sul, Terra e Cor</div>
