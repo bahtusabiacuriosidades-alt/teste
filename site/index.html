@@ -89,6 +89,15 @@ nav a:hover{opacity:1;color:var(--mostarda2)}
 
 /* HQ */
 .hq{background:linear-gradient(180deg,#3B1F4D 0%,#2A1A0E 100%)}
+.musica{background:linear-gradient(180deg,#1E3A5F 0%,#2A1A0E 100%)}
+.mus{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;margin-top:22px}
+.mtela{border:4px solid #1A1208;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 #1A1208;aspect-ratio:9/16;background:#000}
+.mtela video{width:100%;height:100%;object-fit:cover;display:block}
+.cred{font-size:18px;line-height:1.6}
+.obs{font-size:14px;opacity:.8}
+.mtx .ctas{margin:16px 0;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.mus{grid-template-columns:1fr}.mtela{max-width:320px;margin:0 auto}}
+
 .trilho{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
 .cap{flex:0 0 200px;scroll-snap-align:start;background:var(--papel);color:#1E1B18;border-radius:14px;overflow:hidden;border:3px solid #1A1208;box-shadow:0 6px 0 #1A1208;text-decoration:none}
 .cap .im{aspect-ratio:4/5;overflow:hidden;background:#ccc}
@@ -204,6 +213,7 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
     <a class="logo" href="#">Bah, tu <span>sabia?</span></a>
     <nav>
       <a href="#hq">HQ</a>
+      <a href="#musica">Música</a>
       <a href="#jogos">Jogos</a>
       <a href="#turma">A turma</a>
       <a href="#videos">Vídeos</a>
@@ -287,6 +297,27 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
       <div class="ops">
         <div class="op a"><span class="ltr">A</span>O Piá continua dançando sem música</div>
         <div class="op b"><span class="ltr">B</span>Ele para e pede pra recomeçar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAH, QUE MÚSICA! -->
+<section class="musica" id="musica">
+  <div class="wrap">
+    <span class="kicker">🎵 Bah, que música! · NOVO</span>
+    <h2>Céu, Sol, Sul, Terra e Cor animada</h2>
+    <p class="sub">A música que todo gaúcho canta de olho fechado, agora em desenho animado com o Lauro, o Piá, a Guria e o Cusco. Cada verso virou uma cena.</p>
+    <div class="mus">
+      <div class="mtela"><video src="video/musica01_previa.mp4" poster="img/musica01_capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Prévia do clipe Céu, Sol, Sul, Terra e Cor animado"></video></div>
+      <div class="mtx">
+        <p class="cred">🎶 <b>"Céu, Sol, Sul, Terra e Cor"</b><br>✍️ Letra e música: <b>Leonardo</b> (Jader Moreci Teixeira)<br>🎤 Interpretação: Leonardo</p>
+        <p class="obs">Todos os direitos da música pertencem ao autor. O clipe é uma homenagem do canal a esse clássico do nativismo gaúcho. A prévia aqui é sem som: o clipe completo, com a música, está nas redes.</p>
+        <div class="ctas">
+          <a class="btn btn-mos" data-link="musica01" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener">▶️ Ver com som no Instagram</a>
+          <a class="btn btn-clr" data-link="youtube" href="https://www.youtube.com/@bahtusabia-s8f" target="_blank" rel="noopener">▶️ No YouTube</a>
+        </div>
+        <p class="obs">👇 Qual música gaúcha tu quer ver animada no próximo? Comenta lá no vídeo!</p>
       </div>
     </div>
   </div>
@@ -412,13 +443,14 @@ const LINKS = {
   instagram: 'https://www.instagram.com/bahtu_sabia/',
   tiktok: 'https://www.tiktok.com/@bahtusabia1',
   youtube: 'https://www.youtube.com/@bahtusabia-s8f',
+  musica01: '#',   // link do Reels do clipe quando postar
   hq1: '#', hq2: '#', hq3: '#', hq4: '#', hq5: '#', hq6: '#', hq7: '#', hq8: '#', hq9: '#', hq10: '#',
   v16: '#', v15: '#', v14: '#', v17: '#', v12: '#', v08: '#', v10: '#', v09: '#',
 };
 document.querySelectorAll('[data-link]').forEach(a => {
   // capítulo ou vídeo sem link próprio ainda abre o perfil do Instagram
   const u = (LINKS[a.dataset.link] && LINKS[a.dataset.link] !== '#') ? LINKS[a.dataset.link]
-          : (/^(hq|v)\d/.test(a.dataset.link) ? LINKS.instagram : '#');
+          : (/^(hq|v|musica)\d/.test(a.dataset.link) ? LINKS.instagram : '#');
   if (u && u !== '#') { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
 });
 
