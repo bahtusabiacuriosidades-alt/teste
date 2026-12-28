@@ -29,7 +29,7 @@ Frase que vai no fim de **todos** os prompts (já está incluída abaixo):
 
 - [ ] **c02** · imagem `c02.jpg` · precisa de **7 s** · *"Ter os pés roseteados de campo / ficar mais trigueiro com o sol de verão"*
   ```
-  O menino de boné azul e camiseta listrada e a menina de vestido rosa correm descalços e pulam felizes pelo campo; o menino acena com o braço. Ao fundo, o gaúcho abana o chapéu. O sol brilha forte e o capim balança. Câmera fixa, leve aproximação. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
+  O menino de boné azul e camiseta listrada e a menina de vestido rosa correm descalços pelo campo. O menino pisa numa roseta espinhenta no chão, faz careta de dor e pula num pé só segurando o outro pé, enquanto a menina ri tapando a boca. Ao fundo, o gaúcho abana o chapéu e ri. O sol brilha forte e o capim balança. Câmera fixa, leve aproximação. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
   ```
 
 - [ ] **c03** · imagem `c03.jpg` · precisa de **6 s** · *"Fazer versos cantando as belezas / desta natureza sem par"*
