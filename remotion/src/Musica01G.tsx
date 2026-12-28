@@ -9,7 +9,7 @@ import { Letra, CENAS, CARD, SELO, DURATION_M01B } from './Musica01B';
    (public/video/grok01/cNN.mp4, 6 s cada, a partir das imagens do Muse), no tempo de cada verso, com a letra e um
    jogo de câmera leve por cima. Cena mais longa que o vídeo: o vídeo roda mais devagar (até 0,5x). */
 const VID = 6.0, XF = 0.35;
-const ABRE = 0.3; // "Bah, tu sabia apresenta: Céu, Sol, Sul, Terra e Cor, do Leonardo." (fala normal, 6,1 s)
+const ABRE = 0.4; // "Bah tu sabia apresenta Céu, Sol, Sul, Terra e Cor, do Leonardo." (fala normal, sem pausa, 5,9 s)
 const FALA = CARD + 0.2; // "Bah, e aí, tchê? Qual música tu quer ver animada? Comenta aqui embaixo que a gente faz!" (4,7 s)
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 // o fim (133,2 s em diante) tem 22 s: dois trechos pra o vídeo não ficar lento demais; o card final passa sobre o pôr do sol (c05)
@@ -95,7 +95,7 @@ export const Musica01G: React.FC = () => {
       )}
       <SeloCusco t={t} at={SELO} num="MÚSICA" tema="CÉU, SOL, SUL" cy={900} />
       {/* no fim o Lauro pergunta (só voz): a música abaixa enquanto ele fala */}
-      <Audio src={staticFile('audio/m01_musica.mp3')} volume={(f) => { const tt = f / FPS; const d1 = Math.min(clamp((tt - ABRE + 0.4) / 0.4), clamp((ABRE + 6.2 - tt) / 0.5)), d2 = Math.min(clamp((tt - FALA + 0.4) / 0.4), clamp((FALA + 5.2 - tt) / 0.5)); return 1 - 0.65 * Math.max(d1, d2); }} />
+      <Audio src={staticFile('audio/m01_musica.mp3')} volume={(f) => { const tt = f / FPS; const d1 = Math.min(clamp((tt - ABRE + 0.4) / 0.4), clamp((ABRE + 6.0 - tt) / 0.5)), d2 = Math.min(clamp((tt - FALA + 0.4) / 0.4), clamp((FALA + 5.2 - tt) / 0.5)); return 1 - 0.65 * Math.max(d1, d2); }} />
       <Sequence from={Math.round(ABRE * FPS)} durationInFrames={Math.round(6.5 * FPS)} layout="none"><Audio src={staticFile('audio/m01_fala_abertura.mp3')} volume={1.0} /></Sequence>
       <Sequence from={Math.round(FALA * FPS)} durationInFrames={Math.round(5.5 * FPS)} layout="none"><Audio src={staticFile('audio/m01_fala_lauro.mp3')} volume={1.0} /></Sequence>
       <Sequence from={Math.round((SELO - 0.2) * FPS)} durationInFrames={Math.round(3 * FPS)} layout="none"><Audio src={staticFile('sfx/latido_cusco2.wav')} volume={0.35} /></Sequence>
