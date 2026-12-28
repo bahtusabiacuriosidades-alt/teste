@@ -94,7 +94,7 @@ export const Titulo: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-export const Musica01G: React.FC = () => {
+export const Musica01G: React.FC<{ mult?: (t: number) => number }> = ({ mult }) => {
   const t = useCurrentFrame() / FPS;
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -124,11 +124,31 @@ export const Musica01G: React.FC = () => {
       )}
       <SeloCusco t={t} at={SELO} num="MÚSICA" tema="CÉU, SOL, SUL" cy={900} />
       {/* no fim o Lauro pergunta (só voz): a música abaixa enquanto ele fala */}
-      <Audio src={staticFile('audio/m01_musica.mp3')} volume={(f) => { const tt = f / FPS; const d1 = Math.min(clamp((tt - ABRE + 0.4) / 0.4), clamp((ABRE + 6.0 - tt) / 0.5)), d2 = Math.min(clamp((tt - FALA + 0.4) / 0.4), clamp((FALA + 5.2 - tt) / 0.5)); return 1 - 0.65 * Math.max(d1, d2); }} />
+      <Audio src={staticFile('audio/m01_musica.mp3')} volume={(f) => { const tt = f / FPS; const d1 = Math.min(clamp((tt - ABRE + 0.4) / 0.4), clamp((ABRE + 6.0 - tt) / 0.5)), d2 = Math.min(clamp((tt - FALA + 0.4) / 0.4), clamp((FALA + 5.2 - tt) / 0.5)); return (1 - 0.65 * Math.max(d1, d2)) * (mult ? mult(tt) : 1); }} />
       <Sequence from={Math.round(ABRE * FPS)} durationInFrames={Math.round(6.5 * FPS)} layout="none"><Audio src={staticFile('audio/m01_fala_abertura.mp3')} volume={1.0} /></Sequence>
       <Sequence from={Math.round(FALA * FPS)} durationInFrames={Math.round(5.5 * FPS)} layout="none"><Audio src={staticFile('audio/m01_fala_lauro.mp3')} volume={1.0} /></Sequence>
       <Sequence from={Math.round((SELO - 0.2) * FPS)} durationInFrames={Math.round(3 * FPS)} layout="none"><Audio src={staticFile('sfx/latido_cusco2.wav')} volume={0.35} /></Sequence>
       <Sequence from={Math.round(SELO * FPS)} durationInFrames={Math.round(3 * FPS)} layout="none"><Audio src={staticFile('sfx/carimbo.wav')} volume={0.4} /></Sequence>
+    </AbsoluteFill>
+  );
+};
+
+/* versão curta (pedido do usuário, 28/12): os primeiros 39 s e depois direto pro fim (o Lauro pergunta qual música, card e selo) */
+const CORTE = 39.0, VOLTA = 145.1, XC = 0.5;
+export const DURATION_M01H = CORTE + (DURATION_M01B - VOLTA);
+export const POPUPS_M01H = [8.6, CORTE + (CARD - VOLTA) + 0.4];
+export const Musica01H: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <Sequence durationInFrames={Math.round((CORTE + XC) * FPS)}>
+        <AbsoluteFill style={{ opacity: 1 - clamp((t - CORTE) / XC) }}><Musica01G mult={(tt) => 1 - clamp((tt - CORTE + 0.1) / (XC + 0.2))} /></AbsoluteFill>
+      </Sequence>
+      <Sequence from={Math.round(CORTE * FPS)}>
+        <Sequence from={-Math.round(VOLTA * FPS)}>
+          <AbsoluteFill style={{ opacity: clamp((t - CORTE) / XC) }}><Musica01G mult={(tt) => clamp((tt - VOLTA) / (XC + 0.2))} /></AbsoluteFill>
+        </Sequence>
+      </Sequence>
     </AbsoluteFill>
   );
 };
