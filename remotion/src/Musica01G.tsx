@@ -3,7 +3,8 @@ import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFr
 import './fonts';
 import { FPS, MUST, clamp, pop, easeOut, easeInOut } from './lib';
 import { HUD, SeloCusco } from './ui/Overlays';
-import { Letra, CENAS, CARD, SELO, DURATION_M01B } from './Musica01B';
+import { CENAS, CARD, SELO, DURATION_M01B } from './Musica01B';
+import LETRA from './data/m01/letra.json';
 
 /* "Bah, que música!" #01 · Céu, Sol, Sul · VERSÃO GROK (28/12/2026): as 16 cenas animadas pelo usuário no Grok
    (public/video/grok01/cNN.mp4, 6 s cada, a partir das imagens do Muse), no tempo de cada verso, com a letra e um
@@ -35,6 +36,34 @@ const Cena: React.FC<{ k: number; a: number; dur: number }> = ({ k, a, dur }) =>
 /* título de abertura letra por letra: cada letra cai girando com quique, uma depois da outra; brilho passa por cima;
    no fim as letras sobem e somem em sequência */
 const LINHAS: [string, string][] = [['CÉU, SOL, SUL,', '#FFFFFF'], ['TERRA E COR', MUST]];
+/* letra em pedaços curtos (até 4 palavras por vez, uma linha só), palavra cantada em amarelo */
+type Wd = { w: string; s: number };
+const PEDACOS: Wd[][] = (() => {
+  const out: Wd[][] = [];
+  for (const v of LETRA as { l: Wd[][] }[]) for (const l of v.l) {
+    const n = Math.ceil(l.length / 4), tam = Math.ceil(l.length / n);
+    for (let i = 0; i < l.length; i += tam) out.push(l.slice(i, i + tam));
+  }
+  return out;
+})();
+const LetraCurta: React.FC<{ t: number }> = ({ t }) => {
+  if (t > CARD - 0.3) return null;
+  let k = -1;
+  for (let i = 0; i < PEDACOS.length; i++) if (t >= PEDACOS[i][0].s - 0.2) k = i;
+  if (k < 0) return null;
+  const p = PEDACOS[k], fim = Math.min(PEDACOS[k + 1]?.[0].s ?? 999, p[p.length - 1].s + 2.2) - 0.2;
+  if (t > fim) return null;
+  const o = Math.min(clamp((t - (p[0].s - 0.2)) / 0.15), clamp((fim + 0.15 - t) / 0.15));
+  return (
+    <>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1420, height: 300, background: 'linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.45) 40%, rgba(0,0,0,.45))', opacity: o }} />
+      <div style={{ position: 'absolute', left: 40, right: 40, top: 1510, textAlign: 'center', opacity: o, transform: `translateY(${(1 - o) * 20}px)`, fontFamily: FONT, fontWeight: 900, fontSize: 64, lineHeight: 1.15, WebkitTextStroke: '11px #0B1430', paintOrder: 'stroke fill' }}>
+        {p.map((w, j) => <span key={j} style={{ display: 'inline-block', margin: '0 12px', color: t >= w.s ? MUST : '#fff', transform: `scale(${t >= w.s && t < w.s + 0.22 ? 1.1 : 1})` }}>{w.w}</span>)}
+      </div>
+    </>
+  );
+};
+
 export const Titulo: React.FC<{ t: number }> = ({ t }) => {
   if (t > 5.2) return null;
   let n = 0;
@@ -83,7 +112,7 @@ export const Musica01G: React.FC = () => {
           </div>
         </div>
       )}
-      <Letra t={t} />
+      <LetraCurta t={t} />
       {t >= CARD && (
         <div style={{ position: 'absolute', left: 50, right: 50, top: 360, textAlign: 'center', transform: `scale(${pop(t, CARD, 0.3)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(11,20,48,.92)', borderRadius: 34, padding: '26px 36px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.12 }}>
