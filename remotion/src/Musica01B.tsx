@@ -34,7 +34,31 @@ const cenaIdx = (t: number) => { let i = 0; while (i + 1 < CENAS.length && CENAS
 const beatPulse = (t: number) => { let i = 0; while (i + 1 < BEATS.length && BEATS[i + 1] <= t) i++; const d = t - BEATS[i]; return d >= 0 && d < 0.25 ? 1 - d / 0.25 : 0; };
 
 /* câmera lenta sobre a imagem (Ken Burns), alternando direção a cada cena */
-const Quadro: React.FC<{ t: number; i: number; a: number; b: number }> = ({ t, i, a, b }) => {
+/* jogo de câmera (versão simples): cada cena com um movimento diferente, mais marcado; leve "punch" na batida do refrão */
+const JOGO: [number, number, number, number, number, number, number, number][] = [
+  // zoom ini, zoom fim, x ini, x fim, y ini, y fim (px), giro ini, giro fim (graus)
+  [1.05, 1.3, 0, 0, 60, 0, 0, 0],      // aproxima subindo
+  [1.3, 1.08, -60, 40, 0, 0, -1.5, 0], // afasta deslizando
+  [1.22, 1.22, 110, -110, 0, 0, 0, 0], // panorâmica pra esquerda
+  [1.25, 1.25, 0, 0, -140, 140, 0, 0], // desce (tilt)
+  [1.08, 1.35, -40, 60, 40, -60, 0, 1.5], // aproxima em diagonal
+  [1.22, 1.22, -110, 110, 0, 0, 0, 0], // panorâmica pra direita
+  [1.35, 1.1, 0, 0, -80, 20, 1.5, 0],  // afasta de cima
+  [1.25, 1.25, 0, 0, 140, -140, 0, 0], // sobe (tilt)
+];
+const NO_REFRAO = (t: number) => (t > 41 && t < 73) || (t > 107 && t < 145);
+const Quadro: React.FC<{ t: number; i: number; a: number; b: number; jogo?: boolean }> = ({ t, i, a, b, jogo }) => {
+  if (jogo) {
+    const [z0, z1, x0, x1, y0, y1, r0, r1] = JOGO[i % JOGO.length];
+    const k = easeInOut(clamp((t - a) / Math.max(1, b - a)));
+    const z = z0 + (z1 - z0) * k + (NO_REFRAO(t) ? 0.02 * beatPulse(t) : 0);
+    const im = CENAS[i][1];
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden' }}>
+        <Img src={staticFile(`img/musica01/c${String(im).padStart(2, '0')}.jpg`)} style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover', transform: `translate(${x0 + (x1 - x0) * k}px,${y0 + (y1 - y0) * k}px) scale(${z}) rotate(${r0 + (r1 - r0) * k}deg)` }} />
+      </AbsoluteFill>
+    );
+  }
   const k = easeInOut(clamp((t - a) / Math.max(1, b - a)));
   const dir = i % 4;
   const z0 = dir % 2 ? 1.16 : 1.02, z1 = dir % 2 ? 1.02 : 1.16;
@@ -117,7 +141,7 @@ export const Letra: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* base25d: cenas animadas em 2,5D (tools/anim25d.py) por cima das imagens paradas até o instante `ate` */
-export const Musica01B: React.FC<{ base25d?: { src: string; ate: number } }> = ({ base25d }) => {
+export const Musica01B: React.FC<{ base25d?: { src: string; ate: number }; simples?: boolean }> = ({ base25d, simples }) => {
   const t = useCurrentFrame() / FPS;
   const i = cenaIdx(t);
   const a = CENAS[i][0], b = CENAS[i + 1]?.[0] ?? DURATION_M01B;
@@ -125,10 +149,10 @@ export const Musica01B: React.FC<{ base25d?: { src: string; ate: number } }> = (
   const fade = clamp((t - a) / 0.35);
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      {prev >= 0 && fade < 1 && <Quadro t={t} i={prev} a={CENAS[prev][0]} b={a + 0.35} />}
-      <AbsoluteFill style={{ opacity: i === 0 ? 1 : fade }}><Quadro t={t} i={i} a={a} b={b} /></AbsoluteFill>
+      {prev >= 0 && fade < 1 && <Quadro t={t} i={prev} a={CENAS[prev][0]} b={a + 0.35} jogo={simples} />}
+      <AbsoluteFill style={{ opacity: i === 0 ? 1 : fade }}><Quadro t={t} i={i} a={a} b={b} jogo={simples} /></AbsoluteFill>
       {base25d && t < base25d.ate && <OffthreadVideo src={staticFile(base25d.src)} muted style={{ position: 'absolute', width: 1080, height: 1920 }} />}
-      <Efeito t={t} fx={CENAS[i][2]} a={a} />
+      {!simples && <Efeito t={t} fx={CENAS[i][2]} a={a} />}
       <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />
       {t < 4.8 && (
         <div style={{ position: 'absolute', left: 30, right: 30, top: 330, textAlign: 'center', opacity: clamp((4.8 - t) / 0.4), fontFamily: FONT, fontWeight: 900, lineHeight: 0.98, transform: `rotate(-2deg) scale(${0.9 + 0.1 * easeOut(clamp(t / 0.5))})` }}>
@@ -164,3 +188,6 @@ export const Musica01B: React.FC<{ base25d?: { src: string; ate: number } }> = (
 
 /* versão 2 animada sem IA, música inteira: cada personagem se mexe por conta própria (tools/anim25d_v2.py) */
 export const Musica01E: React.FC = () => <Musica01B base25d={{ src: 'video/m01_25d_full.mp4', ate: 999 }} />;
+
+/* versão simples (pedido do usuário, 28/12): só as imagens, a letra e o jogo de câmera, sem efeitos por cima */
+export const Musica01F: React.FC = () => <Musica01B simples />;

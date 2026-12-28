@@ -60,7 +60,7 @@ import { Video12, DURATION_12 } from './Video12';
 import { Video15, DURATION_15, POPUPS_15 } from './Video15';
 import { Video24, DURATION_24, POPUPS_24 } from './Video24';
 import { Musica01, DURATION_M01, POPUPS_M01 } from './Musica01';
-import { Musica01B, Musica01E, DURATION_M01B, POPUPS_M01B } from './Musica01B';
+import { Musica01B, Musica01E, Musica01F, DURATION_M01B, POPUPS_M01B } from './Musica01B';
 import { Musica01C, DURATION_M01C } from './Musica01C';
 import { Musica01D, DURATION_M01D, POPUPS_M01D } from './Musica01D';
 import { Video16, DURATION_16, POPUPS_16 } from './Video16';
@@ -148,6 +148,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Musica01B', Musica01B, DURATION_M01B, POPUPS_M01B],
   ['Musica01D', Musica01D, DURATION_M01D, POPUPS_M01D],
   ['Musica01E', Musica01E, DURATION_M01B, POPUPS_M01B],
+  ['Musica01F', Musica01F, DURATION_M01B, POPUPS_M01B],
   ['Video16', Video16, DURATION_16, POPUPS_16],
   ['Video17', Video17, DURATION_17, POPUPS_17],
   ['Video18', Video18, DURATION_18, POPUPS_18],
