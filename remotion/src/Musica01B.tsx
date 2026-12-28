@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import './fonts';
 import { FPS, MUST, clamp, pop, easeOut, easeInOut } from './lib';
 import { Fogos } from './scenes/Natal23';
@@ -116,7 +116,8 @@ export const Letra: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-export const Musica01B: React.FC = () => {
+/* base25d: cenas animadas em 2,5D (tools/anim25d.py) por cima das imagens paradas até o instante `ate` */
+export const Musica01B: React.FC<{ base25d?: { src: string; ate: number } }> = ({ base25d }) => {
   const t = useCurrentFrame() / FPS;
   const i = cenaIdx(t);
   const a = CENAS[i][0], b = CENAS[i + 1]?.[0] ?? DURATION_M01B;
@@ -126,6 +127,7 @@ export const Musica01B: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       {prev >= 0 && fade < 1 && <Quadro t={t} i={prev} a={CENAS[prev][0]} b={a + 0.35} />}
       <AbsoluteFill style={{ opacity: i === 0 ? 1 : fade }}><Quadro t={t} i={i} a={a} b={b} /></AbsoluteFill>
+      {base25d && t < base25d.ate && <OffthreadVideo src={staticFile(base25d.src)} muted style={{ position: 'absolute', width: 1080, height: 1920 }} />}
       <Efeito t={t} fx={CENAS[i][2]} a={a} />
       <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />
       {t < 4.8 && (

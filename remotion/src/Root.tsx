@@ -190,6 +190,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Video10" component={Video10} durationInFrames={Math.round(DURATION_10 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video11" component={Video11} durationInFrames={Math.round(DURATION_11 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video12" component={Video12} durationInFrames={Math.round(DURATION_12 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="Musica01Teste25D" component={Musica01B} defaultProps={{ base25d: { src: 'video/m01_25d_teste.mp4', ate: 19.9 } }} durationInFrames={597} fps={FPS} width={1080} height={1920} />
     <Composition id="Musica01B" component={Musica01B} durationInFrames={Math.round(DURATION_M01B * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Musica01" component={Musica01} durationInFrames={Math.round(DURATION_M01 * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="Video24" component={Video24} durationInFrames={Math.round(DURATION_24 * FPS)} fps={FPS} width={1080} height={1920} />
