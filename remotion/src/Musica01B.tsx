@@ -161,3 +161,6 @@ export const Musica01B: React.FC<{ base25d?: { src: string; ate: number } }> = (
     </AbsoluteFill>
   );
 };
+
+/* versão 2 animada sem IA, música inteira: cada personagem se mexe por conta própria (tools/anim25d_v2.py) */
+export const Musica01E: React.FC = () => <Musica01B base25d={{ src: 'video/m01_25d_full.mp4', ate: 999 }} />;
