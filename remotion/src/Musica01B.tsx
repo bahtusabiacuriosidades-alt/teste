@@ -22,13 +22,13 @@ const palavra = (txt: string, depois: number) => { for (const v of LET) for (con
 const CEU = palavra('céu', 41), AMOR1 = palavra('amor', 47), HORIZ = palavra('horizontes', 73), AMOR2 = palavra('amor', 113);
 /* [início, imagem, efeito] */
 type Fx = 'borboletas' | 'coracoes' | 'estrelas' | 'fogos' | 'petalas' | 'brilho' | '';
-const CENAS: [number, number, Fx][] = [
+export const CENAS: [number, number, Fx][] = [
   [0, 0, 'brilho'], [6.75, 1, 'brilho'], [13.05, 2, 'brilho'], [19.9, 3, 'brilho'], [26.0, 4, ''], [32.6, 5, 'brilho'],
   [41.1, 6, 'brilho'], [CEU - 0.15, 7, 'estrelas'], [47.1, 8, 'brilho'], [AMOR1 - 0.4, 9, 'coracoes'], [53.1, 10, 'petalas'], [60.2, 9, 'coracoes'], [66.3, 10, 'petalas'],
   [72.9, 11, 'brilho'], [HORIZ - 0.2, 12, 'estrelas'], [79.9, 13, 'brilho'], [86.1, 14, 'brilho'], [93.1, 7, 'estrelas'], [99.2, 5, 'brilho'],
   [107.07, 15, 'fogos'], [113.3, 8, 'brilho'], [AMOR2 - 0.4, 9, 'coracoes'], [120.1, 6, 'brilho'], [126.2, 10, 'petalas'], [133.2, 15, 'fogos'],
 ];
-const CARD = 145.4, SELO = 150.6;
+export const CARD = 145.4, SELO = 150.6;
 export const POPUPS_M01B = [8.6, CARD + 0.4];
 const cenaIdx = (t: number) => { let i = 0; while (i + 1 < CENAS.length && CENAS[i + 1][0] <= t) i++; return i; };
 const beatPulse = (t: number) => { let i = 0; while (i + 1 < BEATS.length && BEATS[i + 1] <= t) i++; const d = t - BEATS[i]; return d >= 0 && d < 0.25 ? 1 - d / 0.25 : 0; };
