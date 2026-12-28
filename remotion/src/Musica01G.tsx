@@ -29,6 +29,39 @@ const Cena: React.FC<{ k: number; a: number; dur: number }> = ({ k, a, dur }) =>
   void a;
 };
 
+/* título de abertura letra por letra: cada letra cai girando com quique, uma depois da outra; brilho passa por cima;
+   no fim as letras sobem e somem em sequência */
+const LINHAS: [string, string][] = [['CÉU, SOL, SUL,', '#FFFFFF'], ['TERRA E COR', MUST]];
+const Titulo: React.FC<{ t: number }> = ({ t }) => {
+  if (t > 5.2) return null;
+  let n = 0;
+  const total = LINHAS.reduce((s2, l) => s2 + l[0].length, 0);
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 320, textAlign: 'center', fontFamily: FONT, fontWeight: 900, lineHeight: 1.02 }}>
+      {LINHAS.map(([txt, cor], li) => (
+        <div key={li} style={{ fontSize: 116, whiteSpace: 'pre' }}>
+          {txt.split('').map((ch, ci) => {
+            const idx = n++;
+            const t0 = 0.15 + idx * 0.065;
+            const k = clamp((t - t0) / 0.45);
+            const q = k < 1 ? 1 - Math.pow(1 - k, 3) : 1;
+            const quique = k < 1 ? Math.sin(k * Math.PI) * 0.35 : 0;
+            const sai = clamp((t - (4.3 + (idx / total) * 0.6)) / 0.35);
+            const y = -260 * (1 - q) - 140 * sai;
+            const rot = (1 - q) * (idx % 2 ? 40 : -40);
+            const sc = (0.3 + 0.7 * q + quique) * (1 - 0.4 * sai);
+            const brilho = Math.max(0, 1 - Math.abs(t - (1.6 + idx * 0.05)) / 0.18);
+            return (
+              <span key={ci} style={{ display: 'inline-block', opacity: k <= 0 ? 0 : (1 - sai), transform: `translateY(${y}px) rotate(${rot}deg) scale(${sc})`, color: cor, WebkitTextStroke: '16px #0B1430', paintOrder: 'stroke fill',
+                textShadow: `0 0 ${10 + 40 * brilho}px rgba(255,236,150,${0.25 + 0.75 * brilho}), 0 8px 0 rgba(0,0,0,.35)`, filter: brilho > 0.05 ? `brightness(${1 + 0.6 * brilho})` : undefined }}>{ch === ' ' ? '\u00A0' : ch}</span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 export const Musica01G: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   return (
@@ -39,14 +72,9 @@ export const Musica01G: React.FC = () => {
         return <Sequence key={k} from={Math.round(a * FPS)} durationInFrames={Math.max(1, Math.round(dur * FPS))}><Cena k={k} a={a} dur={dur} /></Sequence>;
       })}
       <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />
-      {t < 4.8 && (
-        <div style={{ position: 'absolute', left: 30, right: 30, top: 330, textAlign: 'center', opacity: clamp((4.8 - t) / 0.4), fontFamily: FONT, fontWeight: 900, lineHeight: 0.98, transform: `rotate(-2deg) scale(${0.9 + 0.1 * easeOut(clamp(t / 0.5))})` }}>
-          <div style={{ fontSize: 112, color: '#fff', WebkitTextStroke: '16px #0B1430', paintOrder: 'stroke fill' }}>CÉU, SOL, SUL,</div>
-          <div style={{ fontSize: 112, color: MUST, WebkitTextStroke: '16px #0B1430', paintOrder: 'stroke fill' }}>TERRA E COR</div>
-        </div>
-      )}
-      {t > 4.5 && t < 8.6 && (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', opacity: Math.min(clamp((t - 4.5) / 0.3), clamp((8.6 - t) / 0.3)), fontFamily: FONT }}>
+      <Titulo t={t} />
+      {t > 5.0 && t < 8.6 && (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', opacity: Math.min(clamp((t - 5.0) / 0.3), clamp((8.6 - t) / 0.3)), fontFamily: FONT }}>
           <div style={{ display: 'inline-block', background: 'rgba(11,20,48,.85)', border: `4px solid ${MUST}`, borderRadius: 24, padding: '14px 30px' }}>
             <div style={{ fontWeight: 900, fontSize: 48, color: '#fff' }}>🎵 Leonardo</div>
             <div style={{ fontWeight: 700, fontSize: 28, color: MUST }}>Céu, Sol, Sul, Terra e Cor</div>
