@@ -88,21 +88,22 @@ class Cena:
             gy = self.gy[y0:y1, x0:x1]
             sobe = np.clip((L['pes'] - gy) / L['alt'], 0, 1.3)
             fase = L['j'] * 1.37 + L['cx'] / self.w * 2.0
-            par = (bi + L['j']) % 2 == 0  # personagens alternam a batida: não pulam todos juntos
+            par = (bi // 2 + L['j']) % 2 == 0  # personagens alternam a batida: não pulam todos juntos
             amp = 0.6 if self.modo == 'calm' else 1.0
-            bal = amp * (10 * math.sin(t * (1.5 + 0.25 * (L['j'] % 3)) + fase))
-            resp = 0.012 * math.sin(t * 2.2 + fase)
+            bal = amp * (5 * math.sin(t * (0.8 + 0.12 * (L['j'] % 3)) + fase))
+            resp = 0.007 * math.sin(t * 1.3 + fase)
             pulo = 0.0
-            if self.modo == 'walk': pulo = 10 * abs(math.sin(math.pi * bp))
-            if self.modo == 'hop': pulo = (26 if par else 12) * math.sin(math.pi * bp) ** 2
+            bp2 = ((bi % 2) + bp) / 2  # meio passo por batida: tudo mais lento
+            if self.modo == 'walk': pulo = 5 * abs(math.sin(math.pi * bp2))
+            if self.modo == 'hop': pulo = (11 if par else 6) * math.sin(math.pi * bp2) ** 2
             if self.modo == 'dance':
-                bal += 12 * math.sin(math.pi * 2 * (bi + bp) / 2 + fase)
-                pulo = (18 if par else 8) * math.sin(math.pi * bp) ** 2
-            if self.modo == 'sway': pulo = 6 * math.sin(math.pi * bp) ** 2
+                bal += 6 * math.sin(math.pi * (bi + bp) / 2 + fase)
+                pulo = (8 if par else 4) * math.sin(math.pi * bp2) ** 2
+            if self.modo == 'sway': pulo = 3 * math.sin(math.pi * bp2) ** 2
             if L['peq']:  # bicho pequeno (o Cusco, pássaros): quica mais rápido
-                pulo = 14 * abs(math.sin(math.pi * 2 * (bi + bp))) * (0.4 if self.modo == 'calm' else 1)
+                pulo = 7 * abs(math.sin(math.pi * (bi + bp))) * (0.4 if self.modo == 'calm' else 1)
                 bal *= 0.5
-            cabeca = np.clip((sobe - 0.7) / 0.3, 0, 1) * 6 * math.sin(math.pi * 2 * (bi + bp) * 0.5 + fase)  # a cabeça acompanha o ritmo
+            cabeca = np.clip((sobe - 0.7) / 0.3, 0, 1) * 3 * math.sin(math.pi * (bi + bp) * 0.25 + fase)  # a cabeça acompanha o ritmo
             ldx = bal * sobe ** 2 + cabeca
             ldy = -(L['pes'] - gy) * resp - pulo * (1 - 0.15 * sobe)
             wgt = L['w'][y0:y1, x0:x1]
@@ -112,7 +113,7 @@ class Cena:
 
     def quadro(self, t, lt, dur, idx):
         k = lt / max(dur, 1)
-        vdx = (np.sin(t * 2.4 + self.gy * 0.012 + self.gx * 0.004) * 7 + np.sin(t * 4.1 + self.gx * 0.02) * 3) * self.vento
+        vdx = (np.sin(t * 1.4 + self.gy * 0.012 + self.gx * 0.004) * 4 + np.sin(t * 2.3 + self.gx * 0.02) * 1.5) * self.vento
         bg = cv2.remap(self.bg, (self.gx + vdx).astype(np.float32), self.gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         dx, dy = self.campo(t)
         mx, my = (self.gx - dx).astype(np.float32), (self.gy - dy).astype(np.float32)
