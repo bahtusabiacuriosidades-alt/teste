@@ -28,6 +28,7 @@ import { Reel17 } from './Reel17';
 import { Reel19B } from './Reel19B';
 import { Reel07D } from './Reel07D';
 import { Reel24 } from './Reel24';
+import { Reel18 } from './Reel18';
 import { CapaT1C10Forte } from './CapaT1C10Forte';
 import { Reel23 } from './Reel23';
 import { Previa23 } from './Previa23';
@@ -60,6 +61,7 @@ import { Video24, DURATION_24, POPUPS_24 } from './Video24';
 import { Video16, DURATION_16, POPUPS_16 } from './Video16';
 import { Video17, DURATION_17, POPUPS_17 } from './Video17';
 import { Video18, DURATION_18, POPUPS_18 } from './Video18';
+import { Video18D, DURATION_18D, POPUPS_18D } from './Video18D';
 import { Video19, DURATION_19, POPUPS_19 } from './Video19';
 import { Video19B, DURATION_19B, POPUPS_19B } from './Video19b';
 import { Video20, DURATION_20, POPUPS_20 } from './Video20';
@@ -140,6 +142,7 @@ const POPUPS: [string, React.FC, number, number[]][] = [
   ['Video16', Video16, DURATION_16, POPUPS_16],
   ['Video17', Video17, DURATION_17, POPUPS_17],
   ['Video18', Video18, DURATION_18, POPUPS_18],
+  ['Video18D', Video18D, DURATION_18D, POPUPS_18D], // #018 remasterizado no formato dinâmico (28/12)
   ['Video19', Video19, DURATION_19, POPUPS_19],
   ['Video19B', Video19B, DURATION_19B, POPUPS_19B],
   ['Video23', Video23, DURATION_23, POPUPS_23],
@@ -273,6 +276,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Reel19B" component={Reel19B} width={1080} height={1920} />
     <Still id="Reel07D" component={Reel07D} width={1080} height={1920} />
     <Still id="Reel24" component={Reel24} width={1080} height={1920} />
+    <Still id="Reel18" component={Reel18} width={1080} height={1920} />
     <Still id="Reel13" component={Reel13} width={1080} height={1920} />
     <Still id="ThumbInter" component={ThumbInter} width={1280} height={720} />
     <Still id="ThumbJuventude" component={ThumbJuventude} width={1280} height={720} />
