@@ -9,6 +9,8 @@ import { Letra, CENAS, CARD, SELO, DURATION_M01B } from './Musica01B';
    (public/video/grok01/cNN.mp4, 6 s cada, a partir das imagens do Muse), no tempo de cada verso, com a letra e um
    jogo de câmera leve por cima. Cena mais longa que o vídeo: o vídeo roda mais devagar (até 0,5x). */
 const VID = 6.0, XF = 0.35;
+const ABRE = 0.6; // "Bah, tu sabia? apresenta... Céu, Sol, Sul, Terra e Cor, do Leonardo!" (5,7 s)
+const FALA = CARD + 0.2; // "Bah, e aí, tchê? Qual música tu quer ver animada? Comenta aqui embaixo que a gente faz!" (4,7 s)
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 // o fim (133,2 s em diante) tem 22 s: dois trechos pra o vídeo não ficar lento demais; o card final passa sobre o pôr do sol (c05)
 // a abertura (0 a 6,75 s) é o vídeo do Grok com o título em letras de balão (abertura.mp4), no lugar da c00
@@ -92,7 +94,10 @@ export const Musica01G: React.FC = () => {
         </div>
       )}
       <SeloCusco t={t} at={SELO} num="MÚSICA" tema="CÉU, SOL, SUL" cy={900} />
-      <Audio src={staticFile('audio/m01_musica.mp3')} />
+      {/* no fim o Lauro pergunta (só voz): a música abaixa enquanto ele fala */}
+      <Audio src={staticFile('audio/m01_musica.mp3')} volume={(f) => { const tt = f / FPS; const d1 = Math.min(clamp((tt - ABRE + 0.4) / 0.4), clamp((ABRE + 5.9 - tt) / 0.5)), d2 = Math.min(clamp((tt - FALA + 0.4) / 0.4), clamp((FALA + 5.2 - tt) / 0.5)); return 1 - 0.65 * Math.max(d1, d2); }} />
+      <Sequence from={Math.round(ABRE * FPS)} durationInFrames={Math.round(6 * FPS)} layout="none"><Audio src={staticFile('audio/m01_fala_abertura.mp3')} volume={1.0} /></Sequence>
+      <Sequence from={Math.round(FALA * FPS)} durationInFrames={Math.round(5.5 * FPS)} layout="none"><Audio src={staticFile('audio/m01_fala_lauro.mp3')} volume={1.0} /></Sequence>
       <Sequence from={Math.round((SELO - 0.2) * FPS)} durationInFrames={Math.round(3 * FPS)} layout="none"><Audio src={staticFile('sfx/latido_cusco2.wav')} volume={0.35} /></Sequence>
       <Sequence from={Math.round(SELO * FPS)} durationInFrames={Math.round(3 * FPS)} layout="none"><Audio src={staticFile('sfx/carimbo.wav')} volume={0.4} /></Sequence>
     </AbsoluteFill>
