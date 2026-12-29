@@ -67,7 +67,7 @@ import { Musica01D, DURATION_M01D, POPUPS_M01D } from './Musica01D';
 import { Musica01G, Musica01H, DURATION_M01H, POPUPS_M01H } from './Musica01G';
 import { Musica02, CapaM02, DURATION_M02, POPUPS_M02 } from './Musica02';
 import { Musica03, CapaM03, DURATION_M03, POPUPS_M03 } from './Musica03';
-import { Musica04, DURATION_M04, POPUPS_M04 } from './Musica04';
+import { Musica04, CapaM04, DURATION_M04, POPUPS_M04 } from './Musica04';
 import { Video16, DURATION_16, POPUPS_16 } from './Video16';
 import { Video17, DURATION_17, POPUPS_17 } from './Video17';
 import { Video18, DURATION_18, POPUPS_18 } from './Video18';
@@ -250,6 +250,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaT1C11Forte" component={CapaT1C11Forte} width={1080} height={1920} />
     <Still id="CapaM02" component={CapaM02} width={1080} height={1920} />
     <Still id="CapaM03" component={CapaM03} width={1080} height={1920} />
+    <Still id="CapaM04" component={CapaM04} width={1080} height={1920} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
     <Composition id="FigurinhaSegueGif" component={FigurinhaSegue} width={1080} height={1080} fps={FIG_FPS} durationInFrames={FIG_DUR} defaultProps={{ anim: true }} />
