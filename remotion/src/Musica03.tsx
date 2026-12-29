@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import './fonts';
 import { FPS, MUST, clamp, pop, easeOut, easeInOut } from './lib';
 import { HUD } from './ui/Overlays';
@@ -160,7 +160,7 @@ const Mangueira: C = ({ t }) => {
 
 /* 4 · "Encilho o cavalo manso / Mas boto o laço nos tentos / Se a força falta no braço / Na coragem me sustento" */
 const Encilha: C = ({ t }) => {
-  const coragem = clamp((t - L(11)) / 0.6);
+  const coragem = clamp((t - L(10) - 0.6) / 0.4);
   return (
     <Svg>
       <Fundo t={t} id="v4" a="#6A5AA8" b="#FFB37A" sol={[860, 860, 110]} />
@@ -173,8 +173,8 @@ const Encilha: C = ({ t }) => {
       <CavaloC x={700} y={G + 80} t={t} s={1.25} cor="#C9B28A" crina="#6B4A2E" galope={0} arreio />
       {/* o laço enrolado nos tentos */}
       <g transform={`translate(650,${G - 150})`} opacity={t >= L(9) - 0.2 ? 1 : 0}><circle r={46} fill="none" stroke="#8A6038" strokeWidth={9} /><circle r={32} fill="none" stroke="#A8783E" strokeWidth={7} /></g>
-      <g transform={`translate(360,${G + 110})`}><Boneco t={t} look={VELHO_C} s={1.02} pose={coragem > 0 ? 'peito' : 'aponta'} cara={coragem > 0 ? 'sorri' : 'sorri'} inclina={coragem > 0 ? -6 : 0} /></g>
-      {coragem > 0 && <g transform={`translate(460,${G - 640}) scale(${0.6 + 0.4 * easeOut(coragem)})`} opacity={coragem}><path d="M0,40 C-80,-20 -50,-100 0,-55 C50,-100 80,-20 0,40 Z" fill="#FF4D6D" stroke={OL} strokeWidth={7} /><circle r={120} fill="#FFD27A" opacity={0.25 * (0.7 + 0.3 * Math.sin(t * 6))} /></g>}
+      <g transform={`translate(360,${G + 110})`}><Boneco t={t} look={VELHO_C} s={1.02} pose={coragem > 0 ? 'forca' : 'aponta'} cara={coragem > 0 ? 'ri' : 'sorri'} inclina={coragem > 0 ? -6 : 0} /></g>
+      {coragem > 0 && [0, 1, 2, 3, 4].map((i) => { const a2 = -1.2 + i * 0.45, r1 = 150, r2 = 200 + 20 * Math.sin(t * 10 + i); return <line key={i} x1={520 + Math.cos(a2) * r1} y1={G - 470 + Math.sin(a2) * r1} x2={520 + Math.cos(a2) * r2} y2={G - 470 + Math.sin(a2) * r2} stroke={MUST} strokeWidth={9} strokeLinecap="round" opacity={coragem} />; })}
       {[60, 980].map((tx, i) => <Tufo key={i} x={tx} y={1410} t={t} s={1.3} c="#6A8A34" />)}
     </Svg>
   );
@@ -269,6 +269,12 @@ export const Musica03: React.FC = () => {
         </div>
       )}
       {t > L(13) - 0.1 && t < L(13) + 1.6 && <div style={{ position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 60, color: '#fff', WebkitTextStroke: '10px #2B1D14', paintOrder: 'stroke fill', opacity: Math.min(clamp((t - L(13) + 0.1) / 0.2), clamp((L(13) + 1.6 - t) / 0.3)) }}>⏪ ANOS ATRÁS…</div>}
+      {t > 4.8 && t < 8.8 && (
+        <div style={{ position: 'absolute', left: 60, right: 60, top: 250, opacity: Math.min(clamp((t - 4.8) / 0.25), clamp((8.8 - t) / 0.3)), transform: `scale(${pop(t, 4.8, 0.3) * 0.92}) rotate(-1.5deg)` }}>
+          <div style={{ textAlign: 'center', marginBottom: 10 }}><span style={{ background: MUST, color: '#2B1D14', border: '5px solid #2B1D14', borderRadius: 30, padding: '6px 22px', fontFamily: FONT, fontWeight: 900, fontSize: 36 }}>🎵 PEDIDO DO @deterslucas</span></div>
+          <div style={{ borderRadius: 26, overflow: 'hidden', border: '5px solid #2B1D14', boxShadow: '7px 8px 0 #2B1D14' }}><Img src={staticFile('img/stories/pedido_m03/deterslucas.png')} style={{ width: '100%', display: 'block' }} /></div>
+        </div>
+      )}
       <Letra t={t} />
       {t >= FIM && (
         <div style={{ position: 'absolute', left: 50, right: 50, top: 360, textAlign: 'center', transform: `scale(${pop(t, FIM, 0.3)}) rotate(-2deg)` }}>

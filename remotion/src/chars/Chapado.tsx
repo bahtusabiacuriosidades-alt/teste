@@ -48,7 +48,7 @@ export const PIA_C: Look = { pele: '#EDBB90', camisa: '#FFFFFF', listras: '#2F6F
 export const GURIA_C: Look = { pele: '#F0C29C', camisa: '#F7B8C9', calca: '#F7B8C9', descalco: true, cabelo: '#6B3A1A', vestido: '#F7B8C9', trancas: true, flor: '#FF5A8A' };
 
 export type Cara = 'sorri' | 'ri' | 'ai' | 'canta' | 'espanto' | 'dorme' | 'triste';
-export type Pose = 'normal' | 'sentado' | 'aponta' | 'danca' | 'foto' | 'escreve' | 'violao' | 'bandeira' | 'gaita' | 'planta' | 'bracos' | 'monta' | 'peito';
+export type Pose = 'normal' | 'sentado' | 'aponta' | 'danca' | 'foto' | 'escreve' | 'violao' | 'bandeira' | 'gaita' | 'planta' | 'bracos' | 'monta' | 'peito' | 'forca';
 export const PEAO_C: Look = { pele: '#C98F62', camisa: '#EFE3C8', colete: '#3A3A3A', lenco: '#C0392B', calca: '#4A4E58', bombacha: true, bota: '#5A3A22', chapeu: '#8A5A2E', bigode: true, cabelo: '#2A1A10' };
 export const PRENDA_C: Look = { pele: '#F0C29C', camisa: '#7FB3E8', calca: '#7FB3E8', vestido: '#7FB3E8', cabelo: '#4A2A14', coque: true, flor: '#FFFFFF', sapato: '#3A2A20' };
 export const GAITEIRO_C: Look = { pele: '#E9B48C', camisa: '#FFFFFF', colete: '#6B2A2A', lenco: '#FFFFFF', calca: '#3A3A44', bombacha: true, bota: '#232020', boina: '#2B2B33', barba: '#EDEDED', cabelo: '#DADADA' };
@@ -134,6 +134,7 @@ export const Boneco: React.FC<{
   if (pose === 'planta') { nearTh = 40; nearCot = 10; }
   if (pose === 'monta') { nearTh = 62 + 4 * Math.sin(t * 3); nearCot = -28; farTh = 58; farCot = -24; }
   if (pose === 'peito') { nearTh = 18; nearCot = -118; farTh = 4; farCot = 10; }
+  if (pose === 'forca') { nearTh = 104 + 3 * Math.sin(t * 8); nearCot = 58; farTh = -20; farCot = -60; }
   if (ai > 0) { nearTh = nearTh * (1 - ai) + 120 * ai; nearCot = 40 * ai; }
   const far = braco(-22, sh + 22 + breathe, farTh, farCot, UA, FA);
   const near = braco(26, sh + 22 + breathe, nearTh, nearCot, UA, FA);
@@ -250,6 +251,7 @@ export const Boneco: React.FC<{
         {(pose as string) === 'gaita' && <g transform={`translate(${(near.hx + far.hx) / 2},${(near.hy + far.hy) / 2 + 10})`}><rect x={-60 - 18 * Math.sin(t * 3.7)} y={-50} width={36} height={100} rx={6} fill="#B03030" stroke={OL} strokeWidth={5} /><rect x={24 + 18 * Math.sin(t * 3.7)} y={-50} width={36} height={100} rx={6} fill="#B03030" stroke={OL} strokeWidth={5} /><path d={`M${-24 - 18 * Math.sin(t * 3.7)},-46 ${[0, 1, 2, 3, 4, 5].map((i) => `L${-24 - 18 * Math.sin(t * 3.7) + (i + 0.5) * ((48 + 36 * Math.sin(t * 3.7)) / 6)},${i % 2 ? -46 : 46}`).join(' ')} L${24 + 18 * Math.sin(t * 3.7)},-46`} stroke={OL} strokeWidth={4} fill="#F2E6D0" />{[0, 1, 2].map((i) => <circle key={i} cx={-42 - 18 * Math.sin(t * 3.7)} cy={-28 + i * 26} r={5} fill="#fff" />)}</g>}
         {(pose as string) === 'foto' && <g transform={`translate(${(near.hx + far.hx) / 2 + 10},${(near.hy + far.hy) / 2 - 6})`}><rect x={-34} y={-24} width={68} height={48} rx={8} fill="#333" stroke={OL} strokeWidth={5} /><circle cx={8} cy={0} r={14} fill="#89C4F4" stroke={OL} strokeWidth={4} /><rect x={-26} y={-32} width={16} height={10} rx={2} fill="#333" /></g>}
         {(pose as string) === 'bandeira' && <g transform={`translate(${near.hx},${near.hy})`}><line x1={0} y1={140} x2={0} y2={-190} stroke="#6B4A2E" strokeWidth={12} strokeLinecap="round" /><BandeiraRS t={t} x={6} y={-186} w={200} h={130} /></g>}
+        {(pose as string) === 'forca' && <ellipse cx={(26 + near.ex) / 2 + 4} cy={(sh + 22 + breathe + near.ey) / 2 - bw * 0.55} rx={bw * 0.85} ry={bw * 0.62} fill={look.camisa} stroke={OL} strokeWidth={OW - 1} />}
         {chapeuMao && look.chapeu && <g transform={`translate(${near.hx + 10},${near.hy + 20}) rotate(-80)`}><ellipse rx={HR * 1.1} ry={HR * 0.22} fill={look.chapeu} stroke={OL} strokeWidth={OW} /><path d={`M${-HR * 0.55},-2 C${-HR * 0.6},-${HR * 0.5} ${HR * 0.6},-${HR * 0.5} ${HR * 0.55},-2 Z`} fill={look.chapeu} stroke={OL} strokeWidth={OW} /></g>}
         <Mao x={near.hx} y={near.hy} c={P} r={kid ? 15 : 19} ang={near.t2} />
         </>}
