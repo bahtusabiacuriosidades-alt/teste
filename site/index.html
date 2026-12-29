@@ -98,6 +98,25 @@ nav a:hover{opacity:1;color:var(--mostarda2)}
 .mtx .ctas{margin:16px 0;display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.mus{grid-template-columns:1fr}.mtela{max-width:320px;margin:0 auto}}
 
+.cl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.cl a{display:block;text-decoration:none;color:inherit;border:3px solid #1A1208;border-radius:16px;overflow:hidden;box-shadow:0 5px 0 #1A1208;background:#1A1208;transition:transform .2s}
+.cl a:hover{transform:translateY(-4px)}
+.cl img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.cl span{display:block;padding:8px 10px;font-weight:800;font-size:14px;background:var(--papel);color:#1E1B18}
+.cl small{display:block;font-weight:700;font-size:11px;color:#7A4E12}
+@media(max-width:760px){.cl{grid-template-columns:repeat(2,1fr)}}
+/* chamada da HQ */
+.fita{display:block;text-decoration:none;background:linear-gradient(90deg,#6A2C8A,#B0452E);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 14px;border-bottom:3px solid #1A1208}
+.fita b{color:var(--mostarda2)}
+.fita .seta{display:inline-block;margin-left:6px;animation:seta 1s infinite alternate}
+@keyframes seta{to{transform:translateX(5px)}}
+.hqcall{margin-top:30px;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,#4A2366,#2A1A0E);border:3px solid var(--mostarda);border-radius:20px;padding:18px;box-shadow:0 6px 0 #1A1208;text-decoration:none;color:#fff}
+.hqcall img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:3px solid #1A1208;transform:rotate(-3deg)}
+.hqcall h3{font-size:22px;margin:4px 0 6px}
+.hqcall p{font-size:15px;opacity:.9;margin:0 0 12px}
+@media(max-width:560px){.hqcall{grid-template-columns:100px 1fr}.hqcall h3{font-size:18px}}
+.pilula{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--mostarda);color:#1E1B18;font-weight:900;font-size:14px;text-decoration:none;padding:11px 16px;border-radius:99px;border:3px solid #1A1208;box-shadow:0 4px 0 #1A1208;animation:pulo 2.4s infinite}
+@keyframes pulo{0%,80%,100%{transform:none}88%{transform:translateY(-6px)}}
 .trilho{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
 .cap{flex:0 0 200px;scroll-snap-align:start;background:var(--papel);color:#1E1B18;border-radius:14px;overflow:hidden;border:3px solid #1A1208;box-shadow:0 6px 0 #1A1208;text-decoration:none}
 .cap .im{aspect-ratio:4/5;overflow:hidden;background:#ccc}
@@ -208,6 +227,7 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 </head>
 <body>
 
+<a class="fita" href="#hq">📖 HQ Rumo ao Rodeio: <b>saiu o capítulo 11!</b> Vota A ou B até quarta, 20h · o FINAL sai na quinta<span class="seta">→</span></a>
 <header>
   <div class="wrap">
     <a class="logo" href="#">Bah, tu <span>sabia?</span></a>
@@ -307,20 +327,36 @@ footer{border-top:1px solid var(--linha);padding:36px 0 48px;text-align:center;f
 <section class="musica" id="musica">
   <div class="wrap">
     <span class="kicker">🎵 Bah, que música! · NOVO</span>
-    <h2>Céu, Sol, Sul, Terra e Cor animada</h2>
-    <p class="sub">A música que todo gaúcho canta de olho fechado, agora em desenho animado com o Lauro, o Piá, a Guria e o Cusco. Cada verso virou uma cena.</p>
+    <h2>Tordilho Negro animada</h2>
+    <p class="sub">Correu notícia lá da estância do Paredão: quem montasse o tordilho negro sem cair ganhava o cavalo de presente. O Lauro topou o desafio… e sumiu por 20 horas! Pedido de um seguidor nos comentários.</p>
     <div class="mus">
-      <div class="mtela"><video src="video/musica01_previa.mp4" poster="img/musica01_capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Prévia do clipe Céu, Sol, Sul, Terra e Cor animado"></video></div>
+      <div class="mtela"><video src="video/musica04_previa.mp4" poster="img/musica04_capa.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Prévia do clipe Tordilho Negro animado"></video></div>
       <div class="mtx">
-        <p class="cred">🎶 <b>"Céu, Sol, Sul, Terra e Cor"</b><br>✍️ Letra e música: <b>Leonardo</b> (Jader Moreci Teixeira)<br>🎤 Interpretação: Leonardo</p>
-        <p class="obs">Todos os direitos da música pertencem ao autor. O clipe é uma homenagem do canal a esse clássico do nativismo gaúcho. A prévia aqui é sem som: o clipe completo, com a música, está nas redes.</p>
+        <p class="cred">🎶 <b>"Tordilho Negro"</b><br>✍️ Composição: <b>Teixeirinha</b><br>🎤 Gravação: Os Serranos</p>
+        <p class="obs">Todos os direitos da música pertencem aos autores. O clipe é uma homenagem do canal a esse clássico gaúcho. A prévia aqui é sem som: o clipe completo, com a música, está nas redes.</p>
         <div class="ctas">
-          <a class="btn btn-mos" data-link="musica01" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener">▶️ Ver com som no Instagram</a>
+          <a class="btn btn-mos" data-link="musica04" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener">▶️ Ver com som no Instagram</a>
           <a class="btn btn-clr" data-link="youtube" href="https://www.youtube.com/@bahtusabia-s8f" target="_blank" rel="noopener">▶️ No YouTube</a>
         </div>
         <p class="obs">👇 Qual música gaúcha tu quer ver animada no próximo? Comenta lá no vídeo!</p>
       </div>
     </div>
+    <h3 style="margin-top:34px">Outros clipes</h3>
+    <div class="cl">
+      <a data-link="musica04" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener"><img src="img/musica04_capa.jpg" alt="Capa Tordilho Negro" loading="lazy"><span><small>NOVO 🔥</small>Tordilho Negro</span></a>
+      <a data-link="musica03" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener"><img src="img/musica03_capa.jpg" alt="Capa Veterano" loading="lazy"><span><small>CLIPE</small>Veterano</span></a>
+      <a data-link="musica02" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener"><img src="img/musica02_capa.jpg" alt="Capa Entrando no Bororé" loading="lazy"><span><small>CLIPE</small>Entrando no Bororé</span></a>
+      <a data-link="musica01" href="https://www.instagram.com/bahtu_sabia/" target="_blank" rel="noopener"><img src="img/musica01_capa.jpg" alt="Capa Céu, Sol, Sul, Terra e Cor" loading="lazy"><span><small>CLIPE</small>Céu, Sol, Sul, Terra e Cor</span></a>
+    </div>
+    <a class="hqcall" href="#hq">
+      <img src="img/hq11.jpg" alt="Capa do capítulo 11 da HQ" loading="lazy">
+      <div>
+        <span class="kicker" style="margin-bottom:0">📖 Tu decide a história</span>
+        <h3>Já leu a HQ Rumo ao Rodeio?</h3>
+        <p>O Piá dançou sem música e saiu o resultado da chula! Agora tu escolhe o que acontece no último capítulo: A ou B.</p>
+        <span class="btn btn-mos">Ler e votar →</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -444,7 +480,7 @@ const LINKS = {
   instagram: 'https://www.instagram.com/bahtu_sabia/',
   tiktok: 'https://www.tiktok.com/@bahtusabia1',
   youtube: 'https://www.youtube.com/@bahtusabia-s8f',
-  musica01: '#',   // link do Reels do clipe quando postar
+  musica01: '#', musica02: '#', musica03: '#', musica04: '#',   // links dos Reels dos clipes quando postar
   hq1: '#', hq2: '#', hq3: '#', hq4: '#', hq5: '#', hq6: '#', hq7: '#', hq8: '#', hq9: '#', hq10: '#', hq11: '#',
   v16: '#', v15: '#', v14: '#', v17: '#', v12: '#', v08: '#', v10: '#', v09: '#',
 };
@@ -509,5 +545,11 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('.fone').forEach(f => io.observe(f));
 </script>
 <script src="jogos.js"></script>
+<a class="pilula" id="pilula" href="#hq">📖 Vota na HQ!</a>
+<script>
+(function(){var p=document.getElementById('pilula'),h=document.getElementById('hq');
+if(!p||!h||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){p.style.display=e[0].isIntersecting?'none':'';}).observe(h);})();
+</script>
 </body>
 </html>
