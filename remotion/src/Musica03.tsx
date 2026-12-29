@@ -5,8 +5,9 @@ import { FPS, MUST, clamp, pop, easeOut, easeInOut } from './lib';
 import { HUD } from './ui/Overlays';
 import TL from './data/m03/timeline.json';
 import { Boneco, CuscoC, LAURO_C, PIA_C, GURIA_C, OL, Look } from './chars/Chapado';
-import { CavaloC, Ceu, Chao, Estrelas } from './Musica01D';
-import { Nuvem, Morros, Araucaria, Umbu, Cerca, Tufo, Sol, Onom } from './Musica01C';
+import { CavaloC, Ceu, Chao, Estrelas, Fogueira, Galpao, Bandeirinhas, Ovelha } from './Musica01D';
+import { Nuvem, Morros, Araucaria, Umbu, Cerca, Tufo, Sol, Onom, Vaca } from './Musica01C';
+import { QueroQueroC } from './chars/Chapado';
 
 /* "Bah, que música!" #03 · Veterano · estilo chapado (Musica02), 1 minuto: começa direto em "Está findando meu tempo"
  * (sem a introdução), primeiro verso e refrão duas vezes. O veterano é o Lauro já velho (bigode branco); no refrão
@@ -53,6 +54,29 @@ const Varanda: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   </g>
 );
 
+const Palanque: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x},${y})`}><rect x={-12} y={-160} width={24} height={160} fill="#7A5232" stroke={OL} strokeWidth={5} /><rect x={-60} y={-150} width={120} height={18} rx={4} fill="#8A6038" stroke={OL} strokeWidth={4} /></g>
+);
+const Varal: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x},${y})`}>
+    <line x1={0} y1={0} x2={0} y2={-220} stroke="#7A5232" strokeWidth={10} /><line x1={300} y1={0} x2={300} y2={-220} stroke="#7A5232" strokeWidth={10} />
+    <path d="M0,-210 Q150,-180 300,-210" stroke={OL} strokeWidth={3} fill="none" />
+    {[40, 130, 220].map((px, i) => <path key={i} transform={`rotate(${Math.sin(t * 2 + i) * 3} ${px} -200)`} d={`M${px - 34},-200 L${px + 34},-200 L${px + 30},-120 C${px},-108 ${px - 20},-112 ${px - 30},-120 Z`} fill={['#F2E6CC', '#3A2A20', '#E8D8B8'][i]} stroke={OL} strokeWidth={4} />)}
+  </g>
+);
+const Chaleira: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x},${y})`}><ellipse cx={0} cy={-30} rx={38} ry={30} fill="#3A3A3A" stroke={OL} strokeWidth={5} /><path d="M30,-38 L62,-58" stroke="#3A3A3A" strokeWidth={10} strokeLinecap="round" /><path d="M-22,-58 Q0,-86 22,-58" stroke={OL} strokeWidth={5} fill="none" />{[0, 1].map((i) => { const p = (t * 0.7 + i / 2) % 1; return <path key={i} d={`M${62 + p * 10},${-62 - p * 70} q10,-14 0,-28`} stroke="#fff" strokeWidth={5} fill="none" opacity={1 - p} />; })}</g>
+);
+const Lampiao: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x},${y})`}><circle r={60} fill="#FFD27A" opacity={0.2 + 0.05 * Math.sin(t * 7)} /><rect x={-16} y={-24} width={32} height={44} rx={6} fill="#FFE08A" stroke={OL} strokeWidth={4} /><line x1={0} y1={-24} x2={0} y2={-50} stroke={OL} strokeWidth={4} /></g>
+);
+const Arquibancada: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x},${y})`}>
+    {[0, 1, 2].map((r) => <rect key={r} x={-560} y={-90 - r * 70} width={1120} height={22} fill="#A8703E" stroke={OL} strokeWidth={4} />)}
+    {Array.from({ length: 30 }).map((_, i) => { const r = i % 3, cx = -520 + (i * 37) % 1060, cy = -110 - r * 70 - Math.abs(Math.sin(t * 6 + i)) * 10; return <g key={i}><circle cx={cx} cy={cy} r={18} fill={['#E7B286', '#C98F62', '#F0C29C'][i % 3]} stroke={OL} strokeWidth={3} /><ellipse cx={cx} cy={cy - 14} rx={26} ry={6} fill={['#262224', '#8A5A2E', '#F1E2B0'][i % 3]} stroke={OL} strokeWidth={2} /></g>; })}
+  </g>
+);
+
 type C = React.FC<{ t: number; a: number; d: number }>;
 const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>{children}</svg>;
 const Fundo: React.FC<{ t: number; id: string; a: string; b: string; sol?: [number, number, number] }> = ({ t, id, a, b, sol }) => (
@@ -72,10 +96,17 @@ const Varandinha: C = ({ t, a, d }) => {
     <Svg>
       <Fundo t={t} id="v1" a={`rgb(${Math.round(lerp(120, 50, k))},${Math.round(lerp(90, 40, k))},${Math.round(lerp(150, 110, k))})`} b="#FFA868" sol={[800, lerp(760, 1060, k), 120]} />
       <Chao c="#8A9A4A" y={1120} />
+      {[90, 990].map((ax, i) => <Araucaria key={i} x={ax} y={1140} s={0.6} c="#3E5A3A" />)}
+      <Varal x={760} y={1150} t={t} />
       <Varanda x={560} y={1200} />
+      <Lampiao x={380} y={830} t={t} />
+      <CavaloC x={980} y={G + 40} t={t} s={0.8} cor="#6B4226" galope={0} arreio cabeca={0.6} />
+      <Palanque x={900} y={G + 40} />
+      <Fogueira x={720} y={G + 120} t={t} s={0.7} />
+      <Chaleira x={640} y={G + 120} t={t} />
       <g transform={`translate(330,${G - 10})`}><rect x={-80} y={-110} width={160} height={110} rx={10} fill="#7A5232" stroke={OL} strokeWidth={6} /></g>
       <g transform={`translate(330,${G - 100})`}><Boneco t={t} look={{ ...VELHO_C, cuia: true }} s={1.05} pose="sentado" cara="sorri" inclina={4} /></g>
-      <g transform={`translate(640,${G + 150})`}><CuscoC t={t} s={0.85} /></g>
+      <g transform={`translate(520,${G + 170})`}><CuscoC t={t} s={0.8} /></g>
       {[60, 980].map((tx, i) => <Tufo key={i} x={tx} y={1400} t={t} s={1.3} c="#6A8A34" />)}
       <rect width={1080} height={1920} fill="#2A1A4A" opacity={0.25 * k} />
     </Svg>
@@ -91,6 +122,10 @@ const Pequeno: C = ({ t, a, d }) => {
       <Fundo t={t} id="v2" a="#3E3270" b="#FF9A62" sol={[540, 1060, 150]} />
       <Chao c="#7E8A44" y={1120} />
       {[120, 300, 820, 960].map((ax, i) => <Araucaria key={i} x={ax} y={1130} s={0.6} c="#3E5A3A" />)}
+      <Galpao x={860} y={1150} s={0.45} />
+      <Vaca x={220} y={1170} s={0.4} t={t} /><Vaca x={330} y={1185} s={0.38} t={t + 1} />
+      <path d="M380,1920 C460,1500 520,1300 600,1150" stroke="#C9985E" strokeWidth={60} fill="none" opacity={0.8} />
+      {[0, 1].map((i) => <g key={i} transform={`translate(${200 + i * 90 + (t * 40) % 300},${700 + i * 40})`}><QueroQueroC t={t + i} voa={1} s={0.5} /></g>)}
       <g transform={`translate(540,${G + 160})`}><Boneco t={t} look={VELHO_C} s={s} andar={1} fase={t * 3} cara="sorri" /></g>
     </Svg>
   );
@@ -104,7 +139,11 @@ const Mangueira: C = ({ t }) => {
     <Svg>
       <Fundo t={t} id="v3" a="#5A6FB0" b="#FFC28A" sol={[200, 820, 100]} />
       <Chao c="#8DA24A" y={1120} />
+      <Galpao x={860} y={1110} s={0.6} />
+      <Palanque x={120} y={1170} />
+      <g transform="translate(120,1030)"><circle r={36} fill="none" stroke="#8A6038" strokeWidth={8} /></g>
       <Cerca x0={-40} x1={1120} y={1170} />
+      {[0, 1, 2].map((i) => <Ovelha key={i} x={600 + i * 110} y={1150} t={t + i} s={0.45} />)}
       {!montado ? (
         <>
           <CavaloC x={lerp(780, 640, clamp((t - L(4)) / 2))} y={G + 90} t={t} s={1.25} cor="#C9B28A" crina="#6B4A2E" galope={t < L(5) ? 0.8 : 0.15} vel={t < L(5) ? 8 : 3} rot={t < L(5) ? 6 * Math.sin(t * 6) : 0} arreio />
@@ -127,6 +166,10 @@ const Encilha: C = ({ t }) => {
       <Fundo t={t} id="v4" a="#6A5AA8" b="#FFB37A" sol={[860, 860, 110]} />
       <Chao c="#8DA24A" y={1120} />
       <Umbu x={150} y={1150} s={0.8} t={t} />
+      <Galpao x={920} y={1130} s={0.55} />
+      <Varal x={460} y={1150} t={t} />
+      <Fogueira x={180} y={G + 150} t={t} s={0.6} />
+      <Chaleira x={100} y={G + 150} t={t} />
       <CavaloC x={700} y={G + 80} t={t} s={1.25} cor="#C9B28A" crina="#6B4A2E" galope={0} arreio />
       {/* o laço enrolado nos tentos */}
       <g transform={`translate(650,${G - 150})`} opacity={t >= L(9) - 0.2 ? 1 : 0}><circle r={46} fill="none" stroke="#8A6038" strokeWidth={9} /><circle r={32} fill="none" stroke="#A8783E" strokeWidth={7} /></g>
@@ -146,7 +189,10 @@ const Quebra: C = ({ t }) => {
     <Svg>
       <Fundo t={t} id="v5" a="#4F7FD0" b="#FFD49A" sol={[880, 700, 100]} />
       <Chao c="#8DBA4A" y={1120} />
+      {jovem && <Bandeirinhas y={600} t={t} />}
+      {jovem && <Arquibancada x={540} y={1120} t={t} />}
       <Cerca x0={-40} x1={1120} y={1170} />
+      {jovem && [0, 1, 2, 3].map((i) => <ellipse key={i} cx={420 + i * 70 + Math.sin(t * 5 + i) * 20} cy={G + 100 - ((t * 60 + i * 30) % 90)} rx={50} ry={26} fill="#D9B07A" opacity={0.45} />)}
       {jovem ? (
         <Cavaleiro x={540} y={G + 110 - Math.max(0, pulo) * 50} t={t} s={1.0} galope={0.6} vel={7} rot={-20 * pulo} look={LAURO_C} cara={t > L(14) ? 'ri' : 'espanto'} aceno={t > L(14) ? 1 : 0} />
       ) : (
@@ -168,6 +214,9 @@ const Juntos: C = ({ t, a }) => {
       <Fundo t={t} id="v6" a="#2E2A6A" b="#FF8A5A" sol={[760, 1000, 140]} />
       <Estrelas t={t} n={14} />
       <Chao c="#6E8A40" y={1120} />
+      <Varanda x={900} y={1150} />
+      <Fogueira x={760} y={G + 40} t={t} s={0.55} />
+      <Vaca x={160} y={1150} s={0.4} t={t} />
       <g transform={`translate(${x + 470},${G + 150})`}><Boneco t={t} look={PIA_C} s={0.95} andar={1} fase={t * 6} cara="canta" /></g>
       <g transform={`translate(${x + 620},${G + 160})`}><Boneco t={t + 0.3} look={GURIA_C} s={0.95} andar={1} fase={t * 6 + 1} cara="canta" /></g>
       <Cavaleiro x={x} y={G + 100} t={t} s={1.0} galope={x < 319 ? 0.4 : 0} vel={4} cara="ri" aceno={t > L(19) - 0.3 ? 1 : 0} />

@@ -100,7 +100,7 @@ export const Bandeirinhas: React.FC<{ y: number; t: number }> = ({ y, t }) => (
   <g><path d={`M-20,${y} Q540,${y + 70} 1100,${y}`} stroke={OL} strokeWidth={4} fill="none" />
     {Array.from({ length: 14 }).map((_, i) => { const x = i * 80 + 10, yy = y + 70 * (1 - ((x - 540) / 560) ** 2) * 0.9; return <path key={i} d={`M${x - 24},${yy} L${x + 24},${yy} L${x},${yy + 46 + Math.sin(t * 3 + i) * 4} Z`} fill={['#E53935', '#FDD835', '#43A047', '#1E88E5', '#FB8C00'][i % 5]} stroke={OL} strokeWidth={3} strokeLinejoin="round" />; })}</g>
 );
-const Fogueira: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
+export const Fogueira: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x, y, t, s = 1 }) => {
   const f = (k: number) => 1 + 0.12 * Math.sin(t * 13 + k);
   return (
     <g transform={`translate(${x},${y}) scale(${s})`}>
