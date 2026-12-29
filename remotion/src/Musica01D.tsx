@@ -30,22 +30,22 @@ const B: React.FC<{ x: number; y?: number; t: number; look: Look; s?: number; po
 const Cus: React.FC<{ x: number; y?: number; t: number; s?: number; flip?: boolean; trote?: number; pula?: number; late?: number }> = ({ x, y = G, t, s = 1, ...p }) => (
   <g transform={`translate(${x},${y})`}><CuscoC t={t} fase={t * BPM_F * 1.4} s={s} {...p} /></g>
 );
-const Ceu: React.FC<{ id: string; a: string; b: string }> = ({ id, a, b }) => (
+export const Ceu: React.FC<{ id: string; a: string; b: string }> = ({ id, a, b }) => (
   <><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs><rect width={1080} height={1920} fill={`url(#${id})`} /></>
 );
-const Chao: React.FC<{ c?: string; y?: number }> = ({ c = '#66AC42', y = G - 60 }) => <rect x={-50} y={y} width={1200} height={1000} fill={c} />;
-const Notas: React.FC<{ t: number; x: number; y: number; n?: number }> = ({ t, x, y, n = 4 }) => (
+export const Chao: React.FC<{ c?: string; y?: number }> = ({ c = '#66AC42', y = G - 60 }) => <rect x={-50} y={y} width={1200} height={1000} fill={c} />;
+export const Notas: React.FC<{ t: number; x: number; y: number; n?: number }> = ({ t, x, y, n = 4 }) => (
   <g>{Array.from({ length: n }).map((_, i) => { const p = (t * 0.45 + i / n) % 1; return <text key={i} x={x + Math.sin(p * 6 + i) * 40 + i * 14} y={y - p * 300} fontSize={60} fontFamily={FONT} fontWeight={900} fill="#2B1D14" opacity={Math.sin(p * Math.PI)}>{i % 2 ? '♪' : '♫'}</text>; })}</g>
 );
-const Coracoes: React.FC<{ t: number; x: number; y: number; n?: number; desde?: number }> = ({ t, x, y, n = 5, desde = -1 }) => (
+export const Coracoes: React.FC<{ t: number; x: number; y: number; n?: number; desde?: number }> = ({ t, x, y, n = 5, desde = -1 }) => (
   <g>{t > desde && Array.from({ length: n }).map((_, i) => { const p = ((t - desde) * 0.5 + i / n) % 1; const cx = x + Math.sin(p * 5 + i * 2) * 50, cy = y - p * 280, sc = 0.6 + 0.6 * Math.sin(p * Math.PI);
     return <path key={i} transform={`translate(${cx},${cy}) scale(${sc})`} d="M0,12 C-30,-10 -18,-34 0,-20 C18,-34 30,-10 0,12 Z" fill="#FF4D6D" stroke={OL} strokeWidth={4} opacity={Math.sin(p * Math.PI)} />; })}</g>
 );
-const Borboleta: React.FC<{ t: number; x: number; y: number; c: string }> = ({ t, x, y, c }) => {
+export const Borboleta: React.FC<{ t: number; x: number; y: number; c: string }> = ({ t, x, y, c }) => {
   const a = Math.abs(Math.sin(t * 14)) * 0.8 + 0.2;
   return <g transform={`translate(${x},${y})`}><ellipse cx={-14 * a} cy={-6} rx={16 * a} ry={14} fill={c} stroke={OL} strokeWidth={3} /><ellipse cx={14 * a} cy={-6} rx={16 * a} ry={14} fill={c} stroke={OL} strokeWidth={3} /><rect x={-3} y={-16} width={6} height={24} rx={3} fill={OL} /></g>;
 };
-const Ovelha: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boolean }> = ({ x, y, t, s = 1, flip }) => (
+export const Ovelha: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boolean }> = ({ x, y, t, s = 1, flip }) => (
   <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
     {[-34, -14, 18, 38].map((lx) => <rect key={lx} x={lx - 6} y={-40} width={12} height={40} fill={OL} />)}
     {[[-40, -70], [-10, -84], [24, -78], [44, -62], [-20, -56], [16, -52]].map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={28} fill="#FBF8F0" stroke={OL} strokeWidth={5} />)}
@@ -53,8 +53,8 @@ const Ovelha: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boo
     <g transform={`translate(66,${-74 + Math.max(0, Math.sin(t * 1.3)) * 14})`}><ellipse rx={20} ry={26} fill="#3A3330" stroke={OL} strokeWidth={4} /><circle cx={8} cy={-6} r={4} fill="#fff" /></g>
   </g>
 );
-const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: string; crina?: string; galope?: number; flip?: boolean }> = ({ x, y, t, s = 1, cor, crina = '#2A1A10', galope = 1, flip }) => {
-  const f = t * 9;
+export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: string; crina?: string; galope?: number; flip?: boolean; vel?: number; rot?: number; cabeca?: number }> = ({ x, y, t, s = 1, cor, crina = '#2A1A10', galope = 1, flip, vel = 9, rot = 0, cabeca = 0 }) => {
+  const f = t * vel;
   const perna = (lx: number, ph: number, tras: boolean) => {
     const a = galope * 34 * Math.sin(f + ph), k = galope * 50 * Math.max(0, Math.cos(f + ph));
     const r = (d: number) => (d * Math.PI) / 180;
@@ -67,20 +67,20 @@ const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: stri
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
       <ellipse cx={0} cy={4} rx={150} ry={14} fill="rgba(0,0,0,.18)" />
-      <g transform={`translate(0,${bob})`}>
+      <g transform={`translate(0,${bob}) rotate(${rot} -90 -60)`}>
         {perna(-80, 3.4, true)}{perna(90, 0.4, false)}
         <path d={`M-140,-190 C-190,-170 -200,-120 -190,-90`} stroke={OL} strokeWidth={30} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 6) * 12} -140 -190)`} />
         <path d={`M-140,-190 C-190,-170 -200,-120 -190,-90`} stroke={crina} strokeWidth={18} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 6) * 12} -140 -190)`} />
         <ellipse cx={0} cy={-180} rx={150} ry={62} fill={cor} stroke={OL} strokeWidth={7} />
         <path d="M100,-210 L170,-320 L215,-300 L150,-170 Z" fill={cor} stroke={OL} strokeWidth={7} strokeLinejoin="round" />
-        <g transform="translate(205,-318) rotate(28)"><ellipse cx={20} cy={0} rx={62} ry={30} fill={cor} stroke={OL} strokeWidth={7} /><circle cx={0} cy={-8} r={6} fill={OL} /><path d="M-30,-26 L-22,-56 L-8,-28 Z" fill={cor} stroke={OL} strokeWidth={5} /></g>
+        <g transform={`translate(205,${-318 + cabeca * 90}) rotate(${28 + cabeca * 40})`}><ellipse cx={20} cy={0} rx={62} ry={30} fill={cor} stroke={OL} strokeWidth={7} /><circle cx={0} cy={-8} r={6} fill={OL} /><path d="M-30,-26 L-22,-56 L-8,-28 Z" fill={cor} stroke={OL} strokeWidth={5} /></g>
         <path d="M110,-220 C130,-260 150,-300 175,-330 L160,-336 C130,-300 110,-260 96,-224 Z" fill={crina} stroke={OL} strokeWidth={4} />
         {perna(-60, 3.0, true)}{perna(110, 0.0, false)}
       </g>
     </g>
   );
 };
-const Galpao: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+export const Galpao: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <rect x={-170} y={-220} width={340} height={220} fill="#C48A52" stroke={OL} strokeWidth={7} />
     {[-130, -90, -50, -10, 30, 70, 110, 150].map((lx) => <line key={lx} x1={lx} y1={-218} x2={lx} y2={-2} stroke="#A8703E" strokeWidth={4} />)}
@@ -88,7 +88,7 @@ const Galpao: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 })
     <rect x={-40} y={-140} width={80} height={140} fill="#6B4226" stroke={OL} strokeWidth={6} />
   </g>
 );
-const Bandeirinhas: React.FC<{ y: number; t: number }> = ({ y, t }) => (
+export const Bandeirinhas: React.FC<{ y: number; t: number }> = ({ y, t }) => (
   <g><path d={`M-20,${y} Q540,${y + 70} 1100,${y}`} stroke={OL} strokeWidth={4} fill="none" />
     {Array.from({ length: 14 }).map((_, i) => { const x = i * 80 + 10, yy = y + 70 * (1 - ((x - 540) / 560) ** 2) * 0.9; return <path key={i} d={`M${x - 24},${yy} L${x + 24},${yy} L${x},${yy + 46 + Math.sin(t * 3 + i) * 4} Z`} fill={['#E53935', '#FDD835', '#43A047', '#1E88E5', '#FB8C00'][i % 5]} stroke={OL} strokeWidth={3} strokeLinejoin="round" />; })}</g>
 );
@@ -104,7 +104,7 @@ const Fogueira: React.FC<{ x: number; y: number; t: number; s?: number }> = ({ x
     </g>
   );
 };
-const Estrelas: React.FC<{ t: number; n?: number }> = ({ t, n = 40 }) => (
+export const Estrelas: React.FC<{ t: number; n?: number }> = ({ t, n = 40 }) => (
   <g>{Array.from({ length: n }).map((_, i) => { const x = (i * 211) % 1080, y = 240 + ((i * 97) % 700), o = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)); return <path key={i} transform={`translate(${x},${y}) scale(${0.6 + (i % 3) * 0.3})`} d="M0,-14 L3,-3 L14,0 L3,3 L0,14 L-3,3 L-14,0 L-3,-3 Z" fill="#FFF6C8" opacity={o} />; })}</g>
 );
 const Fogos: React.FC<{ t: number; desde: number }> = ({ t, desde }) => (
@@ -117,12 +117,12 @@ const Arcoiris: React.FC<{ x: number; y: number; r: number; k: number }> = ({ x,
   <g opacity={k}>{['#E53935', '#FB8C00', '#FDD835', '#43A047', '#1E88E5', '#8E24AA'].map((c, i) => <path key={c} d={`M${x - r + i * 22},${y} A${r - i * 22},${r - i * 22} 0 0 1 ${x + r - i * 22},${y}`} stroke={c} strokeWidth={22} fill="none" strokeDasharray={`${Math.PI * (r - i * 22) * k} 4000`} />)}</g>
 );
 
-const Bando: React.FC<{ t: number; desde: number; y: number; n?: number }> = ({ t, desde, y, n = 6 }) => {
+export const Bando: React.FC<{ t: number; desde: number; y: number; n?: number }> = ({ t, desde, y, n = 6 }) => {
   if (t < desde) return null;
   const lt = t - desde;
   return <g>{Array.from({ length: n }).map((_, i) => { const x = -120 + lt * 260 - (i % 3) * 90 - Math.floor(i / 3) * 40, yy = y + (i % 3) * 50 + Math.floor(i / 3) * 70 + Math.sin(lt * 3 + i) * 10; return <g key={i} transform={`translate(${x},${yy})`}><QueroQueroC t={t + i * 0.3} voa={1} s={0.55} /></g>; })}</g>;
 };
-const Brotam: React.FC<{ t: number; desde: number; y0: number; y1: number }> = ({ t, desde, y0, y1 }) => (
+export const Brotam: React.FC<{ t: number; desde: number; y0: number; y1: number }> = ({ t, desde, y0, y1 }) => (
   <g>{Array.from({ length: 26 }).map((_, i) => { const k = clamp((t - desde - (i % 9) * 0.06) / 0.35); const fx = (i * 83) % 1080, fy = y0 + ((i * 47) % (y1 - y0)); return <g key={i} transform={`translate(${fx},${fy}) scale(${k < 1 ? easeOut(k) * 1.2 : 1})`}><Flor x={0} y={0} c={['#FF8AB0', '#FFD54F', '#FFFFFF', '#B57BFF', '#FF7043'][i % 5]} /></g>; })}</g>
 );
 

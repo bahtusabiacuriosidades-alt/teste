@@ -47,8 +47,8 @@ export const LAURO_C: Look = { pele: '#E7B286', camisa: '#FBF7EF', colete: '#7A4
 export const PIA_C: Look = { pele: '#EDBB90', camisa: '#FFFFFF', listras: '#2F6FD6', calca: '#2350B0', calcaCurta: true, descalco: true, bone: '#2F6FD6', cabelo: '#6A3E1E' };
 export const GURIA_C: Look = { pele: '#F0C29C', camisa: '#F7B8C9', calca: '#F7B8C9', descalco: true, cabelo: '#6B3A1A', vestido: '#F7B8C9', trancas: true, flor: '#FF5A8A' };
 
-export type Cara = 'sorri' | 'ri' | 'ai' | 'canta' | 'espanto' | 'dorme';
-export type Pose = 'normal' | 'sentado' | 'aponta' | 'danca' | 'foto' | 'escreve' | 'violao' | 'bandeira' | 'gaita' | 'planta' | 'bracos';
+export type Cara = 'sorri' | 'ri' | 'ai' | 'canta' | 'espanto' | 'dorme' | 'triste';
+export type Pose = 'normal' | 'sentado' | 'aponta' | 'danca' | 'foto' | 'escreve' | 'violao' | 'bandeira' | 'gaita' | 'planta' | 'bracos' | 'monta' | 'peito';
 export const PEAO_C: Look = { pele: '#C98F62', camisa: '#EFE3C8', colete: '#3A3A3A', lenco: '#C0392B', calca: '#4A4E58', bombacha: true, bota: '#5A3A22', chapeu: '#8A5A2E', bigode: true, cabelo: '#2A1A10' };
 export const PRENDA_C: Look = { pele: '#F0C29C', camisa: '#7FB3E8', calca: '#7FB3E8', vestido: '#7FB3E8', cabelo: '#4A2A14', coque: true, flor: '#FFFFFF', sapato: '#3A2A20' };
 export const GAITEIRO_C: Look = { pele: '#E9B48C', camisa: '#FFFFFF', colete: '#6B2A2A', lenco: '#FFFFFF', calca: '#3A3A44', bombacha: true, bota: '#232020', boina: '#2B2B33', barba: '#EDEDED', cabelo: '#DADADA' };
@@ -63,7 +63,9 @@ export const Boneco: React.FC<{
   ai?: number;
   aceno?: number; /* braço de trás acenando */
   cara?: Cara; flip?: boolean; pele?: string; olharY?: number; pose?: Pose; beat?: number;
-}> = ({ t, look, s = 1, fase = 0, andar = 0, correr = 0, ai = 0, aceno = 0, cara = 'sorri', flip, pele, olharY = 0, pose = 'normal', beat = 0 }) => {
+  /** inclina a cabeça pra frente (graus) */ inclina?: number;
+  /** tira o chapéu da cabeça e segura no peito (pose 'peito') */ chapeuMao?: boolean;
+}> = ({ t, look, s = 1, fase = 0, andar = 0, correr = 0, ai = 0, aceno = 0, cara = 'sorri', flip, pele, olharY = 0, pose = 'normal', beat = 0, inclina = 0, chapeuMao = false }) => {
   const P = pele || look.pele;
   const kid = !look.bombacha;
   const A = kid ? 78 : 118, B = kid ? 72 : 112;     // coxa, canela
@@ -86,6 +88,8 @@ export const Boneco: React.FC<{
   }
   const sentado = pose === 'sentado' || pose === 'escreve' || pose === 'violao' || pose === 'gaita';
   if (sentado) { pTh1 = 88; pK1 = 88; pTh2 = 80; pK2 = 84; hipY = -B - 4; }
+  // a cavalo: a origem fica no quadril (põe a origem em cima do lombo); pernas abertas pros lados do cavalo
+  if (pose === 'monta') { pTh1 = 48 + Math.sin(fase) * 4 * andar; pK1 = 62; pTh2 = 40; pK2 = 55; hipY = -6; }
   if (pose === 'danca') hipY -= Math.abs(Math.sin(beat * Math.PI)) * 22;
   const breathe = Math.sin(t * 2.4) * 3;
   const sh = hipY - TOR; // ombro
@@ -128,6 +132,8 @@ export const Boneco: React.FC<{
   if (pose === 'gaita') { const g = Math.sin(t * 3.7); nearTh = 55 + 12 * g; nearCot = -70; farTh = 55 - 12 * g; farCot = -70; }
   if (pose === 'bandeira') { nearTh = 118; nearCot = 42; farTh = 150; farCot = 15; }
   if (pose === 'planta') { nearTh = 40; nearCot = 10; }
+  if (pose === 'monta') { nearTh = 62 + 4 * Math.sin(t * 3); nearCot = -28; farTh = 58; farCot = -24; }
+  if (pose === 'peito') { nearTh = 18; nearCot = -118; farTh = 4; farCot = 10; }
   if (ai > 0) { nearTh = nearTh * (1 - ai) + 120 * ai; nearCot = 40 * ai; }
   const far = braco(-22, sh + 22 + breathe, farTh, farCot, UA, FA);
   const near = braco(26, sh + 22 + breathe, nearTh, nearCot, UA, FA);
@@ -140,7 +146,7 @@ export const Boneco: React.FC<{
   const alto = pose === 'danca' || pose === 'bracos' || pose === 'bandeira' || ai > 0.5;
   const hy = sh - HR * 0.78 + breathe;
   const Cabeca = () => (
-    <g transform={`translate(18,${hy}) rotate(${Math.sin(t * 1.6) * 2})`}>
+    <g transform={`translate(18,${hy}) rotate(${Math.sin(t * 1.6) * 2 + inclina})`}>
       {look.trancas && <path d={`M-58,10 C-80,60 -70,110 -54,140`} stroke={look.cabelo} strokeWidth={22} strokeLinecap="round" fill="none" />}
       {look.trancas && <circle cx={-54} cy={146} r={12} fill={look.flor} stroke={OL} strokeWidth={4} />}
       <circle r={HR} fill={P} stroke={OL} strokeWidth={OW} />
@@ -149,7 +155,12 @@ export const Boneco: React.FC<{
       <ellipse cx={-HR * 0.42} cy={8} rx={12} ry={18} fill={P} stroke={OL} strokeWidth={5} />
       <circle cx={HR * 0.34} cy={HR * 0.3} r={12} fill="#FF9C8A" opacity={0.55} />
       {/* olhos */}
-      {cara === 'ai' || cara === 'ri' || blink ? (
+      {cara === 'triste' && !blink ? (
+        <>
+          <path d={`M${HR * 0.12},${-4 + olharY} q10,6 20,0 M${HR * 0.56},${-4 + olharY} q10,6 20,0`} stroke={OL} strokeWidth={7} fill="none" strokeLinecap="round" />
+          <circle cx={HR * 0.74} cy={10 + olharY + (t * 30) % 40} r={5} fill="#9BD3FF" stroke={OL} strokeWidth={2} opacity={0.9} />
+        </>
+      ) : cara === 'ai' || cara === 'ri' || blink ? (
         <>
           <path d={`M${HR * 0.12},${-8 + olharY} q10,${cara === 'ai' ? -8 : 7} 20,0 M${HR * 0.56},${-8 + olharY} q10,${cara === 'ai' ? -8 : 7} 20,0`} stroke={OL} strokeWidth={6} fill="none" strokeLinecap="round" />
         </>
@@ -160,15 +171,16 @@ export const Boneco: React.FC<{
           <circle cx={HR * 0.24 + 3} cy={-12 + olharY} r={3} fill="#fff" /><circle cx={HR * 0.68 + 3} cy={-12 + olharY} r={3} fill="#fff" />
         </>
       )}
-      <path d={`M${HR * 0.08},${-30 + olharY} q14,-8 26,0 M${HR * 0.54},${-30 + olharY} q14,-8 26,0`} stroke={look.bigode ? OL : look.cabelo} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d={cara === 'triste' ? `M${HR * 0.08},${-24 + olharY} q14,-10 26,-8 M${HR * 0.54},${-32 + olharY} q14,2 26,8` : `M${HR * 0.08},${-30 + olharY} q14,-8 26,0 M${HR * 0.54},${-30 + olharY} q14,-8 26,0`} stroke={look.bigode ? OL : look.cabelo} strokeWidth={6} fill="none" strokeLinecap="round" />
       {/* nariz */}
       <ellipse cx={HR * 0.98} cy={14} rx={14} ry={11} fill={P} stroke={OL} strokeWidth={5} />
       {/* boca */}
       {cara === 'ai' || cara === 'espanto' ? <ellipse cx={HR * 0.6} cy={HR * 0.52} rx={14} ry={20} fill="#6B1F1F" stroke={OL} strokeWidth={5} />
         : cara === 'ri' || cara === 'canta' ? <path d={`M${HR * 0.3},${HR * 0.4} Q${HR * 0.62},${HR * (cara === 'canta' ? 0.62 + 0.18 * Math.abs(Math.sin(t * 9)) : 0.85)} ${HR * 0.92},${HR * 0.38} Z`} fill="#6B1F1F" stroke={OL} strokeWidth={5} strokeLinejoin="round" />
+          : cara === 'triste' ? <path d={`M${HR * 0.4},${HR * 0.56} Q${HR * 0.64},${HR * 0.44} ${HR * 0.88},${HR * 0.56}`} stroke={OL} strokeWidth={6} fill="none" strokeLinecap="round" />
           : <path d={`M${HR * 0.36},${HR * 0.44} Q${HR * 0.64},${HR * 0.66} ${HR * 0.9},${HR * 0.42}`} stroke={OL} strokeWidth={6} fill="none" strokeLinecap="round" />}
       {look.bigode && <path d={`M${HR * 0.38},${HR * 0.34} C${HR * 0.5},${HR * 0.2} ${HR * 0.8},${HR * 0.18} ${HR * 1.02},${HR * 0.3} C${HR * 1.08},${HR * 0.4} ${HR * 1.12},${HR * 0.5} ${HR * 1.06},${HR * 0.56} C${HR * 0.9},${HR * 0.42} ${HR * 0.6},${HR * 0.42} ${HR * 0.38},${HR * 0.34} Z`} fill={look.cabelo} stroke={OL} strokeWidth={4} />}
-      {look.chapeu && (
+      {look.chapeu && !chapeuMao && (
         <g transform={`translate(4,${-HR * 0.62}) rotate(-4)`}>
           <ellipse cx={0} cy={0} rx={HR * 1.5} ry={HR * 0.26} fill={look.chapeu} stroke={OL} strokeWidth={OW} />
           <path d={`M${-HR * 0.72},-4 C${-HR * 0.78},-${HR * 0.62} -${HR * 0.6},-${HR * 0.8} 0,-${HR * 0.8} C${HR * 0.6},-${HR * 0.8} ${HR * 0.78},-${HR * 0.62} ${HR * 0.72},-4 Z`} fill={look.chapeu} stroke={OL} strokeWidth={OW} strokeLinejoin="round" />
@@ -238,6 +250,7 @@ export const Boneco: React.FC<{
         {(pose as string) === 'gaita' && <g transform={`translate(${(near.hx + far.hx) / 2},${(near.hy + far.hy) / 2 + 10})`}><rect x={-60 - 18 * Math.sin(t * 3.7)} y={-50} width={36} height={100} rx={6} fill="#B03030" stroke={OL} strokeWidth={5} /><rect x={24 + 18 * Math.sin(t * 3.7)} y={-50} width={36} height={100} rx={6} fill="#B03030" stroke={OL} strokeWidth={5} /><path d={`M${-24 - 18 * Math.sin(t * 3.7)},-46 ${[0, 1, 2, 3, 4, 5].map((i) => `L${-24 - 18 * Math.sin(t * 3.7) + (i + 0.5) * ((48 + 36 * Math.sin(t * 3.7)) / 6)},${i % 2 ? -46 : 46}`).join(' ')} L${24 + 18 * Math.sin(t * 3.7)},-46`} stroke={OL} strokeWidth={4} fill="#F2E6D0" />{[0, 1, 2].map((i) => <circle key={i} cx={-42 - 18 * Math.sin(t * 3.7)} cy={-28 + i * 26} r={5} fill="#fff" />)}</g>}
         {(pose as string) === 'foto' && <g transform={`translate(${(near.hx + far.hx) / 2 + 10},${(near.hy + far.hy) / 2 - 6})`}><rect x={-34} y={-24} width={68} height={48} rx={8} fill="#333" stroke={OL} strokeWidth={5} /><circle cx={8} cy={0} r={14} fill="#89C4F4" stroke={OL} strokeWidth={4} /><rect x={-26} y={-32} width={16} height={10} rx={2} fill="#333" /></g>}
         {(pose as string) === 'bandeira' && <g transform={`translate(${near.hx},${near.hy})`}><line x1={0} y1={140} x2={0} y2={-190} stroke="#6B4A2E" strokeWidth={12} strokeLinecap="round" /><BandeiraRS t={t} x={6} y={-186} w={200} h={130} /></g>}
+        {chapeuMao && look.chapeu && <g transform={`translate(${near.hx + 10},${near.hy + 20}) rotate(-80)`}><ellipse rx={HR * 1.1} ry={HR * 0.22} fill={look.chapeu} stroke={OL} strokeWidth={OW} /><path d={`M${-HR * 0.55},-2 C${-HR * 0.6},-${HR * 0.5} ${HR * 0.6},-${HR * 0.5} ${HR * 0.55},-2 Z`} fill={look.chapeu} stroke={OL} strokeWidth={OW} /></g>}
         <Mao x={near.hx} y={near.hy} c={P} r={kid ? 15 : 19} ang={near.t2} />
         </>}
         <Cabeca />
@@ -258,6 +271,7 @@ export const Boneco: React.FC<{
         {(pose as string) === 'gaita' && <g transform={`translate(${(near.hx + far.hx) / 2},${(near.hy + far.hy) / 2 + 10})`}><rect x={-60 - 18 * Math.sin(t * 3.7)} y={-50} width={36} height={100} rx={6} fill="#B03030" stroke={OL} strokeWidth={5} /><rect x={24 + 18 * Math.sin(t * 3.7)} y={-50} width={36} height={100} rx={6} fill="#B03030" stroke={OL} strokeWidth={5} /><path d={`M${-24 - 18 * Math.sin(t * 3.7)},-46 ${[0, 1, 2, 3, 4, 5].map((i) => `L${-24 - 18 * Math.sin(t * 3.7) + (i + 0.5) * ((48 + 36 * Math.sin(t * 3.7)) / 6)},${i % 2 ? -46 : 46}`).join(' ')} L${24 + 18 * Math.sin(t * 3.7)},-46`} stroke={OL} strokeWidth={4} fill="#F2E6D0" />{[0, 1, 2].map((i) => <circle key={i} cx={-42 - 18 * Math.sin(t * 3.7)} cy={-28 + i * 26} r={5} fill="#fff" />)}</g>}
         {(pose as string) === 'foto' && <g transform={`translate(${(near.hx + far.hx) / 2 + 10},${(near.hy + far.hy) / 2 - 6})`}><rect x={-34} y={-24} width={68} height={48} rx={8} fill="#333" stroke={OL} strokeWidth={5} /><circle cx={8} cy={0} r={14} fill="#89C4F4" stroke={OL} strokeWidth={4} /><rect x={-26} y={-32} width={16} height={10} rx={2} fill="#333" /></g>}
         {(pose as string) === 'bandeira' && <g transform={`translate(${near.hx},${near.hy})`}><line x1={0} y1={140} x2={0} y2={-190} stroke="#6B4A2E" strokeWidth={12} strokeLinecap="round" /><BandeiraRS t={t} x={6} y={-186} w={200} h={130} /></g>}
+        {chapeuMao && look.chapeu && <g transform={`translate(${near.hx + 10},${near.hy + 20}) rotate(-80)`}><ellipse rx={HR * 1.1} ry={HR * 0.22} fill={look.chapeu} stroke={OL} strokeWidth={OW} /><path d={`M${-HR * 0.55},-2 C${-HR * 0.6},-${HR * 0.5} ${HR * 0.6},-${HR * 0.5} ${HR * 0.55},-2 Z`} fill={look.chapeu} stroke={OL} strokeWidth={OW} /></g>}
         <Mao x={near.hx} y={near.hy} c={P} r={kid ? 15 : 19} ang={near.t2} />
         </>}
       </g>
