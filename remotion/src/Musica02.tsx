@@ -264,3 +264,23 @@ export const Musica02: React.FC = () => {
   );
 };
 void Bando; void Brotam;
+
+/* capa do Reels: o Lauro a galope com a bandeira (cena do refrão) + título grande */
+export const CapaM02: React.FC = () => {
+  const t = L(10) + 2.2;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ transform: 'translate(-40px,170px) scale(1.15)', transformOrigin: '40% 65%' }}><Galope t={t} a={L(10) - 0.4} d={8} /></AbsoluteFill>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,40,.75) 0%, rgba(20,12,40,.2) 34%, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 72%, rgba(20,12,8,.7) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>🎵 BAH, QUE MÚSICA!</span>
+        <div style={{ marginTop: 40, fontSize: 128, lineHeight: 0.95, color: '#fff', WebkitTextStroke: '20px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 0 40px rgba(255,190,60,.6)' }}>ENTRANDO NO<br /><span style={{ color: MUST }}>BORORÉ</span></div>
+        <div style={{ marginTop: 22, fontSize: 40, color: '#FFF4DC', WebkitTextStroke: '8px #2B1D14', paintOrder: 'stroke fill' }}>Grupo Quero Quero</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1500, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.9)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 40, color: '#fff' }}>A MÚSICA GAÚCHA <span style={{ color: MUST }}>ANIMADA</span></span>
+        <div style={{ marginTop: 18, fontSize: 32, color: '#FFF4DC', WebkitTextStroke: '6px #2B1D14', paintOrder: 'stroke fill' }}>🙌 pedido da @ivandasilva_batista</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
