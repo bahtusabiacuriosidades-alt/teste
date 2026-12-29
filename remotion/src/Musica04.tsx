@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import './fonts';
 import { FPS, MUST, clamp, pop, easeOut, easeInOut } from './lib';
 import { HUD } from './ui/Overlays';
@@ -251,6 +251,12 @@ export const Musica04: React.FC = () => {
       <Onom t={t} at={L(9) + 0.2} dur={1.6} x={540} y={400} txt="O ÚLTIMO DESAFIO!" c={MUST} size={78} />
       {t > L(11) - 0.2 && t < J[1] - 0.2 && <div style={{ position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 70, color: '#fff', WebkitTextStroke: '12px #2B1D14', paintOrder: 'stroke fill', opacity: Math.min(clamp((t - L(11) + 0.2) / 0.3), clamp((J[1] - 0.2 - t) / 0.3)) }}>⏳ {Math.min(20, Math.max(1, Math.round((t - L(11) + 0.2) / 3.2 * 20)))} HORAS…</div>}
       <Onom t={t} at={L(12) + 0.4} dur={1.5} x={540} y={420} txt="TROPEL!" c="#FFF4C2" size={110} />
+      {t > 4.6 && t < 8.6 && (
+        <div style={{ position: 'absolute', left: 60, right: 60, top: 250, opacity: Math.min(clamp((t - 4.6) / 0.25), clamp((8.6 - t) / 0.3)), transform: `scale(${pop(t, 4.6, 0.3) * 0.92}) rotate(-1.5deg)` }}>
+          <div style={{ textAlign: 'center', marginBottom: 10 }}><span style={{ background: MUST, color: '#2B1D14', border: '5px solid #2B1D14', borderRadius: 30, padding: '6px 22px', fontFamily: FONT, fontWeight: 900, fontSize: 36 }}>🎵 PEDIDO DO @gvzero.48</span></div>
+          <div style={{ borderRadius: 26, overflow: 'hidden', border: '5px solid #2B1D14', boxShadow: '7px 8px 0 #2B1D14' }}><Img src={staticFile('img/stories/pedido_m04/gvzero.png')} style={{ width: '100%', display: 'block' }} /></div>
+        </div>
+      )}
       <Letra t={t} />
       {t >= FIM && (
         <div style={{ position: 'absolute', left: 50, right: 50, top: 360, textAlign: 'center', transform: `scale(${pop(t, FIM, 0.3)}) rotate(-2deg)` }}>
