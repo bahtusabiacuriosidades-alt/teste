@@ -53,7 +53,7 @@ export const Ovelha: React.FC<{ x: number; y: number; t: number; s?: number; fli
     <g transform={`translate(66,${-74 + Math.max(0, Math.sin(t * 1.3)) * 14})`}><ellipse rx={20} ry={26} fill="#3A3330" stroke={OL} strokeWidth={4} /><circle cx={8} cy={-6} r={4} fill="#fff" /></g>
   </g>
 );
-export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: string; crina?: string; galope?: number; flip?: boolean; vel?: number; rot?: number; cabeca?: number; arreio?: boolean }> = ({ x, y, t, s = 1, cor, crina = '#2A1A10', galope = 1, flip, vel = 9, rot = 0, cabeca = 0, arreio = false }) => {
+export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: string; crina?: string; galope?: number; flip?: boolean; vel?: number; rot?: number; cabeca?: number; arreio?: boolean; manchas?: string; laco?: boolean }> = ({ x, y, t, s = 1, cor, crina = '#2A1A10', galope = 1, flip, vel = 9, rot = 0, cabeca = 0, arreio = false, manchas, laco = false }) => {
   const f = t * vel;
   const perna = (lx: number, ph: number, tras: boolean) => {
     const a = galope * 34 * Math.sin(f + ph), k = galope * 50 * Math.max(0, Math.cos(f + ph));
@@ -72,6 +72,8 @@ export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; co
         <path d={`M-140,-190 C-190,-170 -200,-120 -190,-90`} stroke={OL} strokeWidth={30} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 6) * 12} -140 -190)`} />
         <path d={`M-140,-190 C-190,-170 -200,-120 -190,-90`} stroke={crina} strokeWidth={18} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 6) * 12} -140 -190)`} />
         <ellipse cx={0} cy={-180} rx={150} ry={62} fill={cor} stroke={OL} strokeWidth={7} />
+        {manchas && [[-90, -190], [-60, -160], [-30, -200], [10, -170], [40, -195], [70, -165], [100, -190], [-110, -165], [-20, -150], [60, -145]].map(([mx, my], i) => <circle key={i} cx={mx} cy={my} r={9 + (i % 3) * 3} fill={manchas} opacity={0.55} />)}
+        {laco && <g><path d="M90,-230 C60,-190 40,-170 70,-150 C100,-130 130,-160 120,-200 Z" fill="#E53935" stroke={OL} strokeWidth={5} /><path d="M120,-205 C150,-240 170,-200 140,-190 Z M120,-205 C150,-170 165,-150 135,-160 Z" fill="#E53935" stroke={OL} strokeWidth={5} /></g>}
         {arreio && <g>
           {/* pelego e arreio */}
           <path d="M-95,-236 C-90,-262 60,-264 70,-236 L64,-170 C20,-160 -60,-160 -92,-172 Z" fill="#F2E6CC" stroke={OL} strokeWidth={5} />
