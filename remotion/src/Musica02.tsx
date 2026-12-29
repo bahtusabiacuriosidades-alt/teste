@@ -21,7 +21,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const L = (i: number) => LIN[i].s;
 const FIM = 54.6; // card final + pergunta do Lauro
 export const DURATION_M02 = FIM + 5.2;
-export const POPUPS_M02 = [6.0, FIM + 0.5];
+export const POPUPS_M02 = [10.2, FIM + 0.5];
 const beatN = (t: number) => { let i = 0; while (i + 1 < BEATS.length && BEATS[i + 1] <= t) i++; const a = BEATS[i], b = BEATS[i + 1] ?? a + 0.745; return i + clamp((t - a) / (b - a)); };
 
 /* o Lauro a cavalo: o quadril dele em cima do lombo, acompanhando o balanço do cavalo */
@@ -34,9 +34,17 @@ const Cavaleiro: React.FC<{ x: number; y: number; t: number; s?: number; galope?
   const rx = px + (sx - px) * Math.cos(r) - (sy - py) * Math.sin(r), ry = py + (sx - px) * Math.sin(r) + (sy - py) * Math.cos(r);
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -1 : 1},1)`}>
-      <CavaloC x={0} y={0} t={t} s={hs} cor="#7A4A26" crina="#2A1A10" galope={galope} vel={vel} rot={rot} />
+      <CavaloC x={0} y={0} t={t} s={hs} cor="#7A4A26" crina="#2A1A10" galope={galope} vel={vel} rot={rot} arreio />
       <g transform={`translate(${rx},${ry + bob})`}>
         <Boneco t={t} look={LAURO_C} s={0.82 * s} pose="monta" fase={t * vel} andar={galope} cara={cara} aceno={aceno} />
+        {(() => {
+          // boca do cavalo (argola do freio) em coordenadas do cavalo, girada junto quando ele empina
+          const bx0 = 261 * hs, by0 = -275 * hs;
+          const bx = px + (bx0 - px) * Math.cos(r) - (by0 - py) * Math.sin(r) - rx, byy = py + (bx0 - px) * Math.sin(r) + (by0 - py) * Math.cos(r) - ry;
+          const hx = 126 * s, hy = -62 * s + (aceno ? 0 : Math.sin(t * 3) * 3 * s); // mão da frente do Lauro
+          const mx = (bx + hx) / 2, my = Math.max(byy, hy) + 40 * s; // a rédea faz uma barriguinha
+          return <path d={`M${hx},${hy} Q${mx},${my} ${bx},${byy}`} stroke="#3A2418" strokeWidth={6 * s} fill="none" strokeLinecap="round" />;
+        })()}
         {bandeira && <g transform={`translate(${-60 * s},${-330 * s})`}><line x1={0} y1={200 * s} x2={0} y2={-80 * s} stroke="#6B4A2E" strokeWidth={10} /><BandeiraRS t={t} x={4} y={-78 * s} w={150 * s} h={100 * s} /></g>}
       </g>
     </g>
@@ -132,7 +140,7 @@ const Cruzeiro: C = ({ t }) => {
       <Fundo t={t} id="c4" a="#3E2E5E" b="#F29A6A" sol={[880, 1000, 120]} nuvens={false} tom="#A8784A" />
       <Chao c="#7E8A44" y={1120} />
       <path d="M-50,1300 C300,1240 700,1280 1130,1230 L1130,1370 C700,1410 300,1370 -50,1420 Z" fill="#C9985E" stroke="#A8783E" strokeWidth={5} />
-      <CavaloC x={170} y={G + 70} t={t} s={1.1} cor="#7A4A26" galope={0} cabeca={tira ? 0.8 : 0.2} />
+      <CavaloC x={170} y={G + 70} t={t} s={1.1} cor="#7A4A26" arreio galope={0} cabeca={tira ? 0.8 : 0.2} />
       <Cruz x={820} y={G + 60} t={t} />
       <g transform={`translate(560,${G + 110})`}>
         <Boneco t={t} look={LAURO_C} s={1.0} pose={tira ? 'peito' : 'normal'} chapeuMao={tira} inclina={tira ? 14 : 6} cara={t >= L(7) ? 'triste' : 'sorri'} />
@@ -239,8 +247,8 @@ export const Musica02: React.FC = () => {
           <div style={{ marginTop: 14, fontSize: 32, color: '#FFF4DC', WebkitTextStroke: '7px #2B1D14', paintOrder: 'stroke fill', opacity: clamp((t - 0.6) / 0.3) }}>🎵 Grupo Quero Quero</div>
         </div>
       )}
-      {t > 1.0 && t < 6.2 && (
-        <div style={{ position: 'absolute', left: 40, right: 40, top: 600, opacity: Math.min(clamp((t - 1.0) / 0.25), clamp((6.2 - t) / 0.3)), transform: `scale(${pop(t, 1.0, 0.3)}) rotate(-1.5deg)` }}>
+      {t > 5.7 && t < 9.4 && (
+        <div style={{ position: 'absolute', left: 60, right: 60, top: 250, opacity: Math.min(clamp((t - 5.7) / 0.25), clamp((9.4 - t) / 0.3)), transform: `scale(${pop(t, 5.7, 0.3) * 0.92}) rotate(-1.5deg)` }}>
           <div style={{ textAlign: 'center', marginBottom: 10 }}><span style={{ background: MUST, color: '#2B1D14', border: '5px solid #2B1D14', borderRadius: 30, padding: '6px 22px', fontFamily: FONT, fontWeight: 900, fontSize: 36 }}>🎵 PEDIDO DA @ivandasilva_batista</span></div>
           <div style={{ borderRadius: 26, overflow: 'hidden', border: '5px solid #2B1D14', boxShadow: '7px 8px 0 #2B1D14' }}><Img src={staticFile('img/stories/pedido_m02/ivanda.png')} style={{ width: '100%', display: 'block' }} /></div>
         </div>

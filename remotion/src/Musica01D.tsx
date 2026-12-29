@@ -53,7 +53,7 @@ export const Ovelha: React.FC<{ x: number; y: number; t: number; s?: number; fli
     <g transform={`translate(66,${-74 + Math.max(0, Math.sin(t * 1.3)) * 14})`}><ellipse rx={20} ry={26} fill="#3A3330" stroke={OL} strokeWidth={4} /><circle cx={8} cy={-6} r={4} fill="#fff" /></g>
   </g>
 );
-export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: string; crina?: string; galope?: number; flip?: boolean; vel?: number; rot?: number; cabeca?: number }> = ({ x, y, t, s = 1, cor, crina = '#2A1A10', galope = 1, flip, vel = 9, rot = 0, cabeca = 0 }) => {
+export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; cor: string; crina?: string; galope?: number; flip?: boolean; vel?: number; rot?: number; cabeca?: number; arreio?: boolean }> = ({ x, y, t, s = 1, cor, crina = '#2A1A10', galope = 1, flip, vel = 9, rot = 0, cabeca = 0, arreio = false }) => {
   const f = t * vel;
   const perna = (lx: number, ph: number, tras: boolean) => {
     const a = galope * 34 * Math.sin(f + ph), k = galope * 50 * Math.max(0, Math.cos(f + ph));
@@ -72,8 +72,16 @@ export const CavaloC: React.FC<{ x: number; y: number; t: number; s?: number; co
         <path d={`M-140,-190 C-190,-170 -200,-120 -190,-90`} stroke={OL} strokeWidth={30} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 6) * 12} -140 -190)`} />
         <path d={`M-140,-190 C-190,-170 -200,-120 -190,-90`} stroke={crina} strokeWidth={18} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 6) * 12} -140 -190)`} />
         <ellipse cx={0} cy={-180} rx={150} ry={62} fill={cor} stroke={OL} strokeWidth={7} />
+        {arreio && <g>
+          {/* pelego e arreio */}
+          <path d="M-95,-236 C-90,-262 60,-264 70,-236 L64,-170 C20,-160 -60,-160 -92,-172 Z" fill="#F2E6CC" stroke={OL} strokeWidth={5} />
+          {Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M${-88 + i * 21},-172 q6,14 0,26`} stroke="#E0D2B0" strokeWidth={8} fill="none" strokeLinecap="round" />)}
+          <path d="M-70,-250 C-60,-276 40,-276 52,-250 L46,-214 C10,-206 -40,-206 -66,-214 Z" fill="#5A3A22" stroke={OL} strokeWidth={5} />
+          <line x1={-8} y1={-214} x2={-8} y2={-130} stroke="#3A2418" strokeWidth={8} />
+          <rect x={-22} y={-132} width={28} height={16} rx={4} fill="#C9CDD2" stroke={OL} strokeWidth={4} />
+        </g>}
         <path d="M100,-210 L170,-320 L215,-300 L150,-170 Z" fill={cor} stroke={OL} strokeWidth={7} strokeLinejoin="round" />
-        <g transform={`translate(205,${-318 + cabeca * 90}) rotate(${28 + cabeca * 40})`}><ellipse cx={20} cy={0} rx={62} ry={30} fill={cor} stroke={OL} strokeWidth={7} /><circle cx={0} cy={-8} r={6} fill={OL} /><path d="M-30,-26 L-22,-56 L-8,-28 Z" fill={cor} stroke={OL} strokeWidth={5} /></g>
+        <g transform={`translate(205,${-318 + cabeca * 90}) rotate(${28 + cabeca * 40})`}><ellipse cx={20} cy={0} rx={62} ry={30} fill={cor} stroke={OL} strokeWidth={7} /><circle cx={0} cy={-8} r={6} fill={OL} /><path d="M-30,-26 L-22,-56 L-8,-28 Z" fill={cor} stroke={OL} strokeWidth={5} />{arreio && <g><path d="M-12,-26 L-12,24 M-12,-10 C20,-16 56,-10 74,0 M-12,18 C20,22 50,22 70,16" stroke="#3A2418" strokeWidth={7} fill="none" strokeLinecap="round" /><circle cx={72} cy={12} r={9} fill="#C9CDD2" stroke={OL} strokeWidth={4} /></g>}</g>
         <path d="M110,-220 C130,-260 150,-300 175,-330 L160,-336 C130,-300 110,-260 96,-224 Z" fill={crina} stroke={OL} strokeWidth={4} />
         {perna(-60, 3.0, true)}{perna(110, 0.0, false)}
       </g>
