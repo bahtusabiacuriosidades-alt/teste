@@ -31,6 +31,7 @@ import { Reel24 } from './Reel24';
 import { Reel18 } from './Reel18';
 import { ReelM01 } from './ReelM01';
 import { CapaT1C10Forte } from './CapaT1C10Forte';
+import { CapaT1C11Forte } from './CapaT1C11Forte';
 import { Reel23 } from './Reel23';
 import { Previa23 } from './Previa23';
 import { Video23, DURATION_23, POPUPS_23 } from './Video23';
@@ -96,6 +97,7 @@ import { ReelT1C07A, DUR_T1C07A, DUR_T1C07A_YT } from './ReelT1C07A';
 import { ReelT1C08A, DUR_T1C08A, DUR_T1C08A_YT } from './ReelT1C08A';
 import { ReelT1C09A, DUR_T1C09A, DUR_T1C09A_YT } from './ReelT1C09A';
 import { ReelT1C10A, DUR_T1C10A, DUR_T1C10A_YT } from './ReelT1C10A';
+import { ReelT1C11A, DUR_T1C11A, DUR_T1C11A_YT } from './ReelT1C11A';
 
 import { ComChamada, duracaoChamada, ChamadaDados, ComPopup } from './Chamada';
 import ch07 from './data/chamadas/v07_meio.json';
@@ -239,6 +241,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaT1C9A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C9A} />
     <Still id="CapaT1C10A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C10A} />
     <Still id="CapaT1C10Forte" component={CapaT1C10Forte} width={1080} height={1920} />
+    <Still id="CapaT1C11Forte" component={CapaT1C11Forte} width={1080} height={1920} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />
     <Composition id="FigurinhaSegueGif" component={FigurinhaSegue} width={1080} height={1080} fps={FIG_FPS} durationInFrames={FIG_DUR} defaultProps={{ anim: true }} />
@@ -316,6 +319,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ReelT1C08A" component={ReelT1C08A} durationInFrames={Math.ceil(DUR_T1C08A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C10A" component={ReelT1C10A} durationInFrames={Math.ceil(DUR_T1C10A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C10AY" component={() => <ReelT1C10A yt />} durationInFrames={Math.ceil(DUR_T1C10A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C11A" component={ReelT1C11A} durationInFrames={Math.ceil(DUR_T1C11A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
+      <Composition id="ReelT1C11AY" component={() => <ReelT1C11A yt />} durationInFrames={Math.ceil(DUR_T1C11A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C09A" component={ReelT1C09A} durationInFrames={Math.ceil(DUR_T1C09A * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C09AY" component={() => <ReelT1C09A yt />} durationInFrames={Math.ceil(DUR_T1C09A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
       <Composition id="ReelT1C08AY" component={() => <ReelT1C08A yt />} durationInFrames={Math.ceil(DUR_T1C08A_YT * FPS_R)} fps={FPS_R} width={1080} height={1920} />
