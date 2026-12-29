@@ -84,18 +84,26 @@ const Noite: React.FC<{ t: number; id: string }> = ({ t, id }) => (
 
 /* 1 · "Correu notícia de um gaúcho / Lá da estância do paredão" */
 const Noticia: C = ({ t, a }) => {
-  const px = lerp(-120, 1180, clamp((t - a - 0.6) / 4.2));
+  const px = lerp(-120, 1180, clamp((t - a - 2.6) / 3.2));
+  const Fofoca: React.FC<{ x: number; y: number; fala: Look; ouve: Look; s: number; at: number; txt: string }> = ({ x, y, fala, ouve, s, at, txt }) => (
+    <g>
+      <g transform={`translate(${x},${y})`}><Boneco t={t} look={fala} s={s} pose="cochicho" inclina={10} cara="canta" /></g>
+      <g transform={`translate(${x + 200 * s},${y})`}><Boneco t={t + 0.5} look={ouve} s={s} cara={t > at + 0.6 ? 'espanto' : 'sorri'} flip /></g>
+      {t > at && <g transform={`translate(${x + 60 * s},${y - 700 * s}) scale(${pop(t, at, 0.25) * s})`}><ellipse rx={130} ry={70} fill="#fff" stroke={OL} strokeWidth={6} /><path d="M-30,60 L-60,110 L10,66 Z" fill="#fff" stroke={OL} strokeWidth={6} /><text y={16} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={42} fill="#2B1D14">{txt}</text></g>}
+    </g>
+  );
   return (
     <Svg>
       <Dia t={t} id="t1" />
       <Paredao x={720} y={1110} s={0.9} />
-      <Galpao x={260} y={1110} s={0.6} />
+      <Galpao x={180} y={1110} s={0.5} />
       <Chao c="#7FB04A" y={1110} />
       <Cerca x0={-40} x1={1120} y={1180} />
-      <g transform={`translate(260,${G + 80})`}><Boneco t={t} look={LAURO_C} s={1.0} cara={t > a + 1.5 ? 'espanto' : 'sorri'} /></g>
-      <g transform={`translate(560,${G + 110})`}><Boneco t={t} look={GURIA_C} s={0.85} cara="canta" flip /></g>
-      <g transform={`translate(${px},${G + 170})`}><Boneco t={t} look={PIA_C} s={0.9} correr={1} fase={t * 9} cara="ai" /></g>
-      {[60, 980].map((tx, i) => <Tufo key={i} x={tx} y={1400} t={t} s={1.3} c="#5E8A34" />)}
+      <Fofoca x={110} y={G + 40} fala={PRENDA_C} ouve={PEAO_C} s={0.7} at={a + 0.5} txt="Psiu…" />
+      <Fofoca x={640} y={G + 40} fala={GAITEIRO_C} ouve={PRENDA_C} s={0.7} at={a + 1.2} txt="Tu sabia?" />
+      <Fofoca x={300} y={G + 190} fala={GURIA_C} ouve={LAURO_C} s={0.95} at={a + 1.9} txt="Bah!" />
+      <g transform={`translate(${px},${G + 230})`}><Boneco t={t} look={PIA_C} s={0.85} correr={1} fase={t * 9} cara="ai" /></g>
+      {[60, 980].map((tx, i) => <Tufo key={i} x={tx} y={1420} t={t} s={1.3} c="#5E8A34" />)}
     </Svg>
   );
 };

@@ -48,7 +48,7 @@ export const PIA_C: Look = { pele: '#EDBB90', camisa: '#FFFFFF', listras: '#2F6F
 export const GURIA_C: Look = { pele: '#F0C29C', camisa: '#F7B8C9', calca: '#F7B8C9', descalco: true, cabelo: '#6B3A1A', vestido: '#F7B8C9', trancas: true, flor: '#FF5A8A' };
 
 export type Cara = 'sorri' | 'ri' | 'ai' | 'canta' | 'espanto' | 'dorme' | 'triste';
-export type Pose = 'normal' | 'sentado' | 'aponta' | 'danca' | 'foto' | 'escreve' | 'violao' | 'bandeira' | 'gaita' | 'planta' | 'bracos' | 'monta' | 'peito' | 'forca';
+export type Pose = 'normal' | 'sentado' | 'aponta' | 'danca' | 'foto' | 'escreve' | 'violao' | 'bandeira' | 'gaita' | 'planta' | 'bracos' | 'monta' | 'peito' | 'forca' | 'cochicho';
 export const PEAO_C: Look = { pele: '#C98F62', camisa: '#EFE3C8', colete: '#3A3A3A', lenco: '#C0392B', calca: '#4A4E58', bombacha: true, bota: '#5A3A22', chapeu: '#8A5A2E', bigode: true, cabelo: '#2A1A10' };
 export const PRENDA_C: Look = { pele: '#F0C29C', camisa: '#7FB3E8', calca: '#7FB3E8', vestido: '#7FB3E8', cabelo: '#4A2A14', coque: true, flor: '#FFFFFF', sapato: '#3A2A20' };
 export const GAITEIRO_C: Look = { pele: '#E9B48C', camisa: '#FFFFFF', colete: '#6B2A2A', lenco: '#FFFFFF', calca: '#3A3A44', bombacha: true, bota: '#232020', boina: '#2B2B33', barba: '#EDEDED', cabelo: '#DADADA' };
@@ -134,6 +134,7 @@ export const Boneco: React.FC<{
   if (pose === 'planta') { nearTh = 40; nearCot = 10; }
   if (pose === 'monta') { nearTh = 62 + 4 * Math.sin(t * 3); nearCot = -28; farTh = 58; farCot = -24; }
   if (pose === 'peito') { nearTh = 18; nearCot = -118; farTh = 4; farCot = 10; }
+  if (pose === 'cochicho') { nearTh = 30; nearCot = -150; farTh = 6; farCot = 14; }
   if (pose === 'forca') { nearTh = 104 + 3 * Math.sin(t * 8); nearCot = 58; farTh = -20; farCot = -60; }
   if (ai > 0) { nearTh = nearTh * (1 - ai) + 120 * ai; nearCot = 40 * ai; }
   const far = braco(-22, sh + 22 + breathe, farTh, farCot, UA, FA);
