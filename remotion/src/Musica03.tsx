@@ -292,3 +292,23 @@ export const Musica03: React.FC = () => {
   );
 };
 void Cerca; void BEATS;
+
+/* capa do Reels: o veterano a cavalo no fim de tarde, com o Piá, a Guria e o Cusco */
+export const CapaM03: React.FC = () => {
+  const t = L(19) + 0.6;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ transform: 'translate(0px,140px) scale(1.12)', transformOrigin: '45% 65%' }}><Juntos t={t} a={L(16) - 0.4} d={10} /></AbsoluteFill>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,12,40,.8) 0%, rgba(20,12,40,.25) 34%, rgba(0,0,0,0) 50%, rgba(0,0,0,0) 72%, rgba(20,12,8,.7) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>🎵 BAH, QUE MÚSICA!</span>
+        <div style={{ marginTop: 50, fontSize: 168, lineHeight: 0.95, color: MUST, WebkitTextStroke: '22px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 0 44px rgba(255,190,60,.6)' }}>VETERANO</div>
+        <div style={{ marginTop: 26, fontSize: 44, color: '#FFF4DC', WebkitTextStroke: '8px #2B1D14', paintOrder: 'stroke fill' }}>“Sou bagual que não se entrega”</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1520, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.9)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 40, color: '#fff' }}>A MÚSICA GAÚCHA <span style={{ color: MUST }}>ANIMADA</span></span>
+        <div style={{ marginTop: 18, fontSize: 32, color: '#FFF4DC', WebkitTextStroke: '6px #2B1D14', paintOrder: 'stroke fill' }}>🙌 pedido do @deterslucas</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
