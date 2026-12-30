@@ -48,6 +48,7 @@ import { Figurinha5, F5_FPS, F5_DUR } from './Figurinhas5';
 import { StoryVotoHQ, VOTO_T1C2A } from './StoryVotoHQ';
 import { ThumbGremio, ThumbInter, ThumbFarroupilha, ThumbCaxias, ReelInter, Reel08, Reel10, Reel12, Reel12b, Reel13, Reel09, Reel14, ThumbJuventude, Reel15, Reel16, Reel11, Reel20 } from './Thumbs';
 import { Story500, DURATION_S500 } from './Story500';
+import { Story2000, DURATION_S2000 } from './Story2000';
 import { Post1000, Post1000b } from './Post1000';
 import { Story1000, DURATION_S1000 } from './Story1000';
 import { CapaDestaque, CapaDestaqueBrilho } from './CapaDestaque';
@@ -287,6 +288,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Post1000" component={Post1000} width={1080} height={1350} />
     <Still id="Post1000b" component={Post1000b} width={1080} height={1350} />
     <Still id="Story500Foto" component={Story500} width={1080} height={1920} defaultProps={{ still: true }} />
+    <Composition id="Story2000" component={Story2000} durationInFrames={Math.round(DURATION_S2000 * FPS)} fps={FPS} width={1080} height={1920} />
+    <Still id="Story2000Foto" component={Story2000} width={1080} height={1920} defaultProps={{ still: true }} />
     <Still id="DestaqueConquistas" component={CapaDestaque} width={1080} height={1920} defaultProps={{ emoji: '🏆' }} />
     <Still id="DestaqueConquistasBrilho" component={CapaDestaqueBrilho} width={1080} height={1920} defaultProps={{ emoji: '🏆' }} />
     <Still id="PreviewGuria" component={PreviewGuria} width={1920} height={1080} />
