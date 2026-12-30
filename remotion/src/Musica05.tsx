@@ -171,51 +171,91 @@ const TocaBoi: C = ({ t, a }) => {
   );
 };
 /* 5 · "o gado coitado nasceu foi marcado / aí vai condenado direito à charqueada": a vaca e o terneiro → a boiada sumindo na estrada */
+const MARCA = LIN[7].w[5].s; // "marcado"
+/* 5a · "o gado coitado nasceu": a vaca lambe o terneiro, que se levanta e dá pulinhos */
 const Bezerro: C = ({ t }) => {
-  const longe = clamp((t - L(8) + 0.3) / 1.2);
+  const nasce = LIN[7].w[3].s;
+  const pe = easeOut(clamp((t - nasce) / 0.8));
+  const pulo = t > nasce + 0.8 ? Math.abs(Math.sin((t - nasce) * 7)) * 30 : 0;
   return (
     <Svg>
-      <Ceu id="m5f" a={longe > 0.5 ? '#C2512E' : '#5AA8E8'} b={longe > 0.5 ? '#FFC27A' : '#D2EEFF'} />
-      <Morros y={1000} c={longe > 0.5 ? '#B9824E' : '#8CC46A'} amp={110} per={900} ph={0.8} />
-      <Chao c={longe > 0.5 ? '#8E9A4A' : '#7FB04A'} y={1100} />
-      <g opacity={1 - longe}>
-        <Umbu x={860} y={1130} s={0.8} t={t} />
-        <Boi x={420} y={1400} t={t} s={1.05} anda={0} cor="#C9A27A" />
-        <Boi x={680} y={1430} t={t} s={0.55} anda={0.3} cor="#C9A27A" olhaCima={0.3} />
-        {[60, 980].map((tx, i) => <Tufo key={i} x={tx} y={1500} t={t} s={1.3} c="#5E8A34" />)}
-      </g>
-      <g opacity={longe}>
-        <path d="M540,1100 C560,1200 420,1300 300,1920 L780,1920 C660,1300 540,1200 540,1100 Z" fill="#C9A26E" />
-        <Placa x={760} y={1180} s={0.5} />
-        {[0, 1, 2, 3].map((i) => { const p = clamp((t - L(8)) / 5 + i * 0.08); return <Boi key={i} x={540 + (i - 1.5) * 30 * (1 - p)} y={1500 - p * 380 - i * 20} t={t} s={0.42 * (1 - p * 0.7)} fase={i} cor={['#8A5A34', '#3A2A22', '#C9A27A', '#6B3E22'][i]} />; })}
-        <Poeira t={t} x0={380} x1={700} y={1250} o={0.3} n={5} />
-        <g transform={`translate(220,${G + 300})`}><Boneco t={t} look={GURIA_C} s={0.7} cara="triste" /></g>
-        <g transform={`translate(860,${G + 320})`}><CuscoC t={t} s={0.7} /></g>
-      </g>
+      <Ceu id="m5f" a="#5AA8E8" b="#D2EEFF" />
+      <Sol x={850} y={380} r={80} t={t} c="#FFD54F" />
+      <Morros y={1000} c="#8CC46A" amp={110} per={900} ph={0.8} />
+      <Chao c="#7FB04A" y={1100} />
+      <Umbu x={880} y={1130} s={0.8} t={t} />
+      <Boi x={380} y={1420} t={t} s={1.2} anda={0} cor="#C9A27A" olhaCima={-0.35 + 0.1 * Math.sin(t * 5)} />
+      <g transform={`translate(0,${-pulo}) rotate(${(1 - pe) * 20} 660 1450)`}><Boi x={660} y={1450} t={t} s={0.55} anda={pe > 0.9 ? 0.6 : 0} cor="#C9A27A" /></g>
+      {t > nasce + 0.8 && [0, 1, 2].map((i) => { const p = ((t - nasce) * 0.7 + i / 3) % 1; return <path key={i} transform={`translate(${700 + i * 40},${1240 - p * 120}) scale(${0.6 + p * 0.4})`} d="M0,10 C-14,-6 -10,-18 0,-10 C10,-18 14,-6 0,10 Z" fill="#E85A7A" opacity={1 - p} />; })}
+      {[60, 980].map((tx, i) => <Tufo key={i} x={tx} y={1500} t={t} s={1.3} c="#5E8A34" />)}
     </Svg>
   );
 };
-/* 6 · "mas manda a poeira pro rumo de Deus / berrando pra ele…": a poeira sobe até o céu dourado */
+/* 5b · "foi marcado": na mangueira, o homem de preto encosta o ferro de marca no boi (fumacinha, sem ferida) */
+const Marca: C = ({ t, a }) => {
+  const enc = easeOut(clamp((t - (MARCA - 0.5)) / 0.45));
+  const marcou = t >= MARCA;
+  return (
+    <Svg>
+      <Ceu id="m5h" a="#8C9AA8" b="#E8E2D2" />
+      <g transform={`translate(${t * 6},0)`}><Nuvem x={200} y={380} s={1.2} c="#F4F1EA" /><Nuvem x={760} y={470} c="#F4F1EA" /></g>
+      <Morros y={1050} c="#9AA07A" amp={60} per={1100} ph={1.4} />
+      <Chao c="#A89470" y={1100} />
+      {/* mangueira: tábuas e os peões olhando de cima da cerca */}
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-40} y={1050 + i * 34} width={1160} height={14} fill="#7A5A3A" stroke={OL} strokeWidth={3} />)}
+      {[80, 330, 600, 860].map((x, i) => <rect key={i} x={x} y={1020} width={22} height={200} fill="#6B4A2E" stroke={OL} strokeWidth={3} />)}
+      {[[200, 1060], [460, 1050], [720, 1060]].map(([x, y], i) => <g key={i} transform={`translate(${x},${y})`}><Boneco t={t + i} look={i === 1 ? PRETO2_C : PEAO_C} s={0.5} cara="sorri" /></g>)}
+      <Boi x={700} y={1600} t={t} s={2.1} anda={0} cor="#D8CBB4" mancha="#BFAE90" berra={marcou ? clamp(1 - (t - MARCA) / 1.2) : 0} olhaCima={marcou ? 0.5 * clamp(1 - (t - MARCA) / 1.5) : 0} />
+      {marcou && <g transform="translate(600,1390)" opacity={clamp((t - MARCA) / 0.2)}><circle r={30} fill="none" stroke="#3A2A1A" strokeWidth={7} /><path d="M-18,0 L18,0 M0,-18 L0,18" stroke="#3A2A1A" strokeWidth={7} /></g>}
+      {marcou && [0, 1, 2, 3].map((i) => { const p = ((t - MARCA) * 0.8 + i / 4) % 1; return <ellipse key={i} cx={600 + Math.sin(i * 2 + t * 3) * 20} cy={1380 - p * 200} rx={22 + p * 30} ry={16 + p * 20} fill="#EEE" opacity={0.7 * (1 - p) * clamp(1 - (t - MARCA) / 2.5)} />; })}
+      {/* homem de preto com o ferro de marca */}
+      <g transform={`translate(${lerp(150, 200, enc)},${G + 380})`}><Boneco t={t} look={PRETO_C} s={0.85} pose="normal" cara="sorri" inclina={8 * enc} /></g>
+      <path d={`M${lerp(195, 245, enc)},${1392} L${lerp(520, 585, enc)},${1390}`} stroke="#3A3A3A" strokeWidth={10} strokeLinecap="round" />
+      <circle cx={lerp(525, 590, enc)} cy={1390} r={13} fill={marcou ? '#FF7A2A' : '#E0602A'} stroke={OL} strokeWidth={3} />
+    </Svg>
+  );
+};
+/* 5c · "aí vai condenado direito à charqueada": a boiada some na estrada, ao pôr do sol */
+const Longe: C = ({ t }) => (
+  <Svg>
+    <Ceu id="m5i" a="#C2512E" b="#FFC27A" />
+    <Morros y={1000} c="#B9824E" amp={110} per={900} ph={0.8} />
+    <Chao c="#8E9A4A" y={1100} />
+    <path d="M540,1100 C560,1200 420,1300 300,1920 L780,1920 C660,1300 540,1200 540,1100 Z" fill="#C9A26E" />
+    <Placa x={760} y={1180} s={0.5} />
+    {[0, 1, 2, 3].map((i) => { const p = clamp((t - L(8)) / 5 + i * 0.08); return <Boi key={i} x={540 + (i - 1.5) * 30 * (1 - p)} y={1500 - p * 380 - i * 20} t={t} s={0.42 * (1 - p * 0.7)} fase={i} cor={['#8A5A34', '#3A2A22', '#C9A27A', '#6B3E22'][i]} />; })}
+    <Poeira t={t} x0={380} x1={700} y={1250} o={0.3} n={5} />
+    <g transform={`translate(220,${G + 300})`}><Boneco t={t} look={GURIA_C} s={0.7} cara="triste" /></g>
+    <g transform={`translate(860,${G + 320})`}><CuscoC t={t} s={0.7} /></g>
+  </Svg>
+);
+/* 6 · "mas manda a poeira pro rumo de Deus / berrando pra ele…": a boiada em disparada levanta uma nuvem de poeira que sobe até o céu */
 const PoeiraCeu: C = ({ t, a }) => {
-  const k = clamp((t - a) / 6);
+  const k = clamp((t - a) / 5);
   const noite = clamp((t - L(11)) / 3);
+  const CORES = ['#ECE6DA', '#D8CBB4', '#5A2E1A', '#ECE6DA', '#B9825A', '#E2DACB', '#8A5A34', '#ECE6DA', '#3A2A22', '#D8CBB4'];
   return (
     <Svg>
       <Ceu id="m5g" a="#C2512E" b="#FFC27A" />
-      <rect width={1080} height={1920} fill="#1A2450" opacity={0.75 * noite} />
+      <rect width={1080} height={1920} fill="#1A2450" opacity={0.7 * noite} />
       {noite > 0.2 && <g opacity={noite}><Estrelas t={t} /></g>}
-      <g transform={`translate(540,320) rotate(${t * 5})`} opacity={0.3 + 0.3 * k}>{Array.from({ length: 16 }).map((_, i) => <path key={i} d="M0,0 L-50,-1400 L50,-1400 Z" fill="#FFF0B8" transform={`rotate(${i * 22.5})`} />)}</g>
-      <Morros y={1060} c="#5A3A22" amp={60} per={1400} ph={1.2} />
-      <Chao c="#3A2A1A" y={1100} />
-      {Array.from({ length: 14 }).map((_, i) => { const p = (t * 0.18 + i / 14) % 1; return <ellipse key={i} cx={540 + Math.sin(i * 2.1 + t) * (120 + p * 260)} cy={1150 - p * 900} rx={90 + p * 120} ry={50 + p * 60} fill="#E8C08A" opacity={0.55 * (1 - p) * (0.5 + 0.5 * k)} />; })}
-      <Boi x={420} y={1420} t={t} s={1.2} anda={0} olhaCima={1} berra={Math.max(0, Math.sin(t * 2.5))} cor="#6B3E22" />
-      {[0, 1].map((i) => <Cavaleiro key={i} x={760 + i * 180} y={1130} t={t + i} s={0.32} galope={0.3} />)}
+      <g transform={`translate(540,260) rotate(${t * 5})`} opacity={0.25 + 0.4 * k}>{Array.from({ length: 16 }).map((_, i) => <path key={i} d="M0,0 L-50,-1400 L50,-1400 Z" fill="#FFF0B8" transform={`rotate(${i * 22.5})`} />)}</g>
+      <circle cx={540} cy={260} r={110 + 40 * k} fill="#FFF4C8" opacity={0.85} />
+      {/* mato ao fundo */}
+      {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={-40 + i * 100} cy={1040 + (i % 3) * 18} r={90 + (i % 2) * 30} fill={i % 2 ? '#3E5A2E' : '#4A6A34'} />)}
+      <Chao c="#9A7A52" y={1110} />
+      {/* coluna de poeira subindo até o céu */}
+      {Array.from({ length: 22 }).map((_, i) => { const p = (t * 0.16 + i / 22) % 1; const xs = lerp(200 + (i % 7) * 100, 540, p * 0.85); return <ellipse key={i} cx={xs + Math.sin(i * 1.7 + t) * (60 + p * 120)} cy={1220 - p * 1000} rx={110 + p * 140} ry={60 + p * 70} fill="#E8CFA2" opacity={0.6 * (1 - p) * (0.4 + 0.6 * k)} />; })}
+      {/* boiada em disparada */}
+      {CORES.map((c, i) => { const x = ((t * 260 + i * 150) % 1500) - 250; const y = 1280 + (i % 3) * 60; return <Boi key={i} x={x} y={y} t={t * 2.2} s={0.62 + (i % 3) * 0.12} fase={i * 1.3} cor={c} mancha={c === '#ECE6DA' ? '#D8CBB4' : '#F2EDE4'} berra={i === 2 ? Math.max(0, Math.sin(t * 3)) : 0} />; })}
+      <Poeira t={t * 1.5} x0={-100} x1={1180} y={1400} o={0.55} n={12} c="#E2C894" />
+      <Cavaleiro x={((t * 260 + 300) % 1500) - 420} y={1300} t={t} s={0.55} galope={1} vel={9} cara="canta" />
     </Svg>
   );
 };
 
-const ROT: [number, C][] = [[0, Coxilha], [L(0) - 0.3, Boiada], [L(2) - 0.4, Coitado], [L(4) - 0.3, Ceu3], [J[0] - 0.1, TocaBoi], [J[1] - 0.1, Bezerro], [L(9) - 0.3, PoeiraCeu]];
-const CAMS: [number, number, number, number][] = [[1.0, 1.12, 0, 30], [1.0, 1.08, 0, -20], [1.08, 1.0, 0, 0], [1.0, 1.1, 0, 40], [1.06, 1.0, 0, 0], [1.0, 1.08, 0, 0], [1.0, 1.15, 0, 60]];
+const ROT: [number, C][] = [[0, Coxilha], [L(0) - 0.3, Boiada], [L(2) - 0.4, Coitado], [L(4) - 0.3, Ceu3], [J[0] - 0.1, TocaBoi], [J[1] - 0.1, Bezerro], [MARCA - 1.2, Marca], [L(8) - 0.3, Longe], [L(9) - 0.3, PoeiraCeu]];
+const CAMS: [number, number, number, number][] = [[1.0, 1.12, 0, 30], [1.0, 1.08, 0, -20], [1.08, 1.0, 0, 0], [1.0, 1.1, 0, 40], [1.06, 1.0, 0, 0], [1.0, 1.08, 0, 0], [1.0, 1.12, 0, 30], [1.0, 1.08, 0, 0], [1.0, 1.15, 0, 60]];
 const XF = 0.35;
 const render = (k: number, t: number) => {
   const [a, Comp] = ROT[k];
