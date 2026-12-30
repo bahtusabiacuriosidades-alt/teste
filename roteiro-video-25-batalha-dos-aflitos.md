@@ -1,4 +1,4 @@
-# #023 · Quarta do futebol: a Batalha dos Aflitos (o Grêmio ganhou com 7 em campo), com o Piá
+# #025 · Quarta do futebol: a Batalha dos Aflitos (o Grêmio ganhou com 7 em campo), com o Piá
 Formato: Reels/Shorts vertical, 60 a 65 s, bem dinâmico · abertura nova (fato escrito na tela desde o 1º quadro: "7 JOGADORES… E GANHOU?!") · clubes só por cores e nome (Grêmio azul/preto/branco, Náutico vermelho/branco), sem escudo nem foto de jogador · cenário: `EstadioWorld` (noite) com torcida vermelha e branca e um cantinho azul · revezamento: vez do Piá (gremista, cai como uma luva).
 Fim: "comenta onde tu tava" + popup de seguir → "E aí, Cusco? Tu aprova?" (fala reaproveitada do #017, `audio/v17/17_L.mp3`) → selo.
 
