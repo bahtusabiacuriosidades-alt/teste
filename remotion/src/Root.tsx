@@ -33,6 +33,7 @@ import { ReelM01 } from './ReelM01';
 import { CapaT1C10Forte } from './CapaT1C10Forte';
 import { CapaT1C11Forte } from './CapaT1C11Forte';
 import { StoryHQ11 } from './StoryHQ11';
+import { CapaSerieMusica } from './CapaSerieMusica';
 import { Reel23 } from './Reel23';
 import { Previa23 } from './Previa23';
 import { Video23, DURATION_23, POPUPS_23 } from './Video23';
@@ -250,6 +251,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaT1C10Forte" component={CapaT1C10Forte} width={1080} height={1920} />
     <Still id="CapaT1C11Forte" component={CapaT1C11Forte} width={1080} height={1920} />
     <Still id="StoryHQ11" component={StoryHQ11} width={1080} height={1920} />
+    <Still id="CapaSerieMusicaYT" component={CapaSerieMusica} width={1920} height={1080} defaultProps={{ vertical: false }} />
+    <Still id="CapaSerieMusicaV" component={CapaSerieMusica} width={1080} height={1920} defaultProps={{ vertical: true }} />
     <Still id="CapaM02" component={CapaM02} width={1080} height={1920} />
     <Still id="CapaM03" component={CapaM03} width={1080} height={1920} />
     <Still id="CapaM04" component={CapaM04} width={1080} height={1920} />
