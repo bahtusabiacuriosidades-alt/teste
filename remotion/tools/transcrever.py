@@ -16,8 +16,11 @@ MODELO = 'small'
 
 def _faster(path):
     from faster_whisper import WhisperModel
+    import subprocess, numpy as np
     model = WhisperModel(MODELO, device='cpu', compute_type='int8')
-    segs, _ = model.transcribe(path, language='pt', word_timestamps=True)
+    # decodifica com ffmpeg (a versão do PyAV daqui não aceita o argumento que o faster-whisper passa)
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'])
+    segs, _ = model.transcribe(np.frombuffer(raw, np.float32), language='pt', word_timestamps=True)
     return [(x.word.strip(), x.start, x.end) for s in segs for x in s.words]
 
 
