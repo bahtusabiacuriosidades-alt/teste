@@ -42,10 +42,10 @@ Frase do fim de todos os prompts de vídeo (já incluída): *"Manter os personag
   ```
 
 - [ ] **c02** · precisa de **5,5 s** · *"Dou-lhe um tirão lá no fundo da invernada / e outro aqui na chegada, e nesse já faço esbarrar"*
-  - Imagem: `O veterano galopando a toda velocidade pelo campo aberto, vindo do fundo da invernada em direção à câmera, a cadela baia correndo junto. Estilo da ficha. Sem texto.`
+  - Imagem: `O veterano de pé segurando as rédeas da égua tordilha que vem pelo campo aberto, vindo do fundo da invernada em direção à câmera, a cadela baia correndo junto. Estilo da ficha. Sem texto.`
   - Vídeo:
   ```
-  Ele galopa forte em direção à câmera e, bem perto, puxa as rédeas: o cavalo esbarra de uma vez, deslizando as patas de trás no chão e levantando uma nuvem de poeira; o veterano sorri satisfeito. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
+  O veterano, de pé, firma as botas no chão e puxa as rédeas com as duas mãos; a égua tordilha vem correndo e freia de uma vez, derrapando e levantando uma nuvem de poeira; ele sorri satisfeito e a cadela baia chega pulando ao lado. Um cavalo só. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
   ```
 
 - [ ] **c03** · precisa de **5,5 s** · *"Conto com a sorte e com minha cadela baia / que às vezes a pobre me ajuda e outras vezes me atrapalha"*
@@ -70,10 +70,10 @@ Frase do fim de todos os prompts de vídeo (já incluída): *"Manter os personag
   ```
 
 - [ ] **c06** · precisa de **6,5 s** · *"A minha cadela sai pegando pelas ventas / e eu afirmo na soiteira e abraço nas ferramentas"*
-  - Imagem: `A cadela baia pulando e latindo na frente do focinho de uma égua xucra que empina, sem machucar; o veterano montado ao lado segurando o laço, firme. Estilo da ficha. Sem texto.`
+  - Imagem: `A cadela baia pulando e latindo na frente do focinho de uma novilho marrom, sem machucar; o veterano montado ao lado segurando o laço, firme. Estilo da ficha. Sem texto.`
   - Vídeo:
   ```
-  A cadela late e pula na frente do focinho da égua, que recua; o veterano se firma na sela, gira o laço e prende a égua com calma, abraçado nos arreios. Nada de violência ou sangue. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
+  A cadela baia late e pula na frente do focinho do novilho marrom, que freia assustado e muda de direção, sem ninguém se machucar; o veterano, montado na égua tordilha, gira o laço por cima da cabeça e se firma na sela. Um cavalo só. Nada de violência ou sangue. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
   ```
 
 - [ ] **c07** · precisa de **5,5 s** · *"Pra quem não sabe meu apelido é polvadeira / e desde que vim da fronteira dou pau em égua aporreada"*
