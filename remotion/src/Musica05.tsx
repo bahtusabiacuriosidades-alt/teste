@@ -44,8 +44,8 @@ const Boi: React.FC<{ x: number; y: number; t: number; s?: number; cor?: string;
         <rect x={-14} y={-38} width={58} height={62} rx={22} fill={cor} stroke={OL} strokeWidth={5} />
         <rect x={6} y={6} width={44} height={30} rx={14} fill="#D9A58A" stroke={OL} strokeWidth={4} />
         <circle cx={18} cy={20} r={3.5} fill={OL} /><circle cx={36} cy={20} r={3.5} fill={OL} />
-        <circle cx={22} cy={-14} r={6} fill="#fff" stroke={OL} strokeWidth={2} /><circle cx={24} cy={-14 - olhaCima * 2} r={3.2} fill={OL} />
-        {triste && <path d="M14,-26 L30,-20" stroke={OL} strokeWidth={4} strokeLinecap="round" />}
+        {[6, 32].map((ex) => <g key={ex}><circle cx={ex} cy={-14} r={6.5} fill="#fff" stroke={OL} strokeWidth={2} /><circle cx={ex + 2} cy={-14 - olhaCima * 2.5} r={3.4} fill={OL} /></g>)}
+        {triste && <path d="M-2,-26 L12,-22 M26,-22 L40,-26" stroke={OL} strokeWidth={4} strokeLinecap="round" />}
         {berra > 0 && <ellipse cx={28} cy={40} rx={12} ry={6 + 10 * berra} fill="#5A1A1A" stroke={OL} strokeWidth={3} />}
       </g>
     </g>
@@ -113,7 +113,7 @@ const Boiada: C = ({ t, a }) => {
       <Chao c="#9BAA54" y={1100} />
       <Estrada y={1150} />
       <Umbu x={930} y={1110} s={0.7} t={t} />
-      {[0, 1, 2, 3, 4].map((i) => <Boi key={i} x={-120 + off + i * 190 - (i % 2) * 40} y={1260 + (i % 2) * 40} t={t} s={0.55} fase={i} cor={['#8A5A34', '#3A2A22', '#C9A27A', '#6B3E22', '#E9E2D4'][i]} mancha={i === 4 ? '#3A2A22' : '#F2EDE4'} />)}
+      {[0, 1, 2, 3].map((i) => <Boi key={i} x={260 + off + i * 300 - (i % 2) * 40} y={1270 + (i % 2) * 40} t={t} s={1.0} fase={i} cor={['#8A5A34', '#3A2A22', '#C9A27A', '#6B3E22', '#E9E2D4'][i]} mancha={i === 4 ? '#3A2A22' : '#F2EDE4'} />)}
       <Poeira t={t} x0={-200 + off - 200} x1={off + 700} y={1300} o={0.35} />
       <Cavaleiro x={30 + off} y={1290} t={t} s={0.62} cara={t > L(1) ? 'ri' : 'canta'} galope={0.45} />
       <Cavaleiro x={-160 + off} y={1250} t={t + 0.5} s={0.58} look={PRETO2_C} cara={t > L(1) ? 'ri' : 'canta'} galope={0.45} cor="#5A3A22" />
@@ -160,7 +160,7 @@ const TocaBoi: C = ({ t, a }) => {
       <Tarde t={t} id="m5e" />
       <Chao c="#9BAA54" y={1100} />
       <Estrada y={1150} />
-      {[0, 1, 2, 3, 4, 5].map((i) => <Boi key={i} x={250 + off * 0.6 + i * 170 - (i % 2) * 50} y={1260 + (i % 3) * 30} t={t * 1.8} s={0.55} fase={i} berra={t > L(6) ? Math.max(0, Math.sin(t * 8 + i)) : 0} cor={['#8A5A34', '#3A2A22', '#C9A27A', '#6B3E22', '#E9E2D4', '#8A5A34'][i]} />)}
+      {[0, 1, 2, 3].map((i) => <Boi key={i} x={420 + off * 0.6 + i * 300 - (i % 2) * 50} y={1270 + (i % 3) * 30} t={t * 1.8} s={1.0} fase={i} berra={t > L(6) ? Math.max(0, Math.sin(t * 8 + i)) : 0} cor={['#8A5A34', '#3A2A22', '#C9A27A', '#6B3E22', '#E9E2D4', '#8A5A34'][i]} />)}
       <Poeira t={t * 1.6} x0={-200 + off - 300} x1={off + 800} y={1300} o={0.5} n={10} />
       <g transform={`translate(${60 + off * 0.6},1300)`}>
         <Cavaleiro x={0} y={0} t={t} s={0.66} galope={1} vel={9} cara="canta" aceno={1} />
