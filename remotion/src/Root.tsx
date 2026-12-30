@@ -81,6 +81,7 @@ import { Video20, DURATION_20, POPUPS_20 } from './Video20';
 import { Video21, DURATION_21, POPUPS_21 } from './Video21';
 import { Video22, DURATION_22, POPUPS_22 } from './Video22';
 import { Capa22 } from './Capa22';
+import { Capa25 } from './Capa25';
 import { Video13, DURATION_13 } from './Video13';
 import { Video14, DURATION_14 } from './Video14';
 import { Causos01, Capa3D, SLIDES_G, SLIDES_H, SLIDES_E2, SLIDES_E2B, SLIDES_C3, CW, CH } from './Causos01';
@@ -294,6 +295,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="ThumbCaxias" component={ThumbCaxias} width={1280} height={720} />
     <Still id="ReelInter" component={ReelInter} width={1080} height={1920} />
     <Still id="Capa22" component={Capa22} width={1080} height={1920} />
+    <Still id="Capa25" component={Capa25} width={1080} height={1920} />
     <Still id="Reel08" component={Reel08} width={1080} height={1920} />
     <Still id="Reel10" component={Reel10} width={1080} height={1920} />
     <Still id="Reel12" component={Reel12} width={1080} height={1920} />
