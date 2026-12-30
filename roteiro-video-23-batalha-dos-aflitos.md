@@ -1,66 +1,68 @@
 # #023 · Quarta do futebol: a Batalha dos Aflitos (o Grêmio ganhou com 7 em campo), com o Piá
-Formato: Reels/Shorts vertical, cerca de 1:15 · abertura nova (fato escrito na tela desde o 1º quadro: "7 JOGADORES… E GANHOU?!") · clubes só por cores e nome (Grêmio azul/preto/branco, Náutico vermelho/branco), sem escudo nem foto de jogador · cenário: `EstadioWorld` (noite) com torcida vermelha e branca e um cantinho azul · revezamento: vez do Piá (gremista, cai como uma luva).
+Formato: Reels/Shorts vertical, 60 a 65 s, bem dinâmico · abertura nova (fato escrito na tela desde o 1º quadro: "7 JOGADORES… E GANHOU?!") · clubes só por cores e nome (Grêmio azul/preto/branco, Náutico vermelho/branco), sem escudo nem foto de jogador · cenário: `EstadioWorld` (noite) com torcida vermelha e branca e um cantinho azul · revezamento: vez do Piá (gremista, cai como uma luva).
 Fim: "comenta onde tu tava" + popup de seguir → "E aí, Cusco? Tu aprova?" (fala reaproveitada do #017, `audio/v17/17_L.mp3`) → selo.
+
+## Ritmo (pedido do usuário: Reels DINÂMICO)
+- Meta: **60 a 65 s**, algo mudando na tela a cada ~1 s (medir com `tools/medir_ritmo.py`: intervalo médio < 1,2 s, nada parado > 2 s).
+- `ritmoShots` (cortes de câmera nas palavras) em todas as falas · `Tags` (tarjas tipográficas, sem emoji) nas palavras-chave · `flash` + `whoosh` nas viradas · punch de câmera só nos impactos (trave, cartões, defesa, gol).
+- Lance a lance num **campinho visto de cima** (bonequinhos azuis × vermelhos) que ocupa a tela nos momentos do jogo, alternando com closes do Lauro e do Piá reagindo.
+- **Câmera lenta + tela tremendo** na trave, na defesa e no gol; contador de jogadores que despenca 11 → 7 com um cartão vermelho por batida; **relógio do jogo** no canto.
+- Sons: apito, torcida, trave (PÉÉÉN), cartão (whoosh), defesa (pancada), gol (rede + torcida explodindo + boom).
+- Falas curtas e coladas, sem respiro longo entre elas (`--compactar`).
 
 ## Falas
 | # | Quem | Fala | Tela |
 |---|---|---|---|
-| 1 | Lauro | Bah, tu sabia que o Grêmio já ganhou um jogo decisivo com só sete jogadores em campo? | desde o 1º quadro: campo visto de cima com 7 bonequinhos azuis contra 10 vermelhos + "7 JOGADORES… E GANHOU?!" |
-| 2 | Piá | Sete?! Mas um time não tem onze, tio? | o Piá conta nos dedos · popup de seguir |
-| 3 | Lauro | Tem! Foi em 2005, na Série B. O Grêmio tinha caído em 2004 e precisava voltar pra primeira divisão. | linha do tempo 2004 ⬇️ → 2005 ⬆️? |
-| 4 | Lauro | Último jogo, lá em Recife, no estádio dos Aflitos, contra o Náutico. O Grêmio só precisava de um empate. | mapa RS → Recife · placa "ESTÁDIO DOS AFLITOS · 26/11/2005" |
-| 5 | Piá | Fácil! Era só segurar o zero a zero! | o Piá estufa o peito |
-| 6 | Lauro | Fácil, né? Logo no primeiro tempo, pênalti pro Náutico… e a bola explodiu na trave! | pênalti em câmera lenta · "PÉÉÉN!" na trave |
-| 7 | Piá | Ufa! | o Piá enxuga a testa · o Cusco tapa os olhos |
-| 8 | Lauro | Aí, no fim do segundo tempo, outro pênalti pro Náutico. E na confusão, o juiz foi expulsando: um, dois, três, quatro gremistas! | cartões vermelhos caindo um a um com contador 11 → 7 |
-| 9 | Piá | Quatro?! Ficou com sete?! | o Piá com as mãos na cabeça |
-| 10 | Lauro | Sete contra dez, porque o Náutico também teve um expulso. E o jogo ficou parado um tempão, no meio do empurra-empurra. | placar de jogadores 7 × 10 · relógio parado |
-| 11 | Lauro | Quando a bola voltou a rolar, o Ademar foi cobrar… e o goleiro Galatto defendeu! | pênalti em câmera lenta: defesa · "DEFENDEU!" |
-| 12 | Piá | DEFENDEU! | o Piá pula, o Cusco late |
-| 13 | Lauro | E não acabou! Uns setenta segundos depois, um guri de dezessete anos, o Anderson, pegou a bola, correu sozinho… e gol! | contra-ataque do bonequinho azul pelo campo · placar 0 × 1 |
-| 14 | Piá | É o Grêmio, tio! Até com sete! | comemoração, confete azul |
-| 15 | Lauro | O Grêmio voltou pra primeira divisão campeão da Série B. E o jogo virou até filme! | taça genérica + "CAMPEÃO DA SÉRIE B 2005" · claquete |
-| 16 | Lauro | E tu? Lembra onde tu tava nesse jogo? Comenta aqui embaixo! | card "COMENTA 👇 ONDE TU TAVA?" · popup de seguir |
-| 17 | Lauro | E aí, Cusco? Tu aprova? | (reaproveitada) Cusco corre, late, selo |
+| 1 | Lauro | Bah, tu sabia que o Grêmio já ganhou um jogo com só sete jogadores em campo? | desde o 1º quadro: campinho com 7 azuis × 10 vermelhos + tarja "7 CONTRA 10… E GANHOU?!" |
+| 2 | Piá | Sete?! Mas não são onze, tio? | close do Piá contando nos dedos · popup de seguir |
+| 3 | Lauro | 2005. O Grêmio na Série B, último jogo, em Recife, contra o Náutico. Bastava um empate. | cortes rápidos: tarja "2005 · SÉRIE B" → mapa RS ➜ Recife → placa "AFLITOS" → placar 0 × 0 "BASTA EMPATAR" |
+| 4 | Lauro | Primeiro tempo: pênalti pro Náutico… na trave! | câmera lenta, bola na trave, tela treme, "PÉÉÉN!" |
+| 5 | Piá | Ufa! | o Piá enxuga a testa · o Cusco espia por trás da pata |
+| 6 | Lauro | Fim do jogo: outro pênalti! E o juiz expulsa um, dois, três, quatro gremistas! | um cartão vermelho por palavra, contador 11 ➜ 7 despencando |
+| 7 | Piá | Ficou com sete?! | close, mãos na cabeça, zoom rápido |
+| 8 | Lauro | Sete contra dez! E o jogo parado um tempão, no empurra-empurra. | relógio parado piscando · bonequinhos se empurrando |
+| 9 | Lauro | Aí o Ademar bate… e o Galatto defende! | câmera lenta, mergulho do goleiro azul, flash · tarja "DEFENDEU!" |
+| 10 | Piá | DEFENDEU! | o Piá pula, o Cusco late |
+| 11 | Lauro | Setenta segundos depois, um guri de dezessete anos, o Anderson, sai sozinho… e GOL! | contra-ataque pelo campinho com rastro de velocidade, placar 0 × 1, confete azul |
+| 12 | Piá | Até com sete, tio! | comemoração |
+| 13 | Lauro | Campeão da Série B. E o jogo virou até filme! | taça genérica + claquete |
+| 14 | Lauro | E tu? Lembra onde tu tava nesse jogo? Comenta! | card "COMENTA 👇 ONDE TU TAVA?" · popup de seguir |
+| 15 | Lauro | E aí, Cusco? Tu aprova? | (reaproveitada do #017) Cusco corre, late, selo |
 
 ## Texto para o ElevenLabs
 **LAURO**
 ```
-[excited] Bah, tu sabia que o Grêmio já ganhou um jogo decisivo com só sete jogadores em campo?
+[excited, fast] Bah, tu sabia que o Grêmio já ganhou um jogo com só sete jogadores em campo?
 
-Tem! Foi em 2005, na Série B. O Grêmio tinha caído em 2004 e precisava voltar pra primeira divisão.
+[fast, storytelling] 2005. O Grêmio na Série B, último jogo, em Recife, contra o Náutico. Bastava um empate.
 
-[suspense] Último jogo, lá em Recife, no estádio dos Aflitos, contra o Náutico. O Grêmio só precisava de um empate.
+[tense] Primeiro tempo: pênalti pro Náutico… [excited] na trave!
 
-[ironic] Fácil, né? Logo no primeiro tempo, pênalti pro Náutico… [excited] e a bola explodiu na trave!
+[fast, tense] Fim do jogo: outro pênalti! E o juiz expulsa um, dois, três, quatro gremistas!
 
-[tense] Aí, no fim do segundo tempo, outro pênalti pro Náutico. E na confusão, o juiz foi expulsando: um, dois, três, quatro gremistas!
+[fast] Sete contra dez! E o jogo parado um tempão, no empurra-empurra.
 
-Sete contra dez, porque o Náutico também teve um expulso. E o jogo ficou parado um tempão, no meio do empurra-empurra.
+[whispering] Aí o Ademar bate… [shouting] e o Galatto defende!
 
-[whispering, building suspense] Quando a bola voltou a rolar, o Ademar foi cobrar… [shouting] e o goleiro Galatto defendeu!
+[excited, fast] Setenta segundos depois, um guri de dezessete anos, o Anderson, sai sozinho… [shouting] e GOL!
 
-[excited] E não acabou! Uns setenta segundos depois, um guri de dezessete anos, o Anderson, pegou a bola, correu sozinho… [shouting] e gol!
+[proud] Campeão da Série B. E o jogo virou até filme!
 
-[proud] O Grêmio voltou pra primeira divisão campeão da Série B. E o jogo virou até filme!
-
-[warmly] E tu? Lembra onde tu tava nesse jogo? Comenta aqui embaixo!
+[warmly] E tu? Lembra onde tu tava nesse jogo? Comenta!
 ```
 **PIÁ**
 ```
-[surprised] Sete?! Mas um time não tem onze, tio?
-
-[confident] Fácil! Era só segurar o zero a zero!
+[surprised] Sete?! Mas não são onze, tio?
 
 [relieved] Ufa!
 
-[shocked] Quatro?! Ficou com sete?!
+[shocked] Ficou com sete?!
 
 [shouting with joy] DEFENDEU!
 
-[excited, proud] É o Grêmio, tio! Até com sete!
+[excited, proud] Até com sete, tio!
 ```
-Custo estimado: 16 falas novas, cerca de 600 créditos.
+Custo estimado: 14 falas novas, cerca de 450 créditos.
 
 ## Conferir (fontes)
 - 26/11/2005, Estádio dos Aflitos (Recife), última rodada do quadrangular final da Série B: Náutico 0 × 1 Grêmio; o Grêmio precisava ao menos do empate. ✔ Wikipédia, Lance!, Gazeta Esportiva, Diário de Pernambuco.
