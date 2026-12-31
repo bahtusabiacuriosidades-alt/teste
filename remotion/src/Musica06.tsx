@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import './fonts';
 import { FPS, MUST, clamp, pop, easeInOut } from './lib';
 import { HUD } from './ui/Overlays';
@@ -19,16 +19,17 @@ export const POPUPS_M06 = [10.6, FIM + 0.5];
 /* [início, imagem, movimento: zoom inicial, zoom final, dx, dy (px ao longo da cena), poeira?] */
 type Cena = [number, string, number, number, number, number, boolean];
 const CENAS: Cena[] = [
-  [0, 'c00', 1.18, 1.0, 0, 60, false],
-  [L(0) - 0.3, 'c01', 1.0, 1.14, 0, -40, true],
-  [L(2) - 0.3, 'c02', 1.22, 1.04, -40, 0, true],
-  [L(4) - 0.3, 'c03', 1.0, 1.12, 30, 30, false],
-  [L(6) - 0.3, 'c04', 1.12, 1.0, -30, 0, false],
-  [L(8) - 0.3, 'c05', 1.0, 1.16, 50, -30, true],
-  [L(10) - 0.3, 'c06', 1.15, 1.0, 0, 40, true],
-  [L(12) - 0.3, 'c07', 1.0, 1.2, -60, 0, true],
-  [L(14) - 0.3, 'c08', 1.12, 1.0, 0, -40, false],
-  [L(16) - 0.3, 'c09', 1.0, 1.15, 0, 50, false],
+  [0, 'abertura', 1.0, 1.04, 0, 0, false],
+  [4.6, 'c01', 1.0, 1.05, 0, 0, false],
+  [L(2) - 0.3, 'c02', 1.04, 1.0, 0, 0, false],
+  [L(4) - 0.3, 'c03', 1.0, 1.05, 0, 0, false],
+  [L(6) - 0.3, 'c04', 1.05, 1.0, 0, 0, false],
+  [L(8) - 0.3, 'c05', 1.0, 1.06, 0, 0, false],
+  [L(10) - 0.3, 'c06', 1.05, 1.0, 0, 0, false],
+  [L(12) - 0.3, 'c07', 1.0, 1.06, 0, 0, false],
+  [L(14) - 0.3, 'c08', 1.05, 1.0, 0, 0, false],
+  [L(16) - 0.3, 'c09', 1.0, 1.06, 0, 0, false],
+  [TL.dur - 0.6, 'c00', 1.0, 1.08, 0, 0, false],
 ];
 const XF = 0.4;
 const Quadro: React.FC<{ t: number; i: number }> = ({ t, i }) => {
@@ -40,7 +41,9 @@ const Quadro: React.FC<{ t: number; i: number }> = ({ t, i }) => {
   const tranco = LIN.some((l) => t >= l.s && t < l.s + 0.12) ? 1.012 : 1;
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
-      <Img src={staticFile(`img/musica06/${img}.jpg`)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${dx * k}px,${dy * k}px) scale(${z * tranco})`, transformOrigin: '50% 55%' }} />
+      <Sequence from={Math.round(a * FPS)} layout="none">
+        <OffthreadVideo muted src={staticFile(`video/grok06/${img}.mp4`)} playbackRate={Math.min(1, 5.95 / Math.max(0.1, b - a + XF))} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${dx * k}px,${dy * k}px) scale(${z * tranco})`, transformOrigin: '50% 55%' }} />
+      </Sequence>
       {poeira && Array.from({ length: 9 }).map((_, j) => {
         const p = (t * 0.35 + j / 9) % 1;
         return <div key={j} style={{ position: 'absolute', left: (j * 137) % 1080 - 120 + p * 160, top: 1250 - p * 380 + (j % 3) * 60, width: 260 + p * 200, height: 140 + p * 90, borderRadius: '50%', background: 'rgba(222,190,140,.55)', filter: 'blur(28px)', opacity: 0.55 * (1 - p) }} />;
@@ -89,13 +92,12 @@ export const Musica06: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   let i = 0; while (i + 1 < CENAS.length && CENAS[i + 1][0] <= t) i++;
   const k = clamp((t - CENAS[i][0]) / XF);
-  const coro = t > 0.3 && t < L(0) - 0.3 && t > 3.3;
+  const coro = false;
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       {i > 0 && k < 1 && <Quadro t={t} i={i - 1} />}
       <AbsoluteFill style={{ opacity: i === 0 ? 1 : k }}><Quadro t={t} i={i} /></AbsoluteFill>
-      <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />
-      <Titulo t={t} />
+      {t > 4.6 && <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />}
       {coro && <div style={{ position: 'absolute', left: 40, right: 40, top: 1510, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 60, color: MUST, WebkitTextStroke: '11px #2B1D14', paintOrder: 'stroke fill' }}>Eu te falei que o homem vinha…</div>}
       <Letra t={t} />
       {t >= FIM && (
@@ -112,3 +114,5 @@ export const Musica06: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+void Img; void Titulo;
