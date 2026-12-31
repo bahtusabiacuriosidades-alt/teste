@@ -16,7 +16,7 @@ import R from './data/retro2026.json';
  * (único número confirmado) e a turma no pátio com fogos. */
 const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 const SEG = R.seg;
-const T_VID = 3.7, T_HQ = T_VID + R.vids.length * SEG, T_MUS = T_HQ + 7.2, T_NUM = T_MUS + R.mus.length * SEG, T_FIM = T_NUM + 4.2;
+const T_VID = 3.7, T_HQ = T_VID + R.vids.length * SEG, T_MUS = T_HQ + 7.2, T_NUM = T_MUS + R.mus.length * SEG, T_FIM = T_NUM + 4.9;
 const F2 = T_FIM + 0.3; // fala "Três… dois… um… Feliz 2027"
 const T_G = F2 + 7.3, T_P = T_G + 0.9, T_CARD = T_P + 1.6;
 export const DURATION_RETRO = T_CARD + 4.2;
@@ -59,7 +59,7 @@ export const Retro2026: React.FC = () => {
   const cortes = [T_VID, ...R.vids.map((_, i) => T_VID + i * SEG), T_HQ, T_MUS, ...R.mus.map((_, i) => T_MUS + i * SEG), T_NUM, T_FIM, F2 + 2.64];
   const fl = Math.max(0, ...cortes.map(flashK));
   const nSeg = Math.round(2000 * easeOut(clamp((t - T_NUM - 0.2) / 2.2)));
-  const bgVol = (f: number) => { const s = f / FPS; const voz = (s > 0.2 && s < 3.6) || (s > F2 && s < F2 + 7.2) || (s > T_G && s < T_P + 2.2); return (voz ? 0.13 : 0.32) * kf(s, [[0, 0], [0.4, 1], [DURATION_RETRO - 1.2, 1], [DURATION_RETRO, 0]]); };
+  const bgVol = (f: number) => { const s = f / FPS; const voz = (s > 0.2 && s < 3.6) || (s > T_VID + 0.3 && s < T_VID + 10) || (s > T_HQ + 0.3 && s < T_HQ + 6.1) || (s > T_MUS + 0.3 && s < T_MUS + 3.5) || (s > T_NUM + 0.2 && s < T_NUM + 4.6) || (s > F2 && s < F2 + 7.2) || (s > T_G && s < T_P + 2.2); return (voz ? 0.13 : 0.32) * kf(s, [[0, 0], [0.4, 1], [DURATION_RETRO - 1.2, 1], [DURATION_RETRO, 0]]); };
   return (
     <AbsoluteFill style={{ backgroundColor: '#0B1026' }}>
       {/* 1 · abertura e 6 · feliz ano novo: a turma no pátio à noite */}
@@ -164,6 +164,10 @@ export const Retro2026: React.FC = () => {
       {t > DURATION_RETRO - 0.6 && <AbsoluteFill style={{ backgroundColor: `rgba(0,0,0,${clamp((t - (DURATION_RETRO - 0.6)) / 0.6)})` }} />}
       <Audio src={staticFile('audio/v20_musica.mp3')} volume={bgVol} />
       <Sequence from={Math.round(0.2 * FPS)} layout="none"><Audio src={staticFile('audio/retro_01_L.mp3')} /></Sequence>
+      <Sequence from={Math.round((T_VID + 0.3) * FPS)} layout="none"><Audio src={staticFile('audio/retro_05_L_videos.mp3')} /></Sequence>
+      <Sequence from={Math.round((T_HQ + 0.3) * FPS)} layout="none"><Audio src={staticFile('audio/retro_06_L_hq.mp3')} /></Sequence>
+      <Sequence from={Math.round((T_MUS + 0.3) * FPS)} layout="none"><Audio src={staticFile('audio/retro_07_L_musicas.mp3')} /></Sequence>
+      <Sequence from={Math.round((T_NUM + 0.2) * FPS)} layout="none"><Audio src={staticFile('audio/retro_08_L_seguidores.mp3')} /></Sequence>
       <Sequence from={Math.round(F2 * FPS)} layout="none"><Audio src={staticFile('audio/retro_02_L.mp3')} /></Sequence>
       <Sequence from={Math.round(T_G * FPS)} layout="none"><Audio src={staticFile('audio/retro_03_G.mp3')} /></Sequence>
       <Sequence from={Math.round(T_P * FPS)} layout="none"><Audio src={staticFile('audio/retro_04_P.mp3')} /></Sequence>
