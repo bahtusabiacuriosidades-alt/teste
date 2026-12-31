@@ -116,3 +116,21 @@ export const Musica06: React.FC = () => {
 };
 
 void Img; void Titulo;
+
+/* capa do Reels: a doma da égua tordilha (cena c01) com o título */
+export const CapaM06: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: '#000' }}>
+    <Img src={staticFile('img/musica06/c01.jpg')} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(24px) brightness(.6)', transform: 'scale(1.15)' }} />
+    <Img src={staticFile('img/musica06/c01.jpg')} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.0) translateY(330px)' }} />
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,14,6,.85) 0%, rgba(30,14,6,.35) 30%, rgba(0,0,0,0) 46%, rgba(0,0,0,0) 74%, rgba(20,12,8,.75) 100%)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+      <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>🎵 BAH, QUE MÚSICA!</span>
+      <div style={{ marginTop: 36, fontSize: 160, lineHeight: 0.9, color: '#FFF4DC', WebkitTextStroke: '22px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 12px 0 #2B1D14' }}>CADELA<br /><span style={{ color: MUST }}>BAIA</span></div>
+      <div style={{ marginTop: 26, fontSize: 44, color: '#FFF4DC', WebkitTextStroke: '8px #2B1D14', paintOrder: 'stroke fill' }}>“A minha doma é na base do iá-há!” 🐎</div>
+    </div>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1540, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+      <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.9)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 40, color: '#fff' }}>A MÚSICA GAÚCHA <span style={{ color: MUST }}>ANIMADA</span></span>
+      <div style={{ marginTop: 18, fontSize: 32, color: '#FFF4DC', WebkitTextStroke: '6px #2B1D14', paintOrder: 'stroke fill' }}>homenagem ao Mano Lima</div>
+    </div>
+  </AbsoluteFill>
+);
