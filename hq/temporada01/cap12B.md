@@ -1,4 +1,5 @@
 # Temporada 1 · Capítulo 12 🅱️ O BAILE (FINAL) · roteiro, falas e legendas
+**Vídeos:** `videos/hq_t1c12b_o_baile_reels.mp4` e `_shorts.mp4` (1:44) · capa `thumbnails/capa_hq_t1c12b_reels.jpg` (Still `CapaT1C12B`) · plot twist: o homem da viola na porteira está na foto da final de 1976 e não envelheceu (falas 18 a 21, trilha `audio/t1c12b/trilha_misteriosa.mp3`).
 **Postar:** quinta 31/12 (ou sexta 1º/1, "o primeiro capítulo do ano") · sem votação: é o fim da temporada; o card final anuncia a Temporada 2.
 **Resultado do cap. 11 (prints do usuário, 31/12):** 🅱️ "Correr contar pra Dona Cota" **75%** × 🅰️ 25% na enquete do Instagram (4 respostas). Comentários reais pra tela do "Vocês escolheram": **vih_carolina_silva** ("B conta pra dona cota", Instagram), **P🤍** ("Acho melhor B", TikTok) e **um humano** ("Bbbbbh", TikTok). Recortes em `remotion/public/img/stories/coment_c12/` (`vih.png`, `p.png`, `humano.png`, `enquete.png`).
 **Imagens:** gerar no Muse só as **págs. 1B, 2B e 3B** e as **págs. 4 a 10** de `cap12_prompts_muse.md`.
@@ -94,29 +95,33 @@ Vozes: Lauro `S1mGcMJVmL8CL3VZAVos` · Piá `9EeK37hO7iJiXi8aJfRG` (+3 semitons)
 ```
 🤠 RUMO AO RODEIO · Capítulo 12 (FINAL): O BAILE
 
-Vocês escolheram 🅱️ e o Piá correu contar pra Dona Cota… com a medalha na mão. 🥈❤️
+Vocês escolheram 🅱️ e o Piá correu contar pra Dona Cota… com a medalha na mão. 🥈❤️ E no baile, depois de 50 anos, ela dançou de novo. 💃
 
-E no baile, alguém cumpriu uma promessa de 50 anos. 💃
+Mas quando a música parou… tinha alguém na porteira. E ele estava na foto da final de 1976. 👀😱
 
-Obrigado por decidirem cada capítulo dessa temporada com a gente! E fica de olho: a Temporada 2 vem aí… 👀
+Obrigado por decidirem cada capítulo dessa temporada com a gente! A TEMPORADA 2 vem aí: O Convidado do Fandango. 🎻
 
-#RumoAoRodeio #BahTuSabia #HQGaúcha #Baile #CTG #TradiçãoGaúcha #RioGrandeDoSul #Quadrinhos #FimDeTemporada
+#RumoAoRodeio #BahTuSabia #HQGaúcha #Baile #CTG #TradiçãoGaúcha #RioGrandeDoSul #Quadrinhos #FimDeTemporada #Temporada2
 ```
-**Comentário fixado:** `Qual foi o teu momento favorito da temporada? 👇 E quem tu acha que é o homem da porteira? 👀`
+**Comentário fixado:** `Quem tu acha que é o homem da viola? 🎻👀 Comenta a tua teoria!`
+
+**Comentário pra puxar conversa:** `Qual foi o teu momento favorito da temporada? 1️⃣ a Dona Cota dançando 2️⃣ o Piá dançando sem música 3️⃣ o "quem cai, levanta" 👇`
 
 ## Legenda (TikTok)
 ```
-Rumo ao Rodeio · FINAL: O BAILE 🤠💃 Vocês escolheram B e a Dona Cota dançou de novo! Obrigado por decidirem cada capítulo. Temporada 2 vem aí 👀 #RumoAoRodeio #BahTuSabia #HQ #CTG #RioGrandeDoSul
+Rumo ao Rodeio · FINAL: O BAILE 🤠💃 A Dona Cota dançou de novo… mas quem é o homem da porteira que estava na foto de 1976?! 👀 Temporada 2 vem aí! #RumoAoRodeio #BahTuSabia #HQ #CTG #RioGrandeDoSul #plottwist
 ```
 
 ## YouTube Shorts
-**Título:** `Ela não dançava há 50 anos… 💃 Rumo ao Rodeio FINAL #shorts`
+**Título:** `Ele estava na foto de 1976… e não envelheceu 😱 Rumo ao Rodeio FINAL #shorts`
 **Descrição:**
 ```
-O último capítulo de Rumo ao Rodeio, a HQ do Bah, tu sabia? em que quem decide a história é tu: o Piá corre contar o resultado pra Dona Cota… e no baile ela dança de novo. A Temporada 2 vem aí!
+O último capítulo de Rumo ao Rodeio, a HQ do Bah, tu sabia? em que quem decide a história é tu: o Piá corre contar o resultado pra Dona Cota, e no baile ela dança de novo depois de 50 anos. Mas quando a música para… um homem com uma viola aparece na porteira. E ele está na foto da final de 1976!
+
+Temporada 2: O Convidado do Fandango. Em breve!
 #shorts #RumoAoRodeio #HQGaúcha #RioGrandeDoSul
 ```
-**Tags do YouTube:** `rumo ao rodeio, bah tu sabia, hq gaúcha, quadrinhos, baile gaúcho, ctg, tradição gaúcha, rio grande do sul, gaúcho, cultura gaúcha, história em quadrinhos, final de temporada`
+**Tags do YouTube:** `rumo ao rodeio, bah tu sabia, hq gaúcha, quadrinhos, baile gaúcho, ctg, tradição gaúcha, rio grande do sul, gaúcho, cultura gaúcha, história em quadrinhos, final de temporada, plot twist, o convidado do fandango, mistério`
 
 ## Conferir
 - [x] Final de 1976 (cap. 9) e "faz 50 anos" (cap. 6): coerentes.
