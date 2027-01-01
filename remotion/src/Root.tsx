@@ -75,7 +75,7 @@ import { Musica03, CapaM03, DURATION_M03, POPUPS_M03 } from './Musica03';
 import { Musica04, CapaM04, DURATION_M04, POPUPS_M04 } from './Musica04';
 import { Musica05, CapaM05, DURATION_M05, POPUPS_M05 } from './Musica05';
 import { Musica06, CapaM06, DURATION_M06, POPUPS_M06 } from './Musica06';
-import { Musica07, DURATION_M07, POPUPS_M07 } from './Musica07';
+import { Musica07, CapaM07, DURATION_M07, POPUPS_M07 } from './Musica07';
 import { Piada01, DURATION_P01, POPUPS_P01 } from './Piada01';
 import { Retro2026, DURATION_RETRO, POPUPS_RETRO } from './Retro2026';
 import { CapaRetro2026 } from './CapaRetro2026';
@@ -279,6 +279,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaM04" component={CapaM04} width={1080} height={1920} />
     <Still id="CapaM05" component={CapaM05} width={1080} height={1920} />
     <Still id="CapaM06" component={CapaM06} width={1080} height={1920} />
+    <Still id="CapaM07" component={CapaM07} width={1080} height={1920} />
     <Still id="CapaRetro2026" component={CapaRetro2026} width={1080} height={1920} />
     <Still id="FigurinhaSegue" component={FigurinhaSegue} width={1080} height={1080} />
     <Still id="FigurinhaInscreve" component={FigurinhaSegue} width={1080} height={1080} defaultProps={{ yt: true }} />

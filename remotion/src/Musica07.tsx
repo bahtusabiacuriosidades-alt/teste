@@ -283,3 +283,23 @@ export const Musica07: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* capa do Reels (1080×1920): a turma gritando "Viva o Rio Grande do Sul!" com a bandeira do RS */
+export const CapaM07: React.FC = () => {
+  const t = L(3) + 0.55;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ transform: 'translate(0px,150px) scale(1.2)', transformOrigin: '50% 60%' }}><Viva t={t} a={L(2) - 0.3} d={6} /></AbsoluteFill>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,40,20,.85) 0%, rgba(20,40,20,.35) 30%, rgba(0,0,0,0) 44%, rgba(0,0,0,0) 76%, rgba(20,12,8,.72) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>🎵 BAH, QUE MÚSICA!</span>
+        <div style={{ marginTop: 36, fontSize: 150, lineHeight: 0.92, color: '#fff', WebkitTextStroke: '22px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 12px 0 #2B1D14' }}>QUERÊNCIA<br /><span style={{ color: MUST }}>AMADA</span></div>
+        <div style={{ marginTop: 26, fontSize: 44, color: '#FFF4DC', WebkitTextStroke: '8px #2B1D14', paintOrder: 'stroke fill' }}>“Viva o Rio Grande do Sul!” 💚❤️💛</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1540, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.9)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 40, color: '#fff' }}>A MÚSICA GAÚCHA <span style={{ color: MUST }}>ANIMADA</span></span>
+        <div style={{ marginTop: 18, fontSize: 32, color: '#FFF4DC', WebkitTextStroke: '6px #2B1D14', paintOrder: 'stroke fill' }}>homenagem ao Teixeirinha</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
