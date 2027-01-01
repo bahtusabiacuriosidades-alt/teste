@@ -110,6 +110,7 @@ import { ReelT1C04B, DUR_T1C04B } from './ReelT1C04B';
 import { SiteLauro, SitePia, SiteGuria, SiteCusco } from './SiteArte';
 import { ReelT1C05B, DUR_T1C05B, DUR_T1C05B_YT } from './ReelT1C05B';
 import { Capa21 } from './Capa21';
+import { Capa26 } from './Capa26';
 import { ReelT1C06B, DUR_T1C06B, DUR_T1C06B_YT } from './ReelT1C06B';
 import { ReelT1C07A, DUR_T1C07A, DUR_T1C07A_YT } from './ReelT1C07A';
 import { ReelT1C08A, DUR_T1C08A, DUR_T1C08A_YT } from './ReelT1C08A';
@@ -264,6 +265,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="CapaT1C4B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C4B} />
     <Still id="CapaT1C5B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C5B} />
     <Still id="Capa21" component={Capa21} width={1080} height={1920} />
+    <Still id="Capa26" component={Capa26} width={1080} height={1920} />
     <Still id="CapaT1C6B" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C6B} />
     <Still id="CapaT1C7A" component={CapaHQ} width={1080} height={1920} defaultProps={CAPA_T1C7A} />
     <Still id="SerieRodeio" component={SerieRodeio} width={1080} height={1920} />
