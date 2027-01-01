@@ -76,7 +76,7 @@ function ball(r, c, x = 0, y = 0, z = 0, parent) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), typeof c === 'object' ? c : sm(c));
   m.position.set(x, y, z); m.castShadow = true; (parent || scene).add(m); return m;
 }
-function makePerson({ skin = '#e0a878', shirt = '#ffffff', pants = '#666', boots = '#222', hat = null, hatBrim = 0, hair = '#3b2416', bald = false, mustache = false, dress = null, dots = null, apron = null, stripes = null, shorts = false, bun = false, spiky = false, collar = false, plaid = null, curly = false, cap = null }) {
+function makePerson({ skin = '#e0a878', shirt = '#ffffff', pants = '#666', boots = '#222', hat = null, hatBrim = 0, hair = '#3b2416', bald = false, mustache = false, dress = null, dots = null, apron = null, stripes = null, shorts = false, bun = false, spiky = false, collar = false, plaid = null, curly = false, bone = null }) {
   const g = new THREE.Group();
   const hip = new THREE.Group(); hip.position.y = .85; g.add(hip);
   const legL = new THREE.Group(), legR = new THREE.Group(); legL.position.set(-.15, 0, 0); legR.position.set(.15, 0, 0); hip.add(legL, legR);
@@ -116,7 +116,7 @@ function makePerson({ skin = '#e0a878', shirt = '#ffffff', pants = '#666', boots
   else if (curly) { for (let i = 0; i < 14; i++) ball(.14, hair, Math.cos(i * 1.3) * .25, .44 + (i % 3) * .06, -.05 + Math.sin(i * 1.3) * .22, head); for (let i = 0; i < 6; i++) ball(.15, hair, (i % 2 ? -.31 : .31), .08 + Math.floor(i / 2) * .13, -.12, head); }
   else rb(.58, .16, .54, hair, 0, .43, -.02, head, .07);
   if (bun) { rb(.58, .26, .14, hair, 0, .3, -.25, head, .06); ball(.15, hair, 0, .58, -.15, head); }
-  if (cap) { const cp = new THREE.Mesh(new THREE.SphereGeometry(.31, 24, 12, 0, PI * 2, 0, PI / 2), sm(cap)); cp.position.set(0, .44, -.01); cp.scale.set(1, .75, 1); cp.castShadow = true; head.add(cp); rb(.36, .04, .26, cap, 0, .45, -.36, head, .02); ball(.035, '#ffffff', 0, .68, -.01, head); }
+  if (bone) { const cp = new THREE.Mesh(new THREE.SphereGeometry(.31, 24, 12, 0, PI * 2, 0, PI / 2), sm(bone)); cp.position.set(0, .44, -.01); cp.scale.set(1, .75, 1); cp.castShadow = true; head.add(cp); rb(.36, .04, .26, bone, 0, .45, -.36, head, .02); ball(.035, '#ffffff', 0, .68, -.01, head); }
   if (hat) { const brim = cyl(.52 + hatBrim, .52 + hatBrim, .04, sm(hat), 24, 0, .48, 0, head); cyl(.28, .31, .26, sm(hat), 20, 0, .61, 0, head); brim.castShadow = true; }
   const handR = new THREE.Object3D(); handR.position.set(0, -.68, .05); armR.add(handR);
   g.userData = { hip, legL, legR, torso, armL, armR, head, eyeL, eyeR, browL, browR, mouth, handR };
@@ -139,7 +139,7 @@ function pose(c, t, { walk = 0, run = 0, point = 0, cheer = 0, hop = 0, talk = 0
   u.mouth.scale.set(shock ? .6 : 1, talk ? 1 + 2.6 * Math.abs(Math.sin(t * 11)) : shock ? 3 : 1, 1);
 }
 // o guri é o Piá dos vídeos do Bah, tu sabia? (pedido do usuário): boné azul pra trás, camiseta listrada azul e branca, bermuda azul
-const ze = makePerson({ skin: '#edbb90', shirt: '#ffffff', stripes: '#2f6fd6', pants: '#2350b0', boots: '#edbb90', shorts: true, hair: '#6a3e1e', cap: '#2f6fd6' });
+const ze = makePerson({ skin: '#edbb90', shirt: '#ffffff', stripes: '#2f6fd6', pants: '#2350b0', boots: '#edbb90', shorts: true, hair: '#6a3e1e', bone: '#2f6fd6' });
 ze.scale.setScalar(.68); scene.add(ze);
 const mae = makePerson({ skin: '#e8b48a', dress: '#6a8fc8', apron: '#f4efe4', boots: '#6a4a2a', hair: '#c8a050', bun: true });
 scene.add(mae);
@@ -315,7 +315,7 @@ function update(t) {
       place(zul, lerp(x + .5, x - 1.4, emp), lerp(-1.4, -1.5, emp), t < T.grita ? .3 : t > T.marido - .6 ? PI / 2 - .25 : -.6, t > T.grita && t < T.empurra ? Math.abs(Math.sin(t * 9)) * .2 : 0);
       pose(zul, t, { talk: fala(t, 'U'), shock: t > T.grita && t < T.empurra ? 1 : 0, push: emp > 0 && emp < 1 ? 1 : 0, cheer: t > T.grita && t < T.empurra ? .6 : 0 });
       if (t > T.marido - .6) { const e = prog(t, T.marido - .6, T.marido + .8); place(ari, lerp(x + 4.3, x + 2.2, e), lerp(-3, -1.4, e), -PI / 2 + e * .3); pose(ari, t, { walk: e < 1 ? 1 : 0, talk: fala(t, 'A'), cheer: t > T.marido + .8 && t < T.voltei ? .4 : 0 }); }
-      setCam(V(x + kf(t, [[T.sala, .5], [T.empurra, -.6], [T.marido, .8]]), 2.5, 9.2), V(x + kf(t, [[T.sala, .6], [T.empurra, -1.2], [T.marido, .6]]), 1.3, -1.6));
+      setCam(V(x + kf(t, [[T.sala, .5], [T.empurra, -.6], [T.marido, .4]]), 2.5, kf(t, [[T.sala, 9.2], [T.marido - .8, 9.2], [T.marido, 10.4]])), V(x + kf(t, [[T.sala, .6], [T.empurra, -1.2], [T.marido, .4]]), 1.3, -1.6));
     } else { // fuga
       const abre = prog(t, T.porta - .1, T.porta + .4), corre = prog(t, T.sai + .2, T.sai + 2.2);
       armDoorL.rotation.y = -1.9 * easeOut(abre); armDoorR.rotation.y = 1.9 * easeOut(abre); salaDoor.rotation.y = -1.3 * prog(t, T.sai, T.sai + .4);
