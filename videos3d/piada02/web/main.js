@@ -258,9 +258,19 @@ const cortina = new THREE.Group();
 }
 
 // ================= TEMPOS (áudio original) =================
-const T = { rua: 9.4, sala: 15.9, grita: 17.8, empurra: 19.2, marido: 25.0, voltei: 27.4, dentro: 28.0, paga: 55.6, pegaPato: 57.0, devolve: 60.4, volta: 72.6, fuga: 74.3, porta: 75.7, sai: 77.3, casa2: 79.9, igreja: 91.9, bate: 93.6, padre: 94.6, cta: 100.6, fim: 106.6 };
+let T = { rua: 9.4, sala: 15.9, grita: 17.8, empurra: 19.2, marido: 25.0, voltei: 27.4, dentro: 28.0, paga: 55.6, pegaPato: 57.0, devolve: 60.4, volta: 72.6, fuga: 74.3, porta: 75.7, sai: 77.3, casa2: 79.9, igreja: 91.9, bate: 93.6, padre: 94.6, cta: 100.6, fim: 106.6 , carro: 17.8, mil: 41.4, milFim: 47, ameaca: [34, 41], raiva: [61.5, 74], hop2: [[37, 38], [70, 73]], quer: [29, 31], vivaA: 86, aponta: 89.2, saiTxt: true };
 // falas (quem fala, pra câmera e boca)
-const FAL = [[0, 2.9, 'N'], [2.9, 9.3, 'M'], [9.4, 15.8, 'N'], [15.9, 17.8, 'N'], [17.8, 19.2, 'U'], [19.2, 25.0, 'N'], [25.0, 27.3, 'U'], [27.3, 28.0, 'A'], [28.0, 29.0, 'N'], [29.0, 31.3, 'P'], [31.4, 34.2, 'V'], [34.3, 40.0, 'P'], [40.0, 41.3, 'V'], [41.4, 43.6, 'P'], [44.3, 46.6, 'V'], [47.0, 54.9, 'P'], [55.6, 60.3, 'N'], [60.4, 61.4, 'P'], [61.5, 64.1, 'V'], [64.2, 67.9, 'P'], [68.3, 70.1, 'V'], [70.2, 73.2, 'P'], [74.3, 79.8, 'N'], [79.9, 82.2, 'N'], [82.3, 86.1, 'P'], [86.2, 88.2, 'M'], [88.3, 89.1, 'P'], [89.2, 91.7, 'M'], [91.9, 94.5, 'N'], [94.6, 96.3, 'V'], [96.4, 100.4, 'N'], [100.6, 106.2, 'L']];
+let FAL = [[0, 2.9, 'N'], [2.9, 9.3, 'M'], [9.4, 15.8, 'N'], [15.9, 17.8, 'N'], [17.8, 19.2, 'U'], [19.2, 25.0, 'N'], [25.0, 27.3, 'U'], [27.3, 28.0, 'A'], [28.0, 29.0, 'N'], [29.0, 31.3, 'P'], [31.4, 34.2, 'V'], [34.3, 40.0, 'P'], [40.0, 41.3, 'V'], [41.4, 43.6, 'P'], [44.3, 46.6, 'V'], [47.0, 54.9, 'P'], [55.6, 60.3, 'N'], [60.4, 61.4, 'P'], [61.5, 64.1, 'V'], [64.2, 67.9, 'P'], [68.3, 70.1, 'V'], [70.2, 73.2, 'P'], [74.3, 79.8, 'N'], [79.9, 82.2, 'N'], [82.3, 86.1, 'P'], [86.2, 88.2, 'M'], [88.3, 89.1, 'P'], [89.2, 91.7, 'M'], [91.9, 94.5, 'N'], [94.6, 96.3, 'V'], [96.4, 100.4, 'N'], [100.6, 106.2, 'L']];
+/* versão com as vozes do ElevenLabs (?ia): tempos e legendas do src/data/piada02 */
+const IA = location.search.includes('ia');
+const IAF = IA ? await (await fetch('../../../remotion/src/data/piada02/falas.json')).json() : [];
+const IAW = IA ? await (await fetch('../../../remotion/src/data/piada02/words.json')).json() : [];
+if (IA) {
+  const S = n => IAF.find(f => f.n === n).s, E = n => IAF.find(f => f.n === n).e;
+  T = { rua: S(3) - .2, sala: S(4) - .2, carro: 17.88, grita: S(5), empurra: S(5) + .5, marido: S(6), voltei: E(6), dentro: S(7) - .2, paga: 45.08, pegaPato: 46.4, devolve: S(16), volta: 58.0, fuga: 59.7, porta: 60.53, sai: 60.9, casa2: S(20) - .2, igreja: S(22) - .2, bate: S(22) + 1.5, padre: S(23), cta: S(24) - .2, fim: E(24) + 1.2,
+    mil: 39.32, milFim: 44.0, ameaca: [S(10), E(11)], raiva: [S(17), 59.7], hop2: [[34.5, 35.5], [55.5, 56.8]], quer: [S(8), E(8)], vivaA: S(21), aponta: S(21), saiTxt: false };
+  FAL = IAF.map(f => [f.s, f.e, f.quem === 'L' ? (f.n === 24 ? 'L' : 'N') : f.quem]);
+}
 const quem = t => { const f = FAL.find(f => t >= f[0] && t <= f[1]); return f ? f[2] : ''; };
 const fala = (t, q) => quem(t) === q ? 1 : 0;
 
@@ -281,10 +291,10 @@ function update(t) {
       setCam(V(x + kf(t, [[0, -.3], [9, .9]]), 2.3, 8.6), V(x, 1.15, 0));
     } else if (t < T.igreja) {
       const chega = prog(t, T.casa2, T.casa2 + 1.6);
-      place(mae, x - .9, .2, .5); pose(mae, t, { talk: fala(t, 'M'), cheer: t > T.casa2 + 2 && t < 86 ? 1 : 0, hop: t > T.casa2 + 2 && t < 86 ? Math.abs(Math.sin(t * 7)) * .15 : 0, point: t > 89.2 ? 1 : 0 });
-      place(ze, x + lerp(4, .6, easeOut(chega)), .6, chega < 1 ? -PI / 2 : -.6); pose(ze, t, { run: chega < 1 ? 1 : 0, talk: fala(t, 'P'), hold: 1, cheer: fala(t, 'P') && t < 86 ? .5 : 0 });
+      place(mae, x - .9, .2, .5); pose(mae, t, { talk: fala(t, 'M'), cheer: t > T.casa2 + 2 && t < T.vivaA ? 1 : 0, hop: t > T.casa2 + 2 && t < T.vivaA ? Math.abs(Math.sin(t * 7)) * .15 : 0, point: t > T.aponta ? 1 : 0 });
+      place(ze, x + lerp(4, .6, easeOut(chega)), .6, chega < 1 ? -PI / 2 : -.6); pose(ze, t, { run: chega < 1 ? 1 : 0, talk: fala(t, 'P'), hold: 1, cheer: fala(t, 'P') && t < T.vivaA ? .5 : 0 });
       duckAt(ze.position.x - .05, .62, ze.position.z + .25, -.6); poseDuck(t, fala(t, 'P') ? 0 : Math.sin(t * 3) > .8 ? 1 : 0);
-      if (t > T.casa2 + 2.4 && t < 89) rain.forEach((m, i) => { const p = ((t - T.casa2) * .35 + i / 16) % 1; m.visible = true; m.position.set(x - 2.5 + (i * 0.37) % 5, 4 - p * 4, -1 + (i % 4) * .6); m.rotation.set(p * 6 + i, i, p * 4); });
+      if (t > T.casa2 + 2.4 && t < T.aponta) rain.forEach((m, i) => { const p = ((t - T.casa2) * .35 + i / 16) % 1; m.visible = true; m.position.set(x - 2.5 + (i * 0.37) % 5, 4 - p * 4, -1 + (i % 4) * .6); m.rotation.set(p * 6 + i, i, p * 4); });
       setCam(V(x + .2, 2.3, 8.4), V(x - .1, 1.15, 0));
     } else { // fecho: os dois pulando
       place(mae, x - .7, .4, .3); pose(mae, t, { cheer: 1, hop: Math.abs(Math.sin(t * 7)) * .2 });
@@ -332,14 +342,14 @@ function update(t) {
     spot.intensity = 3.5; spot.position.set(x + .1, 2, 1.0);
     const vx = x - .45, zx = x + .5;
     place(vis, vx, 0, .35); place(ze, zx, .1, -.35);
-    const emRaiva = t > 61.5 && t < 74;
-    pose(vis, t, { talk: fala(t, 'V'), shock: (t > 34 && t < 41) || t > 60.4 ? 1 : 0, angry: emRaiva ? 1 : 0, hold: t > T.pegaPato && t < T.volta + .4 ? 1 : 0, give: t > T.paga - .4 && t < T.paga + 1 ? 1 : 0 });
-    pose(ze, t, { talk: fala(t, 'P'), hold: t < T.pegaPato || t > T.volta + .4 ? 1 : 0, hop: fala(t, 'P') && (t > 37 && t < 38 || t > 70 && t < 73) ? .08 : 0 });
+    const emRaiva = t > T.raiva[0] && t < T.raiva[1];
+    pose(vis, t, { talk: fala(t, 'V'), shock: (t > T.ameaca[0] && t < T.ameaca[1]) || t > T.devolve ? 1 : 0, angry: emRaiva ? 1 : 0, hold: t > T.pegaPato && t < T.volta + .4 ? 1 : 0, give: t > T.paga - .4 && t < T.paga + 1 ? 1 : 0 });
+    pose(ze, t, { talk: fala(t, 'P'), hold: t < T.pegaPato || t > T.volta + .4 ? 1 : 0, hop: fala(t, 'P') && T.hop2.some(([a, b]) => t > a && t < b) ? .08 : 0 });
     // o pato: do guri → pro moço (quando paga) → de volta pro guri
     const zP = V(zx - .02, .6, .3), vP = V(vx + .05, 1.05, .42);
     const ida = ease(prog(t, T.pegaPato - .3, T.pegaPato + .5)), volta = ease(prog(t, T.volta - .4, T.volta + .4));
     const k = ida * (1 - volta); const p = zP.clone().lerp(vP, k); p.y += Math.sin(PI * (ida < 1 && ida > 0 ? ida : volta < 1 && volta > 0 ? volta : 0)) * .25;
-    duckAt(p.x, p.y, p.z, k > .5 ? .3 : -.4); poseDuck(t, (t > 29 && t < 31) ? 1 : 0, (ida > 0 && ida < 1) || (volta > 0 && volta < 1) ? 1 : 0);
+    duckAt(p.x, p.y, p.z, k > .5 ? .3 : -.4); poseDuck(t, (t > T.quer[0] && t < T.quer[1]) ? 1 : 0, (ida > 0 && ida < 1) || (volta > 0 && volta < 1) ? 1 : 0);
     // os mil pila: da mão do moço pro bolso do guri
     if (t > T.paga - .3) { money.visible = true; const m = ease(prog(t, T.paga, T.paga + 1.1)); const a = V(vx + .35, 1.0, .35), b = V(zx + .3, .45, .3);
       money.position.copy(a.lerp(b, m)); money.position.y += Math.sin(PI * m) * .3; money.rotation.set(0, -.4, m * .4 + (m >= 1 ? PI / 2.4 : 0)); money.scale.setScalar(lerp(1, .7, m)); }
@@ -396,6 +406,7 @@ const COR = { N: '#FFC93A', L: '#FFC93A', P: '#8FE0A8', M: '#9FC4F2', U: '#FF8A8
 const NOME = { P: 'PIÁ', M: 'MÃE', U: 'ZULEICA', A: 'MARIDO', V: 'MOÇO', L: 'LAURO' };
 const CHUNKS = []; // pedaços de até 4 palavras com tempo
 for (const [a, b, q, s] of CAP) { const ws = s.split(' '); const n = ws.length; for (let i = 0; i < n; i += 4) { const part = ws.slice(i, i + 4); CHUNKS.push({ a: a + (b - a) * i / n, b: a + (b - a) * Math.min(n, i + 4) / n, q, ws: part.map((w, j) => ({ w, s: a + (b - a) * (i + j) / n })), nome: q === 'V' && a > 94 ? 'PADRE' : NOME[q] }); } }
+if (IA) { CHUNKS.length = 0; for (const f of IAF) { const ws = IAW.filter(w => w.n === f.n); const q = f.quem === 'L' ? (f.n === 24 ? 'L' : 'N') : f.quem; for (let i = 0; i < ws.length; i += 4) { const part = ws.slice(i, i + 4); CHUNKS.push({ a: part[0].s, b: part[part.length - 1].e, q, ws: part.map(w => ({ w: w.w, s: w.s })), nome: f.n === 23 ? 'PADRE' : NOME[q] }); } } }
 function legenda(t) {
   const c = CHUNKS.find(c => t >= c.a - .05 && t < c.b + .25 && !(CHUNKS[CHUNKS.indexOf(c) + 1] && t >= CHUNKS[CHUNKS.indexOf(c) + 1].a - .05));
   if (!c) return;
@@ -413,10 +424,10 @@ window.renderAt = function (t) {
   ctx.fillStyle = 'rgba(20,16,12,.75)'; ctx.beginPath(); ctx.roundRect(48, 150, 420, 56, 14); ctx.fill();
   ctx.font = '900 32px Mont'; ctx.textAlign = 'left'; ctx.fillStyle = '#FFC93A'; ctx.fillText('BAH, TU SABIA?', 68, 190); const bw = ctx.measureText('BAH, TU SABIA? ').width; ctx.fillStyle = '#fff'; ctx.fillText('· PIADA', 68 + bw, 190);
   if (t < 3.2) { ctx.globalAlpha = clamp((3.2 - t) / .3); ctx.save(); ctx.translate(W / 2, 470); ctx.rotate(-.035); txt('PIADA GAÚCHA 😂', 0, -120, 50, '#ffffff', '#1A1208', 10); const k = popK(t, .1, .35); ctx.scale(k, k); txt('O PATO', 0, 30, 170, '#FFC93A', '#1A1208', 22); ctx.restore(); ctx.globalAlpha = 1; }
-  if (t > T.grita && t < T.grita + 1.5) { ctx.save(); ctx.translate(W / 2 + 120, 620); ctx.rotate(-.06); ctx.scale(popK(t, T.grita), popK(t, T.grita)); txt('VRUUUM! 🚗', 0, 0, 90, '#FF5A5A', '#ffffff', 14); ctx.restore(); }
-  if (t > 41.4 && t < 47) { ctx.save(); ctx.translate(W / 2 + 200, 720); ctx.rotate(.08); const k = popK(t, 41.4); ctx.scale(k, k); ctx.fillStyle = '#F2E6C8'; ctx.beginPath(); ctx.moveTo(-170, -60); ctx.lineTo(130, -60); ctx.lineTo(180, 0); ctx.lineTo(130, 60); ctx.lineTo(-170, 60); ctx.closePath(); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#1A1208'; ctx.stroke(); txt('R$ 1.000', -20, 22, 64, '#C62828', '#1A1208', 0); ctx.restore(); }
+  if (t > T.carro && t < T.carro + 1.5) { ctx.save(); ctx.translate(W / 2 + 120, 620); ctx.rotate(-.06); ctx.scale(popK(t, T.carro), popK(t, T.carro)); txt('VRUUUM! 🚗', 0, 0, 90, '#FF5A5A', '#ffffff', 14); ctx.restore(); }
+  if (t > T.mil && t < T.milFim) { ctx.save(); ctx.translate(W / 2 + 200, 720); ctx.rotate(.08); const k = popK(t, T.mil); ctx.scale(k, k); ctx.fillStyle = '#F2E6C8'; ctx.beginPath(); ctx.moveTo(-170, -60); ctx.lineTo(130, -60); ctx.lineTo(180, 0); ctx.lineTo(130, 60); ctx.lineTo(-170, 60); ctx.closePath(); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#1A1208'; ctx.stroke(); txt('R$ 1.000', -20, 22, 64, '#C62828', '#1A1208', 0); ctx.restore(); }
   if (t > T.paga + 1 && t < T.paga + 3.4) { ctx.save(); ctx.translate(W / 2 + 170, 820); ctx.scale(popK(t, T.paga + 1), popK(t, T.paga + 1)); txt('pro bolso! 😏', 0, 0, 62, '#8FE0A8', '#1A1208', 12); ctx.restore(); }
-  if (t > T.porta + .2 && t < T.sai + 1.6) { ctx.save(); ctx.translate(W / 2, 640); ctx.scale(popK(t, T.sai), popK(t, T.sai)); if (t > T.sai) txt('SAI, SAI, SAI!', 0, 0, 100, '#FF5A5A', '#ffffff', 14); ctx.restore(); }
+  if (t > T.porta + .2 && t < T.sai + 1.6) { ctx.save(); ctx.translate(W / 2, 640); ctx.scale(popK(t, T.sai), popK(t, T.sai)); if (t > T.sai && T.saiTxt) txt('SAI, SAI, SAI!', 0, 0, 100, '#FF5A5A', '#ffffff', 14); ctx.restore(); }
   if (t > T.bate - .1 && t < T.padre) txt('toc toc', W / 2 + 200, 760, 60, '#ffffff', '#1A1208', 12);
   if (t > T.padre + .2 && t < T.cta) { ctx.save(); ctx.translate(W / 2, 560); const k = popK(t, T.padre + .2); ctx.scale(k, k); ctx.fillStyle = '#1A1208'; ctx.beginPath(); ctx.roundRect(-310, -70, 620, 120, 30); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#FFC93A'; ctx.stroke(); txt('ERA O PADRE! 😱', 0, 14, 64, '#FFC93A', '#1A1208', 0); ctx.restore(); }
   if (t > T.cta - .1) { ctx.save(); ctx.translate(W / 2, 520); ctx.rotate(-.03); const k = popK(t, T.cta - .1, .3); ctx.scale(k, k); ctx.fillStyle = 'rgba(26,18,8,.92)'; ctx.beginPath(); ctx.roundRect(-300, -110, 600, 220, 34); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#FFC93A'; ctx.stroke(); txt('SE TU RIU,', 0, -20, 66, '#FFC93A', '#1A1208', 0); txt('COMENTA 😂', 0, 60, 62, '#ffffff', '#1A1208', 0); ctx.restore(); }

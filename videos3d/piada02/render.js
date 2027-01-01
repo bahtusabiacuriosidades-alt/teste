@@ -6,7 +6,7 @@ const [,, mode, a, b] = process.argv; // stills "t1,t2" | frames start end
   const p = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('console', m => { if (m.type() === 'error') console.log('ERR', m.text()); });
   p.on('pageerror', e => console.log('PAGEERR', e.message));
-  await p.goto('http://localhost:8765/videos3d/piada02/web/index.html');
+  await p.goto('http://localhost:8765/videos3d/piada02/web/index.html' + (process.env.Q || ''));
   await p.waitForFunction(() => window.READY, null, { timeout: 90000 });
   const grab = async (t, file) => {
     const d = await p.evaluate(t => { renderAt(t); return document.getElementById('out').toDataURL('image/jpeg', .92); }, t);

@@ -5,7 +5,7 @@ import { FPS, MUST, clamp, pop, easeInOut, easeOut } from './lib';
 import { HUD } from './ui/Overlays';
 import falasV from './data/piada02/falas.json';
 import wordsV from './data/piada02/words.json';
-import { Boneco, OL, Look } from './chars/Chapado';
+import { Boneco, OL, Look, PIA_C } from './chars/Chapado';
 import { Onom } from './Musica01C';
 
 /* Piada animada #02 · "O pato" (piada popular; versão nossa, baseada no vídeo que o usuário mandou em 1º/1/2027). Estilo chapado.
@@ -26,8 +26,10 @@ const G = 1500;
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 export const DURATION_P02 = E(24) + 1.2;
 export const POPUPS_P02 = [S(2) + 0.5, S(24) + 0.4];
+const T_PAGA = W('pagou', 15), T_PATO = T_PAGA + 1.4, T_VOLTA = E(18) - 0.7;
 
-const ZE_C: Look = { pele: '#F0C29C', camisa: '#FFFFFF', listras: '#3E9E5A', calca: '#8A5A2E', calcaCurta: true, descalco: true, cabelo: '#E0B040' };
+/* o guri é o Piá dos vídeos do Bah, tu sabia? (pedido do usuário) */
+const ZE_C: Look = PIA_C;
 const MAE_C: Look = { pele: '#E8B48A', camisa: '#6A8FC8', calca: '#6A8FC8', vestido: '#6A8FC8', cabelo: '#C8A050', coque: true, sapato: '#6A4A2A' };
 const ZUL_C: Look = { pele: '#C98F62', camisa: '#D8342C', bolinhas: '#FFFFFF', calca: '#D8342C', vestido: '#D8342C', cabelo: '#2A1A10', sapato: '#D8342C' };
 const VIS_C: Look = { pele: '#D9A07A', camisa: '#4A7AC8', calca: '#C8B48A', bigode: true, cabelo: '#D9A07A', descalco: true };
@@ -83,7 +85,16 @@ const Rua: C = ({ t, a, d }) => {
   return (
     <Svg>
       <rect width={1080} height={1920} fill="#BFE3FF" />
-      {['#F7C8D8', '#BFD8F7', '#F7E3A8', '#C8EBC8'].map((c, i) => <g key={i} transform={`translate(${i * 300 - 60},0)`}><rect x={0} y={560} width={300} height={G - 480} fill={c} stroke={OL} strokeWidth={5} /><rect x={90} y={G - 420} width={120} height={340} fill={i === 3 ? '#3A2818' : '#A8744A'} stroke={OL} strokeWidth={6} />{i === 3 && <path d={`M90,${G - 420} L${150 - 40 * k},${G - 400} L${150 - 40 * k},${G - 100} L90,${G - 80} Z`} fill="#A8744A" stroke={OL} strokeWidth={6} />}</g>)}
+      {['#F7C8D8', '#BFD8F7', '#F7E3A8', '#C8EBC8'].map((c, i) => <g key={i} transform={`translate(${i * 300 - 60},0)`}>
+        <rect x={200} y={640} width={34} height={90} fill="#8A5A3A" stroke={OL} strokeWidth={5} />
+        <rect x={10} y={760} width={280} height={G - 840} fill={c} stroke={OL} strokeWidth={5} />
+        <path d="M-10,770 L150,600 L310,770 Z" fill={['#B8442E', '#9A3A2A', '#C8542E', '#A8442E'][i]} stroke={OL} strokeWidth={6} strokeLinejoin="round" />
+        {[0, 1, 2].map((k) => <path key={k} d={`M${30 + k * 20},${750 - k * 45} L${270 - k * 20},${750 - k * 45}`} stroke="rgba(0,0,0,.18)" strokeWidth={4} />)}
+        <rect x={170} y={880} width={90} height={90} fill="#BFE3FF" stroke={OL} strokeWidth={5} /><line x1={215} y1={880} x2={215} y2={970} stroke={OL} strokeWidth={4} /><rect x={160} y={968} width={110} height={12} fill="#fff" stroke={OL} strokeWidth={3} />
+        <rect x={40} y={G - 420} width={110} height={340} fill={i === 3 ? '#3A2818' : '#A8744A'} stroke={OL} strokeWidth={6} /><circle cx={135} cy={G - 250} r={6} fill={MUST} />
+        {i === 3 && <path d={`M40,${G - 420} L${95 - 40 * k},${G - 400} L${95 - 40 * k},${G - 100} L40,${G - 80} Z`} fill="#A8744A" stroke={OL} strokeWidth={6} />}
+        {i % 2 === 0 && <g><rect x={270} y={G - 260} width={14} height={180} fill="#6A4A30" /><circle cx={277} cy={G - 280} r={48} fill="#4E9A3E" stroke={OL} strokeWidth={4} /></g>}
+      </g>)}
       <rect y={G - 80} width={1080} height={600} fill="#B8B0A0" />
       <g transform={`translate(${lerp(80, 860, easeInOut(k))},${G + 60})`}><Boneco t={t} look={ZE_C} s={0.75} andar={k < 1 ? 1 : 0} fase={t * 6} cara="sorri" /><Pato x={50} y={-140} t={t} s={0.55} /></g>
       {k > 0.95 && <text x={860} y={G - 520} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={48} fill="#fff" stroke={OL} strokeWidth={8} paintOrder="stroke">nheeec…</text>}
@@ -105,7 +116,7 @@ const Sala: C = ({ t }) => {
         <g transform={`translate(${lerp(620, 280, empurra)},${G + 40}) scale(${lerp(1, 0.9, empurra)})`}><Boneco t={t} look={VIS_C} s={0.95} cara={t > W('carro', 4) ? 'espanto' : 'sorri'} /><g transform="translate(70,-230)"><rect x={-30} y={-14} width={60} height={28} rx={12} fill="#3A2616" /><rect x={-24} y={14} width={60} height={28} rx={12} fill="#3A2616" /></g></g>
         <g transform={`translate(${lerp(900, 380, empurra)},${G + 60}) scale(${lerp(1, 0.9, empurra)})`}><Boneco t={t + 1} look={ZE_C} s={0.72} cara={t > S(5) ? 'espanto' : 'sorri'} flip /><Pato x={-50} y={-140} t={t} s={0.5} flip /></g>
       </>}
-      <g transform={`translate(${t > S(5) ? lerp(700, 560, empurra) : 740},${G + 40})`}><Boneco t={t + 2} look={ZUL_C} s={0.95} pose={t > S(5) ? 'bracos' : 'normal'} cara={falando(t, 5) ? 'espanto' : t > S(6) ? 'sorri' : 'sorri'} flip={t < S(5)} /></g>
+      <g transform={`translate(${t > S(5) ? lerp(700, 560, empurra) : 740},${G + 40})`}><Boneco t={t + 2} look={ZUL_C} s={0.95} pose={t > S(5) ? 'bracos' : 'normal'} cara={falando(t, 5) ? 'espanto' : 'sorri'} flip={t < S(5)} /></g>
       {t > S(6) - 0.3 && <g transform={`translate(${lerp(1250, 900, entra)},${G + 40})`}><Boneco t={t} look={ARI_C} s={1.0} andar={entra < 1 ? 1 : 0} fase={t * 6} cara="ri" pose={entra >= 1 ? 'bracos' : 'normal'} flip /></g>}
       {t > W('carro', 4) && t < S(5) + 0.4 && <text x={900} y={560} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={64} fill="#E53935" stroke="#fff" strokeWidth={10} paintOrder="stroke" transform={`rotate(-8,900,560)`}>VRUUUM! 🚗</text>}
     </Svg>
@@ -121,16 +132,16 @@ const Dentro: C = ({ t }) => {
       <rect width={1080} height={1920} fill="#120C08" />
       {[120, 330, 760, 960].map((x, i) => <path key={i} d={`M${x},200 l-80,40 l0,700 l160,0 l0,-700 Z`} fill={['#2A2A4A', '#3A2A1A', '#2A3A2A', '#3A1A1A'][i]} opacity={0.9} />)}
       <line x1={0} y1={200} x2={1080} y2={200} stroke="#5A4A3A" strokeWidth={10} />
-      <g transform={`translate(360,${G + 380})`}><Boneco t={t} look={VIS_C} s={1.7} cara={vCara} /></g>
-      <g transform={`translate(800,${G + 380 - (grita ? 20 : 0)})`}><Boneco t={t + 1} look={ZE_C} s={1.35} cara={zCara} flip /><Pato x={-120} y={-230} t={t} s={1.0} flip quack={Math.sin(t * 2) > 0.95} /></g>
+      <g transform={`translate(360,${G + 380})`}><Boneco t={t} look={VIS_C} s={1.7} cara={vCara} pose={t > T_PATO + 0.5 && t < T_VOLTA ? 'bracos' : 'normal'} /></g>
+      <g transform={`translate(800,${G + 380 - (grita ? 20 : 0)})`}><Boneco t={t + 1} look={ZE_C} s={1.35} cara={zCara} flip /></g>
+      {(() => { const ida = easeInOut(clamp((t - T_PATO) / 0.7)), volta = easeInOut(clamp((t - T_VOLTA) / 0.7)); const k = ida * (1 - volta); const salto = Math.sin(Math.PI * (ida > 0 && ida < 1 ? ida : volta > 0 && volta < 1 ? volta : 0)) * 160; return <Pato x={lerp(680, 500, k)} y={lerp(1650, 1580, k) - salto} t={t} s={1.0} flip={k < 0.5} quack={(ida > 0 && ida < 1) || (volta > 0 && volta < 1) || Math.sin(t * 2) > 0.95} />; })()}
+      {t > T_PAGA && (() => { const m = easeInOut(clamp((t - T_PAGA) / 1.0)); return <g>{m < 1 && <Dinheiro x={lerp(500, 880, m)} y={lerp(1380, 1690, m) - Math.sin(Math.PI * m) * 160} s={lerp(1.2, 0.6, m)} r={m * 40} />}{m >= 1 && <g transform="translate(885,1690) rotate(70)"><rect x={-40} y={-18} width={80} height={36} rx={5} fill="#7CC07A" stroke={OL} strokeWidth={4} /></g>}</g>; })()}
+      {t > T_PAGA + 1 && t < T_PAGA + 3.2 && <text x={800} y={1000} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={60} fill="#8FE0A8" stroke={OL} strokeWidth={9} paintOrder="stroke">pro bolso! 😏</text>}
       <rect x={520} y={0} width={40} height={1920} fill="#FFE8A0" opacity={0.18} />
       <rect width={1080} height={1920} fill="url(#vinh2)" />
       <defs><radialGradient id="vinh2" cx="55%" cy="55%" r="65%"><stop offset="0.35" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.9" /></radialGradient></defs>
       {grita && <text x={820} y={820} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={MUST} stroke={OL} strokeWidth={8} paintOrder="stroke">*enche o peito*</text>}
       {t > W('Mil', 12) && t < E(14) + 0.5 && <g transform={`translate(780,700) rotate(8) scale(${pop(t, W('Mil', 12), 0.3)})`}><path d="M-150,-60 L120,-60 L170,0 L120,60 L-150,60 Z" fill="#F2E6C8" stroke={OL} strokeWidth={6} /><circle cx={120} cy={0} r={12} fill={OL} /><text x={-20} y={20} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={60} fill="#C62828">R$ 1.000</text></g>}
-      {t > S(15) && t < S(16) && <Dinheiro x={lerp(420, 720, easeInOut(clamp((t - S(15) - 0.6) / 1.2)))} y={1050} s={1.3} r={-10} />}
-      {t > S(16) && <Dinheiro x={760} y={1120} s={0.9} r={12} />}
-      {t > S(16) && t < E(18) + 0.3 && <Pato x={lerp(700, 420, 0)} y={-100} t={t} s={0} />}
     </Svg>
   );
 };
@@ -217,7 +228,7 @@ const render = (k: number, t: number) => {
 
 const PED: Wd[][] = (() => { const o: Wd[][] = []; for (const f of FALAS) { const ws = WORDS.filter((w) => w.n === f.n); for (let i = 0; i < ws.length; i += 4) o.push(ws.slice(i, i + 4)); } return o; })();
 const COR: Record<string, string> = { L: MUST, P: '#8FE0A8', M: '#9FC4F2', U: '#FF8A8A', A: '#F2B48A', V: '#B8D4FF' };
-const NOME: Record<string, string> = { P: 'ZEZINHO', M: 'MÃE', U: 'ZULEICA', A: 'MARIDO', V: 'MOÇO' };
+const NOME: Record<string, string> = { P: 'PIÁ', M: 'MÃE', U: 'ZULEICA', A: 'MARIDO', V: 'MOÇO' };
 const Legenda: React.FC<{ t: number }> = ({ t }) => {
   let k = -1; for (let i = 0; i < PED.length; i++) if (t >= PED[i][0].s - 0.1) k = i;
   if (k < 0) return null;
