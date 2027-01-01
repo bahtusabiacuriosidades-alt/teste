@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from '../../musica01/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 /* Piada animada #02 · "O pato" · versão 3D low-poly (estilo do teste "O Curioso", pedido do usuário em 1º/1/2027)
    com o ÁUDIO ORIGINAL do vídeo que o usuário mandou (o contador da piada) + o fecho do Lauro no fim.
@@ -61,46 +62,63 @@ function setCam(pos, look) { camera.position.copy(pos); camera.lookAt(look); }
 function sunAt(x, z = 0) { sun.position.set(x - 5, 11, z + 8); sun.target.position.set(x, 0, z); }
 
 // ================= personagens de blocos =================
-function makePerson({ skin = '#e0a878', shirt = '#ffffff', pants = '#666', boots = '#222', hat = null, hatBrim = 0, hair = '#3b2416', bald = false, mustache = false, dress = null, dots = null, apron = null, stripes = null, shorts = false, bun = false, spiky = false, collar = false, plaid = null, curly = false }) {
+/* bonecos redondinhos (pedido do usuário): cantos arredondados, braços e pernas em cápsula, sombreado suave, olhos com brilho */
+const sm = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: 0, ...o });
+function rb(w, h, d, c, x = 0, y = 0, z = 0, parent, r = .08) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001)), typeof c === 'object' ? c : sm(c));
+  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; (parent || scene).add(m); return m;
+}
+function cap(r, len, c, x = 0, y = 0, z = 0, parent) {
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 6, 14), typeof c === 'object' ? c : sm(c));
+  m.position.set(x, y, z); m.castShadow = true; (parent || scene).add(m); return m;
+}
+function ball(r, c, x = 0, y = 0, z = 0, parent) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), typeof c === 'object' ? c : sm(c));
+  m.position.set(x, y, z); m.castShadow = true; (parent || scene).add(m); return m;
+}
+function makePerson({ skin = '#e0a878', shirt = '#ffffff', pants = '#666', boots = '#222', hat = null, hatBrim = 0, hair = '#3b2416', bald = false, mustache = false, dress = null, dots = null, apron = null, stripes = null, shorts = false, bun = false, spiky = false, collar = false, plaid = null, curly = false, cap = null }) {
   const g = new THREE.Group();
   const hip = new THREE.Group(); hip.position.y = .85; g.add(hip);
   const legL = new THREE.Group(), legR = new THREE.Group(); legL.position.set(-.15, 0, 0); legR.position.set(.15, 0, 0); hip.add(legL, legR);
   for (const L of [legL, legR]) {
-    if (shorts) { box(.26, .34, .28, pants, 0, -.17, 0, L); box(.2, .46, .2, skin, 0, -.57, 0, L); }
-    else box(dress ? .2 : .3, .8, dress ? .2 : .3, dress ? skin : pants, 0, -.4, 0, L);
-    box(.26, .12, .34, boots, 0, -.8, .04, L);
+    if (shorts) { rb(.28, .34, .3, pants, 0, -.15, 0, L, .1); cap(.09, .34, skin, 0, -.52, 0, L); }
+    else if (dress) cap(.09, .6, skin, 0, -.42, 0, L);
+    else cap(.14, .56, pants, 0, -.4, 0, L);
+    rb(.26, .14, .36, boots, 0, -.8, .05, L, .06);
   }
   const torso = new THREE.Group(); hip.add(torso);
   if (dress) {
-    const sk = cone(.6, .95, dress, 10, 0, -.18, 0, torso); sk.rotation.y = PI / 10; box(.56, .55, .34, dress, 0, .42, 0, torso);
-    if (dots) for (let i = 0; i < 14; i++) { const a = i * 2.4, yy = -.5 + (i % 5) * .2; sph(.045, dots, Math.cos(a) * (.5 - yy * .35), yy, Math.sin(a) * (.5 - yy * .35), torso, 0); }
-    if (dots) for (let i = 0; i < 5; i++) sph(.04, dots, -.2 + i * .1, .3 + (i % 2) * .2, .18, torso, 0);
+    const sk = new THREE.Mesh(new THREE.CylinderGeometry(.27, .6, .95, 24, 1), sm(dress)); sk.position.set(0, -.18, 0); sk.castShadow = true; torso.add(sk);
+    rb(.56, .58, .36, dress, 0, .4, 0, torso, .16);
+    if (dots) { for (let i = 0; i < 18; i++) { const a = i * 2.4, yy = -.55 + (i % 6) * .16, r = .6 - (yy + .65) * .33; ball(.04, dots, Math.cos(a) * r, yy, Math.sin(a) * r, torso); } for (let i = 0; i < 6; i++) ball(.035, dots, -.2 + (i % 3) * .2, .3 + Math.floor(i / 3) * .2, .19, torso); }
   } else {
-    box(.62, .72, .36, shirt, 0, .36, 0, torso);
-    if (stripes) for (let i = 0; i < 4; i++) box(.63, .07, .37, stripes, 0, .1 + i * .17, 0, torso);
-    if (plaid) { for (let i = 0; i < 4; i++) box(.63, .05, .37, plaid, 0, .12 + i * .17, 0, torso); for (let i = 0; i < 4; i++) box(.05, .72, .37, plaid, -.22 + i * .15, .36, 0, torso); }
-    box(.64, .1, .38, '#3a2a20', 0, .04, 0, torso);
+    rb(.64, .74, .38, shirt, 0, .36, 0, torso, .16);
+    if (stripes) for (let i = 0; i < 4; i++) rb(.655, .07, .395, stripes, 0, .12 + i * .16, 0, torso, .03);
+    if (plaid) { for (let i = 0; i < 4; i++) rb(.655, .045, .395, plaid, 0, .14 + i * .16, 0, torso, .02); for (let i = 0; i < 4; i++) rb(.045, .7, .395, plaid, -.22 + i * .15, .37, 0, torso, .02); }
+    rb(.66, .1, .4, '#3a2a20', 0, .04, 0, torso, .05);
   }
-  if (apron) { box(.5, .8, .02, apron, 0, .05, .2, torso); box(.16, .14, .03, '#d8b040', .12, -.1, .21, torso); box(.13, .12, .03, '#5aa05a', -.14, .12, .21, torso); }
-  if (collar) box(.16, .06, .02, '#ffffff', 0, .68, .19, torso);
-  const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-.42, .66, 0); armR.position.set(.42, .66, 0); torso.add(armL, armR);
-  for (const A of [armL, armR]) { box(.2, .62, .22, dress || shirt, 0, -.28, 0, A); box(.18, .16, .2, skin, 0, -.66, 0, A); }
-  const head = new THREE.Group(); head.position.y = .95; torso.add(head);
-  box(.5, .5, .48, skin, 0, .2, 0, head);
-  box(.1, .12, .06, skin, -.27, .2, 0, head); box(.1, .12, .06, skin, .27, .2, 0, head);
-  const eyeL = box(.08, .11, .02, '#111', -.11, .25, .25, head), eyeR = box(.08, .11, .02, '#111', .11, .25, .25, head);
-  const browL = box(.12, .03, .02, bald ? '#6a4a30' : hair, -.11, .35, .25, head), browR = box(.12, .03, .02, bald ? '#6a4a30' : hair, .11, .35, .25, head);
-  box(.08, .1, .06, skin, 0, .17, .27, head);
-  const mouth = box(.16, .04, .02, '#6b2a1a', 0, .06, .25, head);
-  box(.1, .05, .02, '#ff9a9a', -.18, .12, .245, head); box(.1, .05, .02, '#ff9a9a', .18, .12, .245, head);
-  if (mustache) box(.34, .08, .05, '#2a1a10', 0, .11, .27, head);
-  if (bald) { box(.52, .16, .4, '#6a4a30', 0, .25, -.06, head); }
-  else if (spiky) { box(.52, .1, .5, hair, 0, .45, -.02, head); for (let i = 0; i < 7; i++) { const c = cone(.08, .22, hair, 4, -.2 + (i % 4) * .13, .56, -.15 + Math.floor(i / 4) * .18, head); c.rotation.z = (i % 3 - 1) * .3; } }
-  else if (curly) { for (let i = 0; i < 12; i++) sph(.13, hair, Math.cos(i) * .24, .42 + (i % 3) * .06, -.05 + Math.sin(i) * .2, head, 0); for (let i = 0; i < 6; i++) sph(.14, hair, (i % 2 ? -.3 : .3), .1 + Math.floor(i / 2) * .12, -.12, head, 0); }
-  else box(.52, .12, .5, hair, 0, .42, -.02, head);
-  if (bun) { box(.52, .22, .12, hair, 0, .3, -.24, head); sph(.14, hair, 0, .55, -.15, head, 1); }
-  if (hat) { const brim = cyl(.5 + hatBrim, .5 + hatBrim, .04, hat, 14, 0, .47, 0, head); cyl(.27, .3, .26, hat, 12, 0, .6, 0, head); brim.castShadow = true; }
-  const handR = new THREE.Object3D(); handR.position.set(0, -.72, .05); armR.add(handR);
+  if (apron) { rb(.5, .78, .03, apron, 0, .05, .2, torso, .02); rb(.15, .13, .035, '#d8b040', .12, -.1, .215, torso, .02); rb(.12, .11, .035, '#5aa05a', -.14, .12, .215, torso, .02); }
+  if (collar) rb(.16, .06, .03, '#ffffff', 0, .69, .19, torso, .02);
+  const armL = new THREE.Group(), armR = new THREE.Group(); armL.position.set(-.42, .64, 0); armR.position.set(.42, .64, 0); torso.add(armL, armR);
+  for (const A of [armL, armR]) { cap(.1, .42, dress || shirt, 0, -.26, 0, A); ball(.1, skin, 0, -.62, 0, A); }
+  const head = new THREE.Group(); head.position.y = .97; torso.add(head);
+  rb(.56, .56, .52, skin, 0, .2, 0, head, .2);
+  ball(.07, skin, -.29, .18, 0, head).scale.set(.6, 1, .8); ball(.07, skin, .29, .18, 0, head).scale.set(.6, 1, .8);
+  const mkEye = (x) => { const e = new THREE.Group(); e.position.set(x, .24, .255); head.add(e); ball(.055, '#1a1410', 0, 0, 0, e).scale.z = .5; ball(.018, '#ffffff', .018, .02, .025, e); return e; };
+  const eyeL = mkEye(-.12), eyeR = mkEye(.12);
+  const browL = rb(.13, .035, .03, bald ? '#6a4a30' : hair, -.12, .36, .26, head, .015), browR = rb(.13, .035, .03, bald ? '#6a4a30' : hair, .12, .36, .26, head, .015);
+  ball(.05, skin, 0, .16, .28, head).scale.set(1, .9, .8);
+  const mouth = rb(.15, .05, .03, '#7a2a1a', 0, .05, .26, head, .02);
+  ball(.055, '#ff9a9a', -.19, .11, .25, head).scale.set(1, .6, .3); ball(.055, '#ff9a9a', .19, .11, .25, head).scale.set(1, .6, .3);
+  if (mustache) { const mu = cap(.045, .22, '#2a1a10', 0, .11, .285, head); mu.rotation.z = PI / 2; }
+  if (bald) { rb(.58, .2, .42, '#6a4a30', 0, .24, -.07, head, .09); }
+  else if (spiky) { rb(.58, .14, .54, hair, 0, .45, -.02, head, .06); for (let i = 0; i < 8; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(.09, .24, 10), sm(hair)); c.position.set(-.21 + (i % 4) * .14, .57, -.16 + Math.floor(i / 4) * .2); c.rotation.z = (i % 3 - 1) * .3; c.castShadow = true; head.add(c); } }
+  else if (curly) { for (let i = 0; i < 14; i++) ball(.14, hair, Math.cos(i * 1.3) * .25, .44 + (i % 3) * .06, -.05 + Math.sin(i * 1.3) * .22, head); for (let i = 0; i < 6; i++) ball(.15, hair, (i % 2 ? -.31 : .31), .08 + Math.floor(i / 2) * .13, -.12, head); }
+  else rb(.58, .16, .54, hair, 0, .43, -.02, head, .07);
+  if (bun) { rb(.58, .26, .14, hair, 0, .3, -.25, head, .06); ball(.15, hair, 0, .58, -.15, head); }
+  if (cap) { const cp = new THREE.Mesh(new THREE.SphereGeometry(.31, 24, 12, 0, PI * 2, 0, PI / 2), sm(cap)); cp.position.set(0, .44, -.01); cp.scale.set(1, .75, 1); cp.castShadow = true; head.add(cp); rb(.36, .04, .26, cap, 0, .45, -.36, head, .02); ball(.035, '#ffffff', 0, .68, -.01, head); }
+  if (hat) { const brim = cyl(.52 + hatBrim, .52 + hatBrim, .04, sm(hat), 24, 0, .48, 0, head); cyl(.28, .31, .26, sm(hat), 20, 0, .61, 0, head); brim.castShadow = true; }
+  const handR = new THREE.Object3D(); handR.position.set(0, -.68, .05); armR.add(handR);
   g.userData = { hip, legL, legR, torso, armL, armR, head, eyeL, eyeR, browL, browR, mouth, handR };
   return g;
 }
@@ -120,7 +138,8 @@ function pose(c, t, { walk = 0, run = 0, point = 0, cheer = 0, hop = 0, talk = 0
   u.browL.position.y = u.browR.position.y = .35 + shock * .05;
   u.mouth.scale.set(shock ? .6 : 1, talk ? 1 + 2.6 * Math.abs(Math.sin(t * 11)) : shock ? 3 : 1, 1);
 }
-const ze = makePerson({ skin: '#f0c29c', shirt: '#ffffff', stripes: '#2f9e52', pants: '#8a5a2e', boots: '#f0c29c', shorts: true, hair: '#e0b040', spiky: true });
+// o guri é o Piá dos vídeos do Bah, tu sabia? (pedido do usuário): boné azul pra trás, camiseta listrada azul e branca, bermuda azul
+const ze = makePerson({ skin: '#edbb90', shirt: '#ffffff', stripes: '#2f6fd6', pants: '#2350b0', boots: '#edbb90', shorts: true, hair: '#6a3e1e', cap: '#2f6fd6' });
 ze.scale.setScalar(.68); scene.add(ze);
 const mae = makePerson({ skin: '#e8b48a', dress: '#6a8fc8', apron: '#f4efe4', boots: '#6a4a2a', hair: '#c8a050', bun: true });
 scene.add(mae);
@@ -137,11 +156,11 @@ const sapatos = new THREE.Group(); vis.userData.handR.add(sapatos); box(.14, .1,
 
 // ---------- o pato ----------
 function makeDuck() {
-  const g = new THREE.Group(); const w = mat('#ffffff', { roughness: .9 }), o = mat('#f28c28');
-  const body = sph(.26, w, 0, 0, 0, g, 2); body.scale.set(1.35, .9, 1);
+  const g = new THREE.Group(); const w = sm('#ffffff', { roughness: .7 }), o = sm('#f28c28');
+  const body = ball(.26, w, 0, 0, 0, g); body.scale.set(1.35, .9, 1);
   const tail = cone(.1, .2, w, 4, -.36, .08, 0, g); tail.rotation.z = PI / 2 + .6;
   const head = new THREE.Group(); head.position.set(.26, .26, 0); g.add(head);
-  sph(.15, w, 0, 0, 0, head, 2);
+  ball(.15, w, 0, 0, 0, head);
   const bTop = box(.2, .04, .12, o, .17, -.02, 0, head), bBot = box(.18, .03, .1, o, .16, -.055, 0, head);
   sph(.025, '#111', .08, .04, .1, head, 0); sph(.025, '#111', .08, .04, -.1, head, 0);
   const wingL = box(.3, .05, .2, w, -.02, .06, .2, g), wingR = box(.3, .05, .2, w, -.02, .06, -.2, g);
@@ -293,9 +312,9 @@ function update(t) {
         place(ze, lerp(x + 2.2, x - 2.2, emp), lerp(-.6, -2.5, emp), emp > 0 ? PI : -.4); pose(ze, t, { hold: 1, shock: t > T.grita ? 1 : 0, walk: emp > 0 && emp < 1 ? 1 : 0 });
         duckAt(ze.position.x, .62, ze.position.z + (emp > 0 ? -.25 : .25), -.4); poseDuck(t, t > T.grita && t < T.empurra ? 1 : 0, t > T.grita && t < T.empurra + 1 ? 1 : 0);
       }
-      place(zul, lerp(x + .5, x - 1.4, emp), lerp(-1.4, -1.5, emp), t < T.grita ? .3 : -.6, t > T.grita && t < T.empurra ? Math.abs(Math.sin(t * 9)) * .2 : 0);
+      place(zul, lerp(x + .5, x - 1.4, emp), lerp(-1.4, -1.5, emp), t < T.grita ? .3 : t > T.marido - .6 ? PI / 2 - .25 : -.6, t > T.grita && t < T.empurra ? Math.abs(Math.sin(t * 9)) * .2 : 0);
       pose(zul, t, { talk: fala(t, 'U'), shock: t > T.grita && t < T.empurra ? 1 : 0, push: emp > 0 && emp < 1 ? 1 : 0, cheer: t > T.grita && t < T.empurra ? .6 : 0 });
-      if (t > T.marido - .6) { const e = prog(t, T.marido - .6, T.marido + .8); place(ari, lerp(x + 4.3, x + 2.2, e), lerp(-3, -1.4, e), -PI / 2 + e * .9); pose(ari, t, { walk: e < 1 ? 1 : 0, talk: fala(t, 'A'), cheer: t > T.marido + .8 && t < T.voltei ? .4 : 0 }); }
+      if (t > T.marido - .6) { const e = prog(t, T.marido - .6, T.marido + .8); place(ari, lerp(x + 4.3, x + 2.2, e), lerp(-3, -1.4, e), -PI / 2 + e * .3); pose(ari, t, { walk: e < 1 ? 1 : 0, talk: fala(t, 'A'), cheer: t > T.marido + .8 && t < T.voltei ? .4 : 0 }); }
       setCam(V(x + kf(t, [[T.sala, .5], [T.empurra, -.6], [T.marido, .8]]), 2.5, 9.2), V(x + kf(t, [[T.sala, .6], [T.empurra, -1.2], [T.marido, .6]]), 1.3, -1.6));
     } else { // fuga
       const abre = prog(t, T.porta - .1, T.porta + .4), corre = prog(t, T.sai + .2, T.sai + 2.2);
@@ -374,7 +393,7 @@ const CAP = [
   [100.6, 106.2, 'L', 'Bah! Se tu riu, comenta um emoji chorando de rir aí embaixo!'],
 ];
 const COR = { N: '#FFC93A', L: '#FFC93A', P: '#8FE0A8', M: '#9FC4F2', U: '#FF8A8A', A: '#F2B48A', V: '#B8D4FF' };
-const NOME = { P: 'ZEZINHO', M: 'MÃE', U: 'ZULEICA', A: 'MARIDO', V: 'MOÇO', L: 'LAURO' };
+const NOME = { P: 'PIÁ', M: 'MÃE', U: 'ZULEICA', A: 'MARIDO', V: 'MOÇO', L: 'LAURO' };
 const CHUNKS = []; // pedaços de até 4 palavras com tempo
 for (const [a, b, q, s] of CAP) { const ws = s.split(' '); const n = ws.length; for (let i = 0; i < n; i += 4) { const part = ws.slice(i, i + 4); CHUNKS.push({ a: a + (b - a) * i / n, b: a + (b - a) * Math.min(n, i + 4) / n, q, ws: part.map((w, j) => ({ w, s: a + (b - a) * (i + j) / n })), nome: q === 'V' && a > 94 ? 'PADRE' : NOME[q] }); } }
 function legenda(t) {
