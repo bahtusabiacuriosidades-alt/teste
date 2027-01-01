@@ -74,7 +74,7 @@ const Saco: React.FC<{ x: number; y: number; t: number; look: Look; cor: string;
         {olho === 'fechado' ? <><path d="M4,-14 q8,6 16,0" stroke={OL} strokeWidth={4} fill="none" /><path d="M4,6 q8,6 16,0" stroke={OL} strokeWidth={4} fill="none" /></>
           : <><circle cx={12} cy={-12} r={olho === 'arregalado' ? 8 : 5} fill="#fff" stroke={OL} strokeWidth={2} /><circle cx={14} cy={-12} r={3} fill={OL} /><circle cx={12} cy={8} r={olho === 'arregalado' ? 8 : 5} fill="#fff" stroke={OL} strokeWidth={2} /><circle cx={14} cy={8} r={3} fill={OL} /></>}
         {look.bigode && <path d="M26,-10 q10,8 0,22" stroke={OL} strokeWidth={6} fill="none" />}
-        {cara === 'espanto' || cara === 'ai' ? <ellipse cx={30} cy={0} rx={5} ry={9} fill="#5A1A1A" /> : null}
+        {cara === 'espanto' || cara === 'ai' ? <ellipse cx={30} cy={0} rx={5} ry={9} fill="#5A1A1A" /> : cara === 'canta' || cara === 'ri' ? <ellipse cx={30} cy={0} rx={4} ry={3 + 5 * Math.abs(Math.sin(t * 14))} fill="#5A1A1A" /> : null}
       </g>
     </g>
   );
@@ -147,89 +147,92 @@ const Fogo: C = ({ t }) => (
   </Svg>
 );
 /* 4 · a noite: dormindo; o graxaim leva a barraca (o público vê antes) */
-const Noite: C = ({ t, a }) => {
-  const rouba = clamp((t - T_ROUBO) / 3.2);
-  const chega = easeInOut(clamp((t - T_ROUBO) / 1.2)), vai = clamp((t - T_ROUBO - 1.6) / 2.2);
-  const gx = t < T_ROUBO + 1.6 ? lerp(1250, 620, chega) : lerp(620, 1350, vai);
-  const levou = t > T_ROUBO + 1.5;
-  return (
-    <Svg>
-      <Ceu id="p1d" a="#0B1230" b="#24345E" />
-      <Estrelas t={t} n={40} />
-      <circle cx={860} cy={380} r={70} fill="#FFF4C8" />
-      <Morros y={1000} c="#22344F" amp={110} per={900} ph={0.8} />
-      <Chao c="#2E3E3A" y={1090} />
-      <Rio y={1110} t={t} noite />
-      <Fogueira x={230} y={G + 150} t={t} s={0.5} />
-      <Saco x={380} y={G + 110} t={t} look={JUCA_C} cor="#2E5A8A" s={0.75} />
-      <Saco x={740} y={G + 130} t={t + 1} look={TONHO_C} cor="#6B1E2E" flip s={0.75} />
-      {!levou && <Barraca x={560} y={G + 150} s={1.9} />}
-      {t > T_ROUBO && <Graxaim x={gx} y={G + 170} t={t} s={1.5} flip={t < T_ROUBO + 1.6} tenda={levou} />}
-      {[0, 1, 2].map((i) => { const p = ((t * 0.4 + i / 3) % 1); return <text key={i} x={500 + i * 30 + p * 60} y={G - 140 - p * 160} fontFamily="Montserrat" fontWeight={900} fontSize={40 + p * 20} fill="#fff" opacity={1 - p}>Z</text>; })}
-      {rouba > 0 && rouba < 1 && <text x={gx - 40} y={G - 200} fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#FFF4C8" opacity={0.9}>shhh…</text>}
-      <rect width={1080} height={1920} fill="#000" opacity={0} />
-      {a < 0 && null}
-    </Svg>
-  );
-};
-/* 5 · madrugada: o Juca cutuca o Tonho; o céu estrelado */
-const Madrugada: C = ({ t }) => {
-  const olha = t > S(4) - 0.2;
-  return (
-    <Svg>
-      <Ceu id="p1e" a="#080E26" b="#1E2C52" />
-      <Estrelas t={t} n={70} />
-      <path d="M-50,520 C300,420 700,640 1130,480" stroke="#DDE6FF" strokeWidth={90} opacity={0.08} fill="none" />
-      <Morros y={1060} c="#1E2E44" amp={80} per={900} ph={0.8} />
-      <Chao c="#2E3E3A" y={1110} />
-      <Saco x={310} y={G + 150} t={t} look={JUCA_C} cor="#2E5A8A" cara={t > S(3) - 0.2 ? 'espanto' : 'dorme'} s={0.85} />
-      <Saco x={790} y={G + 170} t={t + 1} look={TONHO_C} cor="#6B1E2E" cara={olha ? 'sorri' : 'dorme'} flip s={0.85} />
-      
-      {t > S(3) + 0.2 && t < S(3) + 1.4 && <text x={600} y={G - 40} fontFamily="Montserrat" fontWeight={900} fontSize={48} fill={MUST}>CUTUCA!</text>}
-    </Svg>
-  );
-};
-/* 6 · a explicação do Tonho com balões de pensamento */
+const Noite: C = ({ t }) => (
+  <Svg>
+    <Ceu id="p1d" a="#0B1230" b="#24345E" />
+    <Estrelas t={t} n={40} />
+    <circle cx={860} cy={380} r={70} fill="#FFF4C8" />
+    <Morros y={1000} c="#22344F" amp={110} per={900} ph={0.8} />
+    <Chao c="#2E3E3A" y={1090} />
+    <Rio y={1110} t={t} noite />
+    <Fogueira x={230} y={G + 150} t={t} s={0.5} />
+    <Barraca x={560} y={G + 150} s={1.9} />
+    {[0, 1, 2].map((i) => { const p = ((t * 0.4 + i / 3) % 1); return <text key={i} x={540 + i * 30 + p * 60} y={G - 160 - p * 160} fontFamily="Montserrat" fontWeight={900} fontSize={40 + p * 20} fill="#fff" opacity={1 - p}>Z</text>; })}
+  </Svg>
+);
+/* "dentro da barraca": lona verde em volta, lampião, os dois deitados lado a lado (o público acha que a barraca está ali) */
+const Lona: React.FC<{ t: number; op?: number }> = ({ t, op = 1 }) => (
+  <g opacity={op}>
+    <path d="M0,0 L1080,0 L1080,1920 L0,1920 Z M540,120 L-260,1700 L1340,1700 Z" fill="#2E4A24" fillRule="evenodd" />
+    <path d="M540,120 L-260,1700 M540,120 L1340,1700" stroke="#1C3016" strokeWidth={26} />
+    <path d="M540,120 L540,1700" stroke="#1C3016" strokeWidth={14} />
+    {[0.25, 0.5, 0.75].map((k, i) => <g key={i}><path d={`M540,120 L${540 - 800 * k},${120 + 1580 * k}`} stroke="#3E6030" strokeWidth={6} opacity={0.5} /><path d={`M540,120 L${540 + 800 * k},${120 + 1580 * k}`} stroke="#3E6030" strokeWidth={6} opacity={0.5} /></g>)}
+    <g transform={`translate(540,330) rotate(${Math.sin(t * 1.5) * 4})`}><line x1={0} y1={-200} x2={0} y2={0} stroke="#222" strokeWidth={4} /><rect x={-26} y={0} width={52} height={70} rx={10} fill="#FFD27A" stroke={OL} strokeWidth={5} /><circle cx={0} cy={35} r={160} fill="#FFD27A" opacity={0.12} /></g>
+  </g>
+);
+const Close: React.FC<{ t: number; jc: 'dorme' | 'espanto' | 'canta' | 'ai' | 'sorri'; tc: 'dorme' | 'sorri' | 'canta' | 'ri' }> = ({ t, jc, tc }) => (
+  <g>
+    <rect width={1080} height={1920} fill="#4E7A3A" />
+    <rect width={1080} height={1920} fill="#1A2A14" opacity={0.55} />
+    <g transform="translate(540,1180) scale(2.1) translate(-540,-1180)">
+      <rect x={-50} y={1150} width={1200} height={400} fill="#3A2E20" />
+      <Saco x={330} y={1170} t={t} look={JUCA_C} cor="#2E5A8A" cara={jc} s={0.8} />
+      <Saco x={760} y={1180} t={t + 1} look={TONHO_C} cor="#6B1E2E" cara={tc} flip s={0.8} />
+    </g>
+    <Lona t={t} />
+  </g>
+);
+/* 5 · madrugada: o Juca acorda o Tonho (close, nada em volta) */
+const Madrugada: C = ({ t }) => (
+  <Svg>
+    <Close t={t} jc={t > S(3) - 0.2 ? (t < E(3) ? 'canta' : 'espanto') : 'dorme'} tc={t > S(4) - 0.2 ? (t < E(4) ? 'canta' : 'sorri') : 'dorme'} />
+    {t > S(3) + 0.2 && t < S(3) + 1.4 && <text x={420} y={760} fontFamily="Montserrat" fontWeight={900} fontSize={56} fill={MUST} stroke={OL} strokeWidth={8} paintOrder="stroke">CUTUCA!</text>}
+  </Svg>
+);
+/* 6 · a explicação do Tonho, deitado, com balões de pensamento */
 const Explica: C = ({ t }) => {
   const bal = t < T_METEO ? 'astro' : t < T_TEO ? 'meteo' : t < T_PQ ? 'teo' : 'pq';
   const kb = pop(t, bal === 'astro' ? T_ASTRO - 0.3 : bal === 'meteo' ? T_METEO - 0.2 : bal === 'teo' ? T_TEO - 0.2 : T_PQ - 0.2, 0.3);
   const irrita = clamp((t - T_METEO) / (T_PQ - T_METEO));
+  const fala = FALAS.find((f) => t >= f.s && t <= f.e);
   return (
     <Svg>
-      <Ceu id="p1f" a="#080E26" b="#1E2C52" />
-      <Estrelas t={t} n={60} />
-      <Chao c="#2E3E3A" y={1250} />
-      <g transform={`translate(620,${G + 560})`}><Boneco t={t} look={TONHO_C} s={1.35} cara="canta" pose={bal === 'pq' ? 'aponta' : 'normal'} flip /></g>
-      <g transform={`translate(180,${G + 600})`}><Boneco t={t + 1} look={JUCA_C} s={1.1} cara={irrita > 0.5 ? 'ai' : 'sorri'} inclina={-6 * irrita} /></g>
-      {irrita > 0.4 && <g transform={`translate(170,${G - 60})`}><path d="M-20,-20 l10,14 l10,-14 M14,-24 l8,16" stroke="#E53935" strokeWidth={7} fill="none" opacity={0.5 + 0.5 * Math.sin(t * 12)} /></g>}
-      {bal !== 'pq' && <g transform={`translate(560,620) scale(${kb})`}>
-        {[[90, 330, 22], [50, 280, 32]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff" stroke={OL} strokeWidth={5} />)}
+      <Close t={t} jc={fala?.quem === 'J' ? 'canta' : irrita > 0.5 ? 'ai' : 'sorri'} tc={fala?.quem === 'T' ? 'canta' : 'sorri'} />
+      {irrita > 0.4 && <g transform="translate(250,980)"><path d="M-24,-24 l12,16 l12,-16 M16,-28 l10,18" stroke="#E53935" strokeWidth={8} fill="none" opacity={0.5 + 0.5 * Math.sin(t * 12)} /></g>}
+      {bal !== 'pq' && <g transform={`translate(560,520) scale(${kb})`}>
+        {[[140, 330, 22], [90, 280, 32]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff" stroke={OL} strokeWidth={5} />)}
         <ellipse cx={0} cy={0} rx={340} ry={230} fill="#fff" stroke={OL} strokeWidth={7} />
         {bal === 'astro' && <g>{Array.from({ length: 3 }).map((_, k) => <g key={k} transform={`translate(${-150 + k * 150},${k % 2 ? 40 : -30}) rotate(${t * 60 + k * 40})`}>{Array.from({ length: 4 }).map((_, j) => <path key={j} d="M0,0 C40,-20 70,10 80,40" stroke={['#6A4ACB', '#2E6BD0', '#C0408A'][k]} strokeWidth={10} fill="none" transform={`rotate(${j * 90})`} />)}<circle r={14} fill="#FFE066" /></g>)}</g>}
         {bal === 'meteo' && <g><Sol x={-110} y={-20} r={80} t={t} raios c="#FFD23F" /><g transform={`translate(150,${40 - Math.abs(Math.sin(t * 4)) * 90}) rotate(${Math.sin(t * 4) * 30})`}><ellipse rx={60} ry={28} fill="#5AA0D8" stroke={OL} strokeWidth={5} /><path d="M55,0 L90,-26 L90,26 Z" fill="#5AA0D8" stroke={OL} strokeWidth={5} /><circle cx={-32} cy={-6} r={6} fill={OL} /></g></g>}
         {bal === 'teo' && <g><g transform={`rotate(${t * 8})`} opacity={0.6}>{Array.from({ length: 12 }).map((_, j) => <path key={j} d="M0,0 L-18,-200 L18,-200 Z" fill="#FFE8A0" transform={`rotate(${j * 30})`} />)}</g><circle r={60} fill="#FFF3B0" /><g transform="translate(-40,150)"><Boneco t={t} look={JUCA_C} s={0.2} cara="sorri" /></g><g transform="translate(40,150)"><Boneco t={t} look={TONHO_C} s={0.2} cara="sorri" flip /></g></g>}
       </g>}
-      {bal !== 'pq' && <g transform={`translate(560,930) scale(${kb})`}><rect x={-190} y={-38} width={380} height={66} rx={18} fill={MUST} stroke={OL} strokeWidth={5} /><text x={0} y={12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill={OL}>{bal === 'astro' ? 'ASTRONOMIA' : bal === 'meteo' ? 'METEOROLOGIA' : 'TEOLOGIA'}</text></g>}
+      {bal !== 'pq' && <g transform={`translate(560,830) scale(${kb})`}><rect x={-190} y={-38} width={380} height={66} rx={18} fill={MUST} stroke={OL} strokeWidth={5} /><text x={0} y={12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill={OL}>{bal === 'astro' ? 'ASTRONOMIA' : bal === 'meteo' ? 'METEOROLOGIA' : 'TEOLOGIA'}</text></g>}
     </Svg>
   );
 };
-/* 7 · o final: "roubaram a nossa barraca, seu animal!" e a câmera abre */
-const Final: C = ({ t }) => {
-  const abre = easeOut(clamp((t - T_ANIMAL) / 1.0));
+const Final: C = ({ t, a }) => {
+  const abre = easeInOut(clamp((t - T_ANIMAL + 0.2) / 1.2));
+  const z = lerp(2.1, 1, abre);
   return (
     <Svg>
-      <g transform={`translate(540,1100) scale(${lerp(1.5, 1, abre)}) translate(-540,-1100)`}>
+      <g transform={`translate(540,1180) scale(${z}) translate(-540,-1180)`}>
         <Ceu id="p1g" a="#080E26" b="#1E2C52" />
         <Estrelas t={t} n={60} />
+        <circle cx={860} cy={380} r={70} fill="#FFF4C8" />
         <Morros y={1020} c="#1E2E44" amp={80} per={900} ph={0.8} />
         <Chao c="#2E3E3A" y={1090} />
         <Rio y={1110} t={t} noite />
+
         <Fogueira x={200} y={G + 130} t={t} s={0.45} />
-        <Saco x={330} y={G + 110} t={t} look={JUCA_C} cor="#2E5A8A" cara="espanto" s={0.75} />
-        <Saco x={770} y={G + 120} t={t + 1} look={TONHO_C} cor="#6B1E2E" cara="ai" flip s={0.75} />
-        <g opacity={abre}><Graxaim x={860} y={1000} t={t} s={0.6} tenda aceno /></g>
+        <g opacity={1 - abre}><rect x={-600} y={-600} width={2400} height={3200} fill="#2C4222" /><rect x={-50} y={1150} width={1200} height={400} fill="#3A2E20" /></g>
+        <Saco x={330} y={1170} t={t} look={JUCA_C} cor="#2E5A8A" cara="espanto" s={0.8} />
+        <Saco x={760} y={1180} t={t + 1} look={TONHO_C} cor="#6B1E2E" cara="ai" flip s={0.8} />
+        <g opacity={abre}><Graxaim x={lerp(900, 1000, clamp((t - T_ANIMAL) / 3))} y={1000} t={t} s={0.55} tenda aceno={t > T_ANIMAL + 0.6} /></g>
       </g>
-      {t > T_ROUB && <g transform={`translate(540,520) scale(${pop(t, T_ROUB, 0.2)}) rotate(-4)`}><ellipse rx={420} ry={150} fill="#fff" stroke={OL} strokeWidth={8} /><path d="M-60,140 L-140,260 L20,146 Z" fill="#fff" stroke={OL} strokeWidth={8} /><text x={0} y={-10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill={OL}>ROUBARAM A</text><text x={0} y={60} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={60} fill="#C62828">NOSSA BARRACA!</text></g>}
+      {abre < 1 && <g opacity={1 - abre}><rect width={1080} height={1920} fill="#4E7A3A" opacity={0.0} /><Lona t={t} op={1 - abre} /></g>}
+      {t > T_ROUB && t < T_ANIMAL + 0.3 && <g transform={`translate(540,520) scale(${pop(t, T_ROUB, 0.2)}) rotate(-4)`}><ellipse rx={420} ry={150} fill="#fff" stroke={OL} strokeWidth={8} /><path d="M-60,140 L-140,260 L20,146 Z" fill="#fff" stroke={OL} strokeWidth={8} /><text x={0} y={-10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill={OL}>ROUBARAM A</text><text x={0} y={60} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={60} fill="#C62828">NOSSA BARRACA!</text></g>}
+      {abre > 0.7 && <g transform={`translate(960,880) scale(${pop(t, T_ROUB + 1.5, 0.25)})`}><path d="M0,60 L-20,20" stroke="#fff" strokeWidth={5} /><text x={-60} y={10} fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#FFF4C8" stroke={OL} strokeWidth={6} paintOrder="stroke">tchau!</text></g>}
+      {a < 0 && null}
     </Svg>
   );
 };
@@ -246,7 +249,7 @@ const Cta: C = ({ t }) => (
 );
 
 const ROT: [number, C][] = [[0, Chegada], [T_RIO, Armando], [T_FOGO, Fogo], [T_DORME, Noite], [S(2) + 1.0, Madrugada], [S(6) - 0.4, Explica], [S(7) - 0.3, Final], [S(8) - 0.3, Cta]];
-const CAMS: [number, number, number, number][] = [[1.05, 1.0, 0, 0], [1.0, 1.08, 0, 0], [1.08, 1.0, 0, 0], [1.2, 1.26, -80, -80], [1.25, 1.32, -110, -110], [1.0, 1.04, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.05, 0, 0]];
+const CAMS: [number, number, number, number][] = [[1.05, 1.0, 0, 0], [1.0, 1.08, 0, 0], [1.08, 1.0, 0, 0], [1.2, 1.26, -80, -80], [1.0, 1.04, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.05, 0, 0]];
 const XF = 0.3;
 const render = (k: number, t: number) => {
   const [a, Comp] = ROT[k];
@@ -289,8 +292,8 @@ export const Piada01: React.FC = () => {
           <div style={{ fontSize: 130, lineHeight: 1, color: MUST, WebkitTextStroke: '18px #1A1208', paintOrder: 'stroke fill', transform: `rotate(-3deg) scale(${pop(t, 0.1, 0.35)})` }}>A BARRACA</div>
         </div>
       )}
-      {t > E(1) + 0.3 && t < S(2) && <div style={{ position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 44, color: '#fff', WebkitTextStroke: '8px #1A1208', paintOrder: 'stroke fill' }}>🌙 enquanto isso…</div>}
-      <Onom t={t} at={T_ANIMAL + 0.2} dur={2.0} x={540} y={780} txt="SEU ANIMAL!" c="#FF5A5A" size={110} />
+      
+      <Onom t={t} at={T_ANIMAL + 0.2} dur={2.0} x={500} y={640} txt="SEU ANIMAL!" c="#FF5A5A" size={110} />
       {t >= S(8) - 0.2 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 380, textAlign: 'center', transform: `scale(${pop(t, S(8) - 0.2, 0.3)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(26,18,8,.92)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
@@ -302,7 +305,7 @@ export const Piada01: React.FC = () => {
       <Legenda t={t} />
       <Audio src={staticFile('audio/piada01_voz.wav')} />
       <Audio src={staticFile('audio/t1c03_musica.mp3')} loop volume={(f) => { const s = f / FPS; return 0.05 * (s > S(2) - 1 && s < E(7) ? 0.4 : 1); }} />
-      {([['vento', 0.2, 0.15], ['passo', 0.8, 0.3], ['passo', 1.3, 0.3], ['passo', 1.8, 0.3], ['agua', T_RIO, 0.15], ['pop', T_RIO + 0.5, 0.3], ['fogo', T_FOGO, 0.2], ['grilos', T_DORME, 0.2], ['grilos', T_DORME + 2.4, 0.2], ['passo', T_ROUBO + 0.3, 0.15], ['passo', T_ROUBO + 0.7, 0.15], ['whoosh', T_ROUBO + 1.5, 0.3], ['passo', T_ROUBO + 2, 0.15], ['passo', T_ROUBO + 2.4, 0.15], ['toin', S(3) + 0.1, 0.3], ['plim', T_ASTRO, 0.3], ['ding', T_METEO, 0.3], ['sino', T_TEO, 0.2], ['scratch', T_ROUB - 0.2, 0.35], ['boom', T_ANIMAL, 0.45], ['badumtss', T_ANIMAL + 0.9, 0.7], ['aplauso', S(8), 0.2]] as [string, number, number][]).map(([n, at, v], j) => (
+      {([['vento', 0.2, 0.15], ['passo', 0.8, 0.3], ['passo', 1.3, 0.3], ['passo', 1.8, 0.3], ['agua', T_RIO, 0.15], ['pop', T_RIO + 0.5, 0.3], ['fogo', T_FOGO, 0.2], ['grilos', T_DORME, 0.2], ['grilos', T_DORME + 2.4, 0.2], ['toin', S(3) + 0.1, 0.3], ['plim', T_ASTRO, 0.3], ['ding', T_METEO, 0.3], ['sino', T_TEO, 0.2], ['scratch', T_ROUB - 0.2, 0.35], ['whoosh', T_ROUB + 0.3, 0.4], ['boom', T_ANIMAL, 0.45], ['badumtss', T_ANIMAL + 0.9, 0.7], ['aplauso', S(8), 0.2]] as [string, number, number][]).map(([n, at, v], j) => (
         <Sequence key={j} from={Math.max(0, Math.round(at * FPS))} durationInFrames={Math.round(3 * FPS)} layout="none"><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>
       ))}
     </AbsoluteFill>
