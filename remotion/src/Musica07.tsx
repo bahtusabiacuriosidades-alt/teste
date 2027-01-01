@@ -5,8 +5,9 @@ import { FPS, MUST, clamp, pop, easeInOut, easeOut } from './lib';
 import { HUD } from './ui/Overlays';
 import TL from './data/m07/timeline.json';
 import { Boneco, CuscoC, LAURO_C, PIA_C, GURIA_C, PEAO_C, PRENDA_C, GAITEIRO_C, OL, Look, BandeiraRS } from './chars/Chapado';
-import { Ceu, Chao, Estrelas, Galpao, Bandeirinhas, Coracoes, Notas } from './Musica01D';
-import { Nuvem, Morros, Araucaria, Umbu, Tufo, Sol, Onom } from './Musica01C';
+import { Ceu, Chao, Estrelas, Galpao, Bandeirinhas, Notas, CavaloC, Ovelha, Fogueira, Bando } from './Musica01D';
+import { Nuvem, Morros, Araucaria, Umbu, Tufo, Sol, Onom, Vaca, Cerca } from './Musica01C';
+import { QueroQueroC } from './chars/Chapado';
 
 /* "Bah, que música!" #07 · Querência Amada (Teixeirinha; gravação de Sidnei Lima, "Homenagem aos Imortais") · estilo chapado, cerca de 1 min.
  * O cantor de violão é uma homenagem ao Teixeirinha (chapéu preto, cabelo crespo, bigode, lenço vermelho, poncho colorido; foto de referência do usuário).
@@ -85,9 +86,14 @@ const Dia: React.FC<{ t: number; id: string }> = ({ t, id }) => (
 const Coxilha: C = ({ t }) => (
   <Svg>
     <Dia t={t} id="m7a" />
-    <Umbu x={860} y={1120} s={0.9} t={t} />
+    <Galpao x={760} y={1080} s={0.5} />
+    <Umbu x={930} y={1120} s={0.8} t={t} />
     <Araucaria x={120} y={1100} s={0.7} />
     <Chao c="#7FB04A" y={1110} />
+    <Cerca x0={-40} x1={1120} y={1170} />
+    {[0, 1, 2].map((i) => <Ovelha key={i} x={560 + i * 90} y={1160} t={t + i} s={0.4} />)}
+    <CavaloC x={900} y={G + 110} t={t} s={0.75} cor="#6B4226" galope={0} arreio cabeca={0.5} />
+    {[0, 1].map((i) => <g key={i} transform={`translate(${(t * 70 + i * 160) % 1300 - 150},${620 + i * 50})`}><QueroQueroC t={t + i} voa={1} s={0.55} /></g>)}
     <Cantor x={470} y={G + 200} t={t} s={1.15} cara={t > L(1) ? 'sorri' : 'canta'} />
     <Notas t={t} x={640} y={G - 240} />
     <g transform={`translate(780,${G + 260})`}><CuscoC t={t} s={0.8} /></g>
@@ -101,7 +107,10 @@ const Viva: C = ({ t }) => {
   return (
     <Svg>
       <Dia t={t} id="m7b" />
+      <Bandeirinhas y={520} t={t} />
+      <Galpao x={860} y={1090} s={0.5} />
       <Chao c="#7FB04A" y={1110} />
+      {vivo && [0, 1, 2].map((i) => { const p = clamp((t - L(3) - i * 0.25) / 1.4); return <g key={i} transform={`translate(${200 + i * 330},${G - 200 - p * 600}) rotate(${p * 540})`} opacity={1 - p * 0.6}><ellipse rx={60} ry={14} fill="#1A1A1A" /><path d="M-30,0 C-30,-34 30,-34 30,0 Z" fill="#1A1A1A" /></g>; })}
       <g transform="translate(540,760)"><BandeiraRS t={t} x={0} y={0} w={420} h={290} /></g>
       {looks.map((lk, i) => <g key={i} transform={`translate(${110 + i * 215},${G + 120 - (vivo ? Math.abs(Math.sin(t * 8 + i)) * 40 : 0)})`}><Boneco t={t + i} look={lk} s={0.78} pose={vivo ? 'bracos' : 'normal'} beat={t * 2 + i} cara={vivo ? 'ri' : 'canta'} flip={i % 2 === 1} /></g>)}
       <g transform={`translate(330,${G + 330 - (vivo ? Math.abs(Math.sin(t * 9)) * 40 : 0)})`}><Boneco t={t} look={PIA_C} s={0.7} pose={vivo ? 'bracos' : 'normal'} cara={vivo ? 'ri' : 'sorri'} /></g>
@@ -115,7 +124,10 @@ const Bandeiras: C = ({ t, a }) => {
   return (
     <Svg>
       <Dia t={t} id="m7c" />
+      <Bando t={t} desde={a} y={640} n={5} />
       <Chao c="#7FB04A" y={1110} />
+      {[0, 1, 2].map((i) => <CavaloC key={i} x={((t - a) * 160 + i * 260) % 1500 - 250} y={1150 + i * 14} t={t + i} s={0.32} cor={['#6B4226', '#E8E0D0', '#2A1A10'][i]} galope={1} vel={10} />)}
+      <Vaca x={880} y={1200} s={0.5} t={t} /><Vaca x={760} y={1215} s={0.45} t={t + 1} />
       <g transform="translate(120,770)"><BandeiraRS t={t} x={0} y={0} w={380} h={260} /></g>
       <g opacity={k}><BandeiraBR x={600} y={1020} w={360} t={t} k={0.6 + 0.4 * k} /></g>
       <Cantor x={540} y={G + 240} t={t} s={1.0} cara="canta" />
@@ -131,7 +143,10 @@ const Parreirais: C = ({ t }) => (
     <Morros y={940} c="#6E9A4A" amp={140} per={800} ph={1.1} />
     {[150, 330, 760, 930].map((ax, i) => <Araucaria key={i} x={ax} y={1000} s={0.55} c="#3E5A3A" />)}
     <Chao c="#7FA84A" y={1000} />
+    <g transform="translate(860,1000)"><rect x={-110} y={-150} width={220} height={150} fill="#E8D6AE" stroke={OL} strokeWidth={5} /><path d="M-130,-150 L0,-240 L130,-150 Z" fill="#A63A2B" stroke={OL} strokeWidth={5} /><rect x={-20} y={-80} width={40} height={80} fill="#6B4A2E" /><rect x={-80} y={-120} width={36} height={30} fill="#9FD3FF" stroke={OL} strokeWidth={3} /><rect x={44} y={-120} width={36} height={30} fill="#9FD3FF" stroke={OL} strokeWidth={3} /></g>
+    {[0, 1].map((i) => <g key={i} transform={`translate(${(t * 60 + i * 200) % 1300 - 120},${520 + i * 40})`}><QueroQueroC t={t + i} voa={1} s={0.5} /></g>)}
     <Parreiral y={1160} t={t} />
+    {[0, 1].map((i) => <g key={i} transform={`translate(${130 + i * 110},${G + 360})`}><ellipse cx={0} cy={0} rx={50} ry={62} fill="#8A5A2E" stroke={OL} strokeWidth={5} /><path d="M-48,-25 L48,-25 M-48,25 L48,25" stroke="#3A2A1A" strokeWidth={7} /></g>)}
     <g transform={`translate(560,${G + 420})`}><Boneco t={t} look={GURIA_C} s={0.9} pose="aponta" cara="ri" /></g>
     <rect x={660} y={G + 300} width={110} height={80} rx={10} fill="#A8703E" stroke={OL} strokeWidth={5} />
     {[0, 1, 2, 3, 4].map((g) => <circle key={g} cx={685 + (g % 3) * 30} cy={G + 300 - Math.floor(g / 3) * 20} r={14} fill="#5B2A6E" stroke={OL} strokeWidth={3} />)}
@@ -150,7 +165,9 @@ const Mesa: C = ({ t }) => (
     <g transform={`translate(540,${G + 90})`}><rect x={-30} y={-110} width={60} height={110} rx={14} fill="#5B1A2E" stroke={OL} strokeWidth={5} /><rect x={-10} y={-140} width={20} height={34} fill="#5B1A2E" stroke={OL} strokeWidth={4} /></g>
     {[[300, 0], [420, 1], [660, 2], [780, 3]].map(([x, i]) => <g key={i} transform={`translate(${x},${G + 90})`}><path d="M-14,-50 L14,-50 L10,-6 L-10,-6 Z" fill="#8E1B3A" stroke={OL} strokeWidth={3} opacity={0.9} /></g>)}
     {([[220, LAURO_C], [380, PRENDA_C], [700, PEAO_C], [860, GAITEIRO_C]] as [number, Look][]).map(([x, lk], i) => <g key={i} transform={`translate(${x},${G + 60})`}><Boneco t={t + i} look={lk} s={0.78} cara={t > L(8) ? 'ri' : 'sorri'} flip={x > 540} /></g>)}
-    <Coracoes t={t} x={540} y={G - 260} desde={L(8) - 0.2} />
+    {[250, 830].map((x, i) => <g key={i} transform={`translate(${x},880)`}><circle r={48} fill="#FFD27A" opacity={0.25 + 0.05 * Math.sin(t * 7 + i)} /><rect x={-14} y={-22} width={28} height={40} rx={6} fill="#FFE08A" stroke={OL} strokeWidth={4} /></g>)}
+    <g transform={`translate(980,${G + 280})`}><Boneco t={t} look={GAITEIRO_C} s={0.62} pose="gaita" cara="canta" beat={t * 2} flip /></g>
+    <Notas t={t} x={930} y={G - 60} />
     <g transform={`translate(300,${G + 320})`}><Boneco t={t} look={PIA_C} s={0.66} cara="ri" /></g>
     <g transform={`translate(780,${G + 320})`}><Boneco t={t} look={GURIA_C} s={0.66} cara="ri" flip /></g>
     <g transform={`translate(540,${G + 360})`}><CuscoC t={t} s={0.7} /></g>
@@ -166,11 +183,13 @@ const Lencos: C = ({ t }) => {
       <circle cx={540} cy={330} r={120} fill="#FFF3C0" opacity={0.9} />
       <Morros y={1060} c="#72B54C" amp={80} per={700} ph={2.3} line="#56923A" />
       <Chao c="#7FB04A" y={1100} />
+      <CavaloC x={120} y={G + 20} t={t} s={0.6} cor="#A0522D" galope={0} arreio cabeca={0.5} />
+      <CavaloC x={960} y={G + 20} t={t} s={0.6} cor="#2A1A10" galope={0} arreio cabeca={0.5} flip />
+      {[0, 1].map((i) => <g key={i} transform={`translate(${(t * 70 + i * 250) % 1300 - 150},${700 + i * 40})`}><QueroQueroC t={t + i} voa={1} s={0.5} /></g>)}
       <g transform={`translate(${lerp(200, 390, aperto)},${G + 160})`}><Boneco t={t} look={MARAGATO_C} s={1.0} pose={aperto > 0.9 ? 'aponta' : 'normal'} cara="ri" /></g>
       <g transform={`translate(${lerp(880, 690, aperto)},${G + 160})`}><Boneco t={t + 1} look={CHIMANGO_C} s={1.0} pose={aperto > 0.9 ? 'aponta' : 'normal'} cara="ri" flip /></g>
-      {aperto > 0.95 && <Coracoes t={t} x={540} y={G - 300} n={3} desde={L(13)} />}
-      {t > L(12) - 0.1 && <g transform={`translate(${lerp(200, 390, aperto)},${G - 330}) scale(${pop(t, L(12) - 0.1, 0.25)})`}><rect x={-120} y={-34} width={240} height={60} rx={14} fill="#C62828" stroke={OL} strokeWidth={5} /><text x={0} y={10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={32} fill="#fff">MARAGATO</text></g>}
-      {t > L(13) - 0.1 && <g transform={`translate(${lerp(880, 690, aperto)},${G - 330}) scale(${pop(t, L(13) - 0.1, 0.25)})`}><rect x={-120} y={-34} width={240} height={60} rx={14} fill="#FFFFFF" stroke={OL} strokeWidth={5} /><text x={0} y={10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={32} fill="#1A1208">CHIMANGO</text></g>}
+      {t > L(12) - 0.1 && <g transform={`translate(${lerp(200, 390, aperto)},${G - 520}) scale(${pop(t, L(12) - 0.1, 0.25)})`}><rect x={-120} y={-34} width={240} height={60} rx={14} fill="#C62828" stroke={OL} strokeWidth={5} /><text x={0} y={10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={32} fill="#fff">MARAGATO</text></g>}
+      {t > L(13) - 0.1 && <g transform={`translate(${lerp(880, 690, aperto)},${G - 520}) scale(${pop(t, L(13) - 0.1, 0.25)})`}><rect x={-120} y={-34} width={240} height={60} rx={14} fill="#FFFFFF" stroke={OL} strokeWidth={5} /><text x={0} y={10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={32} fill="#1A1208">CHIMANGO</text></g>}
     </Svg>
   );
 };
@@ -187,6 +206,9 @@ const Estrela: C = ({ t }) => {
       {noite > 0.2 && <g opacity={noite}><Estrelas t={t} n={50} /></g>}
       <Morros y={1080} c="#2A4630" amp={80} per={700} ph={2.3} />
       <Chao c="#2E4A2E" y={1120} />
+      <Galpao x={900} y={1100} s={0.45} />
+      <Fogueira x={460} y={G + 330} t={t} s={0.6} />
+      {noite > 0.3 && Array.from({ length: 10 }).map((_, i) => <circle key={i} cx={(i * 113 + Math.sin(t + i) * 40) % 1080} cy={1150 + (i % 4) * 60 + Math.cos(t * 1.3 + i) * 20} r={5} fill="#FFF59D" opacity={(0.5 + 0.5 * Math.sin(t * 5 + i)) * noite} />)}
       {brilho > 0 && <g opacity={brilho}><BandeiraBR x={360} y={900} w={400} t={t} k={1} /></g>}
       <g transform={`translate(${sx},${sy}) scale(${1 + brilho * 0.3}) rotate(${t * 40})`}>
         <circle r={70} fill="#FFF3B0" opacity={0.35 + 0.15 * Math.sin(t * 6)} />
