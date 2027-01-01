@@ -34,8 +34,8 @@ const T_ROUB = W('roubaram', 7), T_ANIMAL = W('animal', 7), T_REV = T_ANIMAL + 0
 /* barraca (lona verde) */
 const Barraca: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, y, s = 1, k = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s}) scale(${k},${k})`}>
-    <path d="M-170,0 L0,-190 L170,0 Z" fill="#4E7A3A" stroke={OL} strokeWidth={6} strokeLinejoin="round" />
-    <path d="M0,-190 L0,0 M-30,0 L0,-120 L30,0" stroke={OL} strokeWidth={4} fill="#2E4A24" />
+    <path d="M-170,0 L0,-190 L170,0 Z" fill="#C9A870" stroke={OL} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M0,-190 L0,0 M-30,0 L0,-120 L30,0" stroke={OL} strokeWidth={4} fill="#6E5A38" />
     <line x1={-170} y1={0} x2={-210} y2={14} stroke="#8A6038" strokeWidth={4} /><line x1={170} y1={0} x2={210} y2={14} stroke="#8A6038" strokeWidth={4} />
   </g>
 );
@@ -54,7 +54,7 @@ const Graxaim: React.FC<{ x: number; y: number; t: number; s?: number; tenda?: b
         <circle cx={12} cy={-6} r={4} fill={OL} />
         <path d="M2,-16 q8,-4 16,0" stroke={OL} strokeWidth={3} fill="none" />
       </g>
-      {tenda && <g transform={`translate(0,-96) rotate(${Math.sin(ph) * 3})`}><path d="M-120,0 L-10,-130 L110,0 Z" fill="#4E7A3A" stroke={OL} strokeWidth={5} /></g>}
+      {tenda && <g transform={`translate(0,-96) rotate(${Math.sin(ph) * 3})`}><path d="M-120,0 L-10,-130 L110,0 Z" fill="#C9A870" stroke={OL} strokeWidth={5} /></g>}
       {aceno && <path d={`M70,-140 l${20 + Math.sin(t * 10) * 10},-50`} stroke="#8A7E70" strokeWidth={12} strokeLinecap="round" />}
     </g>
   );
@@ -279,6 +279,9 @@ const Grama: React.FC = () => (
   <g>
     <rect x={-3000} y={-3000} width={7000} height={8000} fill="#35502E" />
     {Array.from({ length: 260 }).map((_, i) => { const x = ((i * 397) % 5000) - 2000, y = ((i * 613) % 6000) - 2000; return <path key={i} d={`M${x},${y} l-8,-22 M${x},${y} l4,-26 M${x},${y} l14,-18`} stroke="#4A6A3A" strokeWidth={4} />; })}
+    {/* o chão da barraca, igual ao de dentro, ficou pra trás */}
+    <rect x={20} y={280} width={1040} height={2200} rx={16} fill="#8A7650" stroke="#5A4A30" strokeWidth={10} />
+    {[540].map((x) => <line key={x} x1={x} y1={280} x2={x} y2={2480} stroke="#7A6644" strokeWidth={6} />)}
   </g>
 );
 /* a dupla vista de cima; z = zoom (1 = close), rev = quanto já revelou */
@@ -352,11 +355,12 @@ const Relento: C = ({ t }) => {
         {[40, 200, 700, 880, 1020].map((x, i) => <Araucaria key={i} x={x} y={1010} s={0.9 + (i % 2) * 0.3} c="#0E1A16" />)}
         <Chao c="#7A8C94" y={1060} />
         <Geada y={1080} /><Geada y={1380} />
-        {[[330, 1180], [760, 1170]].map(([x, y], i) => <g key={i}><rect x={x - 8} y={y - 80} width={16} height={90} fill="#6A4A2A" stroke={OL} strokeWidth={4} /><path d={`M${x},${y - 70} q${i ? 60 : -60},60 ${i ? 30 : -30},120`} stroke="#C8B890" strokeWidth={5} fill="none" /></g>)}
-        <g transform="translate(540,1430)">{Array.from({ length: 9 }).map((_, i) => <ellipse key={i} cx={Math.cos(i / 9 * 6.28) * 110} cy={Math.sin(i / 9 * 6.28) * 40} rx={28} ry={18} fill="#6A6A6A" stroke={OL} strokeWidth={4} />)}<path d="M-60,0 L60,-10 M-50,10 L50,0" stroke="#2A2018" strokeWidth={14} />
+        <path d="M190,1170 L890,1170 L1010,1500 L70,1500 Z" fill="#8A7650" stroke="#5A4A30" strokeWidth={6} />
+        {[[190, 1180], [890, 1180]].map(([x, y], i) => <g key={i}><rect x={x - 8} y={y - 80} width={16} height={90} fill="#6A4A2A" stroke={OL} strokeWidth={4} /><path d={`M${x},${y - 70} q${i ? 60 : -60},60 ${i ? 30 : -30},120`} stroke="#C8B890" strokeWidth={5} fill="none" /></g>)}
+        <g transform="translate(540,1660) scale(0.9)">{Array.from({ length: 9 }).map((_, i) => <ellipse key={i} cx={Math.cos(i / 9 * 6.28) * 110} cy={Math.sin(i / 9 * 6.28) * 40} rx={28} ry={18} fill="#6A6A6A" stroke={OL} strokeWidth={4} />)}<path d="M-60,0 L60,-10 M-50,10 L50,0" stroke="#2A2018" strokeWidth={14} />
           {[0, 1, 2].map((i) => { const p = ((t * 0.3 + i / 3) % 1); return <ellipse key={i} cx={Math.sin(p * 5 + i) * 20} cy={-30 - p * 200} rx={20 + p * 30} ry={10 + p * 14} fill="#ccd" opacity={0.35 * (1 - p)} />; })}</g>
-        <ellipse cx={250} cy={1390} rx={170} ry={40} fill="#2E5A9A" stroke={OL} strokeWidth={5} />
-        <ellipse cx={830} cy={1390} rx={170} ry={40} fill="#4E7A3A" stroke={OL} strokeWidth={5} />
+        <ellipse cx={250} cy={1390} rx={170} ry={40} fill="#B8322A" data-j="1" stroke={OL} strokeWidth={5} />
+        <ellipse cx={830} cy={1390} rx={170} ry={40} fill="#2E5A9A" stroke={OL} strokeWidth={5} />
         <g transform="translate(250,1390)"><Boneco t={t} look={JUCA_C} s={0.8} pose="sentado" cara="espanto" /></g>
         <g transform="translate(830,1390)"><Boneco t={t + 1} look={TONHO_C} s={0.8} pose="sentado" cara="ai" flip /></g>
         <g opacity={abre}><Graxaim x={gx} y={1000} t={t} s={0.35} tenda aceno /></g>
@@ -441,3 +445,22 @@ export const Piada01: React.FC = () => {
   );
 };
 void Tufo; void easeOut;
+
+/* capa do Reels (sem entregar a piada): os dois deitados, o Juca assustado, o Tonho feliz olhando o céu */
+export const CapaP01: React.FC = () => {
+  const t = S(4) + 1.2;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ transform: 'translate(0px,330px)' }}><Svg><DeCima t={t} jc="espanto" tc="orgulho" z={1.0} /></Svg></AbsoluteFill>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,12,30,.92) 0%, rgba(8,12,30,.6) 28%, rgba(0,0,0,0) 44%, rgba(0,0,0,0) 78%, rgba(20,12,8,.7) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>😂 PIADA GAÚCHA</span>
+        <div style={{ marginTop: 36, fontSize: 160, lineHeight: 0.92, color: '#fff', WebkitTextStroke: '22px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 12px 0 #2B1D14' }}>A<br /><span style={{ color: MUST }}>BARRACA</span></div>
+        <div style={{ marginTop: 26, fontSize: 44, color: '#FFF4DC', WebkitTextStroke: '8px #2B1D14', paintOrder: 'stroke fill' }}>“Olha pra cima, compadre…” ✨</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1560, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.9)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 40, color: '#fff' }}>ESPERA O FINAL <span style={{ color: MUST }}>😂</span></span>
+      </div>
+    </AbsoluteFill>
+  );
+};
