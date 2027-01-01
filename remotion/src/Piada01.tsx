@@ -7,7 +7,7 @@ import falasV from './data/piada01/falas.json';
 import wordsV from './data/piada01/words.json';
 import { Boneco, OL, Look, CuscoC } from './chars/Chapado';
 import { Ceu, Chao, Estrelas, Fogueira } from './Musica01D';
-import { Nuvem, Morros, Araucaria, Tufo, Sol, Onom } from './Musica01C';
+import { Nuvem, Morros, Araucaria, Tufo, Sol, Onom, Cerca } from './Musica01C';
 
 /* Piada animada #01 · "A barraca" (piada gaúcha enviada pelo usuário, 1º/1/2027). Estilo chapado.
  * O Juca (esperto, lenço verde) e o Tonho (barbudo e filósofo, poncho vinho) acampam no rio Pelotas, em Vacaria. Enquanto dormem, um graxaim
@@ -24,12 +24,12 @@ const G = 1220;
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 export const DURATION_P01 = E(8) + 1.2;
 export const POPUPS_P01 = [S(3) + 0.3, S(8) + 0.4];
-const JUCA_C: Look = { pele: '#E8B48A', camisa: '#EFE3C8', colete: '#2E5A8A', lenco: '#2E8B57', calca: '#4A4E58', bombacha: true, bota: '#3A2616', chapeu: '#6B4A2E', bigode: true, cabelo: '#2A1A10' };
-const TONHO_C: Look = { pele: '#D9A07A', camisa: '#E8E0CC', colete: '#6B1E2E', lenco: '#F2C14A', calca: '#3A3A44', bombacha: true, bota: '#1A1A1A', chapeu: '#4A4A4A', barba: '#5A3A22', cabelo: '#4A2A14' };
-const T_PAR = W('Vacaria', 1) - 0.2, T_RIO = W('Armaram', 1) - 0.2, T_FOGO = W('assaram', 1) - 0.2, T_DORME = W('dormir', 1) - 0.3;
+const JUCA_C: Look = { pele: '#E8B48A', camisa: '#D8342C', xadrez: '#F6E2DA', lenco: '#B01E1E', calca: '#7A5230', bombacha: true, bota: '#1A1A1A', chapeu: '#1C1C1C', bigode: true, cabelo: '#1E140C' };
+const TONHO_C: Look = { pele: '#E3A982', camisa: '#3E8E4A', lenco: '#1F5FBF', calca: '#8A8E96', bombacha: true, bota: '#1A1A1A', chapeu: '#1C1C1C', barba: '#4A3424', cabelo: '#2A1A10', gordo: true };
+const T_PAR = W('Vacaria', 1) - 0.2, T_RIO = W('Armaram', 1) - 0.2, T_FOGO = W('assaram', 1) - 0.2, T_COME = W('fogo', 1) - 0.1, T_DORME = W('dormir', 1) - 0.3;
 const T_ROUBO = E(1) + 0.8; // o graxaim entra
 const T_ASTRO = W('astronomia', 6), T_METEO = W('meteorologia', 6), T_TEO = W('teologia', 6), T_PQ = W('Mas', 6);
-const T_ROUB = W('roubaram', 7), T_ANIMAL = W('animal', 7);
+const T_ROUB = W('roubaram', 7), T_ANIMAL = W('animal', 7), T_REV = T_ANIMAL + 0.3;
 
 /* barraca (lona verde) */
 const Barraca: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, y, s = 1, k = 1 }) => (
@@ -99,70 +99,115 @@ const Frio: React.FC<{ t: number; id: string }> = ({ t, id }) => (
   </>
 );
 
-/* 1 · chegando em Vacaria no inverno brabo */
+const Mochila: React.FC = () => <g><rect x={-95} y={-330} width={90} height={150} rx={24} fill="#6B5A3A" stroke={OL} strokeWidth={6} /><rect x={-88} y={-350} width={76} height={34} rx={14} fill="#3E5A3A" stroke={OL} strokeWidth={5} /></g>;
+/* 1 · chegando em Vacaria no inverno brabo, de mochila e vara de pescar (ref. c01) */
 const Chegada: C = ({ t, a }) => {
   const k = clamp((t - a) / 4.5);
   return (
     <Svg>
       <Frio t={t} id="p1a" />
-      {[120, 300, 760, 960].map((x, i) => <Araucaria key={i} x={x} y={1100} s={0.7 + (i % 2) * 0.15} c="#3E5A3A" />)}
+      {[60, 240, 820, 1000].map((x, i) => <Araucaria key={i} x={x} y={1100} s={0.75 + (i % 2) * 0.2} c="#3E5A3A" />)}
       <Chao c="#B8C8A8" y={1110} />
       <Geada y={1120} />
-      {[0, 1].map((i) => <g key={i} transform={`translate(${lerp(-200, 380 + i * 250, easeOut(k))},${G + 180})`}>
-        <Boneco t={t + i} look={i ? TONHO_C : JUCA_C} s={0.95} andar={k < 1 ? 1 : 0} fase={t * 5 + i} cara="sorri" />
+      <Cerca x0={760} x1={1120} y={1200} />
+      {[0, 1].map((i) => <g key={i} transform={`translate(${lerp(-200, 380 + i * 280, easeOut(k))},${G + 180 + i * 30})`}>
+        <Mochila />
+        <Boneco t={t + i} look={i ? TONHO_C : JUCA_C} s={0.95} andar={k < 1 ? 1 : 0} fase={t * 5 + i} cara={i ? 'ri' : 'sorri'} />
         <Vara x1={30} y1={-250} x2={140} y2={-480} />
       </g>)}
-      {Array.from({ length: 6 }).map((_, i) => { const p = ((t * 0.6 + i / 6) % 1); return <circle key={i} cx={420 + (i % 2) * 250 + Math.sin(p * 6) * 10} cy={G - 180 - p * 60} r={8 + p * 10} fill="#fff" opacity={0.5 * (1 - p)} />; })}
+      {Array.from({ length: 8 }).map((_, i) => { const p = ((t * 0.6 + i / 8) % 1); return <circle key={i} cx={lerp(-200, 420 + (i % 2) * 280, easeOut(k)) + 40 + Math.sin(p * 6) * 10} cy={G - 160 - p * 70 + (i % 2) * 30} r={8 + p * 12} fill="#fff" opacity={0.55 * (1 - p)} />; })}
     </Svg>
   );
 };
-/* 2 · armando a barraca na beira do rio Pelotas */
+/* 2 · armando a barraca na beira do rio Pelotas, no pôr do sol (ref. c02) */
 const Armando: C = ({ t, a }) => {
-  const k = easeOut(clamp((t - a - 0.3) / 1.2));
+  const k = easeOut(clamp((t - a - 0.2) / 1.0));
   return (
     <Svg>
-      <Frio t={t} id="p1b" />
-      {[100, 940].map((x, i) => <Araucaria key={i} x={x} y={1080} s={0.7} c="#3E5A3A" />)}
-      <Chao c="#B8C8A8" y={1090} />
-      <Rio y={1230} t={t} />
-      <Barraca x={560} y={1220} s={1.1} k={k} />
-      <g transform={`translate(300,${G + 60})`}><Boneco t={t} look={JUCA_C} s={0.85} pose="aponta" cara="sorri" /></g>
-      <g transform={`translate(830,${G + 60})`}><Boneco t={t + 1} look={TONHO_C} s={0.85} pose="bracos" cara="ri" flip /></g>
+      <Ceu id="p1b" a="#5A5AA8" b="#F8A860" />
+      <Sol x={620} y={1010} r={90} t={t} c="#FFD27A" />
+      {[80, 980].map((x, i) => <Araucaria key={i} x={x} y={1080} s={0.8} c="#2E3E30" />)}
+      <Chao c="#8A9A78" y={1090} />
+      <Rio y={1110} t={t} />
+      <Geada y={1300} />
+      <Barraca x={420} y={1330} s={1.3} k={k} />
+      <g transform={`translate(330,${G + 200})`}><Boneco t={t} look={JUCA_C} s={0.85} pose="forca" cara="sorri" /></g>
+      <g transform={`translate(780,${G + 260})`}><Boneco t={t + 1} look={TONHO_C} s={0.8} pose="planta" cara="ri" flip /></g>
+      {Math.sin(t * 9) > 0.7 && <text x={700} y={G + 80} fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#fff" stroke={OL} strokeWidth={6} paintOrder="stroke">toc!</text>}
     </Svg>
   );
 };
-/* 3 · costela no fogo de chão */
+/* 3 · costela no fogo de chão, no fim da tarde (ref. c03) */
 const Fogo: C = ({ t }) => (
   <Svg>
-    <Ceu id="p1c" a="#E07A4A" b="#FFD0A0" />
-    <Morros y={1000} c="#7A8A6A" amp={110} per={900} ph={0.8} />
-    <Chao c="#9AA888" y={1090} />
-    <Rio y={1240} t={t} />
-    <Barraca x={800} y={1220} s={0.9} />
-    <Fogueira x={420} y={G + 120} t={t} s={0.9} />
-    <g transform={`translate(420,${G - 60})`}><line x1={-120} y1={40} x2={120} y2={-60} stroke="#8A6038" strokeWidth={8} /><ellipse cx={0} cy={-10} rx={70} ry={26} fill="#8E3A1E" stroke={OL} strokeWidth={5} transform="rotate(-22)" /></g>
-    <g transform={`translate(200,${G + 160})`}><Boneco t={t} look={JUCA_C} s={0.85} cara="ri" /></g>
-    <g transform={`translate(640,${G + 160})`}><Boneco t={t + 1} look={TONHO_C} s={0.85} cara="ri" flip /></g>
-    {Array.from({ length: 4 }).map((_, i) => { const p = ((t * 0.5 + i / 4) % 1); return <ellipse key={i} cx={420 + Math.sin(p * 5 + i) * 20} cy={G - 120 - p * 260} rx={24 + p * 30} ry={14 + p * 14} fill="#ddd" opacity={0.5 * (1 - p)} />; })}
+    <Ceu id="p1c" a="#2A3468" b="#F09058" />
+    <Morros y={1000} c="#4A5A4A" amp={110} per={900} ph={0.8} />
+    <Chao c="#5A6A4A" y={1090} />
+    <Rio y={1110} t={t} />
+    <Barraca x={230} y={1250} s={1.0} />
+    <Fogueira x={540} y={G + 180} t={t} s={1.0} />
+    <g transform={`translate(540,${G + 60})`}><line x1={-170} y1={30} x2={170} y2={30} stroke="#6A4A2A" strokeWidth={9} /><rect x={-130} y={-10} width={260} height={46} rx={14} fill="#8E3A1E" stroke={OL} strokeWidth={5} />{[-90, -45, 0, 45, 90].map((x) => <line key={x} x1={x} y1={-8} x2={x} y2={34} stroke="#5A1E0E" strokeWidth={6} />)}</g>
+    <g transform={`translate(230,${G + 260})`}><Boneco t={t} look={JUCA_C} s={0.85} pose="sentado" cara="ri" /></g>
+    <g transform={`translate(850,${G + 260})`}><Boneco t={t + 1} look={TONHO_C} s={0.85} pose="sentado" cara="ri" flip /></g>
+    {Array.from({ length: 10 }).map((_, i) => { const p = ((t * 0.7 + i / 10) % 1); return <circle key={i} cx={540 + Math.sin(p * 7 + i) * 50} cy={G + 20 - p * 300} r={5 * (1 - p) + 2} fill={i % 2 ? '#FFB13B' : '#FF7A1A'} opacity={1 - p} />; })}
   </Svg>
 );
-/* 4 · a noite: dormindo; o graxaim leva a barraca (o público vê antes) */
-const Noite: C = ({ t }) => (
+/* 4 · comendo a costela, de barriga cheia, com o lampião aceso na barraca (ref. c04) */
+const Comendo: C = ({ t }) => (
   <Svg>
-    <Ceu id="p1d" a="#0B1230" b="#24345E" />
-    <Estrelas t={t} n={40} />
-    <circle cx={860} cy={380} r={70} fill="#FFF4C8" />
-    <Morros y={1000} c="#22344F" amp={110} per={900} ph={0.8} />
-    <Chao c="#2E3E3A" y={1090} />
+    <Ceu id="p1d" a="#0B1230" b="#2A3A6A" />
+    <Estrelas t={t} n={30} />
+    <Chao c="#3A4A34" y={1090} />
     <Rio y={1110} t={t} noite />
-    <Fogueira x={230} y={G + 150} t={t} s={0.5} />
-    <Barraca x={560} y={G + 150} s={1.9} />
-    {[0, 1, 2].map((i) => { const p = ((t * 0.4 + i / 3) % 1); return <text key={i} x={540 + i * 30 + p * 60} y={G - 160 - p * 160} fontFamily="Montserrat" fontWeight={900} fontSize={40 + p * 20} fill="#fff" opacity={1 - p}>Z</text>; })}
+    <Barraca x={300} y={1250} s={1.1} />
+    <g transform="translate(300,1130)"><circle r={120} fill="#FFD27A" opacity={0.18} /><rect x={-16} y={-20} width={32} height={44} rx={8} fill="#FFD27A" stroke={OL} strokeWidth={4} /></g>
+    <Fogueira x={560} y={G + 300} t={t} s={0.8} />
+    {[0, 1].map((i) => <g key={i} transform={`translate(${i ? 820 : 250},${G + 250})`}>
+      <Boneco t={t + i} look={i ? TONHO_C : JUCA_C} s={0.9} pose="sentado" cara={i ? 'sorri' : 'ri'} flip={i === 1} />
+      <g transform={`translate(${i ? -90 : 90},-60)`}><ellipse rx={70} ry={22} fill="#fff" stroke={OL} strokeWidth={5} /><ellipse cx={0} cy={-6} rx={42} ry={14} fill="#8E3A1E" stroke={OL} strokeWidth={3} /></g>
+    </g>)}
+    <text x={860} y={G - 140} fontFamily="Montserrat" fontWeight={900} fontSize={44} fill="#fff" stroke={OL} strokeWidth={7} paintOrder="stroke" opacity={Math.sin(t * 4) > 0 ? 1 : 0.3}>hummm…</text>
+  </Svg>
+);
+/* 5 · entrando na barraca: visto de dentro, lona bege, os dois sacos de dormir (ref. c05) */
+const Entrando: C = ({ t, a }) => {
+  const k = easeOut(clamp((t - a) / 1.6));
+  return (
+    <Svg>
+      <rect width={1080} height={1920} fill="#C9A870" />
+      <path d="M540,140 L220,1100 L860,1100 Z" fill="#0E1838" />
+      <Estrelas t={t} n={12} />
+      <circle cx={600} cy={420} r={40} fill="#FFF4C8" />
+      <path d="M540,140 L-60,1250 L-60,0 L1140,0 L1140,1250 Z" fill="#C9A870" />
+      <path d="M540,140 L220,1100 M540,140 L860,1100 M540,140 L-60,1250 M540,140 L1140,1250" stroke="#8A6A3A" strokeWidth={10} />
+      <rect x={0} y={1100} width={1080} height={820} fill="#6E5E3E" />
+      <g transform={`translate(${lerp(420, 300, k)},${lerp(1120, 1260, k)}) scale(${lerp(0.55, 0.8, k)})`}><Mochila /><Boneco t={t} look={JUCA_C} s={1} andar={k < 1 ? 1 : 0} fase={t * 5} cara="sorri" /></g>
+      <g transform={`translate(${lerp(650, 760, k)},${lerp(1110, 1250, k)}) scale(${lerp(0.55, 0.8, k)})`}><Boneco t={t + 1} look={TONHO_C} s={1} andar={k < 1 ? 1 : 0} fase={t * 5 + 1} cara="ri" flip /></g>
+      <g transform="translate(300,1560) rotate(-6)"><rect x={-150} y={-90} width={300} height={400} rx={40} fill="#B8322A" stroke={OL} strokeWidth={6} /><rect x={-150} y={-90} width={300} height={90} rx={30} fill="#EFE3C8" stroke={OL} strokeWidth={5} /></g>
+      <g transform="translate(780,1570) rotate(5)"><rect x={-150} y={-90} width={300} height={400} rx={40} fill="#2E5A9A" stroke={OL} strokeWidth={6} /><rect x={-150} y={-90} width={300} height={90} rx={30} fill="#EFE3C8" stroke={OL} strokeWidth={5} /></g>
+      <g transform="translate(980,1300)"><circle r={110} fill="#FFD27A" opacity={0.2} /><rect x={-22} y={-30} width={44} height={60} rx={10} fill="#FFD27A" stroke={OL} strokeWidth={5} /></g>
+    </Svg>
+  );
+};
+/* 6 · dormindo dentro da barraca, vistos de cima, com a lua entrando pela porta (ref. c06) */
+const DormeTenda: C = ({ t }) => (
+  <Svg>
+    <rect width={1080} height={1920} fill="#8A7650" />
+    <path d="M0,0 L1080,0 L900,260 L180,260 Z" fill="#C9A870" stroke="#8A6A3A" strokeWidth={8} />
+    <path d="M420,0 L660,0 L600,260 L480,260 Z" fill="#0E1838" /><circle cx={560} cy={90} r={30} fill="#FFF4C8" />
+    <path d="M0,0 L180,260 L180,1700 L0,1920 Z M1080,0 L900,260 L900,1700 L1080,1920 Z" fill="#B89860" stroke="#8A6A3A" strokeWidth={8} />
+    <path d="M480,260 L600,260 L760,1920 L520,1920 Z" fill="#DDE6FF" opacity={0.18} />
+    <g transform="translate(360,620) rotate(-3) scale(0.85)"><rect x={-130} y={-150} width={260} height={120} rx={40} fill="#D8C8A8" stroke={OL} strokeWidth={6} /><Deitado look={JUCA_C} t={t} cara="dorme" coberto="#B8322A" /></g>
+    <g transform="translate(730,630) rotate(3) scale(0.85)"><rect x={-130} y={-150} width={260} height={120} rx={40} fill="#D8C8A8" stroke={OL} strokeWidth={6} /><Deitado look={TONHO_C} t={t + 1.3} cara="dorme" flip coberto="#2E5A9A" /></g>
+    <g transform="translate(120,1300)"><circle r={90} fill="#FFD27A" opacity={0.15} /><rect x={-20} y={-28} width={40} height={56} rx={9} fill="#FFD27A" stroke={OL} strokeWidth={5} /></g>
+    {[[430, 480], [800, 490]].map(([x, y], j) => [0, 1, 2].map((i) => { const p = ((t * 0.45 + i / 3 + j * 0.2) % 1); return <text key={`${j}${i}`} x={x + p * 70} y={y - p * 200} fontFamily="Montserrat" fontWeight={900} fontSize={40 + p * 28} fill="#fff" stroke={OL} strokeWidth={5} paintOrder="stroke" opacity={1 - p}>Z</text>; }))}
   </Svg>
 );
 /* visão de cima (pedido do usuário, foto de referência): os dois deitados de barriga pra cima, lado a lado, de chapéu, mãos na barriga */
 type Cara = 'dorme' | 'sorri' | 'espanto' | 'bravo' | 'orgulho';
-const Deitado: React.FC<{ look: Look; t: number; cara: Cara; fala?: boolean; flip?: boolean }> = ({ look, t, cara, fala, flip }) => {
+const Deitado: React.FC<{ look: Look; t: number; cara: Cara; fala?: boolean; flip?: boolean; aponta?: boolean; coberto?: string }> = ({ look, t, cara, fala, flip, aponta, coberto }) => {
+  const bw = look.gordo ? 180 : 150;
+  const cid = `tor${look.camisa.slice(1)}`;
   const boca = fala ? 6 + 16 * Math.abs(Math.sin(t * 13)) : 0;
   const pisca = cara !== 'dorme' && (t % 3.7) < 0.12;
   const resp = Math.sin(t * (cara === 'dorme' ? 1.6 : 2.4)) * 4;
@@ -177,11 +222,12 @@ const Deitado: React.FC<{ look: Look; t: number; cara: Cara; fala?: boolean; fli
         <ellipse cx={sx * 80} cy={1000} rx={62} ry={80} fill={look.bota ?? '#222'} stroke={OL} strokeWidth={6} /></g>)}
       {/* tronco */}
       <g transform={`translate(0,${resp})`}>
-        <rect x={-150} y={110} width={300} height={470} rx={70} fill={look.camisa} stroke={OL} strokeWidth={7} />
+        <rect x={-bw} y={110} width={bw * 2} height={470} rx={look.gordo ? 110 : 70} fill={look.camisa} stroke={OL} strokeWidth={7} />
+        {look.xadrez && <><clipPath id={cid}><rect x={-bw} y={110} width={bw * 2} height={470} rx={70} /></clipPath><g clipPath={`url(#${cid})`} opacity={0.5}>{Array.from({ length: 12 }).map((_, i) => <rect key={"h" + i} x={-bw} y={120 + i * 40} width={bw * 2} height={14} fill={look.xadrez} />)}{Array.from({ length: 9 }).map((_, i) => <rect key={"v" + i} x={-bw + 10 + i * 40} y={110} width={14} height={470} fill={look.xadrez} />)}</g><rect x={-bw} y={110} width={bw * 2} height={470} rx={70} fill="none" stroke={OL} strokeWidth={7} /></>}
         {look.colete && <><path d="M-150,180 Q-150,120 -90,112 L-40,140 L-60,580 L-140,580 Z" fill={look.colete} stroke={OL} strokeWidth={6} /><path d="M150,180 Q150,120 90,112 L40,140 L60,580 L140,580 Z" fill={look.colete} stroke={OL} strokeWidth={6} /></>}
         {[220, 300, 380, 460].map((y) => <circle key={y} cx={0} cy={y} r={6} fill="#fff" stroke={OL} strokeWidth={2} />)}
         {/* braços e mãos na barriga (5 dedos) */}
-        {[-1, 1].map((sx) => <g key={sx}>
+        {[-1, 1].filter((sx) => !(aponta && sx === 1)).map((sx) => <g key={sx}>
           <path d={arm(sx)} stroke={OL} strokeWidth={76} fill="none" strokeLinecap="round" />
           <path d={arm(sx)} stroke={look.camisa} strokeWidth={62} fill="none" strokeLinecap="round" />
           <g transform={`translate(${sx * 20},${sx < 0 ? 400 : 455})`}>
@@ -190,6 +236,16 @@ const Deitado: React.FC<{ look: Look; t: number; cara: Cara; fala?: boolean; fli
             <ellipse cx={sx * 52} cy={-18} rx={14} ry={22} fill={look.pele} stroke={OL} strokeWidth={4} transform={`rotate(${sx * 30},${sx * 52},-18)`} />
           </g>
         </g>)}
+        {coberto && <g><rect x={-bw - 30} y={300} width={bw * 2 + 60} height={760} rx={60} fill={coberto} stroke={OL} strokeWidth={7} /><path d={`M${-bw - 30},360 L${bw + 30},360`} stroke="rgba(255,255,255,.35)" strokeWidth={22} />{[480, 600, 720, 840, 960].map((y) => <path key={y} d={`M${-bw},${y} L${bw},${y}`} stroke="rgba(0,0,0,.2)" strokeWidth={6} />)}</g>}
+        {aponta && <g>
+          <path d="M150,150 Q250,20 260,-250" stroke={OL} strokeWidth={76} fill="none" strokeLinecap="round" />
+          <path d="M150,150 Q250,20 260,-250" stroke={look.camisa} strokeWidth={62} fill="none" strokeLinecap="round" />
+          <g transform={`translate(262,-300) rotate(${Math.sin(t * 10) * 6})`}>
+            <ellipse cx={0} cy={0} rx={44} ry={54} fill={look.pele} stroke={OL} strokeWidth={5} />
+            {[-30, -10, 10, 30].map((fx, i) => <rect key={fx} x={fx - 9} y={-110 + (i === 0 || i === 3 ? 18 : 0)} width={18} height={70} rx={9} fill={look.pele} stroke={OL} strokeWidth={4} />)}
+            <rect x={36} y={-34} width={18} height={54} rx={9} fill={look.pele} stroke={OL} strokeWidth={4} transform="rotate(35,45,-7)" />
+          </g>
+        </g>}
       </g>
       {/* chapéu atrás da cabeça */}
       <ellipse cx={0} cy={-60} rx={190} ry={120} fill={look.chapeu ?? '#333'} stroke={OL} strokeWidth={7} />
@@ -199,7 +255,7 @@ const Deitado: React.FC<{ look: Look; t: number; cara: Cara; fala?: boolean; fli
       <rect x={-36} y={50} width={72} height={70} fill={look.pele} stroke={OL} strokeWidth={6} />
       <ellipse cx={-74} cy={0} rx={16} ry={24} fill={look.pele} stroke={OL} strokeWidth={5} /><ellipse cx={74} cy={0} rx={16} ry={24} fill={look.pele} stroke={OL} strokeWidth={5} />
       <ellipse cx={0} cy={0} rx={74} ry={88} fill={look.pele} stroke={OL} strokeWidth={7} />
-      {look.barba && <path d="M-72,10 Q-70,96 0,100 Q70,96 72,10 Q50,60 0,62 Q-50,60 -72,10 Z" fill={look.barba} stroke={OL} strokeWidth={4} />}
+      {look.barba && <path d="M-72,10 Q-70,96 0,100 Q70,96 72,10 Q50,60 0,62 Q-50,60 -72,10 Z" fill={look.barba} opacity={0.5} />}
       {[-1, 1].map((sx) => <g key={sx}>
         <path d={`M${sx * 14},${-38 + (sx > 0 ? brow : -brow) * 0} L${sx * 50},${-42 - brow * (sx > 0 ? -1 : -1) * (cara === 'bravo' ? -1 : 1)}`} stroke={look.cabelo} strokeWidth={9} strokeLinecap="round" />
         {cara === 'dorme' || pisca ? <path d={`M${sx * 18},-14 q${sx * 14},10 ${sx * 28},0`} stroke={OL} strokeWidth={5} fill="none" />
@@ -226,7 +282,7 @@ const Grama: React.FC = () => (
   </g>
 );
 /* a dupla vista de cima; z = zoom (1 = close), rev = quanto já revelou */
-const DeCima: React.FC<{ t: number; jc: Cara; tc: Cara; jf?: boolean; tf?: boolean; z?: number; rev?: number }> = ({ t, jc, tc, jf, tf, z = 1, rev = 0 }) => (
+const DeCima: React.FC<{ t: number; jc: Cara; tc: Cara; jf?: boolean; tf?: boolean; z?: number; rev?: number; aponta?: boolean }> = ({ t, jc, tc, jf, tf, z = 1, rev = 0, aponta }) => (
   <g transform={`translate(540,900) scale(${z}) translate(-540,-900)`}>
     <Grama />
     {/* marca da barraca na grama e estacas (só aparece de longe) */}
@@ -238,7 +294,7 @@ const DeCima: React.FC<{ t: number; jc: Cara; tc: Cara; jf?: boolean; tf?: boole
       {[0, 1, 2, 3].map((i) => <path key={i} d={`M${-600 + i * 700 + (t * 60) % 300},${2450 + (i % 2) * 120} q60,-20 120,0`} stroke="#4A6A8A" strokeWidth={14} fill="none" />)}
       <g transform={`translate(${1500 + Math.max(0, t - T_ANIMAL) * 120},${-250}) scale(2.6)`}><Graxaim x={0} y={0} t={t} s={1} tenda aceno /></g>
     </g>
-    <g transform="translate(300,760) rotate(-4) scale(0.92)"><Deitado look={JUCA_C} t={t} cara={jc} fala={jf} /></g>
+    <g transform="translate(300,760) rotate(-4) scale(0.92)"><Deitado look={JUCA_C} t={t} cara={jc} fala={jf} aponta={aponta} /></g>
     <g transform="translate(790,770) rotate(5) scale(0.92)"><Deitado look={TONHO_C} t={t + 1.3} cara={tc} fala={tf} flip /></g>
   </g>
 );
@@ -271,14 +327,41 @@ const Explica: C = ({ t }) => {
     </Svg>
   );
 };
-/* 7 · o final: a câmera sobe e mostra que não tem barraca nenhuma; o graxaim vai longe com ela */
-const Final: C = ({ t }) => {
-  const abre = easeInOut(clamp((t - T_ANIMAL + 0.2) / 1.3));
+/* 7 · "Significa que roubaram a nossa barraca, seu animal!" (ref. c09) */
+const Punch: C = ({ t }) => {
+  const tremor = t > T_ANIMAL - 0.05 ? Math.sin(t * 90) * 12 * clamp(1 - (t - T_ANIMAL) / 0.4) : 0;
   return (
     <Svg>
-      <DeCima t={t} jc={t < T_ANIMAL + 0.3 ? 'bravo' : 'espanto'} tc={t < T_ROUB + 0.4 ? 'orgulho' : 'espanto'} jf={falando(t, 'J')} z={lerp(1.08, 0.3, abre)} rev={abre} />
-      {t > T_ROUB && t < T_ANIMAL + 0.3 && <g transform={`translate(540,450) scale(${pop(t, T_ROUB, 0.2)}) rotate(-4)`}><ellipse rx={420} ry={150} fill="#fff" stroke={OL} strokeWidth={8} /><path d="M-160,130 L-260,260 L-80,146 Z" fill="#fff" stroke={OL} strokeWidth={8} /><text x={0} y={-10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill={OL}>ROUBARAM A</text><text x={0} y={60} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={60} fill="#C62828">NOSSA BARRACA!</text></g>}
-      {abre > 0.8 && <g transform={`translate(880,430) scale(${pop(t, T_ANIMAL + 1.2, 0.25)})`}><text x={0} y={0} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#FFF4C8" stroke={OL} strokeWidth={7} paintOrder="stroke">tchau!</text></g>}
+      <g transform={`translate(${tremor},0)`}><DeCima t={t} jc="bravo" tc={t < T_ROUB + 0.5 ? 'orgulho' : 'espanto'} jf={falando(t, 'J')} z={1.08} aponta /></g>
+      {t > T_ROUB && <g transform={`translate(430,330) scale(${pop(t, T_ROUB, 0.2)}) rotate(-4)`}><ellipse rx={360} ry={140} fill="#fff" stroke={OL} strokeWidth={8} /><path d="M-60,130 L-120,250 L20,136 Z" fill="#fff" stroke={OL} strokeWidth={8} /><text x={0} y={-10} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={50} fill={OL}>ROUBARAM A</text><text x={0} y={56} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={56} fill="#C62828">NOSSA BARRACA!</text></g>}
+    </Svg>
+  );
+};
+/* 8 · a câmera abre: os dois sentados no relento, fogo apagado, só as estacas; o graxaim vai longe com a barraca (ref. c10) */
+const Relento: C = ({ t }) => {
+  const abre = easeInOut(clamp((t - T_REV) / 1.3));
+  const gx = lerp(420, 60, clamp((t - T_REV) / 4.5));
+  return (
+    <Svg>
+      <g transform={`translate(540,1280) scale(${lerp(1.9, 1, abre)}) translate(-540,-1280)`}>
+        <Ceu id="p1r" a="#060C24" b="#1E2E5A" />
+        <Estrelas t={t} n={70} />
+        <circle cx={880} cy={330} r={55} fill="#FFF4C8" />
+        <rect x={0} y={960} width={1080} height={120} fill="#1E3A5A" />
+        {Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={120 + i * 22} cy={955 - (i % 3) * 6} r={4} fill="#FFD27A" opacity={0.8} />)}
+        {[40, 200, 700, 880, 1020].map((x, i) => <Araucaria key={i} x={x} y={1010} s={0.9 + (i % 2) * 0.3} c="#0E1A16" />)}
+        <Chao c="#7A8C94" y={1060} />
+        <Geada y={1080} /><Geada y={1380} />
+        {[[330, 1180], [760, 1170]].map(([x, y], i) => <g key={i}><rect x={x - 8} y={y - 80} width={16} height={90} fill="#6A4A2A" stroke={OL} strokeWidth={4} /><path d={`M${x},${y - 70} q${i ? 60 : -60},60 ${i ? 30 : -30},120`} stroke="#C8B890" strokeWidth={5} fill="none" /></g>)}
+        <g transform="translate(540,1430)">{Array.from({ length: 9 }).map((_, i) => <ellipse key={i} cx={Math.cos(i / 9 * 6.28) * 110} cy={Math.sin(i / 9 * 6.28) * 40} rx={28} ry={18} fill="#6A6A6A" stroke={OL} strokeWidth={4} />)}<path d="M-60,0 L60,-10 M-50,10 L50,0" stroke="#2A2018" strokeWidth={14} />
+          {[0, 1, 2].map((i) => { const p = ((t * 0.3 + i / 3) % 1); return <ellipse key={i} cx={Math.sin(p * 5 + i) * 20} cy={-30 - p * 200} rx={20 + p * 30} ry={10 + p * 14} fill="#ccd" opacity={0.35 * (1 - p)} />; })}</g>
+        <ellipse cx={250} cy={1390} rx={170} ry={40} fill="#2E5A9A" stroke={OL} strokeWidth={5} />
+        <ellipse cx={830} cy={1390} rx={170} ry={40} fill="#4E7A3A" stroke={OL} strokeWidth={5} />
+        <g transform="translate(250,1390)"><Boneco t={t} look={JUCA_C} s={0.8} pose="sentado" cara="espanto" /></g>
+        <g transform="translate(830,1390)"><Boneco t={t + 1} look={TONHO_C} s={0.8} pose="sentado" cara="ai" flip /></g>
+        <g opacity={abre}><Graxaim x={gx} y={1000} t={t} s={0.35} tenda aceno /></g>
+        {abre > 0.8 && <text x={gx + 20} y={870} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#FFF4C8" stroke={OL} strokeWidth={7} paintOrder="stroke">tchau!</text>}
+      </g>
     </Svg>
   );
 };
@@ -294,8 +377,8 @@ const Cta: C = ({ t }) => (
   </Svg>
 );
 
-const ROT: [number, C][] = [[0, Chegada], [T_RIO, Armando], [T_FOGO, Fogo], [T_DORME, Noite], [S(2) + 1.0, Madrugada], [S(6) - 0.4, Explica], [S(7) - 0.3, Final], [S(8) - 0.3, Cta]];
-const CAMS: [number, number, number, number][] = [[1.05, 1.0, 0, 0], [1.0, 1.08, 0, 0], [1.08, 1.0, 0, 0], [1.2, 1.26, -80, -80], [1.0, 1.04, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.05, 0, 0]];
+const ROT: [number, C][] = [[0, Chegada], [T_RIO, Armando], [T_FOGO, Fogo], [T_COME, Comendo], [T_DORME, Entrando], [E(1) + 1.2, DormeTenda], [S(3) - 0.3, Madrugada], [S(6) - 0.4, Explica], [S(7) - 0.3, Punch], [T_REV, Relento], [S(8) - 0.3, Cta]];
+const CAMS: [number, number, number, number][] = [[1.05, 1.0, 0, 0], [1.0, 1.06, 0, 0], [1.06, 1.0, 0, 0], [1.0, 1.06, 0, 0], [1.0, 1.05, 0, 0], [1.0, 1.12, 0, 40], [1.0, 1.04, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.0, 0, 0], [1.0, 1.05, 0, 0]];
 const XF = 0.3;
 const render = (k: number, t: number) => {
   const [a, Comp] = ROT[k];
@@ -306,7 +389,7 @@ const render = (k: number, t: number) => {
 };
 
 const PED: Wd[][] = (() => { const o: Wd[][] = []; for (const f of FALAS) { const ws = WORDS.filter((w) => w.n === f.n); for (let i = 0; i < ws.length; i += 4) o.push(ws.slice(i, i + 4)); } return o; })();
-const COR: Record<string, string> = { L: MUST, J: '#7FD3A0', T: '#FFB08A' };
+const COR: Record<string, string> = { L: MUST, J: '#FF8A7A', T: '#7FD3A0' };
 const Legenda: React.FC<{ t: number }> = ({ t }) => {
   let k = -1; for (let i = 0; i < PED.length; i++) if (t >= PED[i][0].s - 0.1) k = i;
   if (k < 0) return null;
@@ -339,7 +422,7 @@ export const Piada01: React.FC = () => {
         </div>
       )}
       
-      <Onom t={t} at={T_ANIMAL + 0.2} dur={2.0} x={440} y={1330} txt="SEU ANIMAL!" c="#FF5A5A" size={110} />
+      <Onom t={t} at={T_ANIMAL + 0.1} dur={1.8} x={540} y={620} txt="SEU ANIMAL!" c="#FF5A5A" size={110} />
       {t >= S(8) - 0.2 && (
         <div style={{ position: 'absolute', left: 60, right: 60, top: 380, textAlign: 'center', transform: `scale(${pop(t, S(8) - 0.2, 0.3)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(26,18,8,.92)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>

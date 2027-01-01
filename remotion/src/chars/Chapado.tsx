@@ -41,7 +41,7 @@ const Mao: React.FC<{ x: number; y: number; c: string; r?: number; ang?: number 
 export type Look = {
   pele: string; camisa: string; listras?: string; colete?: string; lenco?: string; calca: string; calcaCurta?: boolean; bombacha?: boolean;
   bota?: string; descalco?: boolean; chapeu?: string; bone?: string; bigode?: boolean; cabelo: string; vestido?: string; trancas?: boolean; flor?: string;
-  cuia?: boolean; barba?: string; boina?: string; bolinhas?: string; oculos?: boolean; coque?: boolean; sapato?: string;
+  cuia?: boolean; gordo?: boolean; xadrez?: string; barba?: string; boina?: string; bolinhas?: string; oculos?: boolean; coque?: boolean; sapato?: string;
 };
 export const LAURO_C: Look = { pele: '#E7B286', camisa: '#FBF7EF', colete: '#7A4A2A', lenco: '#D9A021', calca: '#8E9098', bombacha: true, bota: '#232020', chapeu: '#262224', bigode: true, cabelo: '#3B2416' };
 export const PIA_C: Look = { pele: '#EDBB90', camisa: '#FFFFFF', listras: '#2F6FD6', calca: '#2350B0', calcaCurta: true, descalco: true, bone: '#2F6FD6', cabelo: '#6A3E1E' };
@@ -205,7 +205,8 @@ export const Boneco: React.FC<{
       {look.flor && look.trancas && <g transform={`translate(${-HR * 0.2},${-HR * 0.82})`}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={12 * Math.cos(rad(a))} cy={12 * Math.sin(rad(a))} r={10} fill={look.flor} stroke={OL} strokeWidth={3} />)}<circle r={7} fill="#FFD54F" stroke={OL} strokeWidth={3} /></g>}
     </g>
   );
-  const torsoPath = `M-46,${hipY + 8} C-58,${hipY - TOR * 0.5} -52,${sh + 10} -30,${sh} L50,${sh} C70,${sh + 10} 74,${hipY - TOR * 0.5} 62,${hipY + 8} Z`;
+  const gw = look.gordo ? 26 : 0;
+  const torsoPath = `M${-46 - gw * 0.4},${hipY + 8} C${-58 - gw},${hipY - TOR * 0.5} -52,${sh + 10} -30,${sh} L50,${sh} C70,${sh + 10} ${74 + gw},${hipY - TOR * 0.5} ${62 + gw * 0.4},${hipY + 8} Z`;
   return (
     <g transform={`scale(${(flip ? -1 : 1) * s},${s})`}>
       <ellipse cx={10} cy={4} rx={kid ? 70 : 95} ry={14} fill="rgba(0,0,0,.18)" />
@@ -223,6 +224,7 @@ export const Boneco: React.FC<{
         {/* tronco */}
         <g transform={`translate(0,${breathe})`}>
           <path d={torsoPath} fill={look.vestido || look.camisa} stroke={OL} strokeWidth={OW} strokeLinejoin="round" />
+          {look.xadrez && <><clipPath id="clX"><path d={torsoPath} /></clipPath><g clipPath="url(#clX)" opacity={0.55}>{[0, 1, 2, 3, 4, 5].map((i) => <rect key={'h' + i} x={-80} y={sh + 10 + i * 26} width={170} height={11} fill={look.xadrez} />)}{[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={'v' + i} x={-78 + i * 26} y={sh - 10} width={11} height={200} fill={look.xadrez} />)}</g><path d={torsoPath} fill="none" stroke={OL} strokeWidth={OW} strokeLinejoin="round" /></>}
           {look.listras && <clipPath id="clL"><path d={torsoPath} /></clipPath>}
           {look.listras && <g clipPath="url(#clL)">{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-80} y={sh + 18 + i * 30} width={170} height={14} fill={look.listras} />)}</g>}
           {look.listras && <path d={torsoPath} fill="none" stroke={OL} strokeWidth={OW} strokeLinejoin="round" />}
