@@ -28,7 +28,7 @@ Confere antes de aceitar: personagens iguais à imagem, nada escrito (só o tít
 
 - [ ] **c02** · imagem `c02` · 0:17–0:29 · precisa de **11 s (gera 10 s)** · *“Por isso é que eu canto assim / pra relembrar meu passado”*
   ```
-  O gaúcho dedilha o violão e canta de olhos fechados, balançando a cabeça no ritmo; no céu, a lembrança do guri continua correndo e pulando no campo; o Cusco inclina a cabeça e abana o rabo; a luz do fim de tarde tremula. Câmera parada com leve aproximação. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
+  O gaúcho dedilha o violão e canta, em português do Brasil, exatamente estes versos, com a boca articulando cada palavra de forma clara e no ritmo lento de uma música gaúcha: "Por isso é que eu canto assim, pra relembrar meu passado". Ele canta de frente pra câmera, com a boca abrindo e fechando em cada sílaba, fechando os olhos com emoção no "relembrar" e sorrindo de leve no final; a mão direita dedilha as cordas e a esquerda troca de acorde no braço do violão. No céu, a lembrança do guri continua correndo e pulando no campo; o Cusco inclina a cabeça e abana o rabo; a luz do fim de tarde tremula. Câmera parada com leve aproximação no rosto dele. Nenhuma legenda nem letra escrita na tela. Manter os personagens, rostos, roupas e cores exatamente iguais à imagem. Estilo de desenho animado, movimentos suaves e naturais. Sem texto.
   ```
 
 - [ ] **c03** · imagem `c03` · 0:29–0:35 · precisa de **6,5 s (gera 6 s)** · *“Eu me criei arremendado / dormindo pelos galpão”*
