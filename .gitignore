@@ -1,0 +1,4 @@
+# Local secrets written by `elevenlabs onboard`
+/.env
+__pycache__/
+remotion/public/video/m01_25d_full.mp4

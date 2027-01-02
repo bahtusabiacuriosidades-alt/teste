@@ -1,0 +1,9 @@
+// Site do Bah, tu sabia? no Cloudflare (Worker "bahtusabia").
+// O Cloudflare publica só a pasta site/ a cada push no branch de produção.
+{
+  "name": "bahtusabia",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
