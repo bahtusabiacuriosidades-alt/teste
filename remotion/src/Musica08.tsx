@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import './fonts';
 import { FPS, MUST, clamp, pop } from './lib';
 import { HUD } from './ui/Overlays';
@@ -14,12 +14,13 @@ const FONT = 'Montserrat, "Noto Color Emoji", sans-serif';
 const L = (i: number) => LIN[i].s;
 const FIM = TL.dur - 0.5;
 export const DURATION_M08 = FIM + 5.2;
-export const POPUPS_M08 = [11.0, FIM + 0.5];
+export const POPUPS_M08 = [22.5, FIM + 0.5];
 
 type Cena = [number, string, number, number];
 const CENAS: Cena[] = [
-  [0, 'abertura', 1.0, 1.03],
-  [L(0) - 0.3, 'c01', 1.0, 1.05],
+  [0, 'c05', 1.06, 1.0], // "Matando ao pé do braseiro, contando causos e anedota…"
+  [7.0, 'abertura', 1.0, 1.03], // o título cai enquanto ele diz "…saído do fundo da grota"
+  [17.0, 'c01', 1.0, 1.05],
   [L(2) - 0.3, 'c02', 1.04, 1.0],
   [L(4) - 0.3, 'c03', 1.0, 1.05],
   [L(6) - 0.3, 'c04', 1.05, 1.0],
@@ -39,6 +40,20 @@ const Quadro: React.FC<{ t: number; i: number }> = ({ t, i }) => {
   const z = z0 + (z1 - z0) * k;
   const tranco = LIN.some((l) => t >= l.s && t < l.s + 0.12) ? 1.012 : 1;
   const rate = Math.min(1, 6.0 / Math.max(0.1, b - a + XF));
+  const st: React.CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z * tranco})`, transformOrigin: '50% 55%' };
+  if (v === 'c02') {
+    /* sincronia da boca: no vídeo do Grok ele canta "Por isso é que eu canto assim" em 0,0–2,96 s e "Pra relembrar meu passado" em 5,0–7,94 s;
+       aqui cada verso é encaixado no tempo do canto do Baitaca (a pausa do meio sai) */
+    const V1 = L(2), V1e = L(3) - 0.08, V2 = L(3), V2e = LIN[3].e;
+    const r1 = 2.96 / (V1e - V1), r2 = (7.94 - 5.0) / (V2e - V2);
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden' }}>
+        <Sequence from={Math.round(a * FPS)} durationInFrames={Math.max(1, Math.round((V1 - a) * FPS))} layout="none"><Freeze frame={0}><OffthreadVideo muted src={staticFile('video/grok08/c02.mp4')} style={st} /></Freeze></Sequence>
+        <Sequence from={Math.round(V1 * FPS)} durationInFrames={Math.round((V2 - V1) * FPS)} layout="none"><OffthreadVideo muted src={staticFile('video/grok08/c02.mp4')} playbackRate={r1} style={st} /></Sequence>
+        <Sequence from={Math.round(V2 * FPS)} layout="none"><OffthreadVideo muted src={staticFile('video/grok08/c02.mp4')} startFrom={Math.round(5.0 * FPS)} playbackRate={r2} style={st} /></Sequence>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
       <Sequence from={Math.round(a * FPS)} layout="none">
@@ -74,15 +89,15 @@ export const Musica08: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       {i > 0 && k < 1 && <Quadro t={t} i={i - 1} />}
       <AbsoluteFill style={{ opacity: i === 0 ? 1 : k }}><Quadro t={t} i={i} /></AbsoluteFill>
-      {t > L(0) - 0.3 && <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />}
-      {t > 3.2 && t < 8.2 && (
-        <div style={{ position: 'absolute', left: 60, right: 60, top: 880, opacity: Math.min(clamp((t - 3.2) / 0.25), clamp((8.2 - t) / 0.3)), transform: `scale(${pop(t, 3.2, 0.3) * 0.92}) rotate(-1.5deg)` }}>
+      {t > 17.0 && <HUD num="MÚSICA" cat="🎵 BAH, QUE MÚSICA!" />}
+      {t > 17.6 && t < 22.0 && (
+        <div style={{ position: 'absolute', left: 60, right: 60, top: 300, opacity: Math.min(clamp((t - 17.6) / 0.25), clamp((22.0 - t) / 0.3)), transform: `scale(${pop(t, 17.6, 0.3) * 0.92}) rotate(-1.5deg)` }}>
           <div style={{ textAlign: 'center', marginBottom: 10 }}><span style={{ background: MUST, color: '#2B1D14', border: '5px solid #2B1D14', borderRadius: 30, padding: '6px 22px', fontFamily: FONT, fontWeight: 900, fontSize: 36 }}>🎵 PEDIDO DO @jose.hoffmann.969</span></div>
           <div style={{ borderRadius: 26, overflow: 'hidden', border: '5px solid #2B1D14', boxShadow: '7px 8px 0 #2B1D14' }}><Img src={staticFile('img/stories/pedido_m08/jose.png')} style={{ width: '100%', display: 'block' }} /></div>
         </div>
       )}
-      {t > 0.6 && t < 5.6 && (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 1560, textAlign: 'center', opacity: Math.min(clamp((t - 0.6) / 0.3), clamp((5.6 - t) / 0.3)), fontFamily: FONT, fontWeight: 900 }}>
+      {t > 0.6 && t < 6.6 && (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 1560, textAlign: 'center', opacity: Math.min(clamp((t - 0.6) / 0.3), clamp((6.6 - t) / 0.3)), fontFamily: FONT, fontWeight: 900 }}>
           <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.88)', border: `5px solid ${MUST}`, borderRadius: 24, padding: '10px 24px', fontSize: 36, color: '#fff' }}>🎤 Baitaca · <span style={{ color: MUST }}>Do Fundo da Grota</span></span>
         </div>
       )}
