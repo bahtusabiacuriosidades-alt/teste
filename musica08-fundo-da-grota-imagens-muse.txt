@@ -87,4 +87,27 @@ Mesmo método da Cadela Baia: **ficha primeiro, personagens travados**, e em tod
   ```
 
 ---
-Depois que as imagens estiverem prontas, me manda que eu faço os prompts do Grok (movimento de cada cena) no mesmo esquema da Cadela Baia, com o título em letras de faroeste na abertura.
+
+## 🎬 Título no Grok (mesmo padrão da Cadela Baia)
+Usa a imagem **c00** (a grota vista do alto, com o céu livre em cima). Salva o vídeo como `abertura.mp4` e **confere a grafia** antes de aceitar: se vier letra errada ou palavra a mais, gera de novo.
+
+- [ ] **abertura** · precisa de **6 s** · *título "DO FUNDO DA GROTA" com letras de faroeste caindo com poeira*
+  ```
+  Abertura de clipe musical, 6 segundos, sobre esta imagem.
+
+  TÍTULO: no céu, na parte de cima da imagem, escrever exatamente "DO FUNDO" na primeira linha e "DA GROTA" na segunda linha, letra por letra: D-O F-U-N-D-O e D-A G-R-O-T-A. Sem acento.
+
+  ESTILO DAS LETRAS: letras grossas e firmes, estilo título de filme de faroeste em desenho animado, com contorno marrom-escuro bem marcado e uma sombra escura projetada embaixo e à direita. "DO FUNDO" em branco-creme e "DA GROTA" em amarelo-mostarda, com leve textura de madeira gasta. Letras retas e bem legíveis, sem efeito de balão, sem brilho de plástico.
+
+  ANIMAÇÃO:
+  1. As letras caem uma por uma do alto, da esquerda para a direita, e batem no lugar com um pequeno tranco, soltando uma nuvenzinha de poeira cada uma.
+  2. Com o título completo, ele fica parado, firme, só a poeira assentando devagar em volta.
+  3. Um brilho de luz do sol passa uma vez por cima das letras, da primeira até a última.
+
+  CENA: a neblina se move devagar no fundo da grota, a fumaça sobe da chaminé do rancho lá embaixo, o riachinho brilha e o céu do amanhecer fica mais claro. Câmera parada. As letras ficam só no céu, sem cobrir o rancho.
+
+  O único texto na tela é "DO FUNDO DA GROTA", sem nenhuma outra palavra, letra ou placa escrita.
+  ```
+
+---
+Depois que as imagens estiverem prontas, me manda que eu faço os prompts do Grok das outras cenas (movimento de cada uma) no mesmo esquema da Cadela Baia.
