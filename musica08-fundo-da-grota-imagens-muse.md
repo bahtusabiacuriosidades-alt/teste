@@ -2,6 +2,7 @@
 
 **Corte da música (cerca de 1 min):** a frase falada do começo (*“…pra cantar o Brasil inteiro, saído do fundo da grota”*) entra na abertura com o título, depois a **1ª estrofe** e o **refrão**. Os tempos abaixo são do corte.
 Composição: **Antonio Cesar Pereira Jacques** · gravação: **Baitaca**. O gaúcho do clipe é uma **homenagem ao Baitaca** (foto de referência do usuário).
+**Pedido do seguidor @jose.hoffmann.969** nos comentários: na montagem entra o card `🙌 PEDIDO DO @jose.hoffmann.969` logo depois do título (eu ponho na edição, não precisa pedir pro Muse nem pro Grok).
 
 ## Como fazer
 1. Faz as **duas fichas** primeiro (uma vez só). Gera até ficar boa: **elas são a base de tudo**.
