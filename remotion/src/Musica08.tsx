@@ -120,13 +120,11 @@ export const Musica08: React.FC = () => {
 /* capa do Reels: o gaúcho (homenagem ao Baitaca) tocando violão na varanda, com o título */
 export const CapaM08: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#000' }}>
-    <Img src={staticFile('img/musica08/c02.jpg')} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(24px) brightness(.6)', transform: 'scale(1.15)' }} />
-    <Img src={staticFile('img/musica08/c02.jpg')} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.0) translateY(300px)' }} />
-    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,14,6,.88) 0%, rgba(30,14,6,.4) 30%, rgba(0,0,0,0) 46%, rgba(0,0,0,0) 76%, rgba(20,12,8,.75) 100%)' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+    {/* a própria imagem da abertura do Grok, que já tem o título "DO FUNDO DA GROTA" em letras de faroeste */}
+    <Img src={staticFile('img/musica08/abertura_titulo.jpg')} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: 'cover' }} />
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(30,14,6,.45) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 74%, rgba(20,12,8,.7) 100%)' }} />
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 150, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
       <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>🎵 BAH, QUE MÚSICA!</span>
-      <div style={{ marginTop: 36, fontSize: 150, lineHeight: 0.9, color: '#FFF4DC', WebkitTextStroke: '22px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 12px 0 #2B1D14' }}>DO FUNDO<br /><span style={{ color: MUST }}>DA GROTA</span></div>
-      <div style={{ marginTop: 26, fontSize: 44, color: '#FFF4DC', WebkitTextStroke: '8px #2B1D14', paintOrder: 'stroke fill' }}>“Fui criado na campanha…” 🤠</div>
     </div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1540, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
       <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.9)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 40, color: '#fff' }}>A MÚSICA GAÚCHA <span style={{ color: MUST }}>ANIMADA</span></span>
