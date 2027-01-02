@@ -282,3 +282,22 @@ export const Piada02: React.FC = () => {
   );
 };
 
+
+/* capa do Reels (sem entregar o final): o Piá com o pato no armário escuro, a visita apavorada, a etiqueta de R$ 1.000 */
+export const CapaP02: React.FC = () => {
+  const t = S(8) + 0.9;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ transform: 'translate(-20px,-380px) scale(1.3)', transformOrigin: '50% 60%' }}><Dentro t={t} a={S(7)} d={20} /></AbsoluteFill>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,6,4,.92) 0%, rgba(8,6,4,.55) 30%, rgba(0,0,0,0) 46%, rgba(0,0,0,0) 80%, rgba(8,6,4,.6) 100%)' }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ background: MUST, color: '#2B1D14', border: '6px solid #2B1D14', borderRadius: 40, padding: '8px 28px', fontSize: 44 }}>😂 PIADA GAÚCHA</span>
+        <div style={{ marginTop: 36, fontSize: 190, lineHeight: 0.92, color: '#fff', WebkitTextStroke: '24px #2B1D14', paintOrder: 'stroke fill', transform: 'rotate(-3deg)', textShadow: '0 12px 0 #2B1D14' }}>O <span style={{ color: MUST }}>PATO</span></div>
+        <div style={{ marginTop: 26, fontSize: 50, color: '#FFF4DC', WebkitTextStroke: '9px #2B1D14', paintOrder: 'stroke fill' }}>“Moço… quer comprar um pato?” 🦆</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 1660, textAlign: 'center', fontFamily: FONT, fontWeight: 900 }}>
+        <span style={{ display: 'inline-block', background: 'rgba(43,29,20,.92)', border: `5px solid ${MUST}`, borderRadius: 28, padding: '14px 28px', fontSize: 42, color: '#fff' }}>ESPERA O FINAL <span style={{ color: MUST }}>😂</span></span>
+      </div>
+    </AbsoluteFill>
+  );
+};
