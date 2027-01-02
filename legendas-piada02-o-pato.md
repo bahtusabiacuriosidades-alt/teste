@@ -10,7 +10,7 @@ A grana tava curta e a mãe mandou o Piá vender o pato. 🦆 Ele foi de porta e
 
 Espera o final! 🤣
 
-Se tu riu, comenta um 😂 e marca aquele amigo que é esperto igual o Piá! 👇
+Se tu riu, manda pra um amigo rir também! 📲😂
 
 #PiadaGaúcha #HumorGaúcho #Piada #Gaúcho #RioGrandeDoSul #Humor #Pato #BahTuSabia
 ```

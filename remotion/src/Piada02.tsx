@@ -265,7 +265,7 @@ export const Piada02: React.FC = () => {
         <div style={{ position: 'absolute', left: 60, right: 60, top: 380, textAlign: 'center', transform: `scale(${pop(t, S(24) - 0.2, 0.3)}) rotate(-2deg)` }}>
           <div style={{ display: 'inline-block', background: 'rgba(26,18,8,.92)', borderRadius: 34, padding: '26px 40px', border: `6px solid ${MUST}`, fontFamily: FONT, fontWeight: 900, color: '#fff', lineHeight: 1.15 }}>
             <div style={{ fontSize: 60, color: MUST }}>SE TU RIU,</div>
-            <div style={{ fontSize: 56 }}>COMENTA 😂</div>
+            <div style={{ fontSize: 50 }}>MANDA PRO TEU AMIGO 📲</div>
           </div>
         </div>
       )}

@@ -260,7 +260,7 @@ const cortina = new THREE.Group();
 // ================= TEMPOS (áudio original) =================
 let T = { rua: 9.4, sala: 15.9, grita: 17.8, empurra: 19.2, marido: 25.0, voltei: 27.4, dentro: 28.0, paga: 55.6, pegaPato: 57.0, devolve: 60.4, volta: 72.6, fuga: 74.3, porta: 75.7, sai: 77.3, casa2: 79.9, igreja: 91.9, bate: 93.6, padre: 94.6, cta: 100.6, fim: 106.6 , carro: 17.8, mil: 41.4, milFim: 47, ameaca: [34, 41], raiva: [61.5, 74], hop2: [[37, 38], [70, 73]], quer: [29, 31], vivaA: 86, aponta: 89.2, saiTxt: true };
 // falas (quem fala, pra câmera e boca)
-let FAL = [[0, 2.9, 'N'], [2.9, 9.3, 'M'], [9.4, 15.8, 'N'], [15.9, 17.8, 'N'], [17.8, 19.2, 'U'], [19.2, 25.0, 'N'], [25.0, 27.3, 'U'], [27.3, 28.0, 'A'], [28.0, 29.0, 'N'], [29.0, 31.3, 'P'], [31.4, 34.2, 'V'], [34.3, 40.0, 'P'], [40.0, 41.3, 'V'], [41.4, 43.6, 'P'], [44.3, 46.6, 'V'], [47.0, 54.9, 'P'], [55.6, 60.3, 'N'], [60.4, 61.4, 'P'], [61.5, 64.1, 'V'], [64.2, 67.9, 'P'], [68.3, 70.1, 'V'], [70.2, 73.2, 'P'], [74.3, 79.8, 'N'], [79.9, 82.2, 'N'], [82.3, 86.1, 'P'], [86.2, 88.2, 'M'], [88.3, 89.1, 'P'], [89.2, 91.7, 'M'], [91.9, 94.5, 'N'], [94.6, 96.3, 'V'], [96.4, 100.4, 'N'], [100.6, 106.2, 'L']];
+let FAL = [[0, 2.9, 'N'], [2.9, 9.3, 'M'], [9.4, 15.8, 'N'], [15.9, 17.8, 'N'], [17.8, 19.2, 'U'], [19.2, 25.0, 'N'], [25.0, 27.3, 'U'], [27.3, 28.0, 'A'], [28.0, 29.0, 'N'], [29.0, 31.3, 'P'], [31.4, 34.2, 'V'], [34.3, 40.0, 'P'], [40.0, 41.3, 'V'], [41.4, 43.6, 'P'], [44.3, 46.6, 'V'], [47.0, 54.9, 'P'], [55.6, 60.3, 'N'], [60.4, 61.4, 'P'], [61.5, 64.1, 'V'], [64.2, 67.9, 'P'], [68.3, 70.1, 'V'], [70.2, 73.2, 'P'], [74.3, 79.8, 'N'], [79.9, 82.2, 'N'], [82.3, 86.1, 'P'], [86.2, 88.2, 'M'], [88.3, 89.1, 'P'], [89.2, 91.7, 'M'], [91.9, 94.5, 'N'], [94.6, 96.3, 'V'], [96.4, 100.4, 'N'], [100.6, 104.8, 'L']];
 /* versão com as vozes do ElevenLabs (?ia): tempos e legendas do src/data/piada02 */
 const IA = location.search.includes('ia');
 const IAF = IA ? await (await fetch('../../../remotion/src/data/piada02/falas.json')).json() : [];
@@ -400,7 +400,7 @@ const CAP = [
   [89.2, 91.7, 'M', 'Então faz uma doação pra igreja!'],
   [91.9, 94.5, 'N', 'Ele leva o pato lá dentro e bate na porta do padre…'],
   [94.6, 96.3, 'V', 'Ah, não! Tu de novo?!'],
-  [100.6, 106.2, 'L', 'Bah! Se tu riu, comenta um emoji chorando de rir aí embaixo!'],
+  [100.6, 104.8, 'L', 'Bah! Se tu riu, manda pra um amigo rir também!'],
 ];
 const COR = { N: '#FFC93A', L: '#FFC93A', P: '#8FE0A8', M: '#9FC4F2', U: '#FF8A8A', A: '#F2B48A', V: '#B8D4FF' };
 const NOME = { P: 'PIÁ', M: 'MÃE', U: 'ZULEICA', A: 'MARIDO', V: 'MOÇO', L: 'LAURO' };
@@ -430,7 +430,7 @@ window.renderAt = function (t) {
   if (t > T.porta + .2 && t < T.sai + 1.6) { ctx.save(); ctx.translate(W / 2, 640); ctx.scale(popK(t, T.sai), popK(t, T.sai)); if (t > T.sai && T.saiTxt) txt('SAI, SAI, SAI!', 0, 0, 100, '#FF5A5A', '#ffffff', 14); ctx.restore(); }
   if (t > T.bate - .1 && t < T.padre) txt('toc toc', W / 2 + 200, 760, 60, '#ffffff', '#1A1208', 12);
   if (t > T.padre + .2 && t < T.cta) { ctx.save(); ctx.translate(W / 2, 560); const k = popK(t, T.padre + .2); ctx.scale(k, k); ctx.fillStyle = '#1A1208'; ctx.beginPath(); ctx.roundRect(-310, -70, 620, 120, 30); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#FFC93A'; ctx.stroke(); txt('ERA O PADRE! 😱', 0, 14, 64, '#FFC93A', '#1A1208', 0); ctx.restore(); }
-  if (t > T.cta - .1) { ctx.save(); ctx.translate(W / 2, 520); ctx.rotate(-.03); const k = popK(t, T.cta - .1, .3); ctx.scale(k, k); ctx.fillStyle = 'rgba(26,18,8,.92)'; ctx.beginPath(); ctx.roundRect(-300, -110, 600, 220, 34); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#FFC93A'; ctx.stroke(); txt('SE TU RIU,', 0, -20, 66, '#FFC93A', '#1A1208', 0); txt('COMENTA 😂', 0, 60, 62, '#ffffff', '#1A1208', 0); ctx.restore(); }
+  if (t > T.cta - .1) { ctx.save(); ctx.translate(W / 2, 520); ctx.rotate(-.03); const k = popK(t, T.cta - .1, .3); ctx.scale(k, k); ctx.fillStyle = 'rgba(26,18,8,.92)'; ctx.beginPath(); ctx.roundRect(-340, -110, 680, 220, 34); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = '#FFC93A'; ctx.stroke(); txt('SE TU RIU,', 0, -20, 66, '#FFC93A', '#1A1208', 0); txt('MANDA PRO AMIGO 📲', 0, 60, 52, '#ffffff', '#1A1208', 0); ctx.restore(); }
   legenda(t);
   // transições: fade rápido nas trocas de cenário
   for (const c of [T.rua, T.sala, T.dentro, T.fuga, T.casa2, T.igreja, T.cta]) { const d = Math.abs(t - c); if (d < .18) { ctx.fillStyle = `rgba(0,0,0,${1 - d / .18})`; ctx.fillRect(0, 0, W, H); } }
